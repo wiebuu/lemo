@@ -6,10 +6,11 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { persist } from './state/persist'
 import { installGuards } from './guards'
 import { installStaleBuildReload, early, fetchPartsEarly } from './lib/staleBuild'
-import { startAuth } from './auth/firebase'
+import { apiUrl, startAuth } from './auth/firebase'
 import { AuthGate } from './components/AuthGate'
 import { rememberLinkedSong } from './lib/linkedSong'
-import { usePath } from './pages/router'
+import { onPathChange, usePath } from './pages/router'
+import { startAnalytics } from './lib/analytics'
 import { installFeedback } from './state/feedback'
 
 // Apply the saved theme before first paint (the canvas reads its colours on creation).
@@ -20,6 +21,8 @@ installStaleBuildReload()
 fetchPartsEarly()
 startAuth()
 installFeedback()
+// Lemody's own visitor counting (page views and visits; no IP kept): only on the live site
+if (import.meta.env.PROD) startAnalytics(apiUrl('/api/a/hit'), onPathChange)
 
 const SitePage = lazy(early(() => import('./pages/Pages').then((m) => ({ default: m.SitePage }))))
 const PracticeApp = lazy(() => import('./practice/PracticeApp'))

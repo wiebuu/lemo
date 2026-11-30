@@ -18,7 +18,7 @@ from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from starlette.requests import Request
 
 from starlette.concurrency import run_in_threadpool
-from . import audio, auth, catalog, device, jobs, lyrics, lyricsearch, mailer, popularity, remote, storage, top, userdata, worker, youtube
+from . import analytics, audio, auth, catalog, device, jobs, lyrics, lyricsearch, mailer, popularity, remote, storage, top, userdata, worker, youtube
 from .config import CONFIG, FFMPEG, RUBBERBAND, device_name
 
 app = FastAPI(title="Lemody analyzer", version="0.1.0")
@@ -36,7 +36,7 @@ def _to_store(request: Request, url: str):
 # signed in may also find, open and sing the songs Lemody has (GUEST_READS); everything
 # that's theirs — settings, song list, scores, requests, uploads — needs a Google
 # sign-in (see auth.py).
-OPEN_PATHS = {"/api/health", "/api/stats"}
+OPEN_PATHS = {"/api/health", "/api/stats", "/api/a/hit", "/api/a/edge"}
 GUEST_READS = re.compile(
     r"/api/(catalog|featured|search/lyrics|songs/match|lyrics|top(/[\w-]+(/voice)?)?|requests|requests/all"
     r"|songs/[\w-]+/(preview|status|reference|render-status|audio/\w+)|users(/[\w.-]+)?)"
@@ -49,6 +49,8 @@ GUEST_POSTS = re.compile(r"/api/(songs/[\w-]+/played|songs/device/report|top/(ch
 @app.middleware("http")
 async def require_google_sign_in(request: Request, call_next):
     path = request.url.path
+    if not path.startswith("/api/a/"):  # crawlers and scripts calling the API (counted apart from people)
+        analytics.crawler_hit_later(_ip(request), request.headers.get("user-agent") or "", path)
     if path.startswith("/api/") and path not in OPEN_PATHS and request.method != "OPTIONS":
         guest_ok = (request.method == "GET" and GUEST_READS.fullmatch(path)) or (request.method == "POST" and GUEST_POSTS.fullmatch(path))
         header = request.headers.get("authorization")
@@ -1360,3 +1362,41 @@ def stats() -> dict:
         return {**s, "songs": sum(1 for e in catalog.all_songs() if catalog.is_public(e["id"])), "inTop": len(userdata.top_ids())}
 
     return _data(run)
+
+
+# ---- visitor analytics (analytics.py): page views from the web app; crawlers seen at the edge ----
+
+
+@app.post("/api/a/hit", status_code=204)
+async def analytics_hit(request: Request) -> None:
+    """An event from the web app, sent with navigator.sendBeacon as text/plain JSON (no
+    preflight, no sign-in). Never fails loudly: analytics mustn't break the site."""
+    raw = await request.body()
+    if len(raw) > 4000:
+        return None
+    try:
+        body = json.loads(raw or b"{}")
+    except ValueError:
+        return None
+    ip, ua = _ip(request), request.headers.get("user-agent") or ""
+    try:
+        await run_in_threadpool(analytics.collect, body, ip, ua)
+    except Exception as e:
+        print(f"analytics: hit not saved: {e}", flush=True)
+    return None
+
+
+@app.post("/api/a/edge", status_code=204)
+def analytics_edge(request: Request, body: dict = Body(...)) -> None:
+    """A crawler seen by the website's edge (Vercel middleware): its address and user agent,
+    signed with LEMO_EDGE_SECRET. Off (404) unless that secret is set."""
+    import hmac
+    import os
+
+    secret = os.environ.get("LEMO_EDGE_SECRET", "")
+    if not secret or not hmac.compare_digest(request.headers.get("x-lemo-edge") or "", secret):
+        raise HTTPException(404, "not found")
+    ip, ua, path = body.get("ip"), body.get("ua"), body.get("path")
+    if isinstance(ip, str) and isinstance(ua, str) and isinstance(path, str):
+        analytics.crawler_hit_later(ip[:64], ua[:400], path[:200], via="edge")
+    return None

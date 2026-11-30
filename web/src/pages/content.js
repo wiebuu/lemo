@@ -5,8 +5,8 @@
 
 export const SITE = 'https://www.lemodysounds.online'
 export const EMAIL = 'wiecodes@gmail.com'
-export const UPDATED = '26 November 2026'
-export const UPDATED_ISO = '2026-11-26'
+export const UPDATED = '1 December 2026'
+export const UPDATED_ISO = '2026-12-01'
 
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`
 
@@ -148,6 +148,7 @@ ${faqHtml(HELP_FAQ)}
 <p>Cookies are small files a website stores in your browser. Lemody uses:</p>
 <ul>
 <li><b>Essential storage</b> — keeps you signed in and remembers your settings. The app can’t work without it.</li>
+<li><b>Visit counting</b> — a random id that tells us a browser has been here before, and the id of the current visit (see “Analytics and logs”).</li>
 <li><b>Advertising cookies</b> — set by Google to show and measure ads (see below).</li>
 </ul>
 <p>You can clear or block cookies in your browser settings. Blocking essential storage may sign you out.</p>
@@ -164,7 +165,8 @@ ${faqHtml(HELP_FAQ)}
 <p>In the EEA, the UK and Switzerland, Google’s consent message asks you first: you can consent, not consent, or choose purpose by purpose. You can change your choice at any time with “cookie choices” in Settings → ads, or the privacy and cookie settings link Google shows on the page.</p>
 
 <h2>Analytics and logs</h2>
-<p>We don’t use a separate analytics or tracking service. Our hosting and servers keep standard logs (such as IP address, browser and pages requested) for a short time to keep the service secure and working.</p>
+<p>We count visits ourselves; we don’t use a separate analytics or tracking service. When you open a page, Lemody’s server records: a random visitor id kept in your browser (so a returning visitor isn’t counted twice), the current visit’s id, the page (without anything after “?”), the site you came from, how long the visit lasts, your device type, operating system and browser, your country and internet provider (worked out from your IP address), and a few signs used to tell people from automated programs. We don’t store your IP address for this: it’s only used while the request is handled, and kept as a one-way code that changes every day. The visitor id isn’t linked to your Google account, name or email, and these records are deleted after about 13 months. If your browser sends Do Not Track or Global Privacy Control, no visitor id is kept, and your visits are counted one day at a time.</p>
+<p>Our hosting and servers also keep standard logs (such as IP address, browser and pages requested) for a short time to keep the service secure and working. Country and provider information comes from <a href="https://db-ip.com">IP Geolocation by DB-IP</a>.</p>
 
 <h2>Other services</h2>
 <ul>

@@ -11,6 +11,11 @@ window.addEventListener('popstate', () => {
   notify()
 })
 
+/** Called after every page change inside Lemody (links and back/forward). */
+export function onPathChange(fn: () => void) {
+  listeners.add(fn)
+}
+
 export function navigate(to: string) {
   if (to === location.pathname) return
   // how many pages deep inside Lemody (so "back" knows whether there's a Lemody page to go back to)

@@ -11,6 +11,7 @@ import { AuthGate } from './components/AuthGate'
 import { rememberLinkedSong } from './lib/linkedSong'
 import { onPathChange, usePath } from './pages/router'
 import { startAnalytics } from './lib/analytics'
+import { adminView } from './lib/adminView'
 import { installFeedback } from './state/feedback'
 
 // Apply the saved theme before first paint (the canvas reads its colours on creation).
@@ -22,7 +23,7 @@ fetchPartsEarly()
 startAuth()
 installFeedback()
 // Lemody's own visitor counting (page views and visits; no IP kept): only on the live site
-if (import.meta.env.PROD) startAnalytics(apiUrl('/api/a/hit'), onPathChange)
+if (import.meta.env.PROD && !adminView()) startAnalytics(apiUrl('/api/a/hit'), onPathChange)
 
 const SitePage = lazy(early(() => import('./pages/Pages').then((m) => ({ default: m.SitePage }))))
 const PracticeApp = lazy(() => import('./practice/PracticeApp'))

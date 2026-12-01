@@ -17,6 +17,7 @@ export type NoteKind =
   | 'challenge' // a friend's score to beat
   | 'welcome'
   | 'sync' // your account can't be reached
+  | 'notice' // news from Lemody itself (e.g. your score on today's top was changed, and why)
 
 export interface Note {
   id: string
@@ -44,6 +45,7 @@ const SOUND: Record<NoteKind, CueName> = {
   challenge: 'mention',
   welcome: 'wake',
   sync: 'warning',
+  notice: 'warning',
 }
 
 const MAX = 60

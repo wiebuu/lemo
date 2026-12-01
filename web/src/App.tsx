@@ -8,6 +8,7 @@ import { Header, type Panel } from './components/Header'
 import { LiveStats } from './components/LiveStats'
 import { LoadPanel } from './components/LoadPanel'
 import { takeChallenge, takeLinkedSong } from './lib/linkedSong'
+import { adminView } from './lib/adminView'
 import { FocusLyrics, Lyrics } from './components/Lyrics'
 import { PlayerBar } from './components/PlayerBar'
 import { ResultsPanel, VoiceSwitch } from './components/Results'
@@ -60,6 +61,12 @@ export default function App() {
 
   // came from a song page (/sing/…): open that song
   useEffect(() => {
+    const admin = adminView() // the admin panel opened a take from today's top
+    if (admin) {
+      history.replaceState(null, '', '/')
+      void studio.openTopTake(admin.take)
+      return
+    }
     const id = takeLinkedSong()
     const beat = takeChallenge()
     if (id) studio.loadAnalyzed(id).then(() => beat && studio.setChallenge(Number(beat)), () => {})

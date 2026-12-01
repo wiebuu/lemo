@@ -39,7 +39,7 @@ def _to_store(request: Request, url: str):
 OPEN_PATHS = {"/api/health", "/api/stats", "/api/a/hit", "/api/a/edge"}
 GUEST_READS = re.compile(
     r"/api/(catalog|featured|search/lyrics|songs/match|lyrics|top(/[\w-]+(/voice)?)?|requests|requests/all"
-    r"|songs/[\w-]+/(preview|status|reference|render-status|audio/\w+)|users(/[\w.-]+)?)"
+    r"|songs/[\w-]+/(preview|status|reference|render-status|audio/\w+)|users(/[\w.-]+)?|me/notices)"
 )
 # counted; a guest's take can go on today's top (as "a guest singer"; its voice kept private);
 # and a guest can read the lyrics in Hinglish, Hindi or Urdu script
@@ -1207,11 +1207,27 @@ async def top_submit(request: Request, frames: UploadFile, voice: UploadFile | N
             raise HTTPException(422, str(e)) from e
 
 
-def _voice_info(take_id: str, mine: bool) -> dict:
-    """hasVoice: this person can play the voice (a shared one, or their own private one);
-    voicePrivate: the singer kept it for themselves."""
+def _voice_info(take_id: str, mine: bool, admin: bool = False) -> dict:
+    """hasVoice: this person can play the voice (a shared one, or their own private one; the
+    admin hears both); voicePrivate: the singer kept it for themselves."""
     private = top.voice_private(take_id)
-    return {"mine": mine, "hasVoice": top.has_voice(take_id) or (mine and private), "voicePrivate": private}
+    return {"mine": mine, "hasVoice": top.has_voice(take_id) or ((mine or admin) and private), "voicePrivate": private}
+
+
+def _admin_view(request: Request, take_id: str) -> bool:
+    """The admin panel opened this take on the website (a key made on this server)."""
+    return top.admin_view_ok(take_id, request.query_params.get("admin"))
+
+
+def _public_meta(meta: dict, mine: bool, admin: bool) -> dict:
+    """A changed score's reason is for its singer (and the admin); others see that it changed."""
+    m = dict(meta or {})
+    adj = m.get("adjusted")
+    if adj and not (mine or admin):
+        m["adjusted"] = {"original": adj.get("original"), "at": adj.get("at"), "parts": adj.get("parts") or []}
+    if not admin:
+        m.pop("adjustments", None)
+    return m
 
 
 @app.get("/api/top/{take_id}")
@@ -1219,7 +1235,10 @@ def top_take(request: Request, take_id: str) -> dict:
     """One take from today's top: everything to show its full result."""
     def run():
         e = top.get(take_id)
-        return e and e | _voice_info(take_id, userdata.top_owner(take_id) == _uid(request))
+        if not e:
+            return e
+        mine, admin = userdata.top_owner(take_id) == _uid(request), _admin_view(request, take_id)
+        return e | {"meta": _public_meta(e.get("meta"), mine, admin), "admin": admin} | _voice_info(take_id, mine, admin)
 
     try:
         e = _data(run)
@@ -1240,6 +1259,12 @@ async def _save_voice(request: Request, take_id: str, voice: UploadFile | None, 
     return {"ok": True, "private": private}
 
 
+@app.get("/api/me/notices")
+def my_notices(request: Request) -> list:
+    """News from Lemody itself for you (e.g. a score on today's top was changed, and why)."""
+    return _data(lambda: userdata.notices(_uid(request)))
+
+
 @app.post("/api/top/{take_id}/voice")
 async def top_share_voice(request: Request, take_id: str, voice: UploadFile | None = None) -> dict:
     """The singer lets everyone hear their take (without a recording: a private voice is shared)."""
@@ -1256,7 +1281,7 @@ async def top_private_voice(request: Request, take_id: str, voice: UploadFile | 
 @app.get("/api/top/{take_id}/voice")
 def top_voice(request: Request, take_id: str):
     try:
-        f = _data(lambda: top.voice(take_id, _uid(request)))
+        f = _data(lambda: top.voice(take_id, None if _admin_view(request, take_id) else _uid(request)))
     except top.Rejected as e:
         raise HTTPException(400, str(e)) from e
     if not f:

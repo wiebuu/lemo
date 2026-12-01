@@ -1,6 +1,7 @@
 // Client for the local Python analyzer (proxied at /api by Vite).
 
 import type { ReferenceTrack } from '../lib/types'
+import { adminQuery } from '../lib/adminView'
 
 /** A pasted link: exactly this song in Lemody (song), and songs with the same name (similar). */
 export interface LinkSong { id: string; title: string; artist?: string | null }
@@ -167,6 +168,8 @@ export interface TopEntry {
   /** the difficulty it was sung (and scored) at */
   toleranceCents: number | null
   scoringMode: 'shape' | 'exact' | null
+  /** Lemody changed this take's score */
+  adjusted?: boolean
 }
 
 export interface TopBoard {
@@ -177,6 +180,24 @@ export interface TopBoard {
 }
 
 /** A take from today's top, with what it takes to show its full result. */
+export interface ScoreChange {
+  original: number
+  at: number
+  reason?: string
+  /** the parts of the score Lemody lowered (the others are as the pitch line gives them) */
+  parts?: string[]
+}
+
+/** News from Lemody itself for you (e.g. your score on today's top was changed, and why). */
+export interface Notice {
+  id: number
+  at: number
+  kind: string
+  title: string
+  body: string | null
+  href: string | null
+}
+
 export interface TopTake {
   id: string
   rank: number | null
@@ -192,7 +213,15 @@ export interface TopTake {
   hasVoice: boolean
   voicePrivate?: boolean
   mine?: boolean
-  meta: { from: number; to: number; start: number; keyOffset: number | null; toleranceCents?: number; scoringMode?: 'shape' | 'exact' }
+  meta: {
+    from: number; to: number; start: number; keyOffset: number | null; toleranceCents?: number; scoringMode?: 'shape' | 'exact'
+    /** the score and its parts as shown (after a change by Lemody) */
+    scores?: Record<string, number | null>
+    /** Lemody changed this take's score: the first score, and why (the reason only for its singer) */
+    adjusted?: ScoreChange
+  }
+  /** opened by Lemody's admin panel */
+  admin?: boolean
   /** the pitch line: time, midi (null: no voice), clarity, level */
   frames: { t: number[]; m: (number | null)[]; c: number[]; l?: (number | null)[] }
 }
@@ -259,13 +288,15 @@ export const analyzer = {
   played: (id: string) => fetch(`/api/songs/${id}/played`, { method: 'POST' }).catch(() => undefined),
   /** today's top 100 */
   top: () => fetch('/api/top').then((r) => json<TopBoard>(r)),
-  topTake: (id: string) => fetch(`/api/top/${id}`).then((r) => json<TopTake>(r)),
+  topTake: (id: string) => fetch(`/api/top/${id}${adminQuery(id)}`).then((r) => json<TopTake>(r)),
   topVoice: (id: string) =>
-    fetch(`/api/top/${id}/voice`).then((r) => {
+    fetch(`/api/top/${id}/voice${adminQuery(id)}`).then((r) => {
       if (!r.ok) throw new ApiError(r.status === 404 ? 'This take is no longer in today’s top.' : `Couldn’t load the take (${r.status})`, r.status)
       return r.arrayBuffer()
     }),
   /** would this score make today's top? */
+  /** news from Lemody itself for you */
+  notices: () => fetch('/api/me/notices').then((r) => json<Notice[]>(r)),
   topCheck: (score: number, songId: string) =>
     fetch('/api/top/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score, songId }) })
       .then((r) => json<{ rank: number | null; reason: string | null }>(r)),

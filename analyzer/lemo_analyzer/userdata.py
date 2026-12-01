@@ -111,6 +111,17 @@ CREATE TABLE IF NOT EXISTS lemo_tests (
   scores    jsonb
 );
 CREATE INDEX IF NOT EXISTS lemo_tests_uid_at ON lemo_tests (uid, at DESC);
+-- news for one person from Lemody itself (e.g. the admin changed a score): shown in the app's notifications
+CREATE TABLE IF NOT EXISTS lemo_notices (
+  id    bigserial PRIMARY KEY,
+  uid   text NOT NULL,
+  at    double precision NOT NULL,
+  kind  text NOT NULL,
+  title text NOT NULL,
+  body  text,
+  href  text
+);
+CREATE INDEX IF NOT EXISTS lemo_notices_uid_at ON lemo_notices (uid, at DESC);
 CREATE TABLE IF NOT EXISTS lemo_song_stats (
   song_id  text PRIMARY KEY,
   started  integer NOT NULL DEFAULT 0,
@@ -448,11 +459,11 @@ def top_ids() -> set[str]:
 
 def top_list(day: str) -> list[dict]:
     rows = _q(f"""SELECT r.rank, t.id, t.uid, t.song_id, t.title, t.artist, t.score, t.seconds, t.created_at, u.name, u.photo, u.username,
-                         (t.meta->>'toleranceCents')::int AS tolerance, t.meta->>'scoringMode' AS mode
+                         (t.meta->>'toleranceCents')::int AS tolerance, t.meta->>'scoringMode' AS mode, (t.meta ? 'adjusted') AS adjusted
                   FROM ({_RANKED}) r JOIN lemo_top t ON t.id = r.id JOIN lemo_users u ON u.uid = t.uid ORDER BY r.rank""", (day,))
     return [{"rank": int(r["rank"]), "id": r["id"], "uid": r["uid"], "songId": r["song_id"], "title": r["title"], "artist": r["artist"],
              "score": r["score"], "seconds": r["seconds"], "at": r["created_at"], "name": r["name"] or "a singer", "photo": r["photo"],
-             "username": r["username"], "toleranceCents": r["tolerance"], "scoringMode": r["mode"]} for r in rows]
+             "username": r["username"], "toleranceCents": r["tolerance"], "scoringMode": r["mode"], "adjusted": bool(r["adjusted"])} for r in rows]
 
 
 def top_get(take_id: str) -> dict | None:
@@ -463,6 +474,32 @@ def top_get(take_id: str) -> dict | None:
     return {"id": row["id"], "rank": int(row["rank"]) if row["rank"] else None, "day": row["day"], "songId": row["song_id"],
             "title": row["title"], "artist": row["artist"], "score": row["score"], "seconds": row["seconds"],
             "name": row["name"] or "a singer", "photo": row["photo"], "username": row["username"], "meta": row["meta"]}
+
+
+def top_set_score(take_id: str, score: float, meta: dict) -> None:
+    """The admin changed a take's score (and its meta: what changed, why)."""
+    _q("UPDATE lemo_top SET score = %s, meta = %s WHERE id = %s", (score, _json(meta), take_id))
+
+
+def user_contact(uid: str) -> dict:
+    row = _q("SELECT email, name FROM lemo_users WHERE uid = %s", (uid,), one=True)
+    return {"email": row["email"], "name": row["name"]} if row else {"email": None, "name": None}
+
+
+# ---- notices: news from Lemody itself, for one person --------------------------------------------
+
+
+def add_notice(uid: str, kind: str, title: str, body: str | None = None, href: str | None = None) -> int:
+    row = _q("INSERT INTO lemo_notices (uid, at, kind, title, body, href) VALUES (%s, %s, %s, %s, %s, %s) RETURNING id",
+             (uid, time.time(), kind, title[:200], (body or "")[:1000] or None, href), one=True)
+    return int(row["id"])
+
+
+def notices(uid: str, days: float = 30) -> list[dict]:
+    """This person's notices from the last `days`, newest first."""
+    rows = _q("SELECT id, at, kind, title, body, href FROM lemo_notices WHERE uid = %s AND at > %s ORDER BY at DESC LIMIT 50",
+              (uid, time.time() - days * 86400))
+    return [{"id": int(r["id"]), "at": r["at"], "kind": r["kind"], "title": r["title"], "body": r["body"], "href": r["href"]} for r in rows]
 
 
 def top_owner(take_id: str) -> str | None:

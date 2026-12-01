@@ -18,6 +18,7 @@ const ICON: Record<NoteKind, (size: number) => ReactNode> = {
   challenge: (s) => <Swords size={s} />,
   welcome: (s) => <Sparkles size={s} />,
   sync: (s) => <CloudOff size={s} />,
+  notice: (s) => <Bell size={s} />,
 }
 const BAD: NoteKind[] = ['failed', 'sync']
 

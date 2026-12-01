@@ -3,6 +3,7 @@
 // snapshot that only changes on user-visible state changes (not per frame).
 
 import { analyzer, ApiError } from '../api/analyzer'
+import { withScoreChange } from '../lib/scoreChange'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { levelTake } from '../lib/level'
 import { demoSource, demoTrack } from '../audio/demo'
@@ -111,7 +112,9 @@ export interface Snapshot {
   challenge: number | null
   topRank: { rank: number; id: string | null; saving: boolean; voice: 'ask' | 'sending' | 'shared' | 'private' | 'no'; guest?: boolean; seen?: boolean } | null
   /** The result shown is someone's take from today's top, not yours. */
-  viewing: { id: string; name: string; username?: string | null; photo: string | null; rank: number | null; hasVoice: boolean; mine?: boolean; voicePrivate?: boolean } | null
+  viewing: { id: string; name: string; username?: string | null; photo: string | null; rank: number | null; hasVoice: boolean; mine?: boolean; voicePrivate?: boolean
+    /** Lemody changed this take's score (the reason only for its singer / the admin) */
+    changed?: { original: number; reason?: string } | null; admin?: boolean } | null
   /** Your cover is being made for download. */
   coverMaking: boolean
 }
@@ -1263,9 +1266,10 @@ export class Studio {
       // scored exactly as its singer's result was: the same number as on today's top
       const mode = { toleranceCents: t.meta.toleranceCents ?? DEFAULT_EVAL.toleranceCents, scoringMode: t.meta.scoringMode ?? 'shape' }
       this.set({
-        busy: null, canReplay: true, lastResult: this.topEval(take, track, mode), resultsView: 'results',
+        busy: null, canReplay: true, lastResult: withScoreChange(this.topEval(take, track, mode), t), resultsView: 'results',
         resultMode: mode,
-        viewing: { id: t.id, name: t.name, username: t.username, photo: t.photo, rank: t.rank, hasVoice: t.hasVoice, mine: t.mine, voicePrivate: t.voicePrivate },
+        viewing: { id: t.id, name: t.name, username: t.username, photo: t.photo, rank: t.rank, hasVoice: t.hasVoice, mine: t.mine, voicePrivate: t.voicePrivate,
+          changed: t.meta.adjusted ? { original: t.meta.adjusted.original, reason: t.meta.adjusted.reason } : null, admin: t.admin },
       })
       await this.enterReview()
       if (!t.hasVoice) {
@@ -2062,3 +2066,4 @@ function concatChunks(chunks: Float32Array[]): Float32Array {
   }
   return out
 }
+

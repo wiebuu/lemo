@@ -187,3 +187,33 @@ def tell_owner(requests: list[dict]) -> bool:
     if not can_send() or "@" not in owner:
         return False
     return not requests or _send([song_requested_message(_from(), owner, r) for r in requests])
+
+
+def score_changed_message(sender: str, to: str, name: str | None, song: str, old: float, new: float, reason: str) -> EmailMessage:
+    """Lemody's admin lowered the score of a take on today's top: by how much, and why."""
+    hi = f"Hi {name.split()[0]}," if name and name.strip() else "Hi,"
+    was, now = f"{old * 100:.2f}%", f"{new * 100:.2f}%"
+    msg = EmailMessage()
+    msg["Subject"] = f"Your score on today's top was changed: {song}"
+    msg["From"] = f"Lemody <{sender}>"
+    msg["To"] = to
+    msg.set_content(f"{hi}\n\nWe checked your take of {song} on today's top and changed its score from {was} to {now}.\n\n"
+                    f"Why: {reason}\n\nIf you think this is a mistake, just reply to this email.\n\n{SITE}/top\n\nHappy singing,\nLemody")
+    msg.add_alternative(
+        f"""<p>{html.escape(hi)}</p>
+<p>We checked your take of <b>{html.escape(song)}</b> on today's top and changed its score from <b>{was}</b> to <b>{now}</b>.</p>
+<p><b>Why:</b> {html.escape(reason)}</p>
+<p>If you think this is a mistake, just reply to this email.</p>
+<p><a href="{SITE}/top">See today's top</a></p>
+<p>Happy singing,<br>Lemody</p>""",
+        subtype="html",
+    )
+    return msg
+
+
+def notify_score_changed(to: str, name: str | None, song: str, old: float, new: float, reason: str) -> bool:
+    """Email the singer (in the background). False when email isn't set up or there's no address."""
+    if not can_send() or not to or "@" not in to:
+        return False
+    threading.Thread(target=_send, args=([score_changed_message(_from(), to, name, song, old, new, reason)],), daemon=True, name="lemo-mail").start()
+    return True

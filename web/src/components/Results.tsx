@@ -256,6 +256,15 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
           </button>
         </Tip>
       )}
+      {s.viewing?.changed && (
+        <Tip tip={s.viewing.changed.reason
+          ? `Lemody changed this score (it was ${(s.viewing.changed.original * 100).toFixed(2)}%). Why: ${s.viewing.changed.reason}`
+          : `Lemody checked this take and changed its score (it was ${(s.viewing.changed.original * 100).toFixed(2)}%).`}>
+          <span className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-sub-alt text-text">
+            score changed by Lemody{s.viewing.changed.reason ? `: ${s.viewing.changed.reason.length > 60 ? s.viewing.changed.reason.slice(0, 57) + '…' : s.viewing.changed.reason}` : ''}
+          </span>
+        </Tip>
+      )}
       {s.topRank && (
         <Tip tip={s.topRank.saving ? 'Saving your take to today’s top…' : s.topRank.guest ? 'Your take is on today’s top as a guest singer — sign in to show your name next time.' : s.topRank.saving ? 'Saving your take to today’s top…' : s.topRank.voice === 'shared' ? 'Your take is on today’s top — others can open it and hear you.' : 'Your take is on today’s top — others can see your result and pitch line. Your voice is private: only you can listen.'}>
           <button type="button" onClick={() => navigate('/top')} className={cx('flex items-center gap-1 px-2 py-0.5 rounded-full bg-main text-bg', s.topRank.saving && 'opacity-60')}>

@@ -8,8 +8,11 @@ deleted, files and all. A day runs midnight to midnight, India time."""
 from __future__ import annotations
 
 import gzip
+import hashlib
+import hmac
 import json
 import secrets
+import time
 import shutil
 import subprocess
 from datetime import datetime, timedelta, timezone
@@ -251,3 +254,87 @@ def cover_file(take_id: str, uid: str | None) -> Path | None:
     if backing is None or vocals is None:
         raise Rejected("this song's music isn't available right now")
     return cover(take_id, uid, backing, vocals)
+
+
+# ---- Lemody's admin: open any take (private voice too), and lower its score -----------------
+
+ADMIN_VIEW_SECONDS = 4 * 3600
+
+
+def _admin_key() -> bytes:
+    from . import analytics  # the server's own secret (data/analytics/secret)
+
+    return hashlib.sha256(b"lemo-admin-view\x00" + analytics._key()).digest()
+
+
+def admin_view_token(take_id: str, now: float | None = None) -> str:
+    """A key that lets the website open this one take as the admin (hear a private voice),
+    for a few hours. Made only on the server (the admin panel asks for it over SSH)."""
+    exp = int((now or time.time()) + ADMIN_VIEW_SECONDS)
+    sig = hmac.new(_admin_key(), f"{take_id}.{exp}".encode(), hashlib.sha256).hexdigest()[:32]
+    return f"{exp}.{sig}"
+
+
+def admin_view_ok(take_id: str, token: str | None, now: float | None = None) -> bool:
+    try:
+        exp_s, sig = (token or "").split(".", 1)
+        exp = int(exp_s)
+    except ValueError:
+        return False
+    if exp < (now or time.time()):
+        return False
+    want = hmac.new(_admin_key(), f"{take_id}.{exp}".encode(), hashlib.sha256).hexdigest()[:32]
+    return hmac.compare_digest(want, sig)
+
+
+def adjust(take_id: str, score: float, reason: str, scores: dict | None = None, email: bool = True) -> dict:
+    """The admin lowers a take's score (overall, and any of its parts), saying why. The new
+    score is what everyone sees (the board, the take's result); the singer gets a notice in
+    the app with the reason, and an email if they're signed in and `email`."""
+    e = userdata.top_get(take_id)
+    if not e:
+        raise Rejected("this take is no longer in today's top")
+    reason = " ".join(str(reason or "").split())
+    if not 5 <= len(reason) <= 500:
+        raise Rejected("say why, in 5 to 500 characters (the singer sees it)")
+    old = float(e["score"])
+    if not isinstance(score, (int, float)) or isinstance(score, bool) or not 0 <= score <= 1:
+        raise Rejected("the score is a number from 0 to 100")
+    score = round(float(score), 4)
+    if score > old + 1e-9:
+        raise Rejected("a score can only be lowered here")
+    meta = dict(e["meta"] or {})
+    parts = dict(meta.get("scores") or {})
+    changed = {}
+    for k, v in (scores or {}).items():
+        if k == "overall" or k not in parts:
+            continue
+        if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 1:
+            raise Rejected(f"{k}: a number from 0 to 100")
+        cur = parts[k]
+        if cur is not None and v > cur + 1e-9:
+            raise Rejected(f"{k} can only be lowered")
+        if cur is None or abs(v - cur) > 1e-9:
+            changed[k] = [cur, round(float(v), 4)]
+            parts[k] = round(float(v), 4)
+    if score >= old - 1e-9 and not changed:
+        raise Rejected("nothing was lowered")
+    parts["overall"] = score
+    at = time.time()
+    history = list(meta.get("adjustments") or []) + [{"at": at, "from": old, "to": score, "reason": reason, "scores": changed}]
+    lowered = sorted({k for a in history for k in (a.get("scores") or {})})  # the parts Lemody changed (shown instead of the line's)
+    meta.update(scores=parts, adjustments=history, adjusted={"original": history[0]["from"], "reason": reason, "at": at, "parts": lowered})
+    userdata.top_set_score(take_id, score, meta)
+
+    uid = userdata.top_owner(take_id)
+    song = " · ".join(x for x in (e.get("title"), e.get("artist")) if x) or "your song"
+    body = f"{song}: {old * 100:.2f}% → {score * 100:.2f}%. Why: {reason}"
+    userdata.add_notice(uid, "score-changed", "Your score on today's top was changed", body, "/top")
+    emailed = False
+    if email and uid and not uid.startswith(userdata.GUEST):
+        c = userdata.user_contact(uid)
+        from . import mailer
+
+        emailed = mailer.notify_score_changed(c["email"], c["name"], song, old, score, reason)
+    after = userdata.top_get(take_id) or {}
+    return {"ok": True, "score": score, "from": old, "rank": after.get("rank"), "emailed": emailed, "guest": bool(uid and uid.startswith(userdata.GUEST))}

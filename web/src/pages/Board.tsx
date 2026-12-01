@@ -103,6 +103,7 @@ export function TopPage() {
                     <span className="block text-[11px] sm:text-xs text-sub truncate">
                       {t.title || 'a song'}{t.artist ? ` · ${t.artist}` : ''} · {formatTime(e.seconds)} · {ago(e.at)}
                       {e.toleranceCents === 25 && <span className="text-main"> · strict</span>}
+                      {e.adjusted && <span title="Lemody checked this take and changed its score"> · score changed</span>}
                     </span>
                   </span>
                   <span className="text-main text-sm sm:text-lg tabular-nums font-medium shrink-0">{pct(e.score)}</span>

@@ -151,7 +151,7 @@ function Account() {
           </div>
           <MenuItem icon={<UserRound size={14} />} label="profile" tip="Your activity, time singing and every test." onClick={() => { close(); navigate('/profile') }} />
           <MenuItem icon={<AudioLines size={14} />} label="singing course" tip="Learn to hit a note and hold it in tune." onClick={() => { close(); navigate('/practice') }} />
-          <MenuItem icon={<ListMusic size={14} />} label="coming soon" tip="Songs people asked for — help add one." onClick={() => { close(); navigate('/coming') }} />
+          <MenuItem icon={<ListMusic size={14} />} label="song requests" tip="Songs people asked for — help add one." onClick={() => { close(); navigate('/coming') }} />
           <MenuItem icon={<CircleHelp size={14} />} label="help & questions" tip="Answers to common questions." onClick={() => { close(); navigate('/help') }} />
           <MenuItem icon={<Shield size={14} />} label="privacy" tip="What Lemody keeps, and what it never does." onClick={() => { close(); navigate('/privacy') }} />
           <MenuItem icon={<LogOut size={14} />} label="sign out" tip="Sign out of Lemody on this device." onClick={() => { close(); void signOut() }} />

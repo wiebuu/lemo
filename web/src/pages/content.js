@@ -8,6 +8,8 @@ export const EMAIL = 'wiecodes@gmail.com'
 export const UPDATED = '1 December 2026'
 export const UPDATED_ISO = '2026-12-01'
 
+import { MORE_GUIDES } from './guides-more.js'
+
 const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`
 
 /**
@@ -36,7 +38,7 @@ const HELP_FAQ = [
   ['Can I challenge a friend?', 'Yes. After a test, press share: you get a picture of your score and a link to the same song. Your friend sees the score to beat while they sing.'],
   ['What’s on my profile?', 'Sign in and your profile shows the days you sang, your time singing, your tests and a chart of your scores. Others can see your name, picture, numbers and activity at your public profile — never which songs you sang, and never your voice.'],
   ['Can I keep a recording of my singing?', 'If a take makes today’s top and you’re signed in, you can play it back and download your cover from there. Other takes stay only in your device’s memory until you close the page.'],
-  ['Can I turn off the ads?', 'Yes, any of them. Open Settings → ads: turn all ads off, turn off one kind (beside the page, at the end of pages, or the banner after a song ends), or turn them off on certain pages only (the start screen, today’s top, profiles, coming soon, guides). Your choice is saved to your account. Ads never show while you sing.'],
+  ['Can I turn off the ads?', 'Yes, any of them. Open Settings → ads: turn all ads off, turn off one kind (beside the page, at the end of pages, or the banner after a song ends), or turn them off on certain pages only (the start screen, today’s top, profiles, song requests, guides). Your choice is saved to your account. Ads never show while you sing.'],
   ['Can I change how Lemody looks?', 'Yes. Settings → look has fifteen themes, five calm ones and ten colourful ones (sunset, ocean, aurora, …), each in dark or light. You can also show the melody as a line or as blocks, and turn on disco lights that pulse with the beat.'],
   ['Which browsers work?', 'Recent Chrome, Edge, Safari and Firefox, on phones and computers.'],
 ]
@@ -85,7 +87,7 @@ export const ARTICLES = [
 <li>Your profile: the days you sang, your time singing and every test, with a public page others can visit.</li>
 </ul>
 <h2>Songs in 24 languages</h2>
-<p>Over a thousand songs: Hindi and Bollywood, English, Punjabi, Haryanvi, Garhwali, Urdu and Bengali, and Indonesian, Japanese, Korean, Spanish, French, Italian, Portuguese, German, Vietnamese, Filipino, Malay, Thai and more. See <a href="/songs">all songs</a>, paste a YouTube link to add any song, or ask for one on <a href="/coming">coming soon</a>.</p>
+<p>Over a thousand songs: Hindi and Bollywood, English, Punjabi, Haryanvi, Garhwali, Urdu and Bengali, and Indonesian, Japanese, Korean, Spanish, French, Italian, Portuguese, German, Vietnamese, Filipino, Malay, Thai and more. See <a href="/songs">all songs</a>, paste a YouTube link to add any song, or ask for one on <a href="/coming">song requests</a>.</p>
 <h2>Learn as you go</h2>
 <p>Short <a href="/guides">guides</a> explain how to read the pitch graph, build a daily practice routine, find your vocal range and improve your singing voice.</p>
 <h2>Free, with ads you control</h2>
@@ -136,7 +138,7 @@ ${faqHtml(HELP_FAQ)}
 <p>If you sign in, you get a username and a profile with the days you sang, your time singing, your tests and your scores. Your public profile (at /u/your-username) shows others your username, picture, when you joined, your numbers and the days you sang. It never shows which songs you sang or your voice. You can change your username at any time.</p>
 
 <h2>Songs you ask for</h2>
-<p>When you ask Lemody to add a song, it’s listed on <a href="/coming">coming soon</a> for signed-in singers: the song, its link, when it was asked for, and the first name of everyone who asked. If someone adds it by analysing it on their own device, their first name is shown with it. Cancel a request and your name comes off the list.</p>
+<p>When you ask Lemody to add a song, it’s listed on <a href="/coming">song requests</a> for signed-in singers: the song, its link, when it was asked for, and the first name of everyone who asked. If someone adds it by analysing it on their own device, their first name is shown with it. Cancel a request and your name comes off the list.</p>
 
 <h2>Today’s top</h2>
 <p>If a take scores among the best 100 of the day, it is shown on <a href="/top">today’s top</a> with your Google name and photo (as “a guest singer” if you’re not signed in), the song, your result and your pitch line. Your recording of that take is stored too, so you can play it back and download your cover; it stays private (only you, and Lemody’s administrator reviewing today’s top, can hear it) unless you choose to let others hear it. Takes are deleted when they drop out of the 100, and all takes are deleted at the end of the day (midnight, India time). To stay off the board, choose Settings → scoring → today’s top → don’t share.</p>
@@ -594,6 +596,8 @@ ${tryIt('Sing a song now')}`,
   },
 ]
 
+ARTICLES.push(...MORE_GUIDES)
+
 /** The guides, in the order shown on /guides. */
 export const GUIDES = ARTICLES.filter((a) => a.kind === 'guide')
 
@@ -602,10 +606,16 @@ ARTICLES.push({
   kind: 'site',
   title: 'Singing guides',
   seoTitle: 'Singing guides: practice, pitch and karaoke tips | Lemody',
-  description: 'Short, practical singing guides and a free singing course: improve your voice at home, a daily practice routine, find your vocal range, high notes and karaoke tips.',
+  description: 'Practical singing guides: breathing, warm-ups, singing in tune, sargam, Bollywood style, long notes, choosing your key, and easy songs to start with.',
   html: `
 <p class="lead">Short, practical guides to help you sing better. Read one, then try it on a song.</p>
 <ul class="guide-list">${GUIDES.map((g) => `<li><a href="${g.path}">${g.title}</a><span>${g.description}</span></li>`).join('')}</ul>
+<h2>Song lists</h2>
+<ul class="guide-list">
+<li><a href="/songs/easy">Easy songs to sing</a><span>The easiest songs on Lemody, measured from their melodies: a small range, few jumps, steady notes.</span></li>
+<li><a href="/songs/low-voice">Songs for low voices</a><span>Songs whose melody sits low, for deeper voices.</span></li>
+<li><a href="/songs/high-voice">Songs for high voices</a><span>Songs whose melody sits high, for lighter, higher voices.</span></li>
+</ul>
 <h2>Tools</h2>
 <ul class="guide-list">
 <li><a href="/learn-to-sing">Singing course</a><span>Learn to hit and hold a note in tune, one note at a time.</span></li>

@@ -40,7 +40,7 @@ export const AD_PAGE_LABELS: Record<AdPage, string> = {
   start: 'start screen',
   top: 'today’s top & stats',
   profile: 'profiles',
-  coming: 'coming soon',
+  coming: 'song requests',
   guides: 'guides & info pages',
 }
 

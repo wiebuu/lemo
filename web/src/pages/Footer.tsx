@@ -8,7 +8,7 @@ export const FOOTER_LINKS: [string, string][] = [
   ['/practice', 'Singing course'],
   ['/top', 'Today’s top'],
   ['/stats', 'Stats'],
-  ['/coming', 'Coming soon'],
+  ['/coming', 'Song requests'],
   ['/about', 'About'],
   ['/help', 'Help'],
   ['/privacy', 'Privacy'],

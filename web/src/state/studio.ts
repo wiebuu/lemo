@@ -1051,11 +1051,15 @@ export class Studio {
     } else if (!ev) this.toast('test too short to score')
   }
 
-  // your take as you hear it back: levelled (the raw recording is often much quieter than the song)
+  // your take as you hear it back: as loud as the original singer is over the same part of
+  // the song (pushed up or pulled down a little, softly limited), so you and they sound alike
   private levelled = new WeakMap<object, Float32Array>()
-  private playable(take: { samples: Float32Array }): Float32Array {
+  private playable(take: { samples: Float32Array; from?: number; to?: number }): Float32Array {
     let x = this.levelled.get(take)
-    if (!x) this.levelled.set(take, (x = levelTake(take.samples)))
+    if (!x) {
+      const ref = take.from !== undefined && take.to !== undefined ? this.engine?.vocalLevel(take.from, take.to) : null
+      this.levelled.set(take, (x = ref ? levelTake(take.samples, ref) : levelTake(take.samples)))
+    }
     return x
   }
 

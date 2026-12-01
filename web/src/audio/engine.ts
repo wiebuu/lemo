@@ -7,6 +7,7 @@ import { clampSeek, ctxTimeFor, loopJump, songTimeAt, type ClockAnchor, type Loo
 import { VoiceChain } from './voiceChain'
 import { setAudioSession } from './mic'
 import { wholeTrack, type StemTrack } from './stream'
+import { sungLevel } from '../lib/level'
 
 /** A source's stems: whole buffers, or tracks still filling in (see stream.ts). */
 export interface StemSet {
@@ -568,6 +569,27 @@ export class PlaybackEngine {
       }
       this.nextBeat++
     }
+  }
+
+  /**
+   * How loud the original singer is while singing, over [from, to] of the song (sung-level
+   * RMS of their vocal stem, as it plays at full volume), or null without a vocal stem.
+   * Reads every 4th sample: a few milliseconds even for a whole song.
+   */
+  vocalLevel(from: number, to: number): number | null {
+    const g = this.stems?.guide
+    if (!g || !this.duration) return null
+    const buf = g.buffer
+    const k = buf.duration / this.duration // a sped-up or slowed version: the same stretch of the song
+    const a = Math.max(0, Math.floor(from * k * buf.sampleRate))
+    const b = Math.min(Math.floor(Math.min(to * k, g.loaded) * buf.sampleRate), buf.length)
+    if (b - a < buf.sampleRate) return null // not enough of it decoded yet
+    const ch = buf.getChannelData(0).subarray(a, b)
+    if (buf.numberOfChannels < 2) return sungLevel(ch, 4)
+    const right = buf.getChannelData(1).subarray(a, b)
+    const mono = new Float32Array(ch.length)
+    for (let i = 0; i < ch.length; i += 4) mono[i] = (ch[i] + right[i]) / 2
+    return sungLevel(mono, 4)
   }
 
   /** The guide-vocal bus (used by the loopback self-test). */

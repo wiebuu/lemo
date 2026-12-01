@@ -288,7 +288,7 @@ def admin_view_ok(take_id: str, token: str | None, now: float | None = None) -> 
 
 
 def adjust(take_id: str, score: float, reason: str, scores: dict | None = None, email: bool = True) -> dict:
-    """The admin lowers a take's score (overall, and any of its parts), saying why. The new
+    """The admin changes a take's score, up or down (overall, and any of its parts), saying why. The new
     score is what everyone sees (the board, the take's result); the singer gets a notice in
     the app with the reason, and an email if they're signed in and `email`."""
     e = userdata.top_get(take_id)
@@ -301,8 +301,6 @@ def adjust(take_id: str, score: float, reason: str, scores: dict | None = None, 
     if not isinstance(score, (int, float)) or isinstance(score, bool) or not 0 <= score <= 1:
         raise Rejected("the score is a number from 0 to 100")
     score = round(float(score), 4)
-    if score > old + 1e-9:
-        raise Rejected("a score can only be lowered here")
     meta = dict(e["meta"] or {})
     parts = dict(meta.get("scores") or {})
     changed = {}
@@ -312,18 +310,16 @@ def adjust(take_id: str, score: float, reason: str, scores: dict | None = None, 
         if not isinstance(v, (int, float)) or isinstance(v, bool) or not 0 <= v <= 1:
             raise Rejected(f"{k}: a number from 0 to 100")
         cur = parts[k]
-        if cur is not None and v > cur + 1e-9:
-            raise Rejected(f"{k} can only be lowered")
         if cur is None or abs(v - cur) > 1e-9:
             changed[k] = [cur, round(float(v), 4)]
             parts[k] = round(float(v), 4)
-    if score >= old - 1e-9 and not changed:
-        raise Rejected("nothing was lowered")
+    if abs(score - old) < 1e-9 and not changed:
+        raise Rejected("nothing was changed")
     parts["overall"] = score
     at = time.time()
     history = list(meta.get("adjustments") or []) + [{"at": at, "from": old, "to": score, "reason": reason, "scores": changed}]
-    lowered = sorted({k for a in history for k in (a.get("scores") or {})})  # the parts Lemody changed (shown instead of the line's)
-    meta.update(scores=parts, adjustments=history, adjusted={"original": history[0]["from"], "reason": reason, "at": at, "parts": lowered})
+    touched = sorted({k for a in history for k in (a.get("scores") or {})})  # the parts Lemody changed (shown instead of the line's)
+    meta.update(scores=parts, adjustments=history, adjusted={"original": history[0]["from"], "reason": reason, "at": at, "parts": touched})
     userdata.top_set_score(take_id, score, meta)
 
     uid = userdata.top_owner(take_id)

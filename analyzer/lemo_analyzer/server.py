@@ -1224,7 +1224,7 @@ def _public_meta(meta: dict, mine: bool, admin: bool) -> dict:
     m = dict(meta or {})
     adj = m.get("adjusted")
     if adj and not (mine or admin):
-        m["adjusted"] = {"original": adj.get("original"), "at": adj.get("at"), "parts": adj.get("parts") or []}
+        m["adjusted"] = {"original": adj.get("original"), "at": adj.get("at"), "parts": adj.get("parts") or []}  # not the reason
     if not admin:
         m.pop("adjustments", None)
     return m

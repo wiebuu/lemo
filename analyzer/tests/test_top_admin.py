@@ -80,11 +80,11 @@ class AdminTakeTests(unittest.TestCase):
         self.assertEqual([a["to"] for a in m["adjustments"]], [0.5, 0.45])
         self.assertEqual(m["adjusted"]["original"], 0.8)
 
-    def test_only_lower_with_a_reason(self):
+    def test_a_change_needs_a_reason_and_a_real_change(self):
         tid = self.take(score=0.8)
-        for score, reason, parts, msg in [(0.9, "a fair reason", None, "only be lowered"), (0.5, "no", None, "say why"),
-                                          (0.8, "a fair reason", None, "nothing was lowered"), (1.5, "a fair reason", None, "0 to 100"),
-                                          (0.7, "a fair reason", {"pitch": 0.95}, "pitch can only be lowered")]:
+        for score, reason, parts, msg in [(0.5, "no", None, "say why"), (0.8, "a fair reason", None, "nothing was changed"),
+                                          (0.8, "a fair reason", {"pitch": 0.9}, "nothing was changed"),
+                                          (1.5, "a fair reason", None, "0 to 100"), (0.7, "a fair reason", {"pitch": 2}, "pitch: a number")]:
             with self.assertRaises(top.Rejected) as cm:
                 top.adjust(tid, score, reason, parts, email=False)
             self.assertIn(msg, str(cm.exception))
@@ -102,3 +102,15 @@ class AdminTakeTests(unittest.TestCase):
         self.assertTrue(r["guest"])
         self.assertEqual(len(self.c.get("/api/me/notices").json()), 1)  # same address: the same guest
 
+
+
+    def test_a_score_can_go_up_too(self):
+        tid = self.take(score=0.6)
+        with mock.patch.object(mailer, "notify_score_changed", return_value=True):
+            r = top.adjust(tid, 0.75, "The pitch detector missed the falsetto notes", {"pitch": 0.95})
+        self.assertEqual((r["from"], r["score"]), (0.6, 0.75))
+        m = userdata.top_get(tid)["meta"]
+        self.assertEqual(m["scores"]["pitch"], 0.95)
+        self.assertEqual(m["adjusted"]["parts"], ["pitch"])
+        n = self.c.get("/api/me/notices", headers={"Authorization": "Bearer a"}).json()
+        self.assertIn("60.00% → 75.00%", n[0]["body"])

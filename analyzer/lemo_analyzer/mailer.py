@@ -190,7 +190,7 @@ def tell_owner(requests: list[dict]) -> bool:
 
 
 def score_changed_message(sender: str, to: str, name: str | None, song: str, old: float, new: float, reason: str) -> EmailMessage:
-    """Lemody's admin lowered the score of a take on today's top: by how much, and why."""
+    """Lemody's admin changed the score of a take on today's top (up or down): to what, and why."""
     hi = f"Hi {name.split()[0]}," if name and name.strip() else "Hi,"
     was, now = f"{old * 100:.2f}%", f"{new * 100:.2f}%"
     msg = EmailMessage()

@@ -10,11 +10,11 @@ const ev = {
 const meta = { from: 0, to: 60, start: 0, keyOffset: 0 }
 
 describe('a score changed by Lemody', () => {
-  it('shows the stored score and lowered parts, never raises a part', () => {
+  it('shows the stored score and the parts Lemody changed, up or down', () => {
     const r = withScoreChange(ev, { score: 0.5, meta: { ...meta, adjusted: { original: 0.82, at: 1, parts: ['shape', 'rhythm'] }, scores: { overall: 0.5, shape: 0.4, rhythm: 0.95, harmony: 0.1 } } })
     expect(r.overall.score).toBe(0.5)
     expect(r.metrics.shape.score).toBe(0.4)
-    expect(r.metrics.rhythm.score).toBe(0.7)
+    expect(r.metrics.rhythm.score).toBe(0.95)
     expect(r.metrics.harmony).toBeUndefined() // not lowered: as the pitch line gives it
   })
   it('leaves an unchanged take alone', () => {

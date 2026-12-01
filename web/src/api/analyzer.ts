@@ -184,7 +184,7 @@ export interface ScoreChange {
   original: number
   at: number
   reason?: string
-  /** the parts of the score Lemody lowered (the others are as the pitch line gives them) */
+  /** the parts of the score Lemody changed (the others are as the pitch line gives them) */
   parts?: string[]
 }
 

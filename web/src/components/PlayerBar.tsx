@@ -138,7 +138,7 @@ export function PlayerBar() {
             // just listening: a quiet round button (the test, next to it, is the one to press)
             className="ml-0.5 w-11 h-11 shrink-0 rounded-full flex items-center justify-center surface text-text hover:text-main active:scale-95 transition-all disabled:opacity-35"
           >
-            {s.buffering ? <LoaderCircle size={20} className="animate-spin" /> : s.playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" className="translate-x-[1.5px]" />}
+            {s.buffering ? <LoaderCircle size={20} className="animate-spin" /> : s.playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
           </button>
           </div>
           <Tip tip={s.session ? 'End the test and see your results (T)' : s.lastResult ? 'Start a new test from the same spot (T)' : 'Start a test — sing along and get scored (T)'}>

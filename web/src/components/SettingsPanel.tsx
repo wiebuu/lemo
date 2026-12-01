@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { studio } from '../state/studio'
 import { SFX_PACKS, THEMES, type LineDetail, type MelodyView, type SfxPack, type ThemeMode, type ThemeName } from '../state/persist'
 import { sfx } from '../lib/sfx'
+import { haptics } from '../lib/haptics'
 import { WiecodesCredit } from './Credit'
 import { go } from '../pages/router'
 import { Btn, Choice, cx, Modal, Section, Tabs, Tip, useStudio } from './ui'
@@ -116,6 +117,10 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial, initialTab = '
                 options={SFX_PACKS.map((p) => ({ value: p, label: p }))} />
             </Section>
           )}
+          <Section title="vibration" hint="phones: a light tap you can feel when you press something. never while a test is recording or the mic hears the song.">
+            <Choice value={st.haptics !== false ? 'on' : 'off'} onChange={(v) => { studio.updateSettings({ haptics: v === 'on' }); if (v === 'on') haptics.play('success') }}
+              options={[{ value: 'on', label: 'on' }, { value: 'off', label: 'off' }]} />
+          </Section>
           <Section
             title="latency"
             hint={`lines your voice up with what you hear. ${st.latencyMs === null ? `auto: ${auto} ms.` : `manual: ${st.latencyMs} ms.`} bluetooth usually needs 150–300 ms — calibrate once.`}

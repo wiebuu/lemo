@@ -75,6 +75,8 @@ export interface Settings {
   sfxPack: SfxPack
   /** How loud the sound effects are, 0–1. */
   sfxVolume: number
+  /** Phones: a light tap you can feel on presses (never while a test records). */
+  haptics: boolean
   /** Which ads show, and where (settings → ads): all off, by kind, or by page. */
   ads: AdPrefs
 }
@@ -113,6 +115,7 @@ export const DEFAULT_SETTINGS: Settings = {
   sfx: true,
   sfxPack: 'studio',
   sfxVolume: 0.6,
+  haptics: true,
   ads: DEFAULT_AD_PREFS,
 }
 

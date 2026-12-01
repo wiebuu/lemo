@@ -7,7 +7,9 @@
 import { analyzer } from '../api/analyzer'
 import { authState, subscribeAuth } from '../auth/firebase'
 import { sfx, type CueName } from '../lib/sfx'
+import { haptics } from '../lib/haptics'
 import { setKeepPage } from '../lib/staleBuild'
+import { adminView } from '../lib/adminView'
 import { cloudSongs, cloudStatus, refreshCloudSongs, subscribeCloud } from './cloud'
 import { notifications, recordScore, settleRequests } from './notifications'
 import { studio, type Snapshot } from './studio'
@@ -33,6 +35,7 @@ function toastCue(text: string): CueName {
 function onStudio(p: Snapshot, s: Snapshot) {
   // the sound settings themselves
   const st = s.settings
+  if (st.haptics !== p.settings.haptics) haptics.configure(st.haptics)
   if (st.sfx !== p.settings.sfx || st.sfxPack !== p.settings.sfxPack || st.sfxVolume !== p.settings.sfxVolume) {
     sfx.configure({ enabled: st.sfx, pack: st.sfxPack, volume: st.sfxVolume })
     if (st.sfx && !p.settings.sfx) sfx.play('toggle-on')
@@ -134,10 +137,14 @@ function installDom() {
     sfx.noteInput()
   }, true)
   window.addEventListener('click', (e) => {
-    sfx.noteInput()
     const target = e.target as Element | null
+    if (haptics.isOwn(target)) return // the hidden switch that makes iPhones tick, not a tap
+    sfx.noteInput()
     const el = target?.closest?.(PRESSABLE) as HTMLButtonElement | null
-    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true' || el.closest('[data-sfx="own"]')) return
+    if (!el || el.disabled || el.getAttribute('aria-disabled') === 'true') return
+    // phones: a light tap you can feel on every press (its own sound or not)
+    haptics.play(el.matches('[role="tab"], input[type="checkbox"], input[type="radio"], [aria-pressed]') ? 'select' : 'tap')
+    if (el.closest('[data-sfx="own"]')) return
     if (target?.closest?.('input[type="range"], label:has(input[type="range"])')) return // a slider has its own
     const at = performance.now()
     clearTimeout(tickTimer)
@@ -168,6 +175,24 @@ function installDom() {
 // ---- your account ---------------------------------------------------------------------------
 
 let pollTimer: ReturnType<typeof setInterval> | undefined
+let noticeTimer: ReturnType<typeof setInterval> | undefined
+
+/** News from Lemody itself (e.g. the admin changed your score on today's top, and why):
+ * each one once, as a notification. Signed in or a guest. */
+async function checkNotices() {
+  if (adminView()) return
+  try {
+    const list = await analyzer.notices()
+    for (const n of [...list].reverse()) {
+      notifications.notify(
+        { key: `notice:${n.id}`, kind: 'notice', title: n.title, body: n.body ?? undefined, href: n.href ?? undefined },
+        { quiet: Date.now() / 1000 - n.at > 2 * 86400 }, // old news goes in the list without a popup
+      )
+    }
+  } catch {
+    /* offline, or the server doesn't have notices yet */
+  }
+}
 let polling = false
 
 /** Songs you asked for that are now in your songs → a notification (also on your next visit). */
@@ -195,6 +220,11 @@ function installAccount() {
       const was = last
       last = a.status
       clearInterval(pollTimer)
+      clearInterval(noticeTimer)
+      if (a.status !== 'loading') {
+        setTimeout(() => void checkNotices(), 5000) // once the right list (yours or a guest's) is in place
+        noticeTimer = setInterval(() => void checkNotices(), 5 * 60_000)
+      }
       if (a.status === 'signed-in') {
         notifications.setOwner(a.user.uid)
         if (was === 'signed-out') sfx.play('unlock')
@@ -243,11 +273,14 @@ export function installFeedback() {
   installed = true
   const st = studio.snap.settings
   sfx.configure({ enabled: st.sfx, pack: st.sfxPack, volume: st.sfxVolume })
+  haptics.configure(st.haptics)
   // never into your take: quiet while a test records, or while the song plays with the mic open
-  sfx.setBlocked(() => {
+  const quiet = () => {
     const s = studio.snap
     return s.session || (s.mic === 'on' && s.playing && !s.muted)
-  })
+  }
+  sfx.setBlocked(quiet)
+  haptics.setBlocked(quiet) // the motor's buzz would be in the take too
   let prev = studio.snap
   studio.subscribe(() => {
     const s = studio.snap

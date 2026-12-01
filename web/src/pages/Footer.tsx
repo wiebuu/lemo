@@ -10,9 +10,11 @@ export const FOOTER_LINKS: [string, string][] = [
   ['/stats', 'Stats'],
   ['/coming', 'Song requests'],
   ['/about', 'About'],
+  ['/free', 'Free'],
   ['/help', 'Help'],
   ['/privacy', 'Privacy'],
   ['/terms', 'Terms'],
+  ['/rights', 'Rights'],
   ['/contact', 'Contact'],
 ]
 

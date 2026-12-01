@@ -20,9 +20,7 @@ import { TopCelebration } from './components/TopCelebration'
 import { LikeAsk } from './components/Like'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
-import { SideAds, SongEndAd } from './components/Ads'
-import type { SettingsTab } from './components/SettingsPanel'
-import { navigate, usePath } from './pages/router'
+import { shareable } from './components/ShareSong'
 
 // Opened now and then: each loads the first time it's needed, not with the app.
 const HeadphoneNote = lazy(early(() => import('./components/HeadphoneNote').then((m) => ({ default: m.HeadphoneNote }))))
@@ -36,9 +34,7 @@ const Tutorial = lazy(early(() => import('./components/Tutorial').then((m) => ({
 export default function App() {
   const s = useStudio()
   const phone = usePhone()
-  const path = usePath()
   const [panel, setPanel] = useState<Panel>(null)
-  const [settingsTab, setSettingsTab] = useState<SettingsTab>('look')
   const headphones = useHeadphoneNotice(s.session)
   const close = useCallback(() => setPanel(null), [])
   const results = !!s.lastResult && !s.session
@@ -54,16 +50,13 @@ export default function App() {
 
   useEffect(() => () => studio.dispose(), [])
 
-  // "change ads" (under an ad, on any page): settings, at the ads tab
+  // the address bar is the song's practice link while a library song is open (copy it, or reload to come back)
+  const songId = s.track?.id
   useEffect(() => {
-    const open = () => {
-      navigate('/')
-      setSettingsTab('ads')
-      setPanel('settings')
-    }
-    window.addEventListener('lemody:ad-settings', open)
-    return () => window.removeEventListener('lemody:ad-settings', open)
-  }, [])
+    if (location.pathname !== '/') return
+    const want = songId && shareable(songId) ? `/?song=${encodeURIComponent(songId)}` : '/'
+    if (location.pathname + location.search !== want) history.replaceState(history.state, '', want)
+  }, [songId])
 
   // came from a song page (/sing/…): open that song
   useEffect(() => {
@@ -171,7 +164,6 @@ export default function App() {
             </ErrorBoundary>
           </div>
           {/* the song played to its end: one banner here, under the graph (it makes room; nothing is covered) */}
-          <SongEndAd />
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
@@ -189,8 +181,6 @@ export default function App() {
       ) : (
         <main className="flex-1 min-h-0 flex flex-col py-3 sm:py-6">
           <LoadPanel inline onDone={() => {}} />
-          {/* big screens: ads in the empty space beside the start screen (never with a song open) */}
-          {path === '/' && <SideAds page="start" column={768} />}
         </main>
       )}
 
@@ -248,7 +238,7 @@ export default function App() {
         </Modal>
       )}
       <Suspense fallback={<PanelLoading />}>
-      {panel === 'settings' && <SettingsPanel initialTab={settingsTab} onClose={() => { close(); setSettingsTab('look') }} onCalibrate={() => setPanel('calibrate')} onTutorial={() => setPanel('tutorial')} />}
+      {panel === 'settings' && <SettingsPanel onClose={close} onCalibrate={() => setPanel('calibrate')} onTutorial={() => setPanel('tutorial')} />}
       {panel === 'lyrics' && s.track && <LyricsEditor onClose={close} />}
       {panel === 'fixlyrics' && s.track && <FixLyrics onClose={close} onEditor={() => setPanel('lyrics')} />}
       {panel === 'tutorial' && <Tutorial onClose={close} />}

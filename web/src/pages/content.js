@@ -38,7 +38,8 @@ const HELP_FAQ = [
   ['Can I challenge a friend?', 'Yes. After a test, press share: you get a picture of your score and a link to the same song. Your friend sees the score to beat while they sing.'],
   ['What’s on my profile?', 'Sign in and your profile shows the days you sang, your time singing, your tests and a chart of your scores. Others can see your name, picture, numbers and activity at your public profile — never which songs you sang, and never your voice.'],
   ['Can I keep a recording of my singing?', 'If a take makes today’s top and you’re signed in, you can play it back and download your cover from there. Other takes stay only in your device’s memory until you close the page.'],
-  ['Can I turn off the ads?', 'Yes, any of them. Open Settings → ads: turn all ads off, turn off one kind (beside the page, at the end of pages, or the banner after a song ends), or turn them off on certain pages only (the start screen, today’s top, profiles, song requests, guides). Your choice is saved to your account. Ads never show while you sing.'],
+  ['Can I share a song?', 'Yes. With a song open, press the share icon next to its name, or copy the address bar: the link opens that song for anyone, ready to practise. Your own uploads stay private and can’t be shared.'],
+  ['Does Lemody cost anything?', 'No. Everything in Lemody is free right now, with no ads. It’s a one-person project; <a href="/free">here’s how it’s paid for</a>.'],
   ['Can I change how Lemody looks?', 'Yes. Settings → look has fifteen themes, five calm ones and ten colourful ones (sunset, ocean, aurora, …), each in dark or light. You can also show the melody as a line or as blocks, and turn on disco lights that pulse with the beat.'],
   ['Which browsers work?', 'Recent Chrome, Edge, Safari and Firefox, on phones and computers.'],
 ]
@@ -90,10 +91,10 @@ export const ARTICLES = [
 <p>Over a thousand songs: Hindi and Bollywood, English, Punjabi, Haryanvi, Garhwali, Urdu and Bengali, and Indonesian, Japanese, Korean, Spanish, French, Italian, Portuguese, German, Vietnamese, Filipino, Malay, Thai and more. See <a href="/songs">all songs</a>, paste a YouTube link to add any song, or ask for one on <a href="/coming">song requests</a>.</p>
 <h2>Learn as you go</h2>
 <p>Short <a href="/guides">guides</a> explain how to read the pitch graph, build a daily practice routine, find your vocal range and improve your singing voice.</p>
-<h2>Free, with ads you control</h2>
-<p>Lemody is free because it shows a few ads from Google. They only sit where they don’t get in the way: beside the page on big screens, at the end of a page, and a banner under the graph when a song ends (gone as soon as you play again). Never while you sing. In Settings → ads you can turn off all of them, one kind, or the ads on certain pages.</p>
+<h2>Free, with no ads</h2>
+<p>Every part of Lemody is free to use, with no ads and no sign-up needed. It’s a solo project, and keeping it running costs real money: <a href="/free">here’s where it goes and who makes it</a>.</p>
 <h2>Who makes it</h2>
-<p>Lemody is made by <a href="https://wiecodes.com/about">Wiecodes</a>, a small independent studio. Write to us any time at ${mail}.</p>`,
+<p>Lemody is a solo project by Vishwas Singh, made under <a href="https://wiecodes.com/about">Wiecodes</a>. Write any time at ${mail}. Own a song on Lemody? See <a href="/rights">rights holders</a>.</p>`,
   },
   {
     path: '/help',
@@ -113,9 +114,9 @@ ${faqHtml(HELP_FAQ)}
     dated: true,
     title: 'Privacy policy',
     seoTitle: 'Privacy policy · Lemody',
-    description: 'How Lemody handles your data: your voice stays on your device, Google sign-in, cookies, Google AdSense ads, and your rights to access and delete your data.',
+    description: 'How Lemody handles your data: your voice stays on your device, Google sign-in, cookies, no ads or ad tracking, and your rights to access and delete your data.',
     html: `
-<p class="lead">Short version: your singing is scored on your device. We keep only what’s needed to run your account. We show ads from Google, which use cookies. You can ask us to delete your data at any time.</p>
+<p class="lead">Short version: your singing is scored on your device. We keep only what’s needed to run your account. There are no ads and no advertising cookies. You can ask us to delete your data at any time.</p>
 <p>Lemody (lemodysounds.online) is run by Wiecodes. Contact: ${mail}.</p>
 
 <h2>Your voice</h2>
@@ -126,7 +127,7 @@ ${faqHtml(HELP_FAQ)}
 
 <h2>What we store</h2>
 <ul>
-<li>Your settings (theme, scoring options, which ads you allow and so on).</li>
+<li>Your settings (theme, scoring options and so on).</li>
 <li>Your song list, liked songs, lyric edits, breath marks and scores.</li>
 </ul>
 <p>This is kept in our database (Google Firebase) so it follows you across devices. Your browser keeps a small copy of your settings so the app works smoothly.</p>
@@ -151,20 +152,11 @@ ${faqHtml(HELP_FAQ)}
 <ul>
 <li><b>Essential storage</b> — keeps you signed in and remembers your settings. The app can’t work without it.</li>
 <li><b>Visit counting</b> — a random id that tells us a browser has been here before, and the id of the current visit (see “Analytics and logs”).</li>
-<li><b>Advertising cookies</b> — set by Google to show and measure ads (see below).</li>
 </ul>
 <p>You can clear or block cookies in your browser settings. Blocking essential storage may sign you out.</p>
 
-<h2>Advertising (Google AdSense)</h2>
-<p>Lemody is free because it shows ads served by Google AdSense. Ads appear beside the page on big screens, at the end of some pages, and in a banner under the graph after a song ends. They never appear while you sing.</p>
-<p><b>Your choice:</b> in Settings → ads you can turn off all ads, one kind of ad, or the ads on certain pages. With all ads off, Google’s ad script isn’t loaded at all (from the next time you open Lemody). Your choice is saved in this browser and, when you’re signed in, in your account.</p>
-<ul>
-<li>Third-party vendors, including Google, use cookies to serve ads based on your earlier visits to this and other websites.</li>
-<li>Google’s advertising cookies let Google and its partners serve ads to you based on your visits to Lemody and/or other sites on the internet.</li>
-<li>You can turn off personalised ads in <a href="https://adssettings.google.com">Google Ads Settings</a>, or opt out of many third-party vendors’ cookies at <a href="https://www.aboutads.info/choices/">aboutads.info</a> and <a href="https://www.youronlinechoices.eu/">youronlinechoices.eu</a>.</li>
-<li>Learn more in <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from sites that use its services</a>.</li>
-</ul>
-<p>In the EEA, the UK and Switzerland, Google’s consent message asks you first: you can consent, not consent, or choose purpose by purpose. You can change your choice at any time with “cookie choices” in Settings → ads, or the privacy and cookie settings link Google shows on the page.</p>
+<h2>No advertising</h2>
+<p>Lemody shows no ads and uses no advertising cookies. Earlier versions showed Google AdSense ads; they were removed on 1 December 2026, and Google’s ad script is no longer loaded.</p>
 
 <h2>Analytics and logs</h2>
 <p>We count visits ourselves; we don’t use a separate analytics or tracking service. When you open a page, Lemody’s server records: a random visitor id kept in your browser (so a returning visitor isn’t counted twice), the current visit’s id, the page (without anything after “?”), the site you came from, how long the visit lasts, your device type, operating system and browser, your country and internet provider (worked out from your IP address), and a few signs used to tell people from automated programs. We don’t store your IP address for this: it’s only used while the request is handled, and kept as a one-way code that changes every day. The visitor id isn’t linked to your Google account, name or email, and these records are deleted after about 13 months. If your browser sends Do Not Track or Global Privacy Control, no visitor id is kept, and your visits are counted one day at a time.</p>
@@ -173,14 +165,13 @@ ${faqHtml(HELP_FAQ)}
 <h2>Other services</h2>
 <ul>
 <li><b>Google / Firebase</b> — sign-in and the database.</li>
-<li><b>Google AdSense</b> — ads.</li>
 <li><b>YouTube</b> — the audio of songs added by link.</li>
 <li><b>Lyrics sources</b> (LRCLIB, NetEase, lyrics.ovh, YouTube captions) — receive a song’s title, singer and length when lyrics are looked up. Nothing about you.</li>
 </ul>
 <p>We don’t sell your personal data.</p>
 
 <h2>Your rights</h2>
-<p>You can ask to see the data we hold about you, correct it, get a copy, or have it deleted. You can withdraw consent for personalised ads at any time. Write to ${mail} and we’ll reply within 30 days. You can also complain to your local data protection authority.</p>
+<p>You can ask to see the data we hold about you, correct it, get a copy, or have it deleted. Write to ${mail} and we’ll reply within 30 days. You can also complain to your local data protection authority.</p>
 
 <h2>Children</h2>
 <p>Lemody is not directed at children under 13, and we don’t knowingly collect their data. If you think a child has given us data, contact us and we’ll delete it.</p>
@@ -200,11 +191,11 @@ ${faqHtml(HELP_FAQ)}
 <h2>Using Lemody</h2>
 <p>Lemody is for personal, non-commercial singing practice. Please don’t misuse it, for example by trying to break it, overload it, or get at other people’s data.</p>
 <h2>Songs and lyrics</h2>
-<p>Songs and lyrics belong to their artists and rights holders. Lemody analyses songs so you can practise along to them; it gives you no rights to the music. Only add songs you’re allowed to use, and only upload files you have the right to upload. We may remove any song, for example when a rights holder asks. Rights holders can write to ${mail}.</p>
+<p>Songs and lyrics belong to their artists and rights holders. Lemody analyses songs so you can practise along to them; it gives you no rights to the music. Only add songs you’re allowed to use, and only upload files you have the right to upload. We may remove any song, for example when a rights holder asks: see <a href="/rights">rights holders</a>.</p>
 <h2>What you share</h2>
 <p>If you share a take on today’s top, other signed-in singers can see it (and hear it, if you allow). Don’t share anything offensive or that isn’t yours.</p>
-<h2>Ads</h2>
-<p>Lemody shows ads to stay free. You can turn them off, fully or in part, in Settings → ads. Ads come from third parties; we aren’t responsible for what they offer.</p>
+<h2>Free to use</h2>
+<p>Lemody is free, with no ads. If paid features are ever added, they’ll be clearly marked, optional, and never take away what is free today.</p>
 <h2>Scores</h2>
 <p>Scores are an automatic practice guide. They can be wrong, and they are not a judgement of your voice or ability.</p>
 <h2>Availability</h2>
@@ -226,7 +217,7 @@ ${faqHtml(HELP_FAQ)}
 <p class="lead">Found a bug, have an idea, or want your data deleted? We’d love to hear from you.</p>
 <div class="card">
 <div class="card-title">Email</div>
-<p>Lemody is built and run by Wiecodes. We usually reply within two days.</p>
+<p>Lemody is built and run by one person, Vishwas Singh, under Wiecodes. Replies usually come within two days.</p>
 <a class="button" href="mailto:${EMAIL}">${EMAIL}</a>
 </div>
 <h2>Helpful to include</h2>
@@ -236,8 +227,73 @@ ${faqHtml(HELP_FAQ)}
 <li>What you expected, and what happened instead.</li>
 </ul>
 <h2>Rights holders</h2>
-<p>If you own a song or lyrics and want them removed, email us with the song’s link and we’ll take it down.</p>
+<p>If you own a song or lyrics on Lemody and want them removed, see <a href="/rights">rights holders</a>: what to send, and how fast we act.</p>
 <p>Many common questions are answered on the <a href="/help">help page</a>. More about us: <a href="https://wiecodes.com/about">about Wiecodes</a>.</p>`,
+  },
+
+  {
+    path: '/free',
+    kind: 'site',
+    title: 'Lemody is free',
+    seoTitle: 'Why Lemody is free · a solo project by Wiecodes',
+    description: 'Lemody is completely free to use, with no ads. What it costs to run, who makes it (one person, under Wiecodes), and what might change in the future.',
+    html: `
+<p class="lead">Everything in Lemody is free to use right now: every song, the live pitch graph, scores, the singing course, today’s top and your profile. There are no ads, and you don’t need an account to sing.</p>
+<h2>A one-person project</h2>
+<p>Lemody isn’t made by a company with a team. It’s built, run and looked after by one person, <b>Vishwas Singh</b>, under <a href="https://wiecodes.com/about">Wiecodes</a>, his small independent studio. The design, the code, the song analysis, the singing course, the guides, the server and the replies to your emails all come from the same desk.</p>
+<p>It started from a simple wish: to see, honestly and note by note, how close your voice is to the song you love, and to get better at it a little every day.</p>
+<h2>What it costs to run</h2>
+<p>Free for you doesn’t mean free to run. Here’s where the money goes:</p>
+<ul>
+<li><b>The server.</b> Every song’s music, separated voice and melody are stored and streamed from Lemody’s own server, along with accounts, scores and today’s top. Over a thousand songs take a lot of storage and bandwidth.</li>
+<li><b>Analysing songs.</b> Each new song goes through AI models that separate the voice from the music and trace the melody note by note. That takes serious computing power for every single song.</li>
+<li><b>The website.</b> Hosting for the site, the domain name, and the sign-in and email services.</li>
+<li><b>Time.</b> The biggest cost of all: building new features, adding songs, fixing lyrics and answering messages.</li>
+</ul>
+<p>Right now all of this is paid for by Wiecodes, out of pocket.</p>
+<h2>Will it stay free?</h2>
+<p>Singing songs on Lemody will stay free. In the future there may be an optional paid plan for extra features built entirely by Lemody, such as deeper progress tracking or more of the singing course. If that happens it will be clearly marked, optional, and it won’t take away anything that’s free today. There are no ads, and there are no plans to sell your data, ever.</p>
+<h2>How you can help</h2>
+<ul>
+<li><b>Tell a friend</b> who sings. Sharing a score challenge is the easiest way.</li>
+<li><b>Report problems:</b> wrong lyrics, a song out of sync, a bug. Every message helps.</li>
+<li><b>Suggest songs</b> on <a href="/coming">song requests</a>.</li>
+</ul>
+<p>Say hello any time at ${mail}.</p>
+${tryIt('Start singing')}`,
+  },
+  {
+    path: '/rights',
+    kind: 'site',
+    title: 'Rights holders',
+    seoTitle: 'Rights holders and song removal · Lemody',
+    description: 'For music rights holders: how Lemody uses songs, and how to ask for a song or its lyrics to be removed. We act on every request quickly.',
+    html: `
+<p class="lead">Lemody respects the rights of artists, songwriters, labels and publishers. If you own a song or its lyrics and don’t want it on Lemody, we’ll remove it.</p>
+<h2>How Lemody uses songs</h2>
+<ul>
+<li>Lemody is a free singing practice tool. It doesn’t sell songs or charge for access to them, and it shows no ads.</li>
+<li>To let people practise, a song’s voice is separated from the music and its melody is traced as notes, which are drawn on a graph that singers follow.</li>
+<li>Song audio is only played inside the practice app. It can’t be downloaded from Lemody.</li>
+<li>Lyrics are shown only inside the practice app, in time with the song. The public song pages show facts about the melody (such as its range and difficulty), not lyrics.</li>
+<li>Every song is credited to its artists.</li>
+</ul>
+<h2>Asking for removal</h2>
+<p>Email ${mail} with the subject <b>“Removal request”</b> and include:</p>
+<ol>
+<li>Your name and the organisation you represent, if any.</li>
+<li>The song or songs, ideally with their Lemody links (for example <i>lemodysounds.online/sing/…</i>) or the song title and artist.</li>
+<li>What you own (the recording, the composition, the lyrics) and a short statement that you are the owner or authorised to act for them.</li>
+<li>What you’d like: removal of the song, or only of its lyrics.</li>
+</ol>
+<h2>What happens next</h2>
+<ul>
+<li>We reply to confirm we have your request, usually within one working day.</li>
+<li>The song is removed from Lemody, including its page and its audio on our server, within two working days.</li>
+<li>Once removed, it isn’t added back, even if a user asks for it.</li>
+</ul>
+<p>If you’d rather work together, for example to make your music officially available for singing practice, we’d love to hear that too.</p>
+<p>Lemody is run by Vishwas Singh under <a href="https://wiecodes.com/about">Wiecodes</a>. See also the <a href="/terms">terms of use</a>.</p>`,
   },
 
   // ---------------------------------------------------------------- landing pages
@@ -248,7 +304,7 @@ ${faqHtml(HELP_FAQ)}
     seoTitle: 'Free online karaoke with lyrics and scores · no sign-up | Lemody',
     description: 'Sing karaoke online free: songs in 24 languages, Hindi, English, Punjabi and more, with synced lyrics, your pitch live on the melody and a score. No sign-up.',
     faq: [
-      ['Is it really free?', 'Yes. Lemody is free and runs in your browser. A few ads from Google keep it that way, and you can turn them off in Settings → ads.'],
+      ['Is it really free?', 'Yes. Lemody is free and runs in your browser, with no ads. <a href="/free">Why it’s free</a>.'],
       ['Do I need to download an app?', 'No. It works in Chrome, Safari, Edge and Firefox, on phones and computers.'],
       ['Which languages can I sing in?', 'Over a thousand songs in 24 languages: Hindi and Bollywood, English, Punjabi, Haryanvi, Garhwali, Indonesian, Japanese, Korean, Spanish, French and more. Paste a YouTube link to add any song.'],
       ['I’ve never sung before. Where do I start?', 'Start with the free <a href="/learn-to-sing">singing course</a>: short lessons that teach you to hit and hold a note in tune before you take on a whole song.'],
@@ -660,8 +716,10 @@ export const FOOTER = [
   ['/pitch-checker', 'Pitch checker'],
   ['/singing-test', 'Singing test'],
   ['/about', 'About'],
+  ['/free', 'Free to use'],
   ['/help', 'Help'],
   ['/privacy', 'Privacy'],
   ['/terms', 'Terms'],
+  ['/rights', 'Rights holders'],
   ['/contact', 'Contact'],
 ]

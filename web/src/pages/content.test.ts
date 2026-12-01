@@ -34,8 +34,8 @@ describe('reading pages', () => {
     for (const a of ARTICLES) expect(sitemap, a.path).toContain(`<loc>https://www.lemodysounds.online${a.path}</loc>`)
   })
 
-  it('the privacy policy covers ads, cookies, sign-in and your rights', () => {
+  it('the privacy policy covers no-ads, cookies, sign-in and your rights', () => {
     const p = ARTICLES.find((a) => a.path === '/privacy')!.html
-    for (const w of ['AdSense', 'cookies', 'Firebase', 'adssettings.google.com', 'Your rights', 'deleted']) expect(p).toContain(w)
+    for (const w of ['No advertising', 'cookies', 'Firebase', 'Your rights', 'deleted']) expect(p).toContain(w)
   })
 })

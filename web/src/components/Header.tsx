@@ -5,6 +5,7 @@ import { useCloud } from '../state/cloud'
 import { useSong } from '../state/library'
 import { SongCounts } from './SongCounts'
 import { LikeButton } from './Like'
+import { ShareSongButton } from './ShareSong'
 import { navigate } from '../pages/router'
 import { countsLine } from '../lib/library'
 import { studio } from '../state/studio'
@@ -68,6 +69,7 @@ export function Header({ open }: { open: (p: Panel) => void }) {
             </div>
           </Tip>
           {counts && <LikeButton id={t.id} size={15} className="shrink-0" />}
+          {counts && <ShareSongButton id={t.id} title={t.title} size={15} className="shrink-0" />}
         </div>
       )}
       {/* the right-hand icons sit as close together as the nav on the left */}

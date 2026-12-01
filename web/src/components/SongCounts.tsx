@@ -3,6 +3,7 @@ import type { CatalogItem } from '../api/analyzer'
 import { useSong } from '../state/library'
 import type { ReferenceTrack } from '../lib/types'
 import { LikeButton } from './Like'
+import { ShareSongButton } from './ShareSong'
 
 /** A song's plays, for its info: YouTube views (counted once a week) and tests on Lemody. */
 export function SongCounts({ song }: { song: CatalogItem | undefined }) {
@@ -27,6 +28,7 @@ export function PhoneSongName({ track }: { track: ReferenceTrack }) {
           {track.artist && <span className="text-sub"> · {track.artist}</span>}
         </div>
         {song && <LikeButton id={track.id} size={13} />}
+        {song && <ShareSongButton id={track.id} title={track.title} size={13} />}
       </div>
       <ChallengeBadge />
     </div>

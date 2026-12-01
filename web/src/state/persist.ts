@@ -5,7 +5,6 @@ import { DEFAULT_WEIGHTS, type Weights } from '../lib/evaluation'
 import type { Attempt, BreathMark, LyricLine, ReferenceNote } from '../lib/types'
 
 import { events } from './events'
-import { cleanAdPrefs, DEFAULT_AD_PREFS, type AdPrefs } from '../lib/ads'
 
 export type LyricsScript = 'original' | 'latin' | 'deva' | 'urdu'
 export type ThemeName = 'studio' | 'ink' | 'sage' | 'velvet' | 'mono' | 'sunset' | 'ocean' | 'aurora' | 'ember' | 'sakura' | 'lavender' | 'citrus' | 'neon' | 'forest' | 'coffee'
@@ -77,8 +76,6 @@ export interface Settings {
   sfxVolume: number
   /** Phones: a light tap you can feel on presses (never while a test records). */
   haptics: boolean
-  /** Which ads show, and where (settings → ads): all off, by kind, or by page. */
-  ads: AdPrefs
 }
 
 /** How small / large the lyrics can be made. */
@@ -116,7 +113,6 @@ export const DEFAULT_SETTINGS: Settings = {
   sfxPack: 'studio',
   sfxVolume: 0.6,
   haptics: true,
-  ads: DEFAULT_AD_PREFS,
 }
 
 export interface SongPrefs {
@@ -164,6 +160,7 @@ const LAYERS_VERSION = 3
 export const persist = {
   settings: (): Settings => {
     const saved = read<Partial<Settings>>('lemo.settings') ?? {}
+    delete (saved as Record<string, unknown>).ads // ad choices from when Lemody showed ads
     return {
       ...DEFAULT_SETTINGS,
       ...saved,
@@ -180,7 +177,6 @@ export const persist = {
       layersVersion: LAYERS_VERSION,
       sfxPack: SFX_PACKS.includes(saved.sfxPack as SfxPack) ? saved.sfxPack! : 'studio',
       sfxVolume: typeof saved.sfxVolume === 'number' ? Math.min(1, Math.max(0, saved.sfxVolume)) : DEFAULT_SETTINGS.sfxVolume,
-      ads: cleanAdPrefs(saved.ads),
     }
   },
   /** fromCloud: it came from your account — save it here without sending it back */

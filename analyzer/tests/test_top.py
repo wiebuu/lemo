@@ -262,11 +262,33 @@ class TopTests(unittest.TestCase):
         self.assertEqual(r.json()["rank"], 1)
         self.assertEqual(self.guest(0.85, "1.2.3.4").json()["rank"], None)  # the same guest: their best stays
         self.assertEqual(self.guest(0.85, "1.2.3.4", song="yt-zyxwvutsrqp").json()["rank"], None)  # one place in all, any song
-        self.assertEqual(self.guest(0.7, "5.6.7.8").json()["rank"], 3)  # someone else
+        # guests share one place per song: another guest's weaker take of it doesn't get in…
+        self.assertEqual(self.guest(0.7, "5.6.7.8").json()["rank"], None)
+        why = userdata.top_rank(top.today(), userdata.GUEST + "5678", 0.7, SONG)
+        self.assertEqual(why["rank"], None)
+        self.assertIn("guest singer has a better take", why["reason"])
+        self.assertEqual(self.guest(0.7, "5.6.7.8", song="yt-zyxwvutsrqp").json()["rank"], 3)  # …another song does
         self.assertEqual(self.guest(0.95, "9.9.9.9", voice=True).status_code, 401)  # a voice needs a sign-in
         board = self.c.get("/api/top", headers={"x-real-ip": "1.2.3.4"}).json()["entries"]
         self.assertEqual([(e["name"], e["mine"]) for e in board], [("a guest singer", True), ("Alice", False), ("a guest singer", False)])
         self.assertEqual(self.get("/api/stats").json()["singers"], 1)  # guests aren't counted as singers
+
+    def test_guests_share_one_place_per_song_the_best_one(self):
+        self.submit(0.8)  # a signed-in singer keeps their own place, as always
+        self.guest(0.7, "1.2.3.4")
+        r = self.guest(0.9, "5.6.7.8")  # a new address (or the same guest on another network), better: it takes the place
+        self.assertEqual(r.json()["rank"], 1)
+        board = self.get("/api/top").json()["entries"]
+        self.assertEqual([(e["name"], round(e["score"], 2)) for e in board], [("a guest singer", 0.9), ("Alice", 0.8)])
+
+    def test_old_duplicate_guest_takes_are_tidied(self):
+        day = top.today()
+        for i, (uid, score) in enumerate([("guest-a", 0.9), ("guest-b", 0.7), ("guest-c", 0.6)]):
+            userdata._ensure_user(uid)
+            userdata._q("""INSERT INTO lemo_top (id, day, uid, song_id, score, seconds, created_at, meta)
+                           VALUES (%s, %s, %s, 'yt-abcdefghijk', %s, 60, %s, '{}')""", (f"dup{i}", day, uid, score, i))
+        self.assertEqual(sorted(userdata.top_prune(day)), ["dup1", "dup2"])
+        self.assertEqual(sorted(userdata.top_ids()), ["dup0"])
 
     def test_a_guests_voice_is_kept_private_for_the_admin(self):
         take = self.guest(0.9, "1.2.3.4").json()["id"]

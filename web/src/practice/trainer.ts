@@ -2,7 +2,7 @@
 // and the trainer that walks through a line note by note.
 
 import { MicError, MicInput, type MicReading } from '../audio/mic'
-import { foldOctave, midiToFreq } from '../lib/music'
+import { midiToFreq } from '../lib/music'
 
 /** In tune = within this many cents of the note. */
 export const IN_TUNE = 30
@@ -150,6 +150,8 @@ export class Trainer {
   private offSum = 0
   private offN = 0
   private last = 0
+  /** which octave of the note you're singing it in (0 = the one in your range; ±1 = an octave up / down) */
+  private octave = 0
 
   load(notes: number[]) {
     this.notes = notes
@@ -163,6 +165,23 @@ export class Trainer {
     this.startedAt = this.finishedAt = this.noteStartedAt = 0
     this.offSum = this.offN = 0
     this.last = 0
+    this.octave = 0
+  }
+
+  /**
+   * Cents from the note. Singing it an octave up or down counts (a low voice on a high note),
+   * but only when you're really near that octave's note — someone a fifth too high is too high,
+   * never "a fourth too low" (which put the line at the wrong end). Once you're on an octave it
+   * sticks a little, so the line doesn't jump between ends.
+   */
+  private centsFrom(raw: number): number {
+    const near = (k: number, room: number) => Math.abs(raw - 1200 * k) <= room
+    if (this.octave !== 0 && !near(this.octave, 450)) this.octave = 0
+    if (this.octave === 0) {
+      const k = Math.round(raw / 1200)
+      if (k !== 0 && near(k, 250)) this.octave = k
+    }
+    return raw - 1200 * this.octave
   }
 
   get done() {
@@ -190,7 +209,7 @@ export class Trainer {
     if (!this.startedAt) this.startedAt = this.noteStartedAt = now
     this.sung = r.midi
     // any octave counts: a low voice singing a high note (or the other way) is still that note
-    const c = foldOctave((r.midi - (home + this.notes[this.idx])) * 100).folded
+    const c = this.centsFrom((r.midi - (home + this.notes[this.idx])) * 100)
     // a light smoothing (~50 ms) so a single wobbly reading doesn't flip the verdict; a big jump is taken at once
     this.cents = this.cents === null || Math.abs(c - this.cents) > 80 ? c : this.cents + 0.3 * (c - this.cents)
     this.inTune = Math.abs(this.cents) <= (this.inTune ? OUT_OF_TUNE : IN_TUNE)
@@ -223,6 +242,7 @@ export class Trainer {
     this.noteStartedAt = now
     this.cents = this.sung = null
     this.inTune = false
+    this.octave = 0
     if (this.done) this.finishedAt = now
   }
 

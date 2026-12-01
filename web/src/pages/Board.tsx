@@ -141,18 +141,18 @@ export function StatsPage() {
     <>
       <p className="lead">Lemody in numbers, live.</p>
       {error && <p className="card">{error}</p>}
-      {!data && !error && <p className="text-sub">loading…</p>}
-      {data && (
+      {/* the same grid while the numbers load (dashes), so nothing below it moves when they arrive */}
+      {!error && (
         <div className="grid grid-cols-3 gap-x-4 sm:gap-x-6 border-t border-line">
-          <Stat label="singers" value={num(data.singers)} sub={`${num(data.singersToday)} in the last 24 h`} />
-          <Stat label="tests started" value={num(data.testsStarted)} sub={`${num(data.today.testsStarted)} today`} />
-          <Stat label="tests finished" value={num(data.testsFinished)} sub={`${num(data.today.testsFinished)} today`} />
-          <Stat label="time sung" value={hours(data.secondsSung)} sub={`${hours(data.today.secondsSung)} today`} />
-          <Stat label="songs" value={num(data.songs)} sub="in the library" />
-          <Stat label="today’s top" value={num(data.inTop)} sub="of 100 places" />
+          <Stat label="singers" value={data ? num(data.singers) : '–'} sub={data ? `${num(data.singersToday)} in the last 24 h` : '\u00a0'} />
+          <Stat label="tests started" value={data ? num(data.testsStarted) : '–'} sub={data ? `${num(data.today.testsStarted)} today` : '\u00a0'} />
+          <Stat label="tests finished" value={data ? num(data.testsFinished) : '–'} sub={data ? `${num(data.today.testsFinished)} today` : '\u00a0'} />
+          <Stat label="time sung" value={data ? hours(data.secondsSung) : '–'} sub={data ? `${hours(data.today.secondsSung)} today` : '\u00a0'} />
+          <Stat label="songs" value={data ? num(data.songs) : '–'} sub="in the library" />
+          <Stat label="today’s top" value={data ? num(data.inTop) : '–'} sub="of 100 places" />
         </div>
       )}
-      {data && <p className="mt-4 sm:mt-6"><a href="/top" onClick={go}>See today’s top</a></p>}
+      {!error && <p className="mt-4 sm:mt-6"><a href="/top" onClick={go}>See today’s top</a></p>}
     </>
   )
 }

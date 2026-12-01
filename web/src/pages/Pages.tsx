@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, type MouseEvent, type ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Wordmark } from '../components/Brand'
+import { cx } from '../components/ui'
 
 import { SiteFooter } from './Footer'
 import { StatsPage, TopPage } from './Board'
@@ -62,14 +63,17 @@ export function SitePage({ path }: { path: string }) {
   }, [])
 
   return (
-    <div ref={scroller} className="screen-in fixed inset-0 z-[70] bg-bg overflow-y-auto overscroll-contain">
+    // the page covers the app at once (no fade of the whole screen); only its content fades in,
+    // and the footer is the same one, in the same place, as on the home screen — so it never
+    // seems to load again or jump
+    <div ref={scroller} className="fixed inset-0 z-[70] bg-bg overflow-y-auto overscroll-contain">
       <div className={`${page?.wide ? 'max-w-4xl' : 'max-w-2xl'} mx-auto px-4 sm:px-8 min-h-full flex flex-col`}>
         <header className="flex items-center gap-2 sm:gap-4 pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3 sticky top-0 bg-bg/90 backdrop-blur z-10">
           <a href="/" onClick={go} aria-label="Lemody home"><Wordmark /></a>
           <span className="flex-1" />
           <BackButton />
         </header>
-        <main className={page?.compact ? 'flex-1 py-4 sm:py-12' : 'flex-1 py-8 sm:py-12'}>
+        <main key={path} className={cx('screen-in', page?.compact ? 'flex-1 py-4 sm:py-12' : 'flex-1 py-8 sm:py-12')}>
           {page ? (
             <article className={page.compact ? 'prose-lemody prose-compact' : 'prose-lemody'}>
               {!page.bare && <h1>{page.title}</h1>}
@@ -84,7 +88,9 @@ export function SitePage({ path }: { path: string }) {
             </div>
           )}
         </main>
-        <SiteFooter className="pb-[max(1.5rem,env(safe-area-inset-bottom))] pt-6 border-t border-line" />
+        <footer className="flex justify-center text-sub pt-3 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
+          <SiteFooter />
+        </footer>
       </div>
       {adPage && <SideAds key={path} page={adPage} column={page?.wide ? 896 : 672} />}
     </div>

@@ -230,14 +230,30 @@ export function lyricSizes(mode: 'normal' | 'big' | 'focus', phone: boolean, sca
 }
 
 /**
- * The line before or after the one being sung. Up to `lines` lines (wrapping, never cut
- * off mid-word); its room is always kept, so the rows don't jump when it's empty or short.
+ * The line before or after the one being sung: always one line. A long one shrinks a
+ * little to fit (down to about 70%); past that it ends in "…". Its room is always kept, so
+ * the rows don't jump when it's empty or short.
  */
-export function SideLine({ text, z, lines, align, next }: { text?: string; z: LyricSizes; lines: 1 | 2; align: 'start' | 'end'; next?: boolean }) {
+export function SideLine({ text, z, align, next }: { text?: string; z: LyricSizes; /** kept for callers; always one line now */ lines?: 1 | 2; align: 'start' | 'end'; next?: boolean }) {
+  const el = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const d = el.current
+    if (!d) return
+    const fit = () => {
+      d.style.fontSize = `${z.side}rem`
+      const room = d.clientWidth
+      const need = d.scrollWidth
+      if (room > 0 && need > room) d.style.fontSize = `${z.side * Math.max(0.7, room / need)}rem`
+    }
+    fit()
+    const ro = new ResizeObserver(fit)
+    ro.observe(d)
+    return () => ro.disconnect()
+  }, [text, z.side])
   return (
     <div className={cx('w-full flex flex-col px-6', align === 'end' ? 'justify-end' : 'justify-start')}
-      style={{ height: `${z.sideLine * lines}rem` }}>
-      <div dir="auto" className={cx('lyric-side text-center text-balance transition-[font-size] duration-300', next && 'lyric-next', lines === 2 ? 'line-clamp-2' : 'truncate')}
+      style={{ height: `${z.sideLine}rem` }}>
+      <div ref={el} dir="auto" className={cx('lyric-side text-center whitespace-nowrap overflow-hidden text-ellipsis', next && 'lyric-next')}
         style={{ fontSize: `${z.side}rem`, lineHeight: 1.5 }}>
         {text ?? ''}
       </div>

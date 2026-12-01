@@ -82,7 +82,7 @@ export interface Settings {
 }
 
 /** How small / large the lyrics can be made. */
-export const LYRICS_SCALE = { min: 0.8, max: 1.5, step: 0.05 }
+export const LYRICS_SCALE = { min: 0.6, max: 1.5, step: 0.05 } // smallest: lyrics-only on a small screen, long lines
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'mono',

@@ -78,6 +78,8 @@ export interface Evaluation {
   octaveFlips: number
   /** Best overall alignment lag between user and reference (ms, + = user late). */
   timeOffsetMs: number
+  /** Whole octaves (semitones: 0, ±12, ±24) the singer's voice sits from the original — scored in their own. */
+  voiceOctave: number
   metrics: Record<MetricKey, MetricResult>
   overall: { score: number | null; weights: Partial<Record<MetricKey, number>> }
   harmony: { available: boolean; checked: number; clashes: number; keyClash: boolean }
@@ -112,10 +114,10 @@ function framesIn(frames: UserFrame[], a: number, b: number): UserFrame[] {
 
 /**
  * Global lag (s) that best aligns user voicing with reference note presence,
- * searched within ±maxLag. Used to place analysis windows (shape, stability,
+ * searched within ±maxLag (Bluetooth headphones alone add 150–300 ms). Used to place analysis windows (shape, stability,
  * dynamics); rhythm is judged on raw timing and reports this lag separately.
  */
-export function estimateLag(notes: ReferenceNote[], frames: UserFrame[], maxLag = 0.25): number {
+export function estimateLag(notes: ReferenceNote[], frames: UserFrame[], maxLag = 0.6): number {
   const voiced = frames.filter((f) => f.midi !== null)
   if (voiced.length < 30 || !notes.length) return 0
   const inNote = (t: number) => {
@@ -363,6 +365,18 @@ export function evaluate(
     }
   }
 
+  // Singing in a rest (where the song has no melody line) is never held against you — so a
+  // note you sang straight into from a rest has no start or attack to judge, and the note
+  // before it no ending to judge.
+  const sangThrough = (ni: number): boolean => {
+    const n = notesAll[ni], next = notesAll[ni + 1]
+    if (!next) return false
+    const gap = next.startTime - n.endTime
+    if (gap < 0.25) return false
+    const mid = framesIn(frames, n.endTime + gap * 0.25 + lag, next.startTime - gap * 0.25 + lag)
+    return mid.length >= 3 && mid.filter((f) => f.midi !== null).length / mid.length > 0.3
+  }
+
   // Attack: on notes that start fresh (after a rest or a real jump), how long until the
   // voice settles on the note (in the singer's key), and whether it scooped up from below.
   const keyOff = keyOffset ?? 0
@@ -388,7 +402,7 @@ export function evaluate(
     const early = v.filter((f) => f.t - v[0].t < 0.12).map((f) => dev(f.midi!))
     return { settleMs, scoop: early.length >= 3 && median(early) < -Math.max(s.toleranceCents, 70) }
   }
-  for (const e of sung) e.attack = attackOf(frames, e.noteIndex, lag, target(notesAll[e.noteIndex]) + keyOff)
+  for (const e of sung) if (!(e.noteIndex > 0 && sangThrough(e.noteIndex - 1))) e.attack = attackOf(frames, e.noteIndex, lag, target(notesAll[e.noteIndex]) + keyOff)
   if (ref) for (const e of evals) refAttack.set(e.noteIndex, attackOf(ref, e.noteIndex, 0, notesAll[e.noteIndex].midiPitch))
 
   // Harmony: does each sung note fit the accompaniment's chord? (when chords are known)
@@ -401,6 +415,9 @@ export function evaluate(
     e.clash = clashesWith(e.userMidi!, target(n), chord)
     if (e.clash) clashes++
   }
+  // The octave the singer's voice sits in, against the original (a woman singing a man's
+  // song: usually +12; a man singing a woman's: -12). Only whole octaves, and only when clear.
+  const voiceOctave = keyOffset !== null && Math.abs(keyOffset) >= 9 ? 12 * Math.round(keyOffset / 12) : 0
   // in a different key from the music (octaves don't count) — whether or not chords could be checked
   const keyClash = keyOffset !== null && Math.abs(keyOffset - 12 * Math.round(keyOffset / 12)) > 0.5
 
@@ -426,6 +443,7 @@ export function evaluate(
     keyOffset,
     octaveFlips,
     timeOffsetMs: Math.round(lag * 1000),
+    voiceOctave,
     metrics,
     overall: overallScore(metrics, s),
     harmony: { available: checked > 0, checked, clashes, keyClash },
@@ -534,6 +552,7 @@ export function evaluate(
     const onsets: number[] = []
     let lost = 0 // the original clearly starts a note here, and you never do
     for (const e of sung) {
+      if (e.noteIndex > 0 && sangThrough(e.noteIndex - 1)) continue
       const r = ref ? refOnset.get(e.noteIndex) : 0
       if (r === null || r === undefined) continue
       if (e.onsetMs === null) {
@@ -547,7 +566,6 @@ export function evaluate(
 
     // Phrase endings (note followed by a ≥0.25 s rest) and the rests themselves.
     const releases: number[] = []
-    let pauses = 0, respected = 0
     for (let k = 0; k < notes.length; k++) {
       const n = notes[k]
       const next = notesAll[idx[k] + 1]
@@ -557,25 +575,16 @@ export function evaluate(
         const tail = framesIn(fr, n.startTime, n.endTime + Math.min(0.5, gap - 0.05)).filter((f) => f.midi !== null)
         return tail.length ? tail[tail.length - 1].t : null
       }
-      if (evals[k].sung) {
+      if (evals[k].sung && !sangThrough(idx[k])) {
         const u = lastVoiced(frames)
         const r = ref ? lastVoiced(ref) : n.endTime
         if (u !== null && r !== null) releases.push(ramp(Math.abs(u - r) * 1000, 100, 320))
       }
-      if (next && next.startTime <= to && gap >= 0.3) {
-        const mid = framesIn(frames, n.endTime + gap * 0.25, next.startTime - gap * 0.25)
-        // only a rest the original singer actually leaves (not one they sing through)
-        const refMid = ref ? framesIn(ref, n.endTime + gap * 0.25, next.startTime - gap * 0.25) : []
-        const refRests = !ref || !refMid.length || refMid.filter((f) => f.midi !== null).length / refMid.length <= 0.3
-        if (mid.length >= 5 && refRests) {
-          pauses++
-          if (mid.filter((f) => f.midi !== null).length / mid.length <= 0.3) respected++
-        }
-      }
+      // Singing where the song has no melody line (a rest, an ad-lib, humming along) is never
+      // counted against you: only what you sing against the line is compared.
     }
-    const parts: [number, number][] = [[onsetScore, 0.6]]
-    if (releases.length) parts.push([mean(releases), 0.2])
-    if (pauses) parts.push([respected / pauses, 0.2])
+    const parts: [number, number][] = [[onsetScore, 0.75]]
+    if (releases.length) parts.push([mean(releases), 0.25])
     const wsum = parts.reduce((a, p) => a + p[1], 0)
     const sorted = [...onsets].sort((a, b) => a - b)
     return {
@@ -585,7 +594,6 @@ export function evaluate(
         medianOnsetMs: Math.round(median(onsets)),
         onsetSpreadMs: Math.round(percentile(sorted, 75) - percentile(sorted, 25)),
         onTime: onsets.filter((v) => Math.abs(v) <= 80).length / onsets.length,
-        pausesRespected: pauses ? respected / pauses : null,
         overallLagMs: Math.round(lag * 1000),
       },
     }
@@ -700,12 +708,16 @@ export function evaluate(
   }
 
   function exactMetric(): MetricResult {
-    const r = scoreRange(notesAll, frames, from, to, { toleranceCents: s.toleranceCents, minNoteConfidence: s.minNoteConfidence, transpose: s.transpose, minCoverage: 0.25 })
+    // A man singing a woman's song (or the other way round) sings it a whole octave away:
+    // that's their voice, not a mistake, so the notes are checked in the octave they sing in.
+    const r = scoreRange(notesAll, frames, from, to, { toleranceCents: s.toleranceCents, minNoteConfidence: s.minNoteConfidence, transpose: s.transpose + voiceOctave, minCoverage: 0.25 })
     if (!r.notesTotal || r.pitchAccuracy === null)
       return { score: null, note: enoughSinging() ?? 'nothing sung', details: {} }
     return {
       score: r.accuracy,
-      note: 'original pitch and octave (after transpose)',
+      note: voiceOctave
+        ? `the original notes, in your own octave (you sang ${Math.abs(voiceOctave) === 12 ? 'an octave' : 'two octaves'} ${voiceOctave < 0 ? 'lower' : 'higher'})`
+        : 'original pitch and octave (after transpose)',
       details: { hit: r.hit, notes: r.notesTotal, sharp: r.sharp, flat: r.flat, octave: r.octave, missed: r.missed, avgOffCents: r.medianAbsCents === null ? null : Math.round(r.medianAbsCents) },
     }
   }

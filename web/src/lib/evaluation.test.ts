@@ -43,6 +43,14 @@ describe('melody shape (key and octave free)', () => {
     expect(e.keyOffset).toBeCloseTo(off, 5)
   })
 
+  it.each([-12, 12, -24])('exact pitch scores a whole octave away (a man singing a woman\'s song) in the singer\'s own octave: %i', (off) => {
+    const same = evaluate(notes, sing(follow()), 0, END, { ...S, exactEnabled: true })
+    const e = evaluate(notes, sing(follow(off)), 0, END, { ...S, exactEnabled: true })
+    expect(e.voiceOctave).toBe(off)
+    expect(e.metrics.exact.score!).toBeCloseTo(same.metrics.exact.score!, 5)
+    expect(e.overall.score!).toBeCloseTo(same.overall.score!, 5)
+  })
+
   it('…while exact pitch (optional mode) does penalise it', () => {
     const e = evaluate(notes, sing(follow(5)), 0, END, { ...S, exactEnabled: true })
     expect(e.metrics.exact.score!).toBeLessThan(0.05)
@@ -135,18 +143,24 @@ describe('rhythm and phrasing', () => {
     expect(e.metrics.rhythm.details.medianOnsetMs).toBeGreaterThan(200)
     expect(e.timeOffsetMs).toBeGreaterThan(200)
   })
-  it('singing straight through the phrase break is noticed', () => {
-    const through: Gen = (t) => {
+  it('singing where the song has no melody line (a rest) costs nothing', () => {
+    // the same singer twice, once also humming through the phrase break
+    const take = (rest: boolean): Gen => (t) => {
       const i = noteAt(notes, t)
-      if (i >= 0) return { midi: notes[i].midiPitch }
-      return t > 2.3 && t < 3.0 ? { midi: 62 } : { midi: null }
+      if (i >= 0) return { midi: notes[i].midiPitch, level: -30 + LOUD[i] }
+      return rest && t > 2.3 && t < 3.0 ? { midi: 62 } : { midi: null }
     }
-    const e = evaluate(notes, sing(through), 0, END, S)
-    expect(e.metrics.rhythm.details.pausesRespected).toBeLessThan(1)
+    const clean = evaluate(notes, sing(take(false)), 0, END, S)
+    const e = evaluate(notes, sing(take(true)), 0, END, S)
+    expect(e.metrics.rhythm.score).toBeCloseTo(clean.metrics.rhythm.score!, 5)
+    expect(e.overall.score).toBeCloseTo(clean.overall.score!, 5)
   })
   it('estimates latency-like lag so other metrics still line up', () => {
     expect(estimateLag(notes, sing(late(150)))).toBeCloseTo(0.15, 1)
     expect(evaluate(notes, sing(late(150)), 0, END, S).metrics.shape.score).toBeCloseTo(1, 5)
+  })
+  it('finds a Bluetooth-sized delay too (400 ms)', () => {
+    expect(evaluate(notes, sing(late(400)), 0, END, S).timeOffsetMs).toBeGreaterThan(350)
   })
 })
 

@@ -301,7 +301,20 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
           </span>
         </Tip>
       )}
-      {Math.abs(r.timeOffsetMs) >= 60 && !s.viewing && (
+      {s.autoSync && !s.viewing && (
+        <Tip wide tip={<>Your whole line was {Math.abs(s.autoSync.ms)} ms {s.autoSync.ms > 0 ? 'behind' : 'ahead of'} the music. That's almost always headphone delay (Bluetooth adds 150–300 ms), not your timing, so Lemody lined it up by itself: this take is scored in sync, and your next test starts in sync. Tap to undo.</>}>
+          <button type="button" onClick={() => studio.undoAutoSync()}
+            className="text-main underline decoration-dotted underline-offset-4 hover:decoration-solid">
+            · synced by itself ({s.autoSync.ms > 0 ? '+' : '−'}{Math.abs(s.autoSync.ms)} ms) · undo
+          </button>
+        </Tip>
+      )}
+      {r.voiceOctave !== 0 && (
+        <Tip wide tip={`You sang ${Math.abs(r.voiceOctave) === 12 ? 'an octave' : 'two octaves'} ${r.voiceOctave < 0 ? 'lower' : 'higher'} than the original singer — your voice's natural range (a man singing a woman's song, or the other way round). That's not a mistake: everything is scored in your own octave.`}>
+          <span className="cursor-help">· scored in your octave</span>
+        </Tip>
+      )}
+      {!s.autoSync && Math.abs(r.timeOffsetMs) >= 60 && !s.viewing && (
         <Tip wide tip={<>Your whole line sits {Math.abs(r.timeOffsetMs)} ms {r.timeOffsetMs > 0 ? 'behind' : 'ahead of'} the melody. That's usually headphone delay (Bluetooth adds 150–300 ms), not your timing. Fixing it shifts the melody to match what you hear — this take is re-aligned too.</>}>
           <button type="button" onClick={() => studio.applySyncFix(r.timeOffsetMs)}
             className="text-main underline decoration-dotted underline-offset-4 hover:decoration-solid">

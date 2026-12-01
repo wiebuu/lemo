@@ -69,6 +69,8 @@ export interface Snapshot {
   settings: Settings
   attempts: Attempt[]
   lastResult: Evaluation | null
+  /** The delay between your voice and the music, fixed by itself after the last test (ms, + = you were late), and the headphone delay setting before it (to undo). */
+  autoSync: { ms: number; before: number | null } | null
   offsetMs: number
   error: string | null
   /** A recorded take is available to listen back to. */
@@ -153,6 +155,9 @@ export interface LiveInfo {
 
 type Listener = () => void
 
+/** A steady delay at least this big (ms) between your voice and the music is fixed by itself after a test. */
+const AUTO_SYNC_MS = 60
+
 export class Studio {
   private engine: PlaybackEngine | null = null
   private mic = new MicInput()
@@ -216,7 +221,7 @@ export class Studio {
   snap: Snapshot = {
     track: null, caps: null, busy: null, busyProgress: null, busyDetail: null, playing: false, buffering: false, loadedTime: 0, speed: 1, transpose: 0, loop: null, metronome: false,
     phrases: [], phrase: -1, breaths: [], lyrics: [], lyricPos: { line: -1, word: -1 }, mic: 'off', micError: null,
-    muted: false, voiceIssue: null, settings: persist.settings(), attempts: [], lastResult: null, challenge: null, offsetMs: 0, error: null,
+    muted: false, voiceIssue: null, settings: persist.settings(), attempts: [], lastResult: null, autoSync: null, challenge: null, offsetMs: 0, error: null,
     canReplay: false, replay: false, listenSource: 'me', voiceFx: NO_FX, voiceFxBusy: false, session: false, lyricsShown: [], lyricsStatus: null, lyricsNote: null, toast: null, reviewAspect: 'pitch', resultsView: 'results', focus: null, resultMode: null,
     topRank: null, viewing: null, coverMaking: false,
   }
@@ -288,13 +293,13 @@ export class Studio {
    * extra headphone delay, and re-align the take you just sang so the results
    * reflect it straight away.
    */
-  applySyncFix(lagMs: number) {
+  applySyncFix(lagMs: number, quiet = false): Evaluation | null {
     const before = this.latencySec * 1000
     this.setHeadphoneDelay(before + lagMs)
     const dt = (this.latencySec * 1000 - before) / 1000
     const take = this.lastTake
     const track = this.snap.track
-    if (!take || !track || !dt) return
+    if (!take || !track || !dt) return null
     for (const f of take.frames) f.t -= dt
     take.start -= dt
     take.from -= dt
@@ -310,7 +315,17 @@ export class Studio {
     this.reviewCache = null
     this.set({ lastResult: ev })
     this.renderVoiceFx() // the tune follows the corrected timing
-    this.toast(`headphone delay set to ${Math.round(this.latencySec * 1000)} ms`)
+    if (!quiet) this.toast(`headphone delay set to ${Math.round(this.latencySec * 1000)} ms`)
+    return ev
+  }
+
+  /** Put back the delay fix made by itself after the last test (and the take's timing with it). */
+  undoAutoSync() {
+    const a = this.snap.autoSync
+    if (!a) return
+    this.applySyncFix(-a.ms, true)
+    this.updateSettings({ latencyMs: a.before }) // back to exactly what it was (auto, or your own number)
+    this.set({ autoSync: null })
   }
 
   get latencySec(): number {
@@ -370,7 +385,7 @@ export class Studio {
     this.lyricsJob++
     this.statusTasks.clear() // the last song's lyric work: its messages go with it
     this.set({
-      lastResult: null, focus: null, replay: false, canReplay: false, resultsView: 'results', resultMode: null, topRank: null, viewing: null, challenge: null,
+      lastResult: null, autoSync: null, focus: null, replay: false, canReplay: false, resultsView: 'results', resultMode: null, topRank: null, viewing: null, challenge: null,
       voiceFxBusy: false, lyricsStatus: null, lyricPos: { line: -1, word: -1 }, loop: null,
     })
     return seq
@@ -379,7 +394,7 @@ export class Studio {
   /** Back to the start ("what are we singing today?"): the song stops and closes. */
   goHome() {
     this.beginLoad()
-    this.set({ track: null, busy: null, busyProgress: null, busyDetail: null, playing: false, phrases: [], phrase: -1, breaths: [], lyrics: [], lyricsShown: [], attempts: [], error: null })
+    this.set({ track: null, autoSync: null, busy: null, busyProgress: null, busyDetail: null, playing: false, phrases: [], phrase: -1, breaths: [], lyrics: [], lyricsShown: [], attempts: [], error: null })
   }
 
   async loadDemo() {
@@ -975,7 +990,7 @@ export class Studio {
     this.sessionTake = false // a new test: nothing of an earlier one is spliced into it
     if (restartAt !== null) e.seek(restartAt)
     this.sessionEval = null
-    this.set({ session: true, lastResult: null, resultsView: 'results', topRank: null, viewing: null })
+    this.set({ session: true, lastResult: null, autoSync: null, resultsView: 'results', topRank: null, viewing: null })
     void analyzer.countTest(false, 0, this.analyzerId, { title: this.snap.track?.title, artist: this.snap.track?.artist }) // most sung on Lemody; your profile
     await e.play()
   }
@@ -1008,10 +1023,21 @@ export class Studio {
     this.endTake()
     this.sessionTake = false
     this.recChunks = []
-    const ev = this.sessionEval
+    let ev = this.sessionEval
     this.sessionEval = null
     const st = this.snap.settings
-    this.set({ session: false, lastResult: ev, resultsView: 'results', resultMode: { toleranceCents: st.toleranceCents, scoringMode: st.scoringMode } })
+    this.set({ session: false, lastResult: ev, autoSync: null, resultsView: 'results', resultMode: { toleranceCents: st.toleranceCents, scoringMode: st.scoringMode } })
+    // your whole line sits behind (or ahead of) the music — almost always headphone delay, not
+    // your timing: line it up by itself (the take is scored again, and the next test starts in
+    // sync), and say so in the results, with an undo
+    if (ev && Math.abs(ev.timeOffsetMs) >= AUTO_SYNC_MS) {
+      const before = st.latencyMs
+      const fixed = this.applySyncFix(ev.timeOffsetMs, true)
+      if (fixed) {
+        this.set({ autoSync: { ms: ev.timeOffsetMs, before } })
+        ev = fixed
+      }
+    }
     if (ev) void this.enterReview()
     if (ev) {
       void analyzer.countTest(true, Math.max(0, ev.to - ev.from), this.analyzerId, {

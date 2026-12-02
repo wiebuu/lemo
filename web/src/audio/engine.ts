@@ -571,6 +571,12 @@ export class PlaybackEngine {
     }
   }
 
+  /** The music without the singer, as loaded so far (done: all of it). */
+  musicBuffer(): { buffer: AudioBuffer; done: boolean } | null {
+    const b = this.stems?.backing
+    return b ? { buffer: b.buffer, done: b.done } : null
+  }
+
   /** The original singer's vocal over [from, to] of the song (one channel), or null without it. */
   vocalSamples(from: number, to: number): { samples: Float32Array; sampleRate: number } | null {
     const g = this.stems?.guide

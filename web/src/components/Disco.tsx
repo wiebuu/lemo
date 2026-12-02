@@ -100,8 +100,9 @@ export function Disco() {
       last = now
       t += dt
       const f = studio.discoFrame()
-      // the sound is measured before it leaves the speaker: wait until you hear it
-      const s = sense.update(heard.pass(now / 1000, f.bands, Math.min(0.6, studio.latencySec + 0.02)), dt)
+      // the sound is measured before it leaves the speaker: wait until you hear it (less the
+      // few ms the measuring itself already takes)
+      const s = sense.update(heard.pass(now / 1000, f.bands, Math.max(0, studio.speakerDelay - 0.025)), dt)
       if (f.midi !== null) hue = easeHue(hue, hueForNote(f.midi), dt * 2.5)
       glow += ((f.playing ? 1 : 0) - glow) * Math.min(1, dt * 2)
 
@@ -125,7 +126,7 @@ export function Disco() {
       if (!calm && (gridBeat || (f.beatIndex === null && s.kickHit))) {
         const to = (f.barStart ? 1.2 : 1.11) + 0.06 * s.main
         document.querySelector('[data-dj-icon]')?.animate(
-          [{ transform: 'scale(1)' }, { transform: `scale(${to})`, offset: 0.25 }, { transform: 'scale(1)' }],
+          [{ transform: 'scale(1)' }, { transform: `scale(${to})`, offset: 0.08 }, { transform: 'scale(1)' }],
           { duration: 280, easing: 'ease-out' },
         )
       }

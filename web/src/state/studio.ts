@@ -33,6 +33,7 @@ import type { GraphRenderer, GraphView } from '../render/graph'
 import { events } from './events'
 import { NO_FX, shiftCurve, STEP, type VoiceFx } from '../lib/voiceFx'
 import { studioSound } from '../lib/studioSound'
+import { beatAt, trackBeats } from '../lib/beats'
 import type { FxIn, FxOut } from '../audio/voiceFx.worker'
 import { persist, type Settings, type SongPrefs } from './persist'
 import type { ShareInfo } from '../lib/shareCard'
@@ -1497,17 +1498,42 @@ export class Studio {
 
   // ---- disco lights ----------------------------------------------------------------------
 
+  /** How long after the player makes a sound you hear it (speakers, Bluetooth), seconds. */
+  get speakerDelay(): number {
+    return Math.min(0.4, Math.max(0, this.engine?.outputLatency ?? 0))
+  }
+
+  private beatsFound = new WeakMap<AudioBuffer, Float32Array>()
+  /** The song's beats as found in its own audio (null until the whole song is in). */
+  private songBeats(): { beats: Float32Array; scale: number } | null {
+    const e = this.engine
+    const m = e?.musicBuffer()
+    const tempo = this.snap.track?.tempo
+    if (!e || !m?.done || !tempo || !e.duration) return null
+    let beats = this.beatsFound.get(m.buffer)
+    if (!beats) {
+      this.beatsFound.set(m.buffer, (beats = new Float32Array(0))) // being worked out
+      setTimeout(() => this.beatsFound.set(m.buffer, trackBeats(m.buffer.getChannelData(0), m.buffer.sampleRate, (tempo * e.duration) / m.buffer.duration)), 30)
+    }
+    return beats.length > 8 ? { beats, scale: m.buffer.duration / e.duration } : null
+  }
+
   /** What the disco lights need each frame: the beat's strength and the singer's note. */
   discoFrame(): { bands: { sub: number; bass: number; mid: number; high: number; level: number; vocal: number }; midi: number | null; playing: boolean; beatIndex: number | null; barStart: boolean } {
     const e = this.engine
-    const t = this.heardTime()
+    // what is coming out of the speaker as this frame is drawn — not the singer's sync
+    // setting, which also holds the microphone's delay and would make the lights late
+    const t = e ? Math.max(0, e.playing ? e.songTimeAtCtx(e.ctx.currentTime) + (0.016 - this.speakerDelay) * e.speed : this.heardTime()) : 0
     const notes = this.snap.track?.notes ?? []
     const i = noteAt(notes, t)
     const bands = e?.bands() ?? { sub: 0, bass: 0, mid: 0, high: 0, level: 0 }
-    // the song's own beat grid (measured when it was analysed)
+    // the beats found in the song's audio; until then, the grid saved with the song
     const tr = this.snap.track
     const beatLen = tr?.tempo ? 60 / tr.tempo : 0
-    const k = beatLen ? Math.floor((t - (tr!.firstBeat ?? 0)) / beatLen) : null
+    const found = this.songBeats()
+    const k = found
+      ? beatAt(found.beats, t * found.scale) - Math.max(0, beatAt(found.beats, ((tr!.firstBeat ?? 0) + beatLen / 2) * found.scale)) // beat one stays beat one
+      : beatLen ? Math.floor((t - (tr!.firstBeat ?? 0)) / beatLen) : null
     const per = tr?.beatsPerBar ?? 4
     return {
       bands: { ...bands, vocal: i >= 0 ? this.vocalRank(notes, i) : 0 }, midi: i >= 0 ? notes[i].midiPitch : null, playing: !!e?.playing,

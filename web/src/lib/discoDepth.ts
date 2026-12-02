@@ -7,7 +7,6 @@
 //   a light tube down each side         glows with the music; every kick sends light up it
 //   a rail of lamps along the top       counts the song's beat; the whole rail on beat one
 //   a moving-head spot on each side     the melody: its soft beam tilts up for high notes
-//   a line along the horizon            fills from both sides as a build-up climbs
 //   thin lasers up the sides            only the big lines and drops
 
 import type { Sense } from './disco'
@@ -262,19 +261,6 @@ export class DiscoDepth {
         lens.addColorStop(1, `hsla(${hue + 20},100%,65%,0)`)
         ctx.fillStyle = lens
         ctx.fillRect(x0 - r, y0 - r, r * 2, r * 2)
-      }
-    }
-
-    // the build-up line: grows in from both sides along the horizon; full and bright as the drop lands
-    const rise = Math.max(s.build, s.drop)
-    if (rise > 0.06) {
-      const len = clamp01(rise) * W * 0.5, h = Math.max(1, 1.4 * unit)
-      for (const [x0, x1] of [[0, len], [W, W - len]] as const) {
-        const g = ctx.createLinearGradient(x0, 0, x1, 0)
-        g.addColorStop(0, `hsla(${hue + 120},100%,72%,${0.15 * rise * glow})`)
-        g.addColorStop(1, `hsla(${hue + 120},100%,80%,${0.7 * rise * glow})`)
-        ctx.fillStyle = g
-        ctx.fillRect(Math.min(x0, x1), top - h / 2, Math.abs(x1 - x0), h)
       }
     }
 

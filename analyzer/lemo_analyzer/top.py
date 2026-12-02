@@ -24,6 +24,7 @@ from .config import CONFIG, FFMPEG
 IST = timezone(timedelta(hours=5, minutes=30))
 MIN_SECONDS = 45  # at least 45 seconds of the song
 EASY_MIN_SCORE = 0.5  # on easy, a take needs at least 50
+MIN_SCORE = 0.35  # on normal and strict, at least 35
 VOICE = "voice.m4a"
 PRIVATE = "private"  # marker: the voice is kept for its singer only
 COVER = "cover.m4a"  # the whole song with the singer's voice in it (made on first download)
@@ -117,6 +118,8 @@ def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None) 
         raise Rejected("invalid difficulty")
     if tol >= 100 and score < EASY_MIN_SCORE:
         raise Rejected(f"on easy, a take needs at least {round(EASY_MIN_SCORE * 100)} for today's top")
+    if score < MIN_SCORE:
+        raise Rejected(f"a take needs a score of at least {round(MIN_SCORE * 100)} for today's top")
     day = today()
     if not isinstance(meta.get("songId"), str) or not meta["songId"]:
         raise Rejected("which song?")

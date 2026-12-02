@@ -373,7 +373,7 @@ ${tryIt('Check my pitch')}
     seoTitle: 'Singing test online free · test your singing voice with real songs | Lemody',
     description: 'Take a free online singing test with a real song. Get scores for melody, rhythm, stability and dynamics, and hear yourself next to the original singer.',
     faq: [
-      ['How long is a test?', 'As long as you like. Sing a full song, or a part of it. Results need about 45 seconds of singing to count for today’s top.'],
+      ['How long is a test?', 'As long as you like. Sing a full song, or a part of it. Today’s top needs at least 45 seconds of singing and a score of 35 or more (50 on easy).'],
       ['Is the score accurate?', 'It’s an automatic practice guide. It’s most accurate with headphones in a quiet room.'],
       ['Can I compare my scores over time?', 'Yes. Sign in and Lemody keeps your scores for every song.'],
     ],
@@ -396,7 +396,7 @@ ${tryIt('Take the singing test')}
 <li>Warm up for a few minutes first. See the <a href="/guides/daily-vocal-practice-routine">daily practice routine</a>.</li>
 </ul>
 <h2>Make the board</h2>
-<p>The best 100 takes of the day go on <a href="/top">today’s top</a>. Sing at least 45 seconds of a song to qualify.</p>
+<p>The best 100 takes of the day go on <a href="/top">today’s top</a>. Sing at least 45 seconds of a song and score 35 or more (50 on easy) to qualify.</p>
 <h2>Questions</h2>`,
   },
 

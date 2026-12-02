@@ -105,8 +105,8 @@ export const DEFAULT_SETTINGS: Settings = {
   lyricsScript: 'original',
   lyricsOnly: false,
   lyricsScale: 1,
-  layers: { shape: true, loudness: true, exact: true, timing: false },
-  layersVersion: 3,
+  layers: { shape: true, loudness: false, exact: true, timing: false },
+  layersVersion: 4,
   disco: false,
   shareTop: true,
   sfx: true,
@@ -156,7 +156,7 @@ function pickTheme(saved: Partial<Settings>): ThemeName {
 }
 
 /** Bumped when the default graph layers change, to switch everyone over once. */
-const LAYERS_VERSION = 3
+const LAYERS_VERSION = 4
 
 export const persist = {
   settings: (): Settings => {
@@ -170,11 +170,13 @@ export const persist = {
       melodyView: saved.melodyView === 'bars' ? 'bars' : 'line',
       lineDetail: (['smooth', 'natural', 'detailed'] as const).includes(saved.lineDetail as LineDetail) ? saved.lineDetail! : 'smooth',
       weights: { ...DEFAULT_WEIGHTS, ...(saved.weights ?? {}) },
-      // saved before the defaults changed (timing off, real pitch on, loudness on):
-      // switched over once; after that, what you pick stays
-      layers: saved.layersVersion === LAYERS_VERSION
-        ? { ...DEFAULT_SETTINGS.layers, ...(saved.layers ?? {}) }
-        : { ...DEFAULT_SETTINGS.layers, ...(saved.layers ?? {}), timing: false, exact: true, loudness: true },
+      // saved before the defaults changed: switched over once; after that, what you pick stays.
+      // 3: timing off, real pitch on. 4: the loudness graph closed.
+      layers: {
+        ...DEFAULT_SETTINGS.layers, ...(saved.layers ?? {}),
+        ...((saved.layersVersion ?? 0) < 3 ? { timing: false, exact: true } : {}),
+        ...((saved.layersVersion ?? 0) < LAYERS_VERSION ? { loudness: false } : {}),
+      },
       layersVersion: LAYERS_VERSION,
       sfxPack: SFX_PACKS.includes(saved.sfxPack as SfxPack) ? saved.sfxPack! : 'studio',
       sfxVolume: typeof saved.sfxVolume === 'number' ? Math.min(1, Math.max(0, saved.sfxVolume)) : DEFAULT_SETTINGS.sfxVolume,

@@ -65,7 +65,7 @@ export function TopPage() {
           <div>Tap a take to open its full result, and hear the singer where they shared their voice (🎤).</div>
           <div className="mt-2">
             Each singer’s best take of each song counts: at least {data?.minSeconds ?? 45} seconds of a library song, at normal speed, in the
-            original key, on easy with a score of 50 or more.
+            original key, with a score of 35 or more (50 or more on easy).
           </div>
           {data && <div className="mt-2">Starts again in <b>{until(data.resetsAt)}</b> (midnight, India time).</div>}
         </InfoTip>

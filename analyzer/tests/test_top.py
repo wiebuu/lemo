@@ -176,6 +176,15 @@ class TopTests(unittest.TestCase):
         self.assertEqual(r.json()["rank"], 1)
         self.assertEqual(self.get("/api/top").json()["entries"][0]["toleranceCents"], 25)
 
+    def test_normal_and_strict_need_at_least_35(self):
+        for tol in (50, 25):
+            meta = {"songId": SONG, "score": 0.34, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": tol}
+            r = self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
+                            files={"frames": ("frames.json", FRAMES, "application/json")})
+            self.assertEqual(r.status_code, 422)
+            self.assertIn("at least 35", r.json()["detail"])
+        self.assertEqual(self.submit(0.35).json()["rank"], 1)
+
     def test_less_than_45_seconds_does_not_count(self):
         self.assertEqual(self.submit(0.9, seconds=44).status_code, 422)
         self.assertEqual(self.get("/api/top").json()["entries"], [])
@@ -213,7 +222,7 @@ class TopTests(unittest.TestCase):
     def test_only_the_best_100_are_kept_and_the_rest_deleted(self):
         self.fill(100)
         self.assertIsNone(self.c.post("/api/top/check", headers={"Authorization": "Bearer a"}, json={"score": 0.3}).json()["rank"])
-        self.assertEqual(self.submit(0.3).json()["rank"], None)
+        self.assertEqual(self.submit(0.4).json()["rank"], None)
         r = self.submit(0.9).json()
         self.assertEqual(r["rank"], 1)
         entries = self.get("/api/top").json()["entries"]

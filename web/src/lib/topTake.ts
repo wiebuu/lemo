@@ -5,8 +5,8 @@ import type { UserFrame } from './types'
 
 /** What a take needs to count: a song from the library, 45 seconds of it, normal speed and the original key. */
 export const TOP_MIN_SECONDS = 45
-/** On easy, a take also needs at least this score. */
-export const TOP_EASY_MIN_SCORE = 0.5
+/** A take also needs at least this score: more on easy than on normal or strict. */
+export const topMinScore = (toleranceCents: number) => (toleranceCents >= 100 ? 0.5 : 0.35)
 export const TOP_RATE = 22050
 
 const r = (v: number, d: number) => Math.round(v * d) / d

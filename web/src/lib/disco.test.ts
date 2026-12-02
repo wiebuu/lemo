@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
-import { BeatPulse, easeHue, hueForNote, MusicSense } from './disco'
+import { BeatPulse, DelayLine, easeHue, hueForNote, MusicSense } from './disco'
+import { edgeWeight } from './discoDepth'
 
 /** 120 bpm: a kick every 0.5 s, quiet in between; 60 frames a second. */
 function kicks(seconds: number, bpm = 120) {
@@ -79,6 +80,37 @@ describe('MusicSense: build-ups and drops', () => {
   it('a song that stays loud has no drop', () => expect(run([[20, 0.6]])).toEqual([]))
   it('a gentle swell is not a drop', () => expect(run([[8, 0.3], [8, 0.36]])).toEqual([]))
   it('two drops need time between them', () => expect(run([[8, 0.1], [6, 0.6], [2, 0.1], [6, 0.6]]).length).toBe(1))
+})
+
+describe('the lights wait for the sound to reach you', () => {
+  it('gives what was playing that long ago', () => {
+    const d = new DelayLine<number>()
+    const out: number[] = []
+    for (let f = 0; f < 60; f++) out.push(d.pass(f / 100, f, 0.2))
+    expect(out[10]).toBe(0) // nothing older yet
+    expect(out[50]).toBe(30) // 200 ms = 20 frames back
+  })
+  it('no delay: now', () => expect(new DelayLine<number>().pass(1, 7, 0)).toBe(7))
+  it('a riser without the kick is not the drop: it lands with the kick', () => {
+    const m = new MusicSense()
+    const drops: number[] = []
+    let t = 0
+    for (const [secs, level, sub] of [[10, 0.12, true], [1.8, 0.6, false], [6, 0.6, true]] as const)
+      for (let f = 0; f < secs * 60; f++, t += 1 / 60) {
+        const kick = sub && t % 0.5 < 0.06
+        const s = m.update({ sub: kick ? level + 0.4 : sub ? level * 0.5 : 0.02, bass: level, mid: level * 0.6, high: level * 0.4, level }, 1 / 60)
+        if (s.dropHit) drops.push(t)
+      }
+    expect(drops.length).toBe(1)
+    expect(drops[0]).toBeGreaterThanOrEqual(11.75)
+  })
+})
+
+describe('the middle of the screen stays calm', () => {
+  it('lights are dim in the middle and full at the edges', () => {
+    expect(edgeWeight(200, 368, 400, 800)).toBeCloseTo(0.1, 2)
+    expect(edgeWeight(0, 0, 400, 800)).toBeCloseTo(1, 2)
+  })
 })
 
 describe('MusicSense: the big lines', () => {

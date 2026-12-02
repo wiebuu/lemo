@@ -28,6 +28,24 @@ export class BeatPulse {
   }
 }
 
+/**
+ * What the music was a moment ago. The player is measured before it reaches the ears
+ * (speakers and Bluetooth lag behind), so the lights must wait that long, or they
+ * move ahead of what you hear.
+ */
+export class DelayLine<T> {
+  private q: { t: number; v: T }[] = []
+
+  /** Put in what's playing now (t in seconds); get back what was playing `delay` s ago. */
+  pass(t: number, v: T, delay: number): T {
+    this.q.push({ t, v })
+    let i = 0
+    while (i + 1 < this.q.length && this.q[i + 1].t <= t - delay + 1e-6) i++
+    if (i) this.q.splice(0, i)
+    return this.q[0].v
+  }
+}
+
 /** Low notes → cool violet/blue, high notes → warm amber/pink: the light follows the line. */
 export function hueForNote(midi: number): number {
   const x = Math.max(0, Math.min(1, (midi - 48) / 30)) // C3 … F#5
@@ -102,6 +120,7 @@ export class MusicSense {
   private fast = 0
   private peak = 0.2
   private lastDrop = -Infinity
+  private waiting = 0
   private beats = 0
   drop = 0
   hat = 0
@@ -132,7 +151,12 @@ export class MusicSense {
     const energy = Math.min(1, this.fast / this.peak)
     const build = before > 0 ? Math.max(0, Math.min(1, (now / before - 1) / 0.5)) : 0
     let dropHit = false
-    if (this.t > 5 && before > 0.02 && now > before * 1.5 && this.fast > this.peak * 0.7 && this.t - this.lastDrop > 12) {
+    // much louder than before — but the drop is the beat that lands, not the swell rising
+    // to it: wait for a strong kick (music without one: after 2.5 s of it)
+    const louder = this.t > 5 && before > 0.02 && now > before * 1.5 && this.fast > this.peak * 0.7 && this.t - this.lastDrop > 12
+    this.waiting = louder ? this.waiting + dt : Math.max(0, this.waiting - dt * 2)
+    if (louder && ((kickHit && b.sub >= this.peaks.sub * 0.75) || this.waiting > 2.5)) {
+      this.waiting = 0
       dropHit = true
       this.lastDrop = this.t
       this.drop = 1

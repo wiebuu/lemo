@@ -29,6 +29,7 @@ const Calibration = lazy(early(() => import('./components/Calibration').then((m)
 const LyricsEditor = lazy(early(() => import('./components/LyricsEditor').then((m) => ({ default: m.LyricsEditor }))))
 const FixLyrics = lazy(early(() => import('./components/FixLyrics').then((m) => ({ default: m.FixLyrics }))))
 const SettingsPanel = lazy(early(() => import('./components/SettingsPanel').then((m) => ({ default: m.SettingsPanel }))))
+import { DjIcon } from './components/DjIcon'
 const Disco = lazy(early(() => import('./components/Disco').then((m) => ({ default: m.Disco }))))
 const Tutorial = lazy(early(() => import('./components/Tutorial').then((m) => ({ default: m.Tutorial }))))
 
@@ -149,6 +150,17 @@ export default function App() {
                   <div className="min-w-0"><ErrorBoundary label="settings bar"><ConfigBar /></ErrorBoundary></div>
                   <Divider />
                   <ViewControls />
+                  {/* phones: the header has no room, so the disco button sits with the view */}
+                  {phone && (
+                    <>
+                      <Divider />
+                      <button type="button" aria-label="disco lights" aria-pressed={s.settings.disco}
+                        onClick={() => studio.updateSettings({ disco: !s.settings.disco })}
+                        className="shrink-0 p-1 active:scale-95 transition-transform">
+                        <DjIcon on={s.settings.disco} beating={!s.playing} size={22} />
+                      </button>
+                    </>
+                  )}
                 </div>
               </div>
             </div>
@@ -226,7 +238,7 @@ export default function App() {
       )}
       <Suspense fallback={null}>
         {headphones.show && <HeadphoneNote onClose={headphones.close} />}
-        {s.settings.disco && s.track && !phone && <Disco />}
+        {s.settings.disco && s.track && <Disco />}
       </Suspense>
       {(s.error || s.micError) && (
         <button

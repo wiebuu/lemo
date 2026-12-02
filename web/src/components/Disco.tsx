@@ -1,10 +1,12 @@
 import { useEffect, useRef } from 'react'
-import { easeHue, hueForNote, MusicSense } from '../lib/disco'
+import { DelayLine, easeHue, hueForNote, MusicSense, type Bands } from '../lib/disco'
+import { DiscoDepth } from '../lib/discoDepth'
 import { discoLive } from '../lib/discoState'
 import { studio } from '../state/studio'
 
 /**
- * Disco lights — a small light show around the edges, driven by the music itself:
+ * Disco lights — a small light show around the edges, driven by the music itself
+ * (held back until you actually hear it), over a room with depth (lib/discoDepth.ts):
  *
  *   aurora      slow light drifting round all four edges, in the singer's melody colour,
  *               breathing with the song's energy
@@ -31,6 +33,9 @@ export function Disco() {
     const canvas = cv.current!
     const ctx = canvas.getContext('2d')!
     const sense = new MusicSense()
+    const heard = new DelayLine<Bands>()
+    const depth = new DiscoDepth()
+    const phone = matchMedia('(max-width: 639px)').matches
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
     let W = 0, H = 0
     const resize = () => {
@@ -95,13 +100,14 @@ export function Disco() {
       last = now
       t += dt
       const f = studio.discoFrame()
-      const s = sense.update(f.bands, dt)
+      // the sound is measured before it leaves the speaker: wait until you hear it
+      const s = sense.update(heard.pass(now / 1000, f.bands, Math.min(0.6, studio.latencySec + 0.02)), dt)
       if (f.midi !== null) hue = easeHue(hue, hueForNote(f.midi), dt * 2.5)
       glow += ((f.playing ? 1 : 0) - glow) * Math.min(1, dt * 2)
 
       if (s.dropHit) {
         shiftTarget = (shiftTarget + 150) % 360
-        if (!calm) for (let i = 0; i < 70; i++) {
+        if (!calm) for (let i = 0; i < (phone ? 34 : 60); i++) {
           const [x, y] = edgePoint()
           const ang = Math.atan2(H / 2 - y, W / 2 - x) + (Math.random() - 0.5) * 1.2
           const v = (0.15 + Math.random() * 0.35) * Math.min(W, H)
@@ -146,8 +152,14 @@ export function Disco() {
       const on = (x: number) => Math.max(0, Math.min(1, (x - 0.3) / 0.4)) // this sound is clearly playing
       const amp = 0.3 + 0.7 * M // quiet parts stay subtle, the big lines go all the way
 
+      // the room itself, behind the lights
+      depth.draw({
+        ctx, W, H, t, dt, hue: H0, glow, calm, phone, s,
+        beatIndex: f.beatIndex, beatsPerBar: studio.snap.track?.beatsPerBar ?? 4, midi: f.playing ? f.midi : null,
+      })
+
       // aurora: slow light drifting round the edges
-      const breathe = 0.05 + 0.07 * E + 0.34 * M + 0.18 * D
+      const breathe = 0.04 + 0.05 * E + 0.24 * M + 0.13 * D
       const drift = (k: number) => Math.sin(t * (0.11 + k * 0.03) + k * 1.7)
       rad(-W * 0.12, H * (0.45 + 0.25 * drift(0)), big * 0.6, H0, breathe * glow)
       rad(W * 1.12, H * (0.55 + 0.25 * drift(1)), big * 0.6, H0 + 50, breathe * glow)
@@ -159,7 +171,7 @@ export function Disco() {
       if (!calm) {
         // kick: the floor lights up
         const floor = ctx.createLinearGradient(0, H, 0, H * 0.62)
-        floor.addColorStop(0, `hsla(${H0 + 20},95%,60%,${(0.6 * s.kick * on(pr.sub) * amp + 0.12 * M) * glow})`)
+        floor.addColorStop(0, `hsla(${H0 + 20},95%,60%,${(0.36 * s.kick * on(pr.sub) * amp + 0.07 * M) * glow})`)
         floor.addColorStop(1, `hsla(${H0 + 20},95%,60%,0)`)
         ctx.fillStyle = floor
         ctx.fillRect(0, H * 0.62, W, H * 0.38)
@@ -175,7 +187,7 @@ export function Disco() {
           ctx.strokeStyle = `hsla(${r.hue},95%,66%,${0.42 * r.power * (1 - p) * glow})`
           ctx.lineWidth = (10 + 18 * (1 - p)) * (W / 700)
           ctx.shadowColor = `hsla(${r.hue},95%,60%,0.8)`
-          ctx.shadowBlur = 24 * (W / 700)
+          ctx.shadowBlur = phone ? 0 : 24 * (W / 700) // soft shadows are slow on phones
           ctx.stroke()
           ctx.restore()
         }
@@ -202,7 +214,7 @@ export function Disco() {
           const hit = s.snare * on(pr.mid) * (side === sides ? 1 : 0.45)
           const extra = i >= 2 && i < 4 ? Math.min(1, (M - 0.35) / 0.3) : 1 // big-line beams fade in
           // on the big lines the beams stay up the whole line, and every snare pushes them brighter
-          const a = (0.02 + 0.05 * E * amp + 0.16 * M + 0.5 * hit * amp + 0.3 * D) * glow * extra
+          const a = (0.015 + 0.035 * E * amp + 0.11 * M + 0.34 * hit * amp + 0.2 * D) * glow * extra
           beam(sx, sy, base + sweep, big * (0.75 + 0.2 * E), 0.045 + 0.02 * D, H0 + (i % 2 ? 35 : -10), a)
         })
 
@@ -218,7 +230,7 @@ export function Disco() {
         if (D > 0.02) {
           for (const [x0, y0, x1, y1] of [[0, 0, W * 0.28, 0], [W, 0, W * 0.72, 0], [0, 0, 0, H * 0.3], [0, H, 0, H * 0.7]] as const) {
             const g = ctx.createLinearGradient(x0, y0, x1, y1)
-            g.addColorStop(0, `hsla(${H0 + 30},95%,65%,${0.5 * D * D * glow})`)
+            g.addColorStop(0, `hsla(${H0 + 30},95%,65%,${0.34 * D * D * glow})`)
             g.addColorStop(1, `hsla(${H0 + 30},95%,65%,0)`)
             ctx.fillStyle = g
             ctx.fillRect(0, 0, W, H)

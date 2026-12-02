@@ -4,9 +4,9 @@
 //   dust in the air (three distances)   how loud the song is
 //   mirror-ball specks                  turn with the energy, glint on the kick
 //   a dance floor to the horizon        new tiles on every kick
-//   speaker meters up both sides        bass at the bottom … hi-hats at the top
+//   a light tube down each side         glows with the music; every kick sends light up it
 //   a rail of lamps along the top       counts the song's beat; the whole rail on beat one
-//   two follow-lights at the sides      the melody: up for high notes, down for low
+//   a moving-head spot on each side     the melody: its soft beam tilts up for high notes
 //   a line along the horizon            fills from both sides as a build-up climbs
 //   thin lasers up the sides            only the big lines and drops
 
@@ -49,14 +49,14 @@ interface Mote { x: number; y: number; z: number; wob: number }
 
 export class DiscoDepth {
   private motes: Mote[] = []
-  private meter: number[] = []
+  private glowBand = [0, 0, 0, 0]
+  private runs: { age: number; power: number }[] = []
+  private lastKick = 0
   private spin = 0
   private lastBeat: number | null = null
   private flash = 0
   private pitch = 0.5
   private voice = 0
-  private trail: number[] = []
-  private since = 0
 
   draw(sc: Scene) {
     const { ctx, W, H, t, dt, hue, glow, calm, phone, s } = sc
@@ -140,20 +140,55 @@ export class DiscoDepth {
     }
     ctx.stroke()
 
-    // speaker meters up both sides: bass at the bottom, hats at the top
-    const bars = phone ? 14 : 18
-    const span = H * 0.5, base = H * 0.76, step = span / bars
-    for (let i = 0; i < bars; i++) {
-      const p = i / (bars - 1)
-      const v = p < 0.25 ? pr.sub * (0.35 + 0.65 * s.kick) : p < 0.5 ? pr.bass : p < 0.75 ? pr.mid * (0.5 + 0.5 * s.snare) : pr.high * (0.5 + 0.5 * s.hat)
-      const target = calm ? 0.2 : clamp01(v * (0.75 + 0.5 * dice(i, Math.floor(t * 9))))
-      const was = this.meter[i] ?? 0
-      this.meter[i] = was + (target - was) * Math.min(1, dt * (target > was ? 18 : 5))
-      const len = (0.005 + (phone ? 0.036 : 0.06) * this.meter[i]) * W // clear of the note names
-      const y = base - (i + 1) * step
-      ctx.fillStyle = `hsla(${hue + p * 110},92%,66%,${(0.12 + 0.3 * this.meter[i]) * glow})`
-      ctx.fillRect(0, y, len, step * 0.42)
-      ctx.fillRect(W - len, y, len, step * 0.42)
+    // a light tube down each side: one smooth line of light, bass glowing low and hats high,
+    // and every kick sends a soft pulse of light running up it
+    const bands = [pr.sub * (0.5 + 0.5 * s.kick), pr.bass, pr.mid * (0.6 + 0.4 * s.snare), pr.high * (0.6 + 0.4 * s.hat)]
+    bands.forEach((v, i) => {
+      const was = this.glowBand[i]
+      this.glowBand[i] = was + ((calm ? 0.25 : v) - was) * Math.min(1, dt * (v > was ? 9 : 2.5))
+    })
+    if (!calm && s.beat !== this.lastKick) {
+      this.lastKick = s.beat
+      this.runs.push({ age: 0, power: 0.45 + 0.55 * s.main })
+    }
+    for (const r of this.runs) r.age += dt
+    this.runs = this.runs.filter((r) => r.age < 0.9).slice(-5)
+    const from = H * 0.76, to = H * 0.09, long = from - to
+    const [b0, b1, b2, b3] = this.glowBand
+    const tubeGlow = (a: number, light: number, sat = 95) => {
+      const g = ctx.createLinearGradient(0, from, 0, to)
+      g.addColorStop(0, `hsla(${hue},${sat}%,${light}%,0)`)
+      g.addColorStop(0.1, `hsla(${hue},${sat}%,${light}%,${a * (0.25 + 0.75 * b0)})`)
+      g.addColorStop(0.38, `hsla(${hue + 30},${sat}%,${light}%,${a * (0.25 + 0.75 * b1)})`)
+      g.addColorStop(0.66, `hsla(${hue + 65},${sat}%,${light}%,${a * (0.25 + 0.75 * b2)})`)
+      g.addColorStop(0.9, `hsla(${hue + 100},${sat}%,${light}%,${a * (0.25 + 0.75 * b3)})`)
+      g.addColorStop(1, `hsla(${hue + 100},${sat}%,${light}%,0)`)
+      return g
+    }
+    const halo = (phone ? 0.05 : 0.045) * W
+    const core = Math.max(0.8, 1.1 * unit), inset = Math.max(1.5, 2.2 * unit)
+    for (const side of [1, -1]) {
+      const x = side > 0 ? inset : W - inset
+      // the light it throws onto the wall: widening layers, each fainter
+      for (const [w, a] of [[1, 0.07], [0.5, 0.09], [0.2, 0.14]] as const) {
+        ctx.fillStyle = tubeGlow(a * glow, 62)
+        ctx.fillRect(side > 0 ? 0 : W - halo * w, to, halo * w, long)
+      }
+      ctx.fillStyle = tubeGlow(0.85 * glow, 78)
+      ctx.fillRect(x - core / 2, to, core, long)
+      for (const r of this.runs) {
+        const p = r.age / 0.9, y = from - long * (1 - (1 - p) ** 2), tail = long * 0.16
+        const a = r.power * (1 - p) * glow
+        const g = ctx.createLinearGradient(0, y - tail * 0.35, 0, y + tail)
+        g.addColorStop(0, `hsla(${hue + 100 * p},100%,90%,0)`)
+        g.addColorStop(0.26, `hsla(${hue + 100 * p},100%,90%,${a})`)
+        g.addColorStop(1, `hsla(${hue + 100 * p},100%,70%,0)`)
+        ctx.fillStyle = g
+        ctx.fillRect(x - core, y - tail * 0.35, core * 2, tail * 1.35)
+        ctx.globalAlpha = 0.16
+        ctx.fillRect(side > 0 ? 0 : W - halo * 0.55, y - tail * 0.35, halo * 0.55, tail * 1.35)
+        ctx.globalAlpha = 1
+      }
     }
 
     // the lamp rail along the top: one step per beat, from both ends inwards; all of it on beat one
@@ -194,34 +229,39 @@ export class DiscoDepth {
       }
     }
 
-    // two follow-lights: they ride the melody, high notes high, with a short tail
-    if (sc.midi !== null) this.pitch += (clamp01((sc.midi - 45) / 33) - this.pitch) * Math.min(1, dt * 9)
-    this.voice += ((sc.midi !== null ? 1 : 0) - this.voice) * Math.min(1, dt * (sc.midi !== null ? 10 : 3))
-    this.since += dt
-    if (this.since > 0.035) {
-      this.since = 0
-      this.trail.unshift(this.pitch)
-      if (this.trail.length > 12) this.trail.pop()
-    }
-    if (this.voice > 0.03) {
-      const inset = (phone ? 0.095 : 0.1) * W
-      for (let i = this.trail.length - 1; i >= 0; i--) {
-        const k = 1 - i / this.trail.length
-        const y = H * (0.68 - 0.5 * this.trail[i])
-        const a = this.voice * k * k * (i ? 0.22 : 0.75) * glow
-        const r = (i ? 2.2 * k : 3.6 + 1.5 * pr.vocal) * unit
-        for (const x of [inset - i * 1.6 * unit, W - inset + i * 1.6 * unit]) {
-          ctx.fillStyle = `hsla(${hue + 15},95%,76%,${a})`
+    // a moving-head spot on each side: its beam rides the melody, tilting up for high notes
+    // and down for low ones, soft-edged and gone well before the middle of the screen
+    if (sc.midi !== null) this.pitch += (clamp01((sc.midi - 45) / 33) - this.pitch) * Math.min(1, dt * 4.5)
+    this.voice += ((sc.midi !== null ? 1 : 0) - this.voice) * Math.min(1, dt * (sc.midi !== null ? 5 : 1.6))
+    if (this.voice > 0.02) {
+      const tilt = 0.5 - 1.45 * this.pitch // radians from level: low notes point down, high ones up
+      const reach = W * (phone ? 0.62 : 0.42)
+      const power = this.voice * (0.75 + 0.55 * pr.vocal) * glow
+      const y0 = H * 0.47
+      for (const side of [1, -1]) {
+        const x0 = side > 0 ? -2 : W + 2
+        const angle = side > 0 ? tilt : Math.PI - tilt
+        for (const [spread, a] of [[0.2, 0.05], [0.11, 0.07], [0.05, 0.1], [0.016, 0.14]] as const) {
+          const g = ctx.createLinearGradient(x0, y0, x0 + Math.cos(angle) * reach, y0 + Math.sin(angle) * reach)
+          g.addColorStop(0, `hsla(${hue + 20},95%,${spread < 0.03 ? 86 : 68}%,${a * power * 1.5})`)
+          g.addColorStop(0.35, `hsla(${hue + 20},95%,66%,${a * power * 0.7})`)
+          g.addColorStop(1, `hsla(${hue + 20},95%,60%,0)`)
+          ctx.fillStyle = g
           ctx.beginPath()
-          ctx.arc(x, y, r, 0, 6.29)
+          ctx.moveTo(x0, y0)
+          ctx.lineTo(x0 + Math.cos(angle - spread) * reach, y0 + Math.sin(angle - spread) * reach)
+          ctx.lineTo(x0 + Math.cos(angle + spread) * reach, y0 + Math.sin(angle + spread) * reach)
+          ctx.closePath()
           ctx.fill()
-          if (!i) {
-            ctx.fillStyle = `hsla(${hue + 15},95%,70%,${a * 0.2})`
-            ctx.beginPath()
-            ctx.arc(x, y, r * 3.2, 0, 6.29)
-            ctx.fill()
-          }
         }
+        // the lens: a bloom of light at the edge, no hard shape
+        const r = (22 + 10 * pr.vocal) * unit
+        const lens = ctx.createRadialGradient(x0, y0, 0, x0, y0, r)
+        lens.addColorStop(0, `hsla(${hue + 20},100%,92%,${0.75 * power})`)
+        lens.addColorStop(0.25, `hsla(${hue + 20},100%,72%,${0.3 * power})`)
+        lens.addColorStop(1, `hsla(${hue + 20},100%,65%,0)`)
+        ctx.fillStyle = lens
+        ctx.fillRect(x0 - r, y0 - r, r * 2, r * 2)
       }
     }
 

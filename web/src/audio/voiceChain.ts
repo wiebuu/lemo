@@ -14,6 +14,13 @@ export class VoiceChain {
   private reverbSend: GainNode
   private reverb: ConvolverNode
   private ctx: BaseAudioContext
+  // studio polish: cut rumble, even out loud and soft, add clarity (only in the path when used)
+  private cut: BiquadFilterNode
+  private comp: DynamicsCompressorNode
+  private presence: BiquadFilterNode
+  private trim: GainNode
+  private polished = false
+  private roomSecs = 2.2
 
   constructor(ctx: BaseAudioContext, out: AudioNode) {
     this.ctx = ctx
@@ -26,6 +33,22 @@ export class VoiceChain {
     this.high.frequency.value = 3000
     this.input.connect(this.low).connect(this.high)
     this.high.connect(out) // dry
+    this.cut = ctx.createBiquadFilter()
+    this.cut.type = 'highpass'
+    this.cut.frequency.value = 90
+    this.comp = ctx.createDynamicsCompressor()
+    this.comp.threshold.value = -22
+    this.comp.knee.value = 10
+    this.comp.ratio.value = 3
+    this.comp.attack.value = 0.008
+    this.comp.release.value = 0.2
+    this.presence = ctx.createBiquadFilter()
+    this.presence.type = 'peaking'
+    this.presence.frequency.value = 3800
+    this.presence.Q.value = 0.8
+    this.trim = ctx.createGain()
+    this.trim.gain.value = 0.62 // the compressor adds its own make-up gain: keep the voice as loud as before
+    this.cut.connect(this.comp).connect(this.presence).connect(this.trim)
 
     // echo: a quarter-ish second, a few repeats
     this.echoSend = ctx.createGain()
@@ -44,12 +67,26 @@ export class VoiceChain {
     this.reverb = ctx.createConvolver()
     this.reverb.buffer = room(ctx, 2.2)
     this.high.connect(this.reverbSend).connect(this.reverb).connect(out)
-    this.set({ echo: 0, reverb: 0, tone: 0 })
+    this.set({ echo: 0, reverb: 0, tone: 0, polish: 0, room: 2.2 })
   }
 
-  set(fx: Pick<VoiceFx, 'echo' | 'reverb' | 'tone'>) {
+  set(fx: Pick<VoiceFx, 'echo' | 'reverb' | 'tone' | 'polish' | 'room'>) {
+    if (fx.polish > 0 !== this.polished) {
+      this.polished = fx.polish > 0
+      this.input.disconnect()
+      this.trim.disconnect()
+      if (this.polished) {
+        this.input.connect(this.cut)
+        this.trim.connect(this.low)
+      } else this.input.connect(this.low)
+    }
+    if (fx.room !== this.roomSecs) {
+      this.roomSecs = fx.room
+      this.reverb.buffer = room(this.ctx, fx.room)
+    }
     const t = this.ctx.currentTime
     const glide = (p: AudioParam, v: number) => p.setTargetAtTime(v, t, 0.03)
+    glide(this.presence.gain, fx.polish * 4)
     glide(this.echoSend.gain, fx.echo * 0.6)
     glide(this.echoFeedback.gain, fx.echo * 0.45)
     glide(this.reverbSend.gain, fx.reverb * 0.9)
@@ -69,7 +106,7 @@ function room(ctx: BaseAudioContext, secs: number): AudioBuffer {
     const d = buf.getChannelData(c)
     for (let i = 0; i < n; i++) {
       const tt = i / ctx.sampleRate
-      d[i] = rand() * Math.exp(-tt * 3.2) * Math.min(1, tt / 0.01) * 0.6
+      d[i] = rand() * Math.exp((-tt * 7) / secs) * Math.min(1, tt / 0.01) * 0.6
     }
   }
   return buf

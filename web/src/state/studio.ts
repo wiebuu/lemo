@@ -32,6 +32,7 @@ import type { Attempt, BreathMark, LyricLine, NoteResult, Phrase, ReferenceNote,
 import type { GraphRenderer, GraphView } from '../render/graph'
 import { events } from './events'
 import { NO_FX, shiftCurve, STEP, type VoiceFx } from '../lib/voiceFx'
+import { studioSound } from '../lib/studioSound'
 import type { FxIn, FxOut } from '../audio/voiceFx.worker'
 import { persist, type Settings, type SongPrefs } from './persist'
 import type { ShareInfo } from '../lib/shareCard'
@@ -1565,6 +1566,26 @@ export class Studio {
 
   resetVoiceFx() {
     this.setVoiceFx(NO_FX)
+  }
+
+  private unmatched: Partial<VoiceFx> | null = null
+
+  /**
+   * One tap: your take gets studio polish and a reverb measured from the original singer's
+   * voice over the same part, so the two sound alike. Tap again: your effects as before.
+   */
+  toggleStudioSound() {
+    const fx = this.snap.voiceFx
+    if (fx.polish > 0) {
+      this.setVoiceFx(this.unmatched ?? { polish: 0, reverb: 0, echo: 0, room: NO_FX.room })
+      this.unmatched = null
+      return
+    }
+    const take = this.lastTake
+    const v = take ? this.engine?.vocalSamples(take.from, take.to) : null
+    this.unmatched = { polish: fx.polish, reverb: fx.reverb, echo: fx.echo, room: fx.room }
+    this.setVoiceFx({ polish: 1, ...studioSound(v?.samples ?? null, v?.sampleRate ?? 48000) })
+    this.setListenSource('me')
   }
 
   private renderVoiceFx() {

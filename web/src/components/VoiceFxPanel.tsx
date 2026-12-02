@@ -1,10 +1,10 @@
 import { createPortal } from 'react-dom'
-import { Loader2, Pause, Play, RotateCcw, X } from 'lucide-react'
+import { Loader2, Pause, Play, RotateCcw, Sparkles, X } from 'lucide-react'
 import { NO_FX, type VoiceFx } from '../lib/voiceFx'
 import { studio } from '../state/studio'
-import { cx, useStudio } from './ui'
+import { cx, InfoTip, useStudio } from './ui'
 
-const ROWS: { key: keyof VoiceFx; label: string; min: number; max: number; step: number; show: (v: number) => string; heavy?: boolean }[] = [
+const ROWS: { key: Exclude<keyof VoiceFx, 'polish' | 'room'>; label: string; min: number; max: number; step: number; show: (v: number) => string; heavy?: boolean }[] = [
   { key: 'tune', label: 'Tune to original', min: 0, max: 1, step: 0.05, show: (v) => (v ? `${Math.round(v * 100)}%` : 'off'), heavy: true },
   { key: 'pitch', label: 'Pitch', min: -12, max: 12, step: 1, show: (v) => (v ? `${v > 0 ? '+' : ''}${v} st` : '0'), heavy: true },
   { key: 'echo', label: 'Echo', min: 0, max: 1, step: 0.05, show: (v) => (v ? `${Math.round(v * 100)}%` : 'off') },
@@ -46,6 +46,13 @@ export function VoiceFxPanel({ onClose }: { onClose: () => void }) {
         <button type="button" onClick={onClose} aria-label="close effects" className="p-1.5 text-sub hover:text-text"><X size={15} /></button>
       </div>
       <div className="overflow-y-auto overscroll-contain px-4 pb-4 flex flex-col gap-3.5">
+        <div className="flex items-center gap-1.5">
+          <button type="button" onClick={() => studio.toggleStudioSound()} aria-pressed={fx.polish > 0}
+            className={cx('flex-1 flex items-center justify-center gap-1.5 rounded-full px-3 py-2 text-[12px] font-medium transition-colors', fx.polish > 0 ? 'bg-main text-bg' : 'bg-sub-alt text-text hover:brightness-110')}>
+            <Sparkles size={13} /> {fx.polish > 0 ? 'Studio sound is on' : 'Sound like the original'}
+          </button>
+          <InfoTip>Gives your voice what the original singer’s recording has: reverb measured from their voice on this part, a little echo, and studio polish. Only for listening back; your score doesn’t change.</InfoTip>
+        </div>
         {ROWS.map((r) => (
           <label key={r.key} className="block">
             <span className="flex items-baseline justify-between text-[12px]">

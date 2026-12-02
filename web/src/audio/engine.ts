@@ -571,12 +571,8 @@ export class PlaybackEngine {
     }
   }
 
-  /**
-   * How loud the original singer is while singing, over [from, to] of the song (sung-level
-   * RMS of their vocal stem, as it plays at full volume), or null without a vocal stem.
-   * Reads every 4th sample: a few milliseconds even for a whole song.
-   */
-  vocalLevel(from: number, to: number): number | null {
+  /** The original singer's vocal over [from, to] of the song (one channel), or null without it. */
+  vocalSamples(from: number, to: number): { samples: Float32Array; sampleRate: number } | null {
     const g = this.stems?.guide
     if (!g || !this.duration) return null
     const buf = g.buffer
@@ -584,12 +580,17 @@ export class PlaybackEngine {
     const a = Math.max(0, Math.floor(from * k * buf.sampleRate))
     const b = Math.min(Math.floor(Math.min(to * k, g.loaded) * buf.sampleRate), buf.length)
     if (b - a < buf.sampleRate) return null // not enough of it decoded yet
-    const ch = buf.getChannelData(0).subarray(a, b)
-    if (buf.numberOfChannels < 2) return sungLevel(ch, 4)
-    const right = buf.getChannelData(1).subarray(a, b)
-    const mono = new Float32Array(ch.length)
-    for (let i = 0; i < ch.length; i += 4) mono[i] = (ch[i] + right[i]) / 2
-    return sungLevel(mono, 4)
+    return { samples: buf.getChannelData(0).subarray(a, b), sampleRate: buf.sampleRate }
+  }
+
+  /**
+   * How loud the original singer is while singing, over [from, to] of the song (sung-level
+   * RMS of their vocal stem, as it plays at full volume), or null without a vocal stem.
+   * Reads every 4th sample: a few milliseconds even for a whole song.
+   */
+  vocalLevel(from: number, to: number): number | null {
+    const v = this.vocalSamples(from, to)
+    return v ? sungLevel(v.samples, 4) : null
   }
 
   /** The guide-vocal bus (used by the loopback self-test). */

@@ -55,22 +55,10 @@ export function ResultsPanel() {
 export function ListenControls({ noSwitch }: { /** the you / song switch is shown elsewhere (phones: centred) */ noSwitch?: boolean }) {
   const s = useStudio()
   const phone = usePhone()
-  const [fxOpen, setFxOpen] = useState(false)
-  const fx = s.voiceFx
-  const fxOn = fx.pitch !== 0 || fx.tune !== 0 || fx.echo !== 0 || fx.reverb !== 0 || fx.tone !== 0 || fx.volume !== 1
   return (
     <div className="fade-in flex items-center gap-1 sm:gap-1.5">
-      {fxOpen && s.replay && <Suspense fallback={null}><VoiceFxPanel onClose={() => setFxOpen(false)} /></Suspense>}
       {s.canReplay && !noSwitch && <VoiceSwitch />}
-      {s.canReplay && s.replay && !phone && ( // phones: kept simple
-        <Tip tip="Voice effects: tune, pitch, echo, reverb">
-          <button type="button" onClick={() => { setFxOpen((o) => !o); studio.setListenSource('me') }} aria-label="voice effects" aria-pressed={fxOpen}
-            className={cx('relative w-9 h-9 rounded-full flex items-center justify-center transition-colors', fxOpen ? 'bg-main text-bg' : 'text-sub hover:text-text hover:bg-sub-alt')}>
-            <SlidersHorizontal size={17} />
-            {fxOn && !fxOpen && <span className="absolute top-1 right-1 w-1.5 h-1.5 rounded-full bg-main" />}
-          </button>
-        </Tip>
-      )}
+      {s.canReplay && s.replay && !phone && <VoiceTools />} {/* phones: beside the score, below */}
       {/* how it looks and leaving, apart from the listening controls */}
       {(s.canReplay && (!noSwitch || (s.replay && !phone))) && <span aria-hidden className="w-px h-5 bg-line mx-1" />}
       <ViewControls round />
@@ -81,6 +69,28 @@ export function ListenControls({ noSwitch }: { /** the you / song switch is show
         </button>
       </Tip>
     </div>
+  )
+}
+
+/** The voice tools: studio sound like the original's, tune, pitch, echo, reverb — for hearing your take back. */
+function VoiceTools({ labelled }: { labelled?: boolean }) {
+  const s = useStudio()
+  const [open, setOpen] = useState(false)
+  const fx = s.voiceFx
+  const on = fx.pitch !== 0 || fx.tune !== 0 || fx.echo !== 0 || fx.reverb !== 0 || fx.tone !== 0 || fx.volume !== 1 || fx.polish !== 0
+  return (
+    <>
+      {open && s.replay && <Suspense fallback={null}><VoiceFxPanel onClose={() => setOpen(false)} /></Suspense>}
+      <Tip tip="Voice tools: studio sound, tune, pitch, echo, reverb">
+        <button type="button" onClick={() => { setOpen((o) => !o); studio.setListenSource('me') }} aria-label="voice effects" aria-pressed={open}
+          className={cx('relative flex items-center justify-center gap-1.5 rounded-full transition-colors',
+            labelled ? 'px-3 py-1.5 text-xs font-medium bg-sub-alt text-text' : cx('w-9 h-9', open ? 'bg-main text-bg' : 'text-sub hover:text-text hover:bg-sub-alt'))}>
+          <SlidersHorizontal size={labelled ? 13 : 17} />
+          {labelled && 'voice tools'}
+          {on && !open && <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-main" />}
+        </button>
+      </Tip>
+    </>
   )
 }
 
@@ -132,10 +142,10 @@ function ResultsBody({ tabs, compact }: { tabs: React.ReactNode; /** phones: all
   return (
     <div className="w-full flex flex-col gap-2">
       {/* phones: the overall score on its own row, with the friend's score to beat and ↗ share */}
-      {compact && (overall || share || s.challenge !== null) && (
+      {compact && (overall || share || s.challenge !== null || s.replay) && (
         <div className="flex items-end justify-between gap-3">
           {overall || <span />}
-          <div className="flex items-center gap-2 pb-0.5"><ChallengeBadge />{share}</div>
+          <div className="flex items-center gap-2 pb-0.5"><ChallengeBadge />{s.canReplay && s.replay && <VoiceTools labelled />}{share}</div>
         </div>
       )}
       {/* one row; on narrow screens it scrolls sideways instead of wrapping out of its space */}

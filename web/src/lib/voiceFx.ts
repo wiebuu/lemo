@@ -18,9 +18,13 @@ export interface VoiceFx {
   tone: number
   /** 0..1.5 */
   volume: number
+  /** 0..1: studio polish — evens out loud and soft and adds clarity */
+  polish: number
+  /** how long the reverb's room rings, seconds */
+  room: number
 }
 
-export const NO_FX: VoiceFx = { pitch: 0, tune: 0, echo: 0, reverb: 0, tone: 0, volume: 1 }
+export const NO_FX: VoiceFx = { pitch: 0, tune: 0, echo: 0, reverb: 0, tone: 0, volume: 1, polish: 0, room: 2.2 }
 
 export const STEP = 0.01 // the curve has one value per 10 ms
 

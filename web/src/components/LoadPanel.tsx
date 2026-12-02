@@ -490,6 +490,8 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   useEffect(() => () => preview.stop(), [])
   const [tab, setTab] = useState<'featured' | 'explore' | 'liked' | 'mine'>('featured')
   const [find, setFind] = useState('')
+  // the list search: an icon at the end of the tabs, always there; its box takes the tabs' row
+  const [searching, setSearching] = useState(false)
   useEffect(() => setFind(''), [tab])
   // phones: the language chips, search and sort slide away while you scroll down the list
   // (more songs in sight), and come back as soon as you scroll up — never while you're searching.
@@ -594,8 +596,15 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   // "your songs" and then jumping to featured when it arrives.
   const featuredLoading = loading && !featured.length
   const show = tab !== 'featured' ? tab : featured.length || featuredLoading ? 'featured' : 'mine'
-  const canFind = show === 'explore' || (show === 'liked' && likedIds.length > 0) || (show === 'mine' && own.length > 0)
-  const hasBar = (show !== 'mine' && langs.length > 0) || canFind
+  // what the search looks through: your songs or liked ones on their tabs, else every song
+  const findIn = show === 'mine' && own.length ? 'mine' : show === 'liked' && likedIds.length ? 'liked' : 'all'
+  const findEvery = !!find.trim() && findIn === 'all' && show !== 'explore' // featured (or an empty tab): results from every song
+  const findLabel = findIn === 'mine' ? 'search your songs' : `search ${findIn === 'liked' ? 'liked' : 'every'}${shownLang ? ` ${languageName(shownLang)}` : ''} song${findIn === 'liked' ? 's' : ''}`
+  const hasBar = show !== 'mine' && langs.length > 0
+  const closeFind = () => {
+    setFind('')
+    setSearching(false)
+  }
   if (loading && !featured.length && !own.length) return <ListSkeleton fill={fill} />
   if (!featured.length && !own.length && !requests.length) return null
   const waiting = featured.filter((f) => !f.ready)
@@ -603,34 +612,46 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
 
   return (
     <div className={cx('mt-3 sm:mt-8', fill && 'flex-1 min-h-0 flex flex-col')}>
-      {(featured.length > 0 || featuredLoading) && (
-        <div className="flex items-center gap-4 sm:gap-5 mb-3 shrink-0 text-xs">
-          {([['featured', 'featured'], ['explore', 'explore'], ['liked', `liked${likedIds.length ? ` · ${likedIds.length}` : ''}`],
-            ['mine', `your songs${own.length + requests.length ? ` · ${own.length + requests.length}` : ''}`]] as const).map(([v, label]) => (
-            <button key={v} type="button" onClick={() => setTab(v)}
-              className={cx('relative pb-1.5 tracking-wide whitespace-nowrap', show === v ? 'text-text' : 'text-sub hover:text-text')}>
-              {label}
-              <span className={cx('absolute left-0 right-0 -bottom-px h-[2px] rounded-full bg-grad transition-opacity', show === v ? 'opacity-100' : 'opacity-0')} />
-            </button>
-          ))}
-          <span className="flex-1 h-px bg-line" />
-        </div>
-      )}
+      <div className="flex items-center gap-2 mb-3 h-8 shrink-0 text-xs">
+        {searching || find ? (
+          <ListSearch value={find} onChange={setFind} label={findLabel} onClose={closeFind} />
+        ) : (
+          <>
+            <div className="shelf flex-1 min-w-0 flex items-center gap-3.5 sm:gap-5 overflow-x-auto">
+              {(featured.length > 0 || featuredLoading) && (
+                <>
+                  {([['featured', 'featured'], ['explore', 'explore'], ['liked', `liked${likedIds.length ? ` · ${likedIds.length}` : ''}`],
+                    ['mine', `your songs${own.length + requests.length ? ` · ${own.length + requests.length}` : ''}`]] as const).map(([v, label]) => (
+                    <button key={v} type="button" onClick={() => setTab(v)}
+                      className={cx('relative pt-1 pb-1.5 tracking-wide whitespace-nowrap', show === v ? 'text-text' : 'text-sub hover:text-text')}>
+                      {label}
+                      <span className={cx('absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-grad transition-opacity', show === v ? 'opacity-100' : 'opacity-0')} />
+                    </button>
+                  ))}
+                </>
+              )}
+              <span className="flex-1 h-px bg-line" />
+            </div>
+            <Tip tip={findLabel}>
+              <button type="button" onClick={() => setSearching(true)} aria-label={findLabel}
+                className="shrink-0 p-1.5 -mr-1 rounded-md text-sub hover:text-text transition-colors">
+                <Search size={15} />
+              </button>
+            </Tip>
+          </>
+        )}
+      </div>
       {/* clipped above and below only: the bar slides up out of sight, the rows keep their side room */}
       <div className={cx('relative [clip-path:inset(0_-1rem)]', fill && 'flex-1 min-h-0 flex flex-col')}>
       {hasBar && (
         <div ref={barRef} className={cx('absolute inset-x-0 top-0 z-10 bg-bg transition-[transform,opacity] duration-300 ease-out will-change-transform',
           toolsHidden && '-translate-y-full opacity-0 pointer-events-none')}>
-            <LibraryBar langs={show !== 'mine' ? langs : []} lang={shownLang} sort={show !== 'mine' ? sort : null} onLang={(l) => pick({ lang: l })} onSort={(o) => pick({ sort: o })}
-              search={canFind ? {
-                value: find, onChange: setFind,
-                label: show === 'mine' ? 'search your songs' : `search ${show === 'liked' ? 'liked' : 'every'}${shownLang ? ` ${languageName(shownLang)}` : ''} song${show === 'liked' ? 's' : ''}`,
-              } : undefined} />
+            <LibraryBar langs={langs} lang={shownLang} sort={sort} onLang={(l) => pick({ lang: l })} onSort={(o) => pick({ sort: o })} />
         </div>
       )}
       <div ref={scroller} onScroll={onListScroll} style={{ paddingTop: hasBar ? barH : 0, maxHeight: fill ? undefined : `calc(42vh + ${hasBar ? barH : 0}px)` }}
         className={cx('overflow-y-auto -mx-2 px-2', fill && 'flex-1 min-h-0')}>
-        {show === 'explore' ? (
+        {show === 'explore' || findEvery ? (
           <Explore songs={exploreSorted} loading={!catalog.length} find={find} lang={shownLang} sort={sort} opening={opening} online={online} onOpen={onOpen} />
         ) : show === 'liked' ? (
           likedSongs.length || find ? (
@@ -824,19 +845,14 @@ function saveView(v: LibraryView) {
 }
 
 /** Language chips (only languages that have songs) and the sort. One row; the chips scroll sideways. */
-function LibraryBar({ langs, lang, sort, onLang, onSort, search }: {
+function LibraryBar({ langs, lang, sort, onLang, onSort }: {
   langs: { code: string; name: string; count: number }[]
   lang: string | null
-  /** null: no sort here (your songs) */
-  sort: SortOrder | null
+  sort: SortOrder
   onLang: (code: string | null) => void
   onSort: (o: SortOrder) => void
-  /** a search in this list: an icon by the sort, which opens a box in place of the chips */
-  search?: { value: string; onChange: (v: string) => void; label: string }
 }) {
   const row = useRef<HTMLDivElement>(null)
-  const [searching, setSearching] = useState(false)
-  const open = searching || !!search?.value
   // the chip that's on stays in sight (phones scroll the row sideways)
   useEffect(() => {
     const on = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
@@ -844,46 +860,24 @@ function LibraryBar({ langs, lang, sort, onLang, onSort, search }: {
   }, [lang])
   const chip = (on: boolean) => cx('shrink-0 h-7 px-3 rounded-full text-[11px] whitespace-nowrap transition-colors',
     on ? 'bg-main text-bg font-medium' : 'bg-sub-alt/50 text-sub hover:text-text hover:bg-sub-alt/80')
-  const close = () => {
-    search?.onChange('')
-    setSearching(false)
-  }
   return (
     <div className="flex items-center gap-2 mb-2.5 h-8">
-      {search && open ? (
-        <ListSearch value={search.value} onChange={search.onChange} label={search.label} onClose={close} />
-      ) : (
-        <div ref={row} role="group" aria-label="language" className="shelf relative flex-1 min-w-0 flex gap-1.5 overflow-x-auto -ml-0.5 pl-0.5">
-          {langs.length > 0 && (
-            <>
-              <button type="button" aria-pressed={!lang} onClick={() => onLang(null)} className={chip(!lang)}>All</button>
-              {langs.map((l) => (
-                <button key={l.code} type="button" aria-pressed={lang === l.code} onClick={() => onLang(lang === l.code ? null : l.code)} className={chip(lang === l.code)}>
-                  {l.name}
-                </button>
-              ))}
-            </>
-          )}
-        </div>
-      )}
-      {search && !open && (
-        <Tip tip={search.label}>
-          <button type="button" onClick={() => setSearching(true)} aria-label={search.label}
-            className="shrink-0 p-1.5 rounded-md text-sub hover:text-text transition-colors">
-            <Search size={14} />
+      <div ref={row} role="group" aria-label="language" className="shelf relative flex-1 min-w-0 flex gap-1.5 overflow-x-auto -ml-0.5 pl-0.5">
+        <button type="button" aria-pressed={!lang} onClick={() => onLang(null)} className={chip(!lang)}>All</button>
+        {langs.map((l) => (
+          <button key={l.code} type="button" aria-pressed={lang === l.code} onClick={() => onLang(lang === l.code ? null : l.code)} className={chip(lang === l.code)}>
+            {l.name}
           </button>
-        </Tip>
-      )}
-      {sort && (
-        <Menu tip="Sort songs" buttonClassName="shrink-0 flex items-center gap-1 text-[11px] whitespace-nowrap"
-          button={<><ArrowDownWideNarrow size={13} /><span>{SORTS.find((s) => s.id === sort)?.short}</span></>}>
-          {(close) => SORTS.map((o) => (
-            <MenuItem key={o.id} icon={<Check size={13} className={cx(sort !== o.id && 'opacity-0')} />} label={o.label} active={sort === o.id}
-              tip={o.id === 'popular' ? 'Most plays on YouTube (counted once a week)' : o.id === 'sung' ? 'Most tests started on Lemody' : 'As Lemody lists them'}
-              onClick={() => { onSort(o.id); close() }} />
-          ))}
-        </Menu>
-      )}
+        ))}
+      </div>
+      <Menu tip="Sort songs" buttonClassName="shrink-0 flex items-center gap-1 text-[11px] whitespace-nowrap"
+        button={<><ArrowDownWideNarrow size={13} /><span>{SORTS.find((s) => s.id === sort)?.short}</span></>}>
+        {(close) => SORTS.map((o) => (
+          <MenuItem key={o.id} icon={<Check size={13} className={cx(sort !== o.id && 'opacity-0')} />} label={o.label} active={sort === o.id}
+            tip={o.id === 'popular' ? 'Most plays on YouTube (counted once a week)' : o.id === 'sung' ? 'Most tests started on Lemody' : 'As Lemody lists them'}
+            onClick={() => { onSort(o.id); close() }} />
+        ))}
+      </Menu>
     </div>
   )
 }
@@ -1000,7 +994,7 @@ function SearchPopup({ onClose, children }: { onClose: () => void; children: Rea
 /** The small search above Explore and your songs. */
 function ListSearch({ value, onChange, label, onClose }: { value: string; onChange: (v: string) => void; label: string; onClose: () => void }) {
   return (
-    <div className="relative flex-1 min-w-0 sm:max-w-xs fade-in">
+    <div className="relative flex-1 min-w-0 sm:max-w-sm fade-in">
       <Search size={13} className="absolute left-2.5 top-1/2 -translate-y-1/2 text-sub pointer-events-none" />
       <input autoFocus value={value} onChange={(e) => onChange(e.target.value)} onKeyDown={(e) => e.key === 'Escape' && onClose()}
         placeholder={label} aria-label={label}

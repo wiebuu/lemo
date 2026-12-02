@@ -1032,9 +1032,12 @@ export class Studio {
     // sync), and say so in the results, with an undo
     if (ev && Math.abs(ev.timeOffsetMs) >= AUTO_SYNC_MS) {
       const before = st.latencyMs
+      const was = this.latencySec
       const fixed = this.applySyncFix(ev.timeOffsetMs, true)
       if (fixed) {
-        this.set({ autoSync: { ms: ev.timeOffsetMs, before } })
+        // what was really moved: the headphone delay stops at 0 and 500 ms, and undo must
+        // put back exactly that much
+        this.set({ autoSync: { ms: Math.round((this.latencySec - was) * 1000), before } })
         ev = fixed
       }
     }

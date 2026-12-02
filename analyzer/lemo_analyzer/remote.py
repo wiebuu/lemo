@@ -68,16 +68,17 @@ def on_server(code: str, timeout: float = 60) -> str:
     return lines[-1] if lines else ""
 
 
-def _rsync(src: str, dst: str, timeout: float = 900, tries: int = 4) -> None:
+def _rsync(src: str, dst: str, timeout: float = 900, tries: int = 4, skip: tuple[str, ...] = ()) -> None:
     """Copy with rsync; a dropped connection is retried (pauses 5, 15, 45 s) and half-sent
-    files resume where they stopped (--partial)."""
-    excludes = [a for e in EXCLUDE for a in ("--exclude", e)]
+    files resume where they stopped. They wait in a hidden .partial folder: a cut-off file
+    must never sit under the real name, where the site would play it as the whole song."""
+    excludes = [a for e in (*EXCLUDE, *skip) for a in ("--exclude", e)]
     last = ""
     for attempt in range(tries):
         if attempt:
             time.sleep(5 * 3 ** (attempt - 1))
         try:
-            r = subprocess.run(["rsync", "-a", "--partial", "--timeout=60", "-e", f"ssh {SSH_OPTS}", *excludes, src, dst],
+            r = subprocess.run(["rsync", "-a", "--partial-dir=.partial", "--timeout=60", "-e", f"ssh {SSH_OPTS}", *excludes, src, dst],
                                capture_output=True, text=True, timeout=timeout)
         except subprocess.TimeoutExpired:
             last = "took too long"
@@ -131,6 +132,8 @@ def push(song_dir: Path) -> bool:
         return False
     with _lock:
         try:
+            # reference.json last: it's what marks a song as there, so its audio must be first
+            _rsync(f"{song_dir}/", _at(f"{song_dir.name}/"), skip=("reference.json",))
             _rsync(f"{song_dir}/", _at(f"{song_dir.name}/"))
         except Exception as e:
             print(f"could not copy {song_dir.name} to the VPS: {e}", flush=True)

@@ -10,7 +10,7 @@ export type LyricsScript = 'original' | 'latin' | 'deva' | 'urdu'
 export type ThemeName = 'studio' | 'ink' | 'sage' | 'velvet' | 'mono' | 'sunset' | 'ocean' | 'aurora' | 'ember' | 'sakura' | 'lavender' | 'citrus' | 'neon' | 'forest' | 'coffee'
 /** Every theme comes in both. */
 export type ThemeMode = 'dark' | 'light'
-export const THEMES: ThemeName[] = ['mono', 'studio', 'ink', 'sage', 'velvet', 'sunset', 'ocean', 'aurora', 'ember', 'sakura', 'lavender', 'citrus', 'neon', 'forest', 'coffee']
+export const THEMES: ThemeName[] = ['ocean', 'mono', 'studio', 'ink', 'sage', 'velvet', 'sunset', 'aurora', 'ember', 'sakura', 'lavender', 'citrus', 'neon', 'forest', 'coffee']
 /** Themes from earlier versions → their closest current one. */
 const RENAMED: Record<string, ThemeName> = { stage: 'studio', midnight: 'ink', neon: 'velvet', serika: 'mono' }
 /** line = one continuous melody line (default); bars = one block per note. */
@@ -82,7 +82,7 @@ export interface Settings {
 export const LYRICS_SCALE = { min: 0.6, max: 1.5, step: 0.05 } // smallest: lyrics-only on a small screen, long lines
 
 export const DEFAULT_SETTINGS: Settings = {
-  theme: 'mono',
+  theme: 'ocean',
   mode: 'dark',
   themePicked: false,
   toleranceCents: 50,
@@ -149,9 +149,10 @@ function write(key: string, value: unknown) {
 }
 
 function pickTheme(saved: Partial<Settings>): ThemeName {
-  if (!saved.themePicked || !saved.theme) return 'mono' // the default, until you pick one
-  const t = RENAMED[saved.theme] ?? saved.theme
-  return THEMES.includes(t) ? t : 'mono'
+  if (!saved.themePicked || !saved.theme) return DEFAULT_SETTINGS.theme // the default, until you pick one
+  // a current name is kept as it is ("neon" was once another theme's name and is one again)
+  const t = THEMES.includes(saved.theme) ? saved.theme : RENAMED[saved.theme]
+  return t && THEMES.includes(t) ? t : DEFAULT_SETTINGS.theme
 }
 
 /** Bumped when the default graph layers change, to switch everyone over once. */

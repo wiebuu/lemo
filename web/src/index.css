@@ -8,7 +8,7 @@
 /* Themes — each in a dark and a light mode (<html data-theme data-mode>). The backgrounds stay
    near-neutral (a hint of the theme, no more); the colour lives in the accents. The calm themes'
    --main-2 is a close shade (a sheen); the colourful ones mix in a second hue. */
-/* Mono — no colour, just light on charcoal (or ink on paper). The default. */
+/* Mono — no colour, just light on charcoal (or ink on paper). */
 :root,
 :root[data-theme='mono'] {
   --bg: #111111;
@@ -171,7 +171,7 @@
   --flat: #2c5fae;
   color-scheme: light;
 }
-/* Ocean — deep water, aqua and sea blue. */
+/* Ocean — deep water, aqua and sea blue. The default. */
 :root[data-theme='ocean'] {
   --bg: #111415;
   --sub-alt: #1a1e1f;

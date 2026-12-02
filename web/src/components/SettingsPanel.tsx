@@ -180,13 +180,13 @@ function ThemeSwatch({ t, on, mode }: { t: ThemeName; on: boolean; mode: ThemeMo
 
 type Swatch = { bg: string; main: string; main2: string; text: string }
 const SWATCH: Record<ThemeName, { mood: string; dark: Swatch; light: Swatch }> = {
-  mono: { mood: 'Mono — no colour, just light on charcoal (or ink on paper). The default.', dark: { bg: '#111111', main: '#f0f0f0', main2: '#c4c4c4', text: '#eeeeee' }, light: { bg: '#f2f2f0', main: '#1c1c1c', main2: '#4a4a4a', text: '#161616' } },
+  mono: { mood: 'Mono — no colour, just light on charcoal (or ink on paper).', dark: { bg: '#111111', main: '#f0f0f0', main2: '#c4c4c4', text: '#eeeeee' }, light: { bg: '#f2f2f0', main: '#1c1c1c', main2: '#4a4a4a', text: '#161616' } },
   studio: { mood: 'Studio — graphite and brass.', dark: { bg: '#131313', main: '#d8b36f', main2: '#c99a62', text: '#ededea' }, light: { bg: '#f3f2ef', main: '#86601c', main2: '#9a6a3a', text: '#1c1a16' } },
   ink: { mood: 'Ink — blue-black and periwinkle.', dark: { bg: '#111316', main: '#8fb4f6', main2: '#a3a9f2', text: '#e6edf3' }, light: { bg: '#f1f2f4', main: '#2d5cb4', main2: '#5650c0', text: '#141a22' } },
   sage: { mood: 'Sage — green-grey and soft sage.', dark: { bg: '#121413', main: '#a3c9a8', main2: '#8bbcae', text: '#e7ece8' }, light: { bg: '#f1f2f0', main: '#3a7446', main2: '#2c776b', text: '#161c18' } },
   velvet: { mood: 'Velvet — aubergine and dusty rose.', dark: { bg: '#141214', main: '#e3a7b6', main2: '#cfa5d6', text: '#f0e9ee' }, light: { bg: '#f3f1f2', main: '#a23f62', main2: '#84469a', text: '#1f171d' } },
   sunset: { mood: 'Sunset — dusk sky, coral fading into pink.', dark: { bg: '#141212', main: '#ff9e72', main2: '#f2789a', text: '#f4eae5' }, light: { bg: '#f4f2f1', main: '#b94a28', main2: '#b73663', text: '#201815' } },
-  ocean: { mood: 'Ocean — deep water, aqua and sea blue.', dark: { bg: '#111415', main: '#5fd6c9', main2: '#5aa9e8', text: '#e2f1f3' }, light: { bg: '#f0f3f3', main: '#0b7069', main2: '#1d5e9e', text: '#10191c' } },
+  ocean: { mood: 'Ocean — deep water, aqua and sea blue. The default.', dark: { bg: '#111415', main: '#5fd6c9', main2: '#5aa9e8', text: '#e2f1f3' }, light: { bg: '#f0f3f3', main: '#0b7069', main2: '#1d5e9e', text: '#10191c' } },
   aurora: { mood: 'Aurora — northern lights, green into violet.', dark: { bg: '#111314', main: '#6ff0b5', main2: '#a194ff', text: '#e4eef2' }, light: { bg: '#f0f3f2', main: '#157a50', main2: '#5b48bc', text: '#121a1c' } },
   ember: { mood: 'Ember — a campfire, amber and flame.', dark: { bg: '#141211', main: '#ffb44d', main2: '#ff7552', text: '#f2e8df' }, light: { bg: '#f4f2ef', main: '#9c560a', main2: '#b83a26', text: '#201811' } },
   sakura: { mood: 'Sakura — cherry blossom at night, pink and lilac.', dark: { bg: '#141213', main: '#ffb3c7', main2: '#c8b6ff', text: '#f5eaee' }, light: { bg: '#f4f1f2', main: '#b03a61', main2: '#644cb8', text: '#22181c' } },

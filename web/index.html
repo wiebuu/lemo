@@ -7,7 +7,7 @@
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
-    <meta name="theme-color" content="#111111" />
+    <meta name="theme-color" content="#111415" />
 
     <title>Lemody · Free online karaoke and singing lessons with live pitch</title>
     <meta name="description" content="Sing karaoke online free: songs in 24 languages with synced lyrics, your pitch live on the melody and a score. Learn to sing in tune with Sa Re Ga Ma and Do Re Mi lessons." />
@@ -96,7 +96,7 @@
       <div class="by"><b>Wiecodes</b></div>
     </div>
     <style>
-      #boot { --bg: #111111; --main: #f0f0f0; --text: #eeeeee; --sub: #7a7a7a; --track: #1a1a1a;
+      #boot { --bg: #111415; --main: #5fd6c9; --text: #e2f1f3; --sub: #728589; --track: #1a1e1f;
         position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; flex-direction: column; align-items: center; justify-content: center;
         font-family: 'Geist Sans', ui-sans-serif, system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; transition: opacity .28s ease; }
       #boot canvas { display: block; width: 112px; height: 56px; margin: -4px -8px; }
@@ -111,7 +111,7 @@
       // match the saved theme's colours, so the loading screen doesn't flash a different background
       try {
         var s = JSON.parse(localStorage.getItem('lemo.settings') || '{}') || {}
-        var t = s.themePicked ? s.theme : 'mono'
+        var t = s.themePicked ? s.theme : 'ocean'
         var c = {
           'mono-dark': ['#111111', '#f0f0f0', '#eeeeee', '#7a7a7a', '#1a1a1a'],
           'mono-light': ['#f2f2f0', '#1c1c1c', '#161616', '#666666', '#e6e6e3'],

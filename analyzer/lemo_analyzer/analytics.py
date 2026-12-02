@@ -89,6 +89,11 @@ CREATE TABLE IF NOT EXISTS lemo_pageviews (
 );
 CREATE INDEX IF NOT EXISTS lemo_pageviews_day ON lemo_pageviews (day);
 CREATE INDEX IF NOT EXISTS lemo_pageviews_sid ON lemo_pageviews (sid);
+-- browsers whose visits are never counted (Lemody's owner and testers: they opted out)
+CREATE TABLE IF NOT EXISTS lemo_excluded (
+  vid  text PRIMARY KEY,
+  at   double precision NOT NULL
+);
 CREATE TABLE IF NOT EXISTS lemo_salts (
   day  date PRIMARY KEY,
   salt text NOT NULL
@@ -243,6 +248,80 @@ def _verdict_later(ip: str, sid: str, op: str) -> None:
 _last_tidy = {"day": None}
 
 
+# ---- not counting Lemody's owner -----------------------------------------------------------------
+# By browser: /?lemoNoCount=1 on the site opts that browser out (its past visits are deleted too).
+# By address: LEMO_ANALYTICS_EXCLUDE_IPS in analyzer/.env (addresses or ranges, comma-separated).
+# Only for an address that is yours alone: on a shared mobile address it would hide other people.
+
+_excl = {"at": 0.0, "vids": set()}
+
+
+def excluded_ips() -> list:
+    import ipaddress
+
+    nets = []
+    for part in os.environ.get("LEMO_ANALYTICS_EXCLUDE_IPS", "").replace(";", ",").split(","):
+        try:
+            if part.strip():
+                nets.append(ipaddress.ip_network(part.strip(), strict=False))
+        except ValueError:
+            print(f"analytics: LEMO_ANALYTICS_EXCLUDE_IPS: not an address: {part.strip()!r}", flush=True)
+    return nets
+
+
+def ip_excluded(ip: str) -> bool:
+    import ipaddress
+
+    try:
+        a = ipaddress.ip_address(ip)
+    except ValueError:
+        return False
+    if a.version == 6 and a.ipv4_mapped:
+        a = a.ipv4_mapped
+    return any(a.version == n.version and a in n for n in excluded_ips())
+
+
+def _excluded_vids(now: float) -> set:
+    if now - _excl["at"] > 60:
+        _excl["vids"] = {r["vid"] for r in _q("SELECT vid FROM lemo_excluded")}
+        _excl["at"] = now
+    return _excl["vids"]
+
+
+def forget(where: str, args: tuple) -> int:
+    """Delete these sessions, their page views, and visitors left with no session. Returns sessions deleted."""
+    sids = [r["sid"] for r in _q(f"SELECT sid FROM lemo_sessions WHERE {where}", args)]
+    if not sids:
+        return 0
+    vids = [r["vid"] for r in _q("SELECT DISTINCT vid FROM lemo_sessions WHERE sid = ANY(%s)", (sids,))]
+    _q("DELETE FROM lemo_pageviews WHERE sid = ANY(%s)", (sids,))
+    _q("DELETE FROM lemo_sessions WHERE sid = ANY(%s)", (sids,))
+    _q("DELETE FROM lemo_visitors v WHERE v.vid = ANY(%s) AND NOT EXISTS (SELECT 1 FROM lemo_sessions s WHERE s.vid = v.vid)", (vids,))
+    return len(sids)
+
+
+def exclude_browser(raw_vid: str, now: float | None = None) -> int:
+    """This browser is never counted again, and its visits so far are deleted."""
+    now = time.time() if now is None else now
+    vid = "v:" + _h("v", raw_vid)
+    _q("INSERT INTO lemo_excluded (vid, at) VALUES (%s, %s) ON CONFLICT (vid) DO NOTHING", (vid, now))
+    _excl["at"] = 0.0
+    return forget("vid = %s", (vid,))
+
+
+def include_browser(raw_vid: str) -> None:
+    _q("DELETE FROM lemo_excluded WHERE vid = %s", ("v:" + _h("v", raw_vid),))
+    _excl["at"] = 0.0
+
+
+def forget_ip(ip: str, now: float | None = None) -> int:
+    """Delete today's and yesterday's visits from this address (older days can't be found:
+    the address was never stored, and those days' salts are gone)."""
+    d = today(now)
+    hashes = [_ip_day(ip, x) for x in (d, d - timedelta(days=1))]
+    return forget("ip_day = ANY(%s) AND cls = 'human'", (hashes,))
+
+
 def collect(body: dict, ip: str, ua: str, now: float | None = None, via: str = "beacon") -> str:
     """One event from the web app: {"t": "pv" | "ping" | "leave", "v": visitor id | null,
     "s": session id, "p": path, "r": referrer, "u": utm_source, "tp": touch points,
@@ -256,6 +335,17 @@ def collect(body: dict, ip: str, ua: str, now: float | None = None, via: str = "
     raw_sid = body.get("s") if isinstance(body.get("s"), str) and ID.match(body.get("s")) else None
     ua = (ua or "")[:400]
     day = today(now)
+    raw_vid = body.get("v") if isinstance(body.get("v"), str) and ID.match(body.get("v")) else None
+    if t in ("optout", "optin"):  # /?lemoNoCount=1 (or =0) on the site
+        if not raw_vid:
+            return "ignored"
+        if t == "optout":
+            exclude_browser(raw_vid, now)
+        else:
+            include_browser(raw_vid)
+        return t
+    if ip_excluded(ip) or (raw_vid and "v:" + _h("v", raw_vid) in _excluded_vids(now)):
+        return "excluded"
     if t in ("ping", "leave"):
         if raw_sid:
             _q("UPDATE lemo_sessions SET last_at = GREATEST(last_at, %s) WHERE sid = %s AND %s - last_at < %s AND %s - started < 21600",
@@ -264,7 +354,6 @@ def collect(body: dict, ip: str, ua: str, now: float | None = None, via: str = "
     if t != "pv":
         return "ignored"
     path = _clean_path(body.get("p"))
-    raw_vid = body.get("v") if isinstance(body.get("v"), str) and ID.match(body.get("v")) else None
     ipd = _ip_day(ip, day)
     if raw_vid:
         vid, kind = "v:" + _h("v", raw_vid), "id"
@@ -541,4 +630,5 @@ def report(frm: str | None = None, to: str | None = None, country: str | None = 
         "sharedAddresses": [{"day": r["day"].isoformat(), "org": r["org"], "net": r["net"], "country": r["country"],
                              "visitors": int(r["visitors"]), "sessions": int(r["sessions"])} for r in shared],
         "options": {"countries": sorted(options["countries"] or []), "sources": list(SOURCES), "devices": ["mobile", "tablet", "desktop"]},
+        "excluded": {"browsers": int(_q("SELECT COUNT(*) AS n FROM lemo_excluded", one=True)["n"]), "ips": len(excluded_ips())},
     }

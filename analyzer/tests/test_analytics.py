@@ -227,7 +227,8 @@ class CollectTests(unittest.TestCase):
         userdata.status()
         analytics._ready["ok"] = False
         analytics._q("SELECT 1")
-        analytics._q("TRUNCATE lemo_sessions, lemo_pageviews, lemo_visitors, lemo_salts")
+        analytics._q("TRUNCATE lemo_sessions, lemo_pageviews, lemo_visitors, lemo_salts, lemo_excluded")
+        analytics._excl["at"] = 0.0
         analytics._salts.clear()
         analytics._rate.clear()
         p = [mock.patch.object(geoip, "lookup", side_effect=lambda ip: GEO.get(ip, {"country": None, "asn": None, "org": None})),
@@ -349,6 +350,37 @@ class CollectTests(unittest.TestCase):
             self.assertEqual(c.post("/api/a/hit", content=b"not json", headers={"Content-Type": "text/plain"}).status_code, 204)
             self.assertEqual(c.post("/api/a/edge", json={"ip": "1.2.3.4", "ua": GOOGLEBOT, "path": "/"}).status_code, 404)
         self.assertEqual(analytics.report()["totals"]["visitors"], 1)
+
+    def test_a_browser_that_opts_out_is_forgotten_and_never_counted(self):
+        old = self.t0 - 3 * 86400
+        self.pv("owner-browser-01", "session-own11111", at=old)
+        self.pv("owner-browser-01", "session-own22222", p="/top")
+        self.pv("visitor-bbbbbbbb", "session-22222222")
+        self.assertEqual(analytics.report(frm=(self.day - timedelta(days=5)).isoformat())["totals"]["visitors"], 2)
+        self.assertEqual(analytics.collect({"t": "optout", "v": "owner-browser-01"}, "1.1.1.1", CHROME_MAC, now=self.t0), "optout")
+        r = analytics.report(frm=(self.day - timedelta(days=5)).isoformat())
+        self.assertEqual((r["totals"]["visitors"], r["totals"]["pageviews"]), (1, 1))  # its past visits are gone too
+        self.assertEqual(r["excluded"]["browsers"], 1)
+        self.assertEqual(self.pv("owner-browser-01", "session-own33333"), "excluded")
+        self.assertEqual(analytics._q("SELECT COUNT(*) AS n FROM lemo_pageviews p JOIN lemo_sessions s ON s.sid = p.sid WHERE s.vid = %s",
+                                      ("v:" + analytics._h("v", "owner-browser-01"),), one=True)["n"], 0)
+        # and back in
+        analytics.collect({"t": "optin", "v": "owner-browser-01"}, "1.1.1.1", CHROME_MAC, now=self.t0)
+        self.assertEqual(self.pv("owner-browser-01", "session-own44444"), "pv")
+        self.assertEqual(analytics.collect({"t": "optout"}, "1.1.1.1", CHROME_MAC), "ignored")  # no id: nothing to opt out
+
+    def test_an_excluded_address_is_not_counted(self):
+        self.pv("visitor-aaaaaaaa", "session-11111111")  # 1.1.1.1, before it's excluded
+        self.pv("visitor-bbbbbbbb", "session-22222222", ip="2.2.2.2")
+        with mock.patch.dict(os.environ, {"LEMO_ANALYTICS_EXCLUDE_IPS": "1.1.1.1, 10.0.0.0/8, not-an-ip"}):
+            self.assertTrue(analytics.ip_excluded("1.1.1.1"))
+            self.assertTrue(analytics.ip_excluded("::ffff:10.2.3.4"))
+            self.assertFalse(analytics.ip_excluded("2.2.2.2"))
+            self.assertEqual(self.pv("visitor-cccccccc", "session-33333333"), "excluded")
+            self.assertEqual(analytics.forget_ip("1.1.1.1", now=self.t0), 1)  # today's visit from it, deleted
+            r = analytics.report()
+        self.assertEqual(r["totals"]["visitors"], 1)
+        self.assertEqual(r["excluded"]["ips"], 3 - 1)
 
     def test_tidy_forgets_old_days(self):
         old = self.t0 - (analytics.RETENTION_DAYS + 3) * 86400

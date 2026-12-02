@@ -7,6 +7,8 @@
 // and navigator.webdriver (to spot automated browsers). The server keeps no IP address.
 
 export const VISITOR_KEY = 'lemo.vid'
+/** this browser is never counted (Lemody's owner / testers): set by opening the site with ?lemoNoCount=1 */
+export const NO_COUNT_KEY = 'lemo.noCount'
 export const SESSION_KEY = 'lemo.sid'
 export const SESSION_IDLE_MS = 30 * 60 * 1000
 const PING_MS = 60 * 1000
@@ -85,6 +87,12 @@ export function pageView(env: Env, vid: string | null, sid: string, first: boole
   }
 }
 
+/** ?lemoNoCount=1 → 'out' (stop counting this browser), =0 → 'in' (count it again), else null. */
+export function noCountParam(search: string): 'out' | 'in' | null {
+  const v = new URLSearchParams(search).get('lemoNoCount')
+  return v === '1' ? 'out' : v === '0' ? 'in' : null
+}
+
 // ---- in the browser ----------------------------------------------------------------------------
 
 function storage(): KV | null {
@@ -106,7 +114,6 @@ function optedOut(): boolean {
 /** Start counting: a page view now and on every page change (subscribe), pings while visible. */
 export function startAnalytics(endpoint: string, subscribe: (fn: () => void) => void) {
   const store = storage()
-  const vid = visitorId(store, optedOut())
   const send = (body: object) => {
     const data = JSON.stringify(body)
     try {
@@ -117,6 +124,28 @@ export function startAnalytics(endpoint: string, subscribe: (fn: () => void) => 
     }
     fetch(endpoint, { method: 'POST', body: data, keepalive: true, headers: { 'Content-Type': 'text/plain' }, credentials: 'omit' }).catch(() => undefined)
   }
+  // Lemody's owner: /?lemoNoCount=1 stops counting this browser for good (and deletes what it already did)
+  const asked = noCountParam(location.search)
+  if (asked) {
+    const q = new URLSearchParams(location.search)
+    q.delete('lemoNoCount')
+    history.replaceState(history.state, '', location.pathname + (q.size ? `?${q}` : '') + location.hash)
+    const own = visitorId(store, false) // its id even with Do Not Track: that's what the server forgets
+    try {
+      if (asked === 'out') store?.setItem(NO_COUNT_KEY, '1')
+      else store?.setItem(NO_COUNT_KEY, '0')
+    } catch {
+      /* storage blocked */
+    }
+    if (own) send({ t: asked === 'out' ? 'optout' : 'optin', v: own })
+    console.info(asked === 'out' ? 'Lemody: this browser is no longer counted in visitor stats.' : 'Lemody: this browser is counted again.')
+  }
+  try {
+    if (store?.getItem(NO_COUNT_KEY) === '1') return
+  } catch {
+    /* storage blocked: counted as usual */
+  }
+  const vid = visitorId(store, optedOut())
   let lastPath = ''
   let sid = ''
   const view = () => {

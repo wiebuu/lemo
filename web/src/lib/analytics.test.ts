@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanPath, pageView, sessionId, SESSION_IDLE_MS, SESSION_KEY, visitorId, VISITOR_KEY, type KV } from './analytics'
+import { cleanPath, noCountParam, pageView, sessionId, SESSION_IDLE_MS, SESSION_KEY, visitorId, VISITOR_KEY, type KV } from './analytics'
 
 const mem = (): KV & { data: Record<string, string> } => {
   const data: Record<string, string> = {}
@@ -59,5 +59,14 @@ describe('page views', () => {
     expect(cleanPath('/u/someone?x=1#y')).toBe('/u/:name')
     expect(cleanPath('/privacy?ref=abc')).toBe('/privacy')
     expect(cleanPath('')).toBe('/')
+  })
+})
+
+describe('owner opt-out link', () => {
+  it('reads ?lemoNoCount', () => {
+    expect(noCountParam('?lemoNoCount=1')).toBe('out')
+    expect(noCountParam('?x=2&lemoNoCount=0')).toBe('in')
+    expect(noCountParam('?lemoNoCount=yes')).toBeNull()
+    expect(noCountParam('')).toBeNull()
   })
 })

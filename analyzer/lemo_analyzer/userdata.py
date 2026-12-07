@@ -413,13 +413,11 @@ _RANKED = "SELECT id, uid, score, created_at, row_number() OVER (ORDER BY score 
 
 
 def _same_place(uid: str, song_id: str | None) -> tuple[str, tuple]:
-    """The take(s) a new one would replace: the singer's take of this song. A guest (known only
-    by their address, which changes) has one place in all, and guests share one place per
-    song — the best guest take of it — so nobody can fill the board without signing in."""
-    if uid.startswith(GUEST):
-        if not song_id:
-            return "uid = %s", (uid,)
-        return "(uid = %s OR (uid LIKE %s AND song_id = %s))", (uid, GUEST + "%", song_id)
+    """The take(s) a new one would replace: only ever a take of the same song. A signed-in
+    singer's own; for guests (known only by their address, which changes, or is shared) the one
+    guest take of that song, whoever sang it. Other songs on the board are never touched."""
+    if uid.startswith(GUEST) and song_id:
+        return "uid LIKE %s AND song_id = %s", (GUEST + "%", song_id)
     if not song_id:
         return "uid = %s", (uid,)
     return "uid = %s AND song_id = %s", (uid, song_id)

@@ -6,6 +6,7 @@ import { Crown, Download, Loader2, MicVocal, Music2, Share2, SlidersHorizontal, 
 const loadShareCard = prefetch(() => import('../lib/shareCard'))
 const VoiceFxPanel = lazy(early(() => import('./VoiceFxPanel').then((m) => ({ default: m.VoiceFxPanel }))))
 import { ChallengeBadge } from './Challenge'
+import { showOnTop } from '../pages/topPlace'
 import { SingerName, SingerPhoto } from './SingerName'
 import { availableAspects, reviewNotes, type ReviewAspect } from '../lib/review'
 import { formatTime } from '../lib/music'
@@ -277,7 +278,7 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
       )}
       {s.topRank && (
         <Tip tip={s.topRank.saving ? 'Saving your take to today’s top…' : s.topRank.guest ? 'Your take is on today’s top as a guest singer — sign in to show your name next time.' : s.topRank.saving ? 'Saving your take to today’s top…' : s.topRank.voice === 'shared' ? 'Your take is on today’s top — others can open it and hear you.' : 'Your take is on today’s top — others can see your result and pitch line. Your voice is private: only you can listen.'}>
-          <button type="button" onClick={() => navigate('/top')} className={cx('flex items-center gap-1 px-2 py-0.5 rounded-full bg-main text-bg', s.topRank.saving && 'opacity-60')}>
+          <button type="button" onClick={() => showOnTop(s.topRank?.id ?? null)} className={cx('flex items-center gap-1 px-2 py-0.5 rounded-full bg-main text-bg', s.topRank.saving && 'opacity-60')}>
             <Crown size={12} /> #{s.topRank.rank} in today’s top{s.topRank.saving ? '…' : ''}
           </button>
         </Tip>

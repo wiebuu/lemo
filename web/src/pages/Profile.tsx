@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Check, Pencil, X } from 'lucide-react'
-import { analyzer, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
+import { analyzer, type TopEntry, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { METRIC_LABELS } from '../lib/evaluation'
 import { tidyTitle } from '../lib/titles'
@@ -8,6 +8,8 @@ import { studio } from '../state/studio'
 import { cx, InfoTip, Pager, Tip, usePaged } from '../components/ui'
 import type { MetricKey } from '../lib/types'
 import { go, navigate } from './router'
+import { MyPlaces } from '../components/MyPlaces'
+import { showOnTop } from './topPlace'
 
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${(v * 100).toFixed(2)}%`)
 const num = (n: number) => n.toLocaleString('en-IN')
@@ -130,7 +132,7 @@ function ActivityCalendar({ days }: { days: ActivityDay[] }) {
   return (
     <section className="mt-5 sm:mt-7">
       <Label note={`${active} ${active === 1 ? 'day' : 'days'} singing in the last year`}>activity</Label>
-      <div ref={scroller} className="overflow-x-auto md:overflow-visible pb-1" onMouseLeave={() => setPicked(null)}>
+      <div ref={scroller} className="overflow-x-auto md:overflow-visible p-0.5 pb-1 -mx-0.5" onMouseLeave={() => setPicked(null)}>
         <div className="grid grid-rows-7 grid-flow-col auto-cols-[9px] md:auto-cols-fr gap-[2px] md:gap-[3px] w-max md:w-full">
           {cells.map((day) => (
             <button
@@ -411,6 +413,20 @@ export function ProfilePage() {
   )
 }
 
+/** Your places on today's top, if you have any: tap one to see it there. */
+function OnTopToday() {
+  const [entries, setEntries] = useState<TopEntry[]>([])
+  useEffect(() => {
+    let live = true
+    analyzer.top().then((d) => live && setEntries(d.entries), () => {}) // offline: the profile does without it
+    return () => {
+      live = false
+    }
+  }, [])
+  if (!entries.some((e) => e.mine)) return null
+  return <div className="mt-4"><MyPlaces entries={entries} onPick={(e) => showOnTop(e.id)} /></div>
+}
+
 /** A signed-in singer's own profile, once loaded. */
 export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d: MyProfile) => void }) {
   return (
@@ -418,6 +434,7 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
       <Header who={{ username: data.username, photo: data.photo }} joined={data.joined}>
         <Username name={data.username} onChange={(username) => onChange({ ...data, username })} />
       </Header>
+      <OnTopToday />
       <Totals t={data} days={data.days} />
       <ActivityCalendar days={data.days} />
       <ScoreChart history={data.history} />

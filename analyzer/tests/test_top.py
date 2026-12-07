@@ -264,13 +264,12 @@ class TopTests(unittest.TestCase):
             files["voice"] = ("voice.wav", _wav(), "audio/wav")
         return self.c.post("/api/top/submit", headers={"x-real-ip": ip}, data={"meta": json.dumps(meta)}, files=files)
 
-    def test_a_guest_goes_on_the_top_as_a_guest_singer_one_place_per_address(self):
+    def test_a_guest_goes_on_the_top_as_a_guest_singer_one_place_per_song(self):
         self.submit(0.8)
         r = self.guest(0.9, "1.2.3.4")
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(r.json()["rank"], 1)
-        self.assertEqual(self.guest(0.85, "1.2.3.4").json()["rank"], None)  # the same guest: their best stays
-        self.assertEqual(self.guest(0.85, "1.2.3.4", song="yt-zyxwvutsrqp").json()["rank"], None)  # one place in all, any song
+        self.assertEqual(self.guest(0.85, "1.2.3.4").json()["rank"], None)  # the same song, weaker: the best stays
         # guests share one place per song: another guest's weaker take of it doesn't get in…
         self.assertEqual(self.guest(0.7, "5.6.7.8").json()["rank"], None)
         why = userdata.top_rank(top.today(), userdata.GUEST + "5678", 0.7, SONG)
@@ -289,6 +288,17 @@ class TopTests(unittest.TestCase):
         self.assertEqual(r.json()["rank"], 1)
         board = self.get("/api/top").json()["entries"]
         self.assertEqual([(e["name"], round(e["score"], 2)) for e in board], [("a guest singer", 0.9), ("Alice", 0.8)])
+
+    def test_a_guests_other_song_never_removes_their_first(self):
+        other = "yt-zyxwvutsrqp"
+        self.assertEqual(self.guest(0.7, "1.2.3.4").json()["rank"], 1)
+        self.assertEqual(self.guest(0.9, "1.2.3.4", song=other).json()["rank"], 1)  # higher, and the first one stays
+        self.assertEqual(self.guest(0.4, "1.2.3.4", song="yt-mmmmmmmmmmm").json()["rank"], 3)
+        board = self.get("/api/top").json()["entries"]
+        self.assertEqual([(e["songId"], round(e["score"], 2)) for e in board], [(other, 0.9), (SONG, 0.7), ("yt-mmmmmmmmmmm", 0.4)])
+        self.guest(0.8, "1.2.3.4")  # the first song again, better: only that place changes
+        board = self.get("/api/top").json()["entries"]
+        self.assertEqual([round(e["score"], 2) for e in board], [0.9, 0.8, 0.4])
 
     def test_old_duplicate_guest_takes_are_tidied(self):
         day = top.today()

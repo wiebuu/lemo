@@ -133,7 +133,7 @@ export default function App() {
   return (
     // The studio fits exactly one screen (no page scrolling): the graph takes the
     // space that's left. The start screen can scroll (long library lists).
-    <div className={cx('relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10', s.track ? 'h-dvh min-h-[540px] overflow-hidden' : 'h-dvh min-h-[480px] overflow-hidden')}>
+    <div className={cx('relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10', s.track ? 'h-dvh min-h-[420px] [@media(pointer:fine)]:min-h-[540px] overflow-hidden' /* phones: never taller than the screen, or the player hangs off the bottom */ : 'h-dvh min-h-[480px] overflow-hidden')}>
       <Header open={setPanel} />
 
       {s.track ? (

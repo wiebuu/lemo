@@ -5,7 +5,9 @@ import { useAuth } from '../auth/firebase'
 import { formatTime } from '../lib/music'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
-import { cx, InfoTip, Pager, usePaged } from '../components/ui'
+import { cx, InfoTip } from '../components/ui'
+import { MyPlaces } from '../components/MyPlaces'
+import { takeWanted } from './topPlace'
 import { SingerName, SingerPhoto } from '../components/SingerName'
 import { go, navigate } from './router'
 
@@ -43,16 +45,29 @@ function ago(at: number): string {
 
 function Avatar({ e }: { e: Pick<TopEntry, 'name' | 'photo' | 'username'> }) {
   return <SingerPhoto name={e.name} username={e.username}>{e.photo ? (
-    <img src={e.photo} alt="" referrerPolicy="no-referrer" className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shrink-0" />
+    <img src={e.photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-6 h-6 sm:w-7 sm:h-7 rounded-full shrink-0" />
   ) : (
     <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-sub-alt text-text text-[11px] sm:text-xs flex items-center justify-center shrink-0">{e.name.trim().charAt(0).toUpperCase() || '?'}</span>
   )}</SingerPhoto>
 }
 
-/** Today's top: each singer's best take of each song today; open one to see and hear how they sang it. */
+/** Today's top: the best 100, all on one page; open one to see and hear how they sang it. */
 export function TopPage() {
   const { data, error } = useLoad<TopBoard>(analyzer.top)
-  const top = usePaged(data?.entries ?? [])
+  const [flash, setFlash] = useState<string | null>(null)
+  /** bring a take's row to the middle of the screen and light it up for a moment */
+  const show = (id: string) => {
+    // at once, not a smooth glide: browsers drop those on a page that has only just drawn
+    requestAnimationFrame(() => document.getElementById(`top-${id}`)?.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    setFlash(id)
+    setTimeout(() => setFlash((f) => (f === id ? null : f)), 2600)
+  }
+  // opened from "#4 on today's top" (your profile, a result): straight to that row
+  useEffect(() => {
+    if (!data) return
+    const id = takeWanted()
+    if (id) show(id)
+  }, [data])
   const open = (e: TopEntry) => {
     navigate('/')
     void studio.openTopTake(e.id)
@@ -65,8 +80,9 @@ export function TopPage() {
           <div>Tap a take to open its full result, and hear the singer where they shared their voice (🎤).</div>
           <div className="mt-2">
             Each singer’s best take of each song counts: at least {data?.minSeconds ?? 45} seconds of a library song, at normal speed, in the
-            original key, with a score of 35 or more (50 or more on easy).
+            original key, with a score of 35 or more (50 or more on easy). The best 100 are listed.
           </div>
+          <div className="mt-2">Singers who aren’t signed in share one place per song: the best guest take of it.</div>
           {data && <div className="mt-2">Starts again in <b>{until(data.resetsAt)}</b> (midnight, India time).</div>}
         </InfoTip>
       </div>
@@ -78,16 +94,19 @@ export function TopPage() {
           <p>Sing a song for 45 seconds or more and yours could be the first. <a href="/" onClick={go}>Start singing</a></p>
         </div>
       )}
+      {data && data.entries.some((e) => e.mine) && (
+        <div className="mb-3"><MyPlaces entries={data.entries} onPick={(e) => show(e.id)} /></div>
+      )}
       {data && data.entries.length > 0 && (
         // no dividing lines: each row is its own rounded highlight (on hover, and your own take),
         // so the highlight never runs into a line above or below it
         <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-1" style={{ listStyle: 'none', padding: 0 }}>
-          {top.items.map((e) => {
+          {data.entries.map((e) => {
             const t = tidyTitle(e.title ?? '', e.artist ?? '')
             return (
-              <li key={e.id} style={{ margin: 0, padding: 0 }}>
+              <li key={e.id} id={`top-${e.id}`} style={{ margin: 0, padding: 0 }}>
                 <button type="button" onClick={() => open(e)}
-                  className={cx('group w-full flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2 sm:py-2.5 text-left rounded-xl transition-colors hover:bg-sub-alt/70', e.mine && 'bg-sub-alt/50')}>
+                  className={cx('group w-full flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2 sm:py-2.5 text-left rounded-xl transition-colors hover:bg-sub-alt/70', e.mine && 'bg-sub-alt/50', flash === e.id && 'bg-main/20 ring-1 ring-inset ring-main')}>
                   <span className={cx('w-5 sm:w-7 text-right text-xs sm:text-base tabular-nums shrink-0', e.rank <= 3 ? 'text-main font-semibold' : 'text-sub')}>
                     {e.rank === 1 ? <Crown size={14} className="inline -mt-0.5" /> : e.rank}
                   </span>
@@ -114,7 +133,6 @@ export function TopPage() {
           })}
         </ol>
       )}
-      {data && <Pager at={top.at} pages={top.pages} onPage={top.go} />}
     </>
   )
 }

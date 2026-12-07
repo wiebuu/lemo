@@ -510,6 +510,9 @@ def _num(v) -> float:
     return float(v) if v is not None else 0.0
 
 
+RETURN_VISIT = "s.started > v.first_at + 1"  # a visit after the visitor's first one (needs lemo_visitors v)
+
+
 def report(frm: str | None = None, to: str | None = None, country: str | None = None, source: str | None = None,
            device: str | None = None, quality: str | None = None) -> dict:
     """Everything the admin dashboard shows, for days [frm, to] (India time) and the filters.
@@ -531,13 +534,16 @@ def report(frm: str | None = None, to: str | None = None, country: str | None = 
                         AVG(s.pageviews) AS pps, AVG((s.pageviews <= 1 AND s.last_at - s.started < 10)::int) AS bounce,
                         COUNT(DISTINCT s.vid) FILTER (WHERE s.vid_kind = 'daily') AS no_id
                  {base}""", args, one=True)
-    nr = _q(f"""SELECT COUNT(DISTINCT s.vid) FILTER (WHERE v.first_day >= %s) AS new,
-                       COUNT(DISTINCT s.vid) FILTER (WHERE v.first_day < %s) AS returning
+    # new: their first visit ever was in these days; came back: a visit in these days that wasn't
+    # their first (a visitor can be both: first seen here, then back again)
+    nr = _q(f"""SELECT COUNT(DISTINCT s.vid) FILTER (WHERE v.first_day BETWEEN %s AND %s) AS new,
+                       COUNT(DISTINCT s.vid) FILTER (WHERE {RETURN_VISIT}) AS returning,
+                       COUNT(*) FILTER (WHERE {RETURN_VISIT}) AS return_visits
                 FROM lemo_sessions s JOIN lemo_visitors v ON v.vid = s.vid WHERE {human} AND {rng}{f}""",
-            (start, start, *args), one=True)
+            (start, end, *args), one=True)
     daily = _q(f"""SELECT s.day, COUNT(DISTINCT s.vid) AS visitors, COUNT(*) AS sessions, SUM(s.pageviews) AS pageviews,
                           COUNT(DISTINCT s.vid) FILTER (WHERE v.first_day = s.day) AS new,
-                          COUNT(DISTINCT s.vid) FILTER (WHERE v.first_day < s.day) AS returning
+                          COUNT(DISTINCT s.vid) FILTER (WHERE {RETURN_VISIT}) AS returning
                    FROM lemo_sessions s LEFT JOIN lemo_visitors v ON v.vid = s.vid
                    WHERE {human} AND {rng}{f} GROUP BY s.day ORDER BY s.day""", args)
     # rolling active visitors: each day, distinct visitors over the last 1 / 7 / 30 days
@@ -606,7 +612,8 @@ def report(frm: str | None = None, to: str | None = None, country: str | None = 
             "visitors": int(tot["visitors"] or 0), "sessions": sessions, "pageviews": int(tot["pageviews"] or 0),
             "avgDuration": round(_num(tot["avg_dur"]), 1), "medianDuration": round(_num(tot["med_dur"]), 1),
             "pagesPerSession": round(_num(tot["pps"]), 2), "bounceRate": round(_num(tot["bounce"]), 3),
-            "new": int(nr["new"] or 0), "returning": int(nr["returning"] or 0), "withoutId": int(tot["no_id"] or 0),
+            "new": int(nr["new"] or 0), "returning": int(nr["returning"] or 0), "returnVisits": int(nr["return_visits"] or 0),
+            "withoutId": int(tot["no_id"] or 0),
             "dau": last["dau"], "wau": last["wau"], "mau": last["mau"],
             "stickiness": round(last["dau"] / last["mau"], 3) if last["mau"] else 0.0,
         },
@@ -631,4 +638,83 @@ def report(frm: str | None = None, to: str | None = None, country: str | None = 
                              "visitors": int(r["visitors"]), "sessions": int(r["sessions"])} for r in shared],
         "options": {"countries": sorted(options["countries"] or []), "sources": list(SOURCES), "devices": ["mobile", "tablet", "desktop"]},
         "excluded": {"browsers": int(_q("SELECT COUNT(*) AS n FROM lemo_excluded", one=True)["n"]), "ips": len(excluded_ips())},
+    }
+
+
+# ---- the visits behind one row of the dashboard (the admin clicks a country, a site, a page …) ----
+
+DIMS = {
+    "country": "COALESCE(s.country, 'unknown') = %s",
+    "source": "s.source = %s",
+    "ref_host": "COALESCE(s.ref_host, '(none)') = %s",
+    "device": "s.device = %s",
+    "os": "s.os = %s",
+    "browser": "s.browser = %s",
+    "entry": "s.entry_path = %s",
+    "network": "s.org = %s",
+    "day": "s.day = %s::date",
+    "page": "EXISTS (SELECT 1 FROM lemo_pageviews p WHERE p.sid = s.sid AND p.path = %s)",
+    "kind": None,  # new | returning
+    "all": None,
+}
+
+
+def visits(dim: str = "all", value: str | None = None, frm: str | None = None, to: str | None = None,
+           country: str | None = None, source: str | None = None, device: str | None = None, quality: str | None = None,
+           page: int = 1, per: int = 20) -> dict:
+    """People's visits matching one dashboard row (and the dashboard's filters), newest first,
+    `per` to a page: when, from where, what device, where they came from, the pages they saw."""
+    if dim not in DIMS:
+        raise ValueError(f"unknown dimension {dim!r}")
+    end = _day(to, today())
+    start = _day(frm, end - timedelta(days=29))
+    if start > end:
+        start, end = end, start
+    f, fa = _filters(country, source, device, quality)
+    where, args = f"s.cls = 'human' AND s.day BETWEEN %s AND %s{f}", [start, end, *fa]
+    if DIMS[dim]:
+        where += " AND " + DIMS[dim]
+        args.append(str(value or "")[:200])
+    elif dim == "kind":
+        where += " AND " + (f"v.first_day BETWEEN %s AND %s" if value == "new" else RETURN_VISIT)
+        if value == "new":
+            args += [start, end]
+    per = max(5, min(int(per), 100))
+    page = max(1, int(page))
+    frm_sql = f"FROM lemo_sessions s LEFT JOIN lemo_visitors v ON v.vid = s.vid WHERE {where}"
+    head = _q(f"""SELECT COUNT(*) AS visits, COUNT(DISTINCT s.vid) AS visitors, COALESCE(SUM(s.pageviews), 0) AS pageviews,
+                         AVG(s.last_at - s.started) AS avg_dur, MIN(s.started) AS first, MAX(s.started) AS last,
+                         COUNT(*) FILTER (WHERE {RETURN_VISIT}) AS return_visits {frm_sql}""", tuple(args), one=True)
+    days = _q(f"SELECT s.day, COUNT(*) AS visits, COUNT(DISTINCT s.vid) AS visitors {frm_sql} GROUP BY s.day ORDER BY s.day", tuple(args))
+    rows = _q(f"""SELECT s.sid, s.vid, s.vid_kind, s.started, s.last_at, s.pageviews, s.country, s.org, s.net, s.device, s.os, s.browser,
+                         s.source, s.ref_host, s.utm, s.entry_path, s.flags, v.first_at,
+                         (SELECT COUNT(*) FROM lemo_sessions s2 WHERE s2.vid = s.vid AND s2.cls = 'human' AND s2.started <= s.started) AS nth
+                  {frm_sql} ORDER BY s.started DESC LIMIT %s OFFSET %s""", (*args, per, (page - 1) * per))
+    sids = [r["sid"] for r in rows]
+    views: dict[str, list] = {}
+    if sids:
+        for p in _q("SELECT sid, at, path FROM lemo_pageviews WHERE sid = ANY(%s) ORDER BY at", (sids,)):
+            views.setdefault(p["sid"], []).append([p["at"], p["path"]])
+    items = []
+    for r in rows:
+        items.append({
+            "at": r["started"], "duration": round(max(0.0, r["last_at"] - r["started"]), 1), "pageviews": int(r["pageviews"]),
+            "visitor": r["vid"][2:8] if r["vid_kind"] == "id" else None,  # a short tag, to see the same visitor again
+            "visitNo": int(r["nth"]) if r["vid_kind"] == "id" else None,
+            "returning": bool(r["first_at"] and r["started"] > r["first_at"] + 1),
+            "country": r["country"], "network": r["org"], "net": r["net"],
+            "device": r["device"], "os": r["os"], "browser": r["browser"],
+            "source": r["source"], "site": r["ref_host"], "utm": r["utm"], "entry": r["entry_path"],
+            "flags": [n for b, n in FLAG_NAMES.items() if r["flags"] & b],
+            "pages": views.get(r["sid"], [])[:60],
+        })
+    total = int(head["visits"] or 0)
+    return {
+        "dim": dim, "value": value, "from": start.isoformat(), "to": end.isoformat(), "page": page, "per": per,
+        "pages": max(1, -(-total // per)),
+        "summary": {"visits": total, "visitors": int(head["visitors"] or 0), "pageviews": int(head["pageviews"] or 0),
+                    "avgDuration": round(_num(head["avg_dur"]), 1), "first": head["first"], "last": head["last"],
+                    "returnVisits": int(head["return_visits"] or 0)},
+        "days": [{"day": d["day"].isoformat(), "visits": int(d["visits"]), "visitors": int(d["visitors"])} for d in days],
+        "items": items,
     }

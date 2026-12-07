@@ -284,6 +284,41 @@ class CollectTests(unittest.TestCase):
         ten_days_ago = next(x for x in r["series"] if x["day"] == analytics.today(old).isoformat())
         self.assertEqual((ten_days_ago["dau"], ten_days_ago["mau"]), (1, 1))
 
+    def test_came_back_counts_even_when_the_first_visit_is_in_the_range(self):
+        # counting started inside the range (the bug: "returning" was always 0 then)
+        self.pv("visitor-aaaaaaaa", "session-a1111111", at=self.t0 - 3 * 86400)
+        self.pv("visitor-aaaaaaaa", "session-a2222222")  # back today
+        self.pv("visitor-bbbbbbbb", "session-b1111111")
+        self.pv("visitor-bbbbbbbb", "session-b2222222", at=self.t0 + 3600)  # back the same day, a new visit
+        self.pv("visitor-cccccccc", "session-c1111111")  # once
+        t = analytics.report(frm=(self.day - timedelta(days=10)).isoformat())["totals"]
+        self.assertEqual((t["visitors"], t["new"], t["returning"], t["returnVisits"]), (3, 3, 2, 2))
+        today = analytics.report(frm=self.day.isoformat())
+        self.assertEqual(today["series"][-1]["returning"], 2)
+
+    def test_the_visits_behind_a_row(self):
+        self.pv("visitor-aaaaaaaa", "session-a1111111", r="https://www.google.com/", p="/help")
+        self.pv("visitor-aaaaaaaa", "session-a1111111", p="/top", at=self.t0 + 20)
+        self.pv("visitor-bbbbbbbb", "session-b1111111", ip="2.2.2.2", ua=IPHONE, at=self.t0 + 5)
+        self.pv("visitor-aaaaaaaa", "session-a2222222", at=self.t0 + 7200)
+        v = analytics.visits("country", "IN")
+        self.assertEqual((v["summary"]["visits"], v["summary"]["visitors"], v["summary"]["returnVisits"]), (2, 1, 1))
+        first = v["items"][-1]
+        self.assertEqual((first["site"], first["source"], first["entry"], first["visitNo"]), ("google.com", "search", "/help", 1))
+        self.assertEqual([p[1] for p in first["pages"]], ["/help", "/top"])
+        self.assertTrue(v["items"][0]["returning"])
+        self.assertEqual(v["items"][0]["visitor"], first["visitor"])  # the same visitor, recognisable
+        self.assertEqual(analytics.visits("page", "/top")["summary"]["visits"], 1)
+        self.assertEqual(analytics.visits("ref_host", "google.com")["summary"]["visits"], 1)
+        self.assertEqual(analytics.visits("device", "mobile", country="JP")["summary"]["visits"], 1)
+        self.assertEqual(analytics.visits("kind", "returning")["summary"]["visits"], 1)
+        self.assertEqual(analytics.visits("day", self.day.isoformat())["summary"]["visits"], 3)
+        p = analytics.visits("all", per=5)
+        self.assertEqual((p["pages"], len(p["items"])), (1, 3))
+        with self.assertRaises(ValueError):
+            analytics.visits("secret_column", "x")
+        self.assertNotIn("1.1.1.1", str(analytics.visits("all")))  # still no address anywhere
+
     def test_crawlers_are_kept_apart_and_verified(self):
         self.pv("visitor-aaaaaaaa", "session-11111111")
         self.pv(None, "session-g1111111", ip="66.249.66.1", ua=GOOGLEBOT)  # renders JS: a beacon

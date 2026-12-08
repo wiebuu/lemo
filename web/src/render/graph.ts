@@ -300,11 +300,11 @@ export class GraphRenderer {
       }
     }
 
-    // Reference melody: one smooth line (default), the detailed contour, or note bars.
-    // smooth = the easy note line; natural/detailed = the original singer's real
-    // pitch when the song was analysed (charts and the demo only have notes).
+    // Reference melody: the original singer's real pitch when the song was analysed, calmer
+    // or more detailed by the line setting (the note list, a guess that can run off what you
+    // hear, only where there's no real pitch: charts and the demo), or note bars.
     if (v.melodyView === 'bars') this.drawBars(v, X, Y, t0, t1, sp)
-    else if (v.lineDetail !== 'smooth' && v.contour) this.drawContour(v, X, Y, t0, t1, plotH)
+    else if (v.contour) this.drawContour(v, X, Y, t0, t1, plotH)
     else this.drawRefLine(v, X, Y, t0, t1, sp, plotH)
     if (live) this.juice.scoreNotes(v.results, v.notes, v.time, (n) => Y(n.midiPitch + v.transpose), p.main)
 
@@ -691,15 +691,18 @@ export class GraphRenderer {
     const i1 = Math.min(c.midi.length, Math.ceil((t1 - c.t0) / c.hop) + 4)
     let run: { x: number; m: number }[] = []
     this.refRuns = []
+    // smooth / natural: a blip shorter than ~0.2 s / 0.12 s (a breath, a consonant the analysis heard as a
+    // note) isn't drawn — stray dots and stubs read as notes that aren't there
+    const minRun = v.lineDetail === 'detailed' ? 2 : Math.max(2, Math.round((v.lineDetail === 'smooth' ? 0.2 : 0.12) / c.hop))
     const flush = () => {
-      if (run.length > 1) {
-        const ms = v.lineDetail === 'detailed' ? run.map((r) => r.m) : smooth(run.map((r) => r.m), 'natural')
+      if (run.length >= minRun) {
+        const ms = v.lineDetail === 'detailed' ? run.map((r) => r.m) : smooth(run.map((r) => r.m), v.lineDetail === 'smooth' ? 'smooth' : 'natural')
         const pts = run.map((r, k) => ({ x: r.x, y: Y(ms[k]) }))
         if (v.lineDetail === 'detailed') {
           path.moveTo(pts[0].x, pts[0].y)
           for (const q of pts) path.lineTo(q.x, q.y)
         } else {
-          curveThrough(path, thin(pts, 2))
+          curveThrough(path, thin(pts, v.lineDetail === 'smooth' ? 3 : 2))
           this.refRuns.push(pts)
         }
       }

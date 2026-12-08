@@ -96,38 +96,40 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
   )
 }
 
-/** One cell of the leaderboard strip: a small icon and number, what it counts, the best place. */
-function Board({ icon: Icon, value, label, sub, tone, to }: { icon: typeof Crown; value: string; label: string; sub: string; tone: string; /** the leaderboard tab it opens */ to: string }) {
+/** One leaderboard counter: a tinted icon, the number, what it is and the best place. */
+function Board({ icon: Icon, value, unit, label, best, tone, to }: { icon: typeof Crown; value: string; unit?: string; label: string; best?: number | null; tone: string; /** the leaderboard tab it opens */ to: string }) {
   return (
     <button type="button" onClick={() => navigate(to)}
-      className="min-w-0 text-left px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-sub-alt/40 transition-colors">
-      <span className="flex items-center gap-1.5">
-        <Icon size={13} className={cx('shrink-0', tone)} />
-        <span className="text-text text-base sm:text-lg font-semibold tabular-nums leading-none">{value}</span>
+      className="min-w-0 flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-3 rounded-xl bg-sub-alt/50 hover:bg-sub-alt/80 active:scale-[.98] transition-[background-color,transform] px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-left">
+      <span className={cx('shrink-0 w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center', tone)}><Icon size={14} /></span>
+      <span className="min-w-0">
+        <span className="block leading-tight">
+          <span className="text-text text-[15px] sm:text-lg font-semibold tabular-nums">{value}</span>
+          {unit && <span className="text-sub text-[10.5px] sm:text-xs"> {unit}</span>}
+        </span>
+        <span className="block text-[10.5px] sm:text-[11.5px] text-sub leading-tight">{label}{best ? <span className="block text-sub/70">best #{best}</span> : null}</span>
       </span>
-      <span className="block mt-1 text-[10.5px] sm:text-xs text-text/80 truncate">{label}</span>
-      <span className="block text-[10px] sm:text-[11px] text-sub truncate">{sub}</span>
     </button>
   )
 }
 
 /**
  * The leaderboard, for this singer: how often they made today's top and the practice-today
- * 100, and their all-time practice place (only while they're in that 100). One quiet strip.
+ * 100, and their all-time practice place. Only what they've reached is shown (nothing: no row).
  */
 function Leaderboard({ t }: { t: ProfileTotals }) {
   const top = t.topPlaces ?? 0
   const days = t.practiceDays ?? 0
+  const cells = [
+    top > 0 && <Board key="top" icon={Crown} value={num(top)} unit={top === 1 ? 'time' : 'times'} label="today’s top" best={t.bestPlace} tone="bg-main/15 text-main" to="/top" />,
+    days > 0 && <Board key="today" icon={Timer} value={num(days)} unit={days === 1 ? 'day' : 'days'} label="practice today" best={t.bestPracticePlace} tone="bg-flat/15 text-flat" to="/top?board=today" />,
+    t.allTimePlace && <Board key="all" icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="bg-sharp/15 text-sharp" to="/top?board=all" />,
+  ].filter(Boolean)
+  if (!cells.length) return null
   return (
     <section className="mt-4 sm:mt-6">
       <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
-      <div className={cx('grid divide-x divide-line rounded-xl border border-line overflow-hidden', t.allTimePlace ? 'grid-cols-3' : 'grid-cols-2')}>
-        <Board icon={Crown} value={top ? num(top) : '–'} label="today’s top" tone="text-main" to="/top"
-          sub={top ? `${top === 1 ? 'once' : `${num(top)} times`} · best #${t.bestPlace}` : 'not yet'} />
-        <Board icon={Timer} value={days ? num(days) : '–'} label="practice today" tone="text-flat" to="/top?board=today"
-          sub={days ? `${days === 1 ? '1 day' : `${num(days)} days`} · best #${t.bestPracticePlace}` : 'not yet'} />
-        {t.allTimePlace && <Board icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="text-sharp" to="/top?board=all" sub="top 100" />}
-      </div>
+      <div className={cx('grid gap-1.5 sm:gap-2.5', ['', 'grid-cols-1 max-w-[16rem]', 'grid-cols-2', 'grid-cols-3'][cells.length])}>{cells}</div>
     </section>
   )
 }

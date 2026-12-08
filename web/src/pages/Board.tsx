@@ -45,9 +45,9 @@ function ago(at: number): string {
 
 function Avatar({ e }: { e: Pick<TopEntry, 'name' | 'photo' | 'username'> }) {
   return <SingerPhoto name={e.name} username={e.username}>{e.photo ? (
-    <img src={e.photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-8 h-8 sm:w-10 sm:h-10 rounded-full shrink-0" />
+    <img src={e.photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-7 h-7 sm:w-9 sm:h-9 rounded-full shrink-0" />
   ) : (
-    <span className="w-8 h-8 sm:w-10 sm:h-10 rounded-full bg-sub-alt text-text text-[13px] sm:text-base flex items-center justify-center shrink-0">{e.name.trim().charAt(0).toUpperCase() || '?'}</span>
+    <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-sub-alt text-text text-[12px] sm:text-[15px] flex items-center justify-center shrink-0">{e.name.trim().charAt(0).toUpperCase() || '?'}</span>
   )}</SingerPhoto>
 }
 
@@ -60,7 +60,7 @@ const BOARDS: { id: Board; label: string; short: string }[] = [
 const PER_PAGE = 10
 
 /** A row's height with the gap under it, px (phones / bigger screens). */
-const ROW = { phone: 52, wide: 72 }
+const ROW = { phone: 46, wide: 52 }
 
 /**
  * As many rows (up to ten) as the space left on the screen holds, so the board never scrolls
@@ -74,8 +74,7 @@ function useFit(): [(el: HTMLDivElement | null) => void, number] {
     if (!el) return
     const row = () => (window.innerWidth < 640 ? ROW.phone : ROW.wide)
     // computers: all ten, big enough to read from across the desk (the page scrolls if it must)
-    const fit = () => setN(PER_PAGE) // always ten a page: bigger rows over fitting the screen (it may scroll a little)
-    void row
+    const fit = () => setN(Math.max(3, Math.min(PER_PAGE, Math.floor(el.clientHeight / row()))))
     watch.current = new ResizeObserver(fit)
     watch.current.observe(el)
     fit()
@@ -84,7 +83,7 @@ function useFit(): [(el: HTMLDivElement | null) => void, number] {
 }
 
 /** One row of a board. */
-const ROW_BOX = 'h-12 sm:h-16 flex items-center gap-2 sm:gap-4 px-2 sm:px-4 rounded-xl sm:rounded-2xl'
+const ROW_BOX = 'h-11 sm:h-12 flex items-center gap-2 sm:gap-4 px-2 sm:px-4 rounded-xl sm:rounded-2xl'
 
 /** Hours and minutes of practice, short. */
 function practised(s: number): string {
@@ -165,11 +164,11 @@ function TopTakes() {
         <div className="mb-1.5 shrink-0"><MyPlaces entries={entries} slim onPick={(e) => show(e.id)} /></div>
       )}
       {/* the rest of the screen: as many rows as fit in it */}
-      <div ref={room}>
+      <div ref={room} className="flex-1 min-h-0 overflow-hidden">
       {entries.length > 0 && (
         // no dividing lines: each row is its own rounded highlight (on hover, and your own take),
         // so the highlight never runs into a line above or below it
-        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-0.5 sm:gap-1.5" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-0.5 sm:gap-1" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {page.items.map((e) => {
             const t = tidyTitle(e.title ?? '', e.artist ?? '')
             return (
@@ -179,20 +178,20 @@ function TopTakes() {
                   <Rank n={e.rank} />
                   <Avatar e={e} />
                   <span className="flex-1 min-w-0 leading-tight">
-                    <span className="flex items-center gap-1 text-[14px] sm:text-lg text-text min-w-0">
+                    <span className="flex items-center gap-1 text-[13.5px] sm:text-base text-text min-w-0">
                       <SingerName name={e.name} username={e.username} className="truncate" />
                       {e.mine && e.voicePrivate
                         ? <Lock size={11} className="text-sub shrink-0" aria-label="your voice is private: only you can listen" />
                         : e.hasVoice && <MicVocal size={12} className="text-main shrink-0" aria-label="voice shared" />}
                       {e.mine && <span className="text-main text-xs shrink-0">· you</span>}
                     </span>
-                    <span className="block text-[11.5px] sm:text-sm text-sub truncate">
+                    <span className="block text-[11px] sm:text-[13px] text-sub truncate">
                       {t.title || 'a song'}{t.artist ? ` · ${t.artist}` : ''} · {formatTime(e.seconds)} · {ago(e.at)}
                       {e.toleranceCents === 25 && <span className="text-main"> · strict</span>}
                       {e.adjusted && <span title="Lemody checked this take and changed its score"> · score changed</span>}
                     </span>
                   </span>
-                  <span className="text-main text-[14.5px] sm:text-xl tabular-nums font-medium shrink-0">{pct(e.score)}</span>
+                  <span className="text-main text-[14px] sm:text-lg tabular-nums font-medium shrink-0">{pct(e.score)}</span>
                   <Play size={12} className="text-sub group-hover:text-text shrink-0" />
                 </button>
               </li>
@@ -208,7 +207,7 @@ function TopTakes() {
 
 function Rank({ n }: { n: number }) {
   return (
-    <span className={cx('w-6 sm:w-8 text-right text-sm sm:text-lg tabular-nums shrink-0', n <= 3 ? 'text-main font-semibold' : 'text-sub')}>
+    <span className={cx('w-6 sm:w-7 text-right text-[13px] sm:text-base tabular-nums shrink-0', n <= 3 ? 'text-main font-semibold' : 'text-sub')}>
       {n === 1 ? <Crown size={14} className="inline -mt-0.5" /> : n}
     </span>
   )
@@ -251,22 +250,22 @@ function PracticeBoard({ kind }: { kind: 'today' | 'all' }) {
           <ChevronRight size={14} className="text-sub shrink-0" />
         </button>
       )}
-      <div ref={room}>
+      <div ref={room} className="flex-1 min-h-0 overflow-hidden">
       {entries.length > 0 && (
-        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-0.5 sm:gap-1.5" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-0.5 sm:gap-1" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
           {page.items.map((e) => (
             <li key={e.rank} id={`time-${e.rank}`} style={{ margin: 0, padding: 0 }}>
               <div className={cx(ROW_BOX, e.mine && 'bg-sub-alt/50')}>
                 <Rank n={e.rank} />
                 <Avatar e={e} />
                 <span className="flex-1 min-w-0 leading-tight">
-                  <span className="flex items-center gap-1 text-[14px] sm:text-lg text-text min-w-0">
+                  <span className="flex items-center gap-1 text-[13.5px] sm:text-base text-text min-w-0">
                     <SingerName name={e.name} username={e.username} className="truncate" />
                     {e.mine && <span className="text-main text-xs shrink-0">· you</span>}
                   </span>
-                  <span className="block text-[11.5px] sm:text-sm text-sub">{e.tests} {e.tests === 1 ? 'test' : 'tests'}</span>
+                  <span className="block text-[11px] sm:text-[13px] text-sub">{e.tests} {e.tests === 1 ? 'test' : 'tests'}</span>
                 </span>
-                <span className="text-main text-[14.5px] sm:text-xl tabular-nums font-medium shrink-0">{practised(e.seconds)}</span>
+                <span className="text-main text-[14px] sm:text-lg tabular-nums font-medium shrink-0">{practised(e.seconds)}</span>
               </div>
             </li>
           ))}

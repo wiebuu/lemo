@@ -100,7 +100,7 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
 function Board({ icon: Icon, value, unit, label, best, tone, to }: { icon: typeof Crown; value: string; unit?: string; label: string; best?: number | null; tone: string; /** the leaderboard tab it opens */ to: string }) {
   return (
     <button type="button" onClick={() => navigate(to)}
-      className="min-w-0 flex flex-col items-start sm:flex-row sm:items-center gap-1.5 sm:gap-3 rounded-xl bg-sub-alt/50 hover:bg-sub-alt/80 active:scale-[.98] transition-[background-color,transform] px-2.5 sm:px-3.5 py-2 sm:py-2.5 text-left">
+      className="min-w-0 flex flex-col items-center text-center sm:flex-row sm:justify-center sm:text-left gap-1.5 sm:gap-3 rounded-xl bg-sub-alt/50 hover:bg-sub-alt/80 active:scale-[.98] transition-[background-color,transform] px-2.5 sm:px-3.5 py-2 sm:py-2.5">
       <span className={cx('shrink-0 w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center', tone)}><Icon size={14} /></span>
       <span className="min-w-0">
         <span className="block leading-tight">
@@ -129,7 +129,7 @@ function Leaderboard({ t }: { t: ProfileTotals }) {
   return (
     <section className="mt-4 sm:mt-6">
       <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
-      <div className={cx('grid gap-1.5 sm:gap-2.5', ['', 'grid-cols-1 max-w-[16rem]', 'grid-cols-2', 'grid-cols-3'][cells.length])}>{cells}</div>
+      <div className={cx('grid gap-1.5 sm:gap-2.5', ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'][cells.length])}>{cells}</div>
     </section>
   )
 }

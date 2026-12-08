@@ -23,6 +23,7 @@ import { SignInAsk } from './components/SignInAsk'
 import { askToSaveResultsOnce } from './state/signInAsk'
 import { signedIn, useAuth } from './auth/firebase'
 import { firstVisitWelcome, freshAccount } from './state/welcome'
+import { Tour } from './components/Tour'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
@@ -35,7 +36,6 @@ const FixLyrics = lazy(early(() => import('./components/FixLyrics').then((m) => 
 const SettingsPanel = lazy(early(() => import('./components/SettingsPanel').then((m) => ({ default: m.SettingsPanel }))))
 const Disco = lazy(early(() => import('./components/Disco').then((m) => ({ default: m.Disco }))))
 const Welcome = lazy(early(() => import('./components/Welcome').then((m) => ({ default: m.Welcome }))))
-const Tutorial = lazy(early(() => import('./components/Tutorial').then((m) => ({ default: m.Tutorial }))))
 
 export default function App() {
   const s = useStudio()
@@ -179,7 +179,7 @@ export default function App() {
                   in its own pill: centred together */}
               <div className="pt-2.5 sm:pt-4 pb-1 flex justify-center">
                 {/* one soft pill behind the whole bar: a faint fill, no border */}
-                <div className="max-w-full min-w-0 flex items-center gap-1 rounded-full bg-sub-alt/60 px-2 sm:px-3">
+                <div data-tour="settings-bar" className="max-w-full min-w-0 flex items-center gap-1 rounded-full bg-sub-alt/60 px-2 sm:px-3">
                   <div className="min-w-0"><ErrorBoundary label="settings bar"><ConfigBar /></ErrorBoundary></div>
                   <Divider />
                   <ViewControls />
@@ -212,7 +212,7 @@ export default function App() {
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player
-                <PinchLyrics className="lyrics-return flex-1 min-h-0 flex flex-col justify-center">
+                <PinchLyrics data-tour="lyrics" className="lyrics-return flex-1 min-h-0 flex flex-col justify-center">
                   <Lyrics onEdit={() => setPanel('lyrics')} onFix={() => setPanel('fixlyrics')} big={s.session} />
                 </PinchLyrics>
               )}
@@ -262,6 +262,7 @@ export default function App() {
       <Suspense fallback={null}>
         {headphones.show && <HeadphoneNote onClose={headphones.close} />}
         {welcome && <Welcome fresh={welcome.fresh} name={welcome.name} onClose={closeWelcome} />}
+        <Tour />
         {s.settings.disco && s.track && !phone && <Disco />}
       </Suspense>
       {(s.error || s.micError) && (
@@ -284,7 +285,7 @@ export default function App() {
       {panel === 'settings' && <SettingsPanel onClose={close} onCalibrate={() => setPanel('calibrate')} onTutorial={() => setPanel('tutorial')} />}
       {panel === 'lyrics' && s.track && <LyricsEditor onClose={close} />}
       {panel === 'fixlyrics' && s.track && <FixLyrics onClose={close} onEditor={() => setPanel('lyrics')} />}
-      {panel === 'tutorial' && <Tutorial onClose={close} />}
+      {panel === 'tutorial' && <Suspense fallback={null}><Welcome onClose={close} /></Suspense>}
       {panel === 'calibrate' && <Calibration onClose={() => setPanel('settings')} />}
       </Suspense>
     </div>
@@ -292,10 +293,10 @@ export default function App() {
 }
 
 /** Lyrics that can be pinched (or ⌘ / ctrl + scrolled) bigger or smaller. */
-function PinchLyrics({ className, children }: { className: string; children: ReactNode }) {
+function PinchLyrics({ className, children, 'data-tour': tour }: { className: string; children: ReactNode; 'data-tour'?: string }) {
   const ref = useRef<HTMLDivElement>(null)
   useLyricsPinch(ref)
-  return <div ref={ref} className={className} style={{ touchAction: 'none' }}>{children}</div>
+  return <div ref={ref} data-tour={tour} className={className} style={{ touchAction: 'none' }}>{children}</div>
 }
 
 /** Once per visit: has the first test checked where the sound goes? */

@@ -52,7 +52,7 @@ export function Header({ open }: { open: (p: Panel) => void }) {
         <IconToggle tip="Settings" onClick={() => open('settings')}>
           <Settings size={17} />
         </IconToggle>
-        <IconToggle tip="How Lemody works" onClick={() => open('tutorial')}>
+        <IconToggle tip="How Lemody works" label="how Lemody works" onClick={() => open('tutorial')}>
           <Info size={17} />
         </IconToggle>
       </nav>

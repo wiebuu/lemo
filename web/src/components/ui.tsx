@@ -316,9 +316,11 @@ export function Tip({ tip, children, className, wide, preview }: {
  * When disabled, hovering explains *why* (`why`) instead of looking broken.
  */
 export function IconToggle({
-  tip, active, disabled, onClick, children, why, preview,
+  tip, active, disabled, onClick, children, why, preview, label,
 }: {
   tip: ReactNode; active?: boolean; disabled?: boolean; onClick?: () => void; children: ReactNode; why?: string; preview?: ReactNode
+  /** what a screen reader says (and the tour finds it by) */
+  label?: string
 }) {
   return (
     <Tip tip={disabled && why ? why : tip} preview={disabled && why ? undefined : preview}>
@@ -327,6 +329,7 @@ export function IconToggle({
         disabled={disabled}
         onClick={onClick}
         aria-pressed={active}
+        aria-label={label}
         className={cx(
           'p-1.5 rounded-md transition-all duration-200 disabled:opacity-30 flex items-center gap-1 active:scale-90',
           active ? 'text-main' : 'text-sub hover:text-text',

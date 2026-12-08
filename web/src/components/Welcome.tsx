@@ -1,12 +1,14 @@
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Activity, ArrowLeft, ArrowRight, ChevronRight, Crown, Gauge, GraduationCap, Headphones, Loader2, Play, User, X } from 'lucide-react'
+import { Activity, Compass, ArrowLeft, ArrowRight, ChevronRight, Crown, Gauge, GraduationCap, Headphones, Loader2, Play, User, X } from 'lucide-react'
 import { analyzer, type CatalogItem } from '../api/analyzer'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { shelfLanguages, visitorHome } from '../lib/region'
 import { shuffled, visitSeed } from '../lib/library'
 import { studio } from '../state/studio'
 import { cx } from './ui'
+import { startTour } from '../state/tour'
+import { SONG_STEP } from './Tour'
 
 /*
  * The welcome guide: what Lemody is, in a few short cards with a picture each. The singer
@@ -305,6 +307,11 @@ function useFirstSong(): CatalogItem | null {
  * no sign-in ask). `name`: their first name, for the greeting.
  */
 export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?: boolean; name?: string }) {
+  /** the guided tour over the real app: from the start on the home screen, from the song steps with a song open */
+  const tour = () => {
+    onClose()
+    setTimeout(() => startTour(studio.snap.track ? SONG_STEP : 0), 250)
+  }
   const topics = useMemo(() => (fresh ? [PROFILE, ...TOPICS] : TOPICS), [fresh])
   // where we are: the topic list, or a card (in one topic, or the whole tour)
   const [at, setAt] = useState<{ topics: Topic[]; i: number } | null>(null)
@@ -408,7 +415,7 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
             ? 'Your tests, streak and progress are saved from now on, on every device. Here’s what you can do.'
             : 'Lemody draws your pitch live on the original singer’s melody, scores every take, and teaches you to sing in tune. Free, in your browser.'}
         </p>
-        <div className="mt-3 sm:mt-4 text-[10.5px] uppercase tracking-wider text-sub">what would you like to see?</div>
+        <div className="mt-3 sm:mt-4 text-[10.5px] uppercase tracking-wider text-sub">or read about</div>
         <div className="mt-2 grid sm:grid-cols-2 gap-1 sm:gap-1.5">
           {topics.map((t) => (
             <button key={t.id} type="button" onClick={() => setAt({ topics: [t], i: 0 })}
@@ -423,9 +430,15 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
           ))}
         </div>
         <div className="sticky -bottom-4 sm:static -mx-4 px-4 sm:mx-0 sm:px-0 pt-3 pb-1 mt-1 sm:mt-4 bg-bg sm:bg-transparent flex flex-col sm:flex-row gap-2">
-          <div className="flex-1">{singButton}</div>
-          <button type="button" onClick={() => setAt({ topics, i: 0 })}
-            className="sm:flex-1 h-11 rounded-full bg-sub-alt text-text text-sm hover:bg-sub-alt/80">Show me everything</button>
+          <button type="button" onClick={tour}
+            className="sm:flex-1 h-11 rounded-full bg-main text-bg text-sm font-medium inline-flex items-center justify-center gap-2 active:scale-[.99]">
+            <Compass size={16} /> Show me around
+          </button>
+          <button type="button" onClick={() => void sing()} disabled={opening}
+            className="sm:flex-1 h-11 rounded-full bg-sub-alt text-text text-sm hover:bg-sub-alt/80 inline-flex items-center justify-center gap-2 px-4 disabled:opacity-70">
+            {opening ? <Loader2 size={15} className="animate-spin" /> : <Play size={14} className="fill-current" />}
+            <span className="truncate">Just sing {songName}</span>
+          </button>
         </div>
       </div>
     )

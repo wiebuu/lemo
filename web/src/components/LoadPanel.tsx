@@ -679,9 +679,12 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
           <SkeletonRows />
         ) : show === 'featured' ? (
           <>
-            {shelves.map((g) => g.items.length ? (
-              <FeaturedShelf key={g.id} label={g.label} items={g.items} counts={byId} opening={opening} preview={preview} onOpen={(id) => { preview.stop(); onOpen(id) }} />
-            ) : null)}
+            {shelves.filter((g) => g.items.length).map((g, i) => (
+              // the first shelf is where the tour starts
+              <div key={g.id} data-tour={i === 0 ? 'featured' : undefined}>
+                <FeaturedShelf label={g.label} items={g.items} counts={byId} opening={opening} preview={preview} onOpen={(id) => { preview.stop(); onOpen(id) }} />
+              </div>
+            ))}
             {!shelves.some((g) => g.items.length) && shownLang && (
               <div className="text-xs text-sub py-2 px-2">
                 no featured {languageName(shownLang)} songs —{' '}

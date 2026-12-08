@@ -1154,3 +1154,16 @@ input[type='range'].fx-range::-moz-range-thumb { width: 16px; height: 16px; back
 @media (prefers-reduced-motion: reduce) {
   .wl-in, .wl-draw, .wl-pulse, .wl-pop, .wl-grow, .wl-ring, .wl-wave { animation: none; stroke-dashoffset: 0; }
 }
+
+/* the guided tour (Tour.tsx): everything dims except the lit thing, which pulses gently */
+.tour-hole {
+  box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.62), 0 0 0 2px var(--main);
+  transition: left 0.3s ease, top 0.3s ease, width 0.3s ease, height 0.3s ease;
+  animation: tour-ring 1.8s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes tour-ring { 50% { box-shadow: 0 0 0 9999px rgb(0 0 0 / 0.62), 0 0 0 5px color-mix(in srgb, var(--main) 45%, transparent); } }
+.tour-card { animation: wl-in 0.3s ease-out both; }
+.tour-tap { animation: tour-tap 1.2s ease-in-out infinite; }
+@keyframes tour-tap { 50% { transform: translateY(-2px); opacity: .75; } }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-tap { animation: none; } }

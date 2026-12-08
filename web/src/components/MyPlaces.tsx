@@ -24,7 +24,7 @@ export function MyPlaces({ entries, onPick, slim }: { entries: TopEntry[]; onPic
     )
   }
   return (
-    <div className="not-prose rounded-xl border border-main/30 bg-main/10 px-2 py-2">
+    <div className="not-prose rounded-xl bg-main/10 px-2 py-2">
       <div className="flex items-center gap-1.5 px-1 pb-1 text-[10px] sm:text-[11px] uppercase tracking-wider text-text">
         <Crown size={12} className="text-main shrink-0" />
         you’re on today’s top{mine.length > 1 ? ` · ${mine.length} songs` : ''}

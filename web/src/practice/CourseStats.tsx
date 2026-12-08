@@ -53,7 +53,7 @@ export function CourseStats() {
         <InfoTip>Your lessons, stars and practice. Only you see this.</InfoTip>
         {streak > 0 && <span className="ml-auto normal-case tracking-normal text-[10.5px] sm:text-xs">{streak} {streak === 1 ? 'day' : 'days'} in a row</span>}
       </div>
-      <div className="rounded-xl surface px-3 sm:px-4 py-3">
+      <div className="rounded-xl bg-sub-alt/40 px-3 sm:px-4 py-3">
         <div className="grid grid-cols-4 gap-2">
           {stats.map(([label, value]) => (
             <div key={label} className="min-w-0">

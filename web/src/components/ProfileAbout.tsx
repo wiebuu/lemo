@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { AtSign, Check, Cloud, Ghost, Link2, Pencil, Plus, X } from 'lucide-react'
+import { AtSign, Check, Cloud, Ghost, Link2, X } from 'lucide-react'
 import { analyzer, type ProfileLink } from '../api/analyzer'
 import { cx } from './ui'
 
@@ -77,48 +77,56 @@ export function About({ bio, links }: { bio: string; links: ProfileLink[] }) {
   )
 }
 
-/** Your own bio and links, with a quiet way to change them. */
-export function AboutEditor({ bio, links, onSaved }: { bio: string; links: ProfileLink[]; onSaved: (v: { bio: string; links: ProfileLink[] }) => void }) {
-  const [editing, setEditing] = useState(false)
+/**
+ * Your profile's one editor: your name, bio and links together (opened by the pencil by your
+ * name). Closed, it shows just the bio and links.
+ */
+export function AboutEditor({ username, bio, links, editing, onClose, onSaved }: {
+  username: string
+  bio: string
+  links: ProfileLink[]
+  editing: boolean
+  onClose: () => void
+  onSaved: (v: { username: string; bio: string; links: ProfileLink[] }) => void
+}) {
+  const [name, setName] = useState(username)
   const [text, setText] = useState(bio)
   const [rows, setRows] = useState<ProfileLink[]>([])
   const [err, setErr] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
-  const start = () => {
+  const [opened, setOpened] = useState(false)
+  if (editing && !opened) {
+    // fresh copies each time it opens
+    setOpened(true)
+    setName(username)
     setText(bio)
     setRows([0, 1].map((i) => links[i] ?? { kind: 'instagram', url: '' }))
     setErr(null)
-    setEditing(true)
-  }
+  } else if (!editing && opened) setOpened(false)
   const save = async () => {
     setSaving(true)
     try {
+      let n = username
+      if (name.trim() !== username) n = (await analyzer.setUsername(name.trim())).username
       const r = await analyzer.setAbout(text, rows.filter((l) => l.url.trim()))
-      onSaved(r)
-      setEditing(false)
+      onSaved({ username: n, ...r })
+      onClose()
     } catch (e) {
       setErr((e as Error).message)
     } finally {
       setSaving(false)
     }
   }
-  if (!editing) {
-    const empty = !bio && !links.length
-    return (
-      <div className="min-w-0">
-        <About bio={bio} links={links} />
-        <button type="button" onClick={start}
-          className={cx('inline-flex items-center gap-1 rounded-full text-[11px] sm:text-xs text-sub hover:text-text', empty ? 'mt-2 bg-sub-alt/60 hover:bg-sub-alt px-2.5 py-1' : 'mt-1.5')}>
-          {empty ? <><Plus size={12} /> add a bio and links</> : <><Pencil size={11} /> edit bio and links</>}
-        </button>
-      </div>
-    )
-  }
+  if (!editing) return <About bio={bio} links={links} />
   const field = 'bg-sub-alt/60 rounded-lg outline-none focus:ring-1 focus:ring-main text-text placeholder:text-sub'
   return (
     <form className="mt-3 flex flex-col gap-2 max-w-md" onSubmit={(e) => { e.preventDefault(); void save() }}>
+      <input value={name} maxLength={20} spellCheck={false} autoCapitalize="none" aria-label="username" placeholder="username"
+        onChange={(e) => { setName(e.target.value); setErr(null) }}
+        onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}
+        className={cx(field, 'h-9 px-2.5 text-[16px] sm:text-sm font-medium')} />
       <div className="relative">
-        <textarea value={text} maxLength={BIO_MAX} rows={2} autoFocus placeholder="A few words about you: what you sing, where you're from…"
+        <textarea value={text} maxLength={BIO_MAX} rows={2} placeholder="A few words about you: what you sing, where you're from…"
           onChange={(e) => { setText(e.target.value); setErr(null) }}
           className={cx(field, 'w-full resize-none px-2.5 py-2 pr-12 text-[16px] sm:text-sm leading-snug')} aria-label="bio" />
         <span className="absolute right-2 bottom-2 text-[10px] text-sub tabular-nums">{text.length}/{BIO_MAX}</span>
@@ -150,7 +158,7 @@ export function AboutEditor({ bio, links, onSaved }: { bio: string; links: Profi
         <button type="submit" disabled={saving} className="inline-flex items-center gap-1 rounded-full bg-main text-bg text-xs font-medium px-3.5 py-1.5 disabled:opacity-60">
           <Check size={13} /> save
         </button>
-        <button type="button" onClick={() => setEditing(false)} className="inline-flex items-center gap-1 text-xs text-sub hover:text-text px-2 py-1.5"><X size={13} /> cancel</button>
+        <button type="button" onClick={onClose} className="inline-flex items-center gap-1 text-xs text-sub hover:text-text px-2 py-1.5"><X size={13} /> cancel</button>
         {err && <span className="text-[11px] text-error truncate">{err}</span>}
       </div>
     </form>

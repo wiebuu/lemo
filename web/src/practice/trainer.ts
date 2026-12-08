@@ -119,6 +119,19 @@ export class VoiceIO {
 
 // ---------------------------------------------------------------- the trainer
 
+/**
+ * Which octave of a note you're singing it in (0 = the one in your range), given how far
+ * off you are in cents. Singing it an octave up or down counts (a low voice on a high note),
+ * but only when you're really near that octave's note — someone a fifth too high is too high,
+ * never "a fourth too low". Once on an octave it sticks a little, so the line doesn't jump.
+ */
+export function octaveFor(raw: number, was: number): number {
+  const near = (k: number, room: number) => Math.abs(raw - 1200 * k) <= room
+  if (was !== 0 && near(was, 450)) return was
+  const k = Math.round(raw / 1200)
+  return k !== 0 && near(k, 250) ? k : 0
+}
+
 export interface NoteResult {
   /** average distance from the note while it counted, cents */
   off: number
@@ -144,6 +157,8 @@ export class Trainer {
   /** what you're singing, as a MIDI note */
   sung: number | null = null
   hints = 0
+  /** how close counts as in tune, cents (some lessons are stricter) */
+  tolerance = IN_TUNE
   startedAt = 0
   finishedAt = 0
   private noteStartedAt = 0
@@ -168,19 +183,8 @@ export class Trainer {
     this.octave = 0
   }
 
-  /**
-   * Cents from the note. Singing it an octave up or down counts (a low voice on a high note),
-   * but only when you're really near that octave's note — someone a fifth too high is too high,
-   * never "a fourth too low" (which put the line at the wrong end). Once you're on an octave it
-   * sticks a little, so the line doesn't jump between ends.
-   */
   private centsFrom(raw: number): number {
-    const near = (k: number, room: number) => Math.abs(raw - 1200 * k) <= room
-    if (this.octave !== 0 && !near(this.octave, 450)) this.octave = 0
-    if (this.octave === 0) {
-      const k = Math.round(raw / 1200)
-      if (k !== 0 && near(k, 250)) this.octave = k
-    }
+    this.octave = octaveFor(raw, this.octave)
     return raw - 1200 * this.octave
   }
 
@@ -212,7 +216,7 @@ export class Trainer {
     const c = this.centsFrom((r.midi - (home + this.notes[this.idx])) * 100)
     // a light smoothing (~50 ms) so a single wobbly reading doesn't flip the verdict; a big jump is taken at once
     this.cents = this.cents === null || Math.abs(c - this.cents) > 80 ? c : this.cents + 0.3 * (c - this.cents)
-    this.inTune = Math.abs(this.cents) <= (this.inTune ? OUT_OF_TUNE : IN_TUNE)
+    this.inTune = Math.abs(this.cents) <= this.tolerance + (this.inTune ? OUT_OF_TUNE - IN_TUNE : 0)
     if (this.inTune) {
       this.held += dt
       this.offSum += Math.abs(this.cents)

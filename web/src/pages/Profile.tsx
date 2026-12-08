@@ -10,6 +10,7 @@ import type { MetricKey } from '../lib/types'
 import { go, navigate } from './router'
 import { MyPlaces } from '../components/MyPlaces'
 import { showOnTop } from './topPlace'
+import { CourseStats } from '../practice/CourseStats'
 
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${(v * 100).toFixed(2)}%`)
 const num = (n: number) => n.toLocaleString('en-IN')
@@ -443,6 +444,7 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
       </Header>
       <OnTopToday />
       <Totals t={data} days={data.days} />
+      <CourseStats />
       <ActivityCalendar days={data.days} />
       <ScoreChart history={data.history} />
       <History history={data.history} />

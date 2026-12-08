@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { cleanVoice, foldOctaveSlips, placeOnMelody, runStart, smoothBack } from './voiceLine'
+import { cleanVoice, foldOctaveSlips, placeOnMelody, runOctave, runStart, smoothBack } from './voiceLine'
 
 describe('placeOnMelody', () => {
   it('does not flip octaves when singing about half an octave away', () => {
@@ -18,10 +18,21 @@ describe('placeOnMelody', () => {
     const vals = [60, 60, 70, 70, 70, 70, 70]
     const atInstant = [60, 60, 60, 60, 70, 70, 70]
     const around = [[60], [60, 70], [60, 70], [60, 70], [60, 70], [70], [70]]
-    expect(placeOnMelody(vals, atInstant, 0)).toEqual([60, 60, 58, 58, 70, 70, 70]) // the dip it used to draw
+    expect(placeOnMelody(vals, atInstant, 0)).toEqual(vals)
     expect(placeOnMelody(vals, around, 0)).toEqual(vals)
     // and late: still on the old note when the melody has already leapt
     expect(placeOnMelody([60, 60, 60, 70, 70], [[60], [60, 70], [60, 70], [60, 70], [70]], 0)).toEqual([60, 60, 60, 70, 70])
+  })
+  it('singing far too high is drawn high, far too low is drawn low (never wrapped round)', () => {
+    for (const off of [5, 7, 8, 9, -5, -7, -9]) {
+      const vals = Array(20).fill(60 + off)
+      expect(placeOnMelody(vals, vals.map(() => 60), 0)).toEqual(vals)
+    }
+  })
+  it('a low voice singing the song an octave down lands on the melody, and stays in that octave', () => {
+    const anchors = Array(20).fill(60)
+    expect(placeOnMelody(Array(20).fill(48.3), anchors, 0).map(Math.round)).toEqual(anchors)
+    expect(runOctave(Array(20).fill(55), anchors, -1)).toBe(-1) // then 7 too high for them: drawn high
   })
   it('removes the key offset (singing in another key lands on the melody)', () => {
     const out = placeOnMelody([57, 59, 57], [60, 62, 60], -3)

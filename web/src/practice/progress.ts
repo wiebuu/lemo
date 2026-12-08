@@ -13,6 +13,10 @@ export interface Progress {
   /** best test result per lesson */
   best: Record<string, { acc: number; stars: number }>
   free: { line: string; hold: number; autoplay: boolean }
+  /** practice done per day (local date): seconds singing and notes sung */
+  log?: Record<string, { sec: number; notes: number }>
+  /** the note game: best score (0–100) per level, and rounds played */
+  game?: { best: Record<string, number>; plays: number }
   /** when this was last changed (ms) — the newer copy's settings win */
   updatedAt?: number
 }
@@ -36,6 +40,29 @@ export function storedProgress(): Partial<Progress> | null {
 export function loadProgress(): Progress {
   const base: Progress = { notation: defaultNotation(), home: 48, voiceSet: false, best: {}, free: { line: '', hold: 1, autoplay: true } }
   return { ...base, ...storedProgress() }
+}
+
+export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
+
+/** Today's practice with a stage or a round added (the last year or so is kept). */
+export function addPractice(log: Progress['log'], seconds: number, notes: number, day = dayKey()): NonNullable<Progress['log']> {
+  const was = log?.[day] ?? { sec: 0, notes: 0 }
+  const next = { ...log, [day]: { sec: Math.round(was.sec + seconds), notes: was.notes + notes } }
+  const days = Object.keys(next).sort()
+  for (const old of days.slice(0, Math.max(0, days.length - 400))) delete next[old]
+  return next
+}
+
+/** Days in a row with practice, up to today (or yesterday, while today is still ahead). */
+export function practiceStreak(log: Progress['log'], today = new Date()): number {
+  const d = new Date(today)
+  if (!log?.[dayKey(d)]) d.setDate(d.getDate() - 1)
+  let n = 0
+  while (log?.[dayKey(d)]) {
+    n++
+    d.setDate(d.getDate() - 1)
+  }
+  return n
 }
 
 /** Save a change made here (stamped now, and sent on to your account when signed in). */
@@ -67,10 +94,20 @@ export function mergeProgress(a: Partial<Progress> | null, b: Partial<Progress> 
     const o = best[id]
     best[id] = !o ? r : { stars: Math.max(o.stars, r.stars), acc: Math.max(o.acc, r.acc) }
   }
+  // practice time and game scores: the fuller of the two, day by day and level by level
+  const log: NonNullable<Progress['log']> = { ...older.log }
+  for (const [day, r] of Object.entries(newer.log ?? {})) {
+    const o = log[day]
+    log[day] = !o ? r : { sec: Math.max(o.sec, r.sec), notes: Math.max(o.notes, r.notes) }
+  }
+  const scores: Record<string, number> = { ...older.game?.best }
+  for (const [lv, v] of Object.entries(newer.game?.best ?? {})) scores[lv] = Math.max(scores[lv] ?? 0, v)
   return {
     ...older,
     ...newer,
     best,
+    ...(older.log || newer.log ? { log } : {}),
+    ...(older.game || newer.game ? { game: { best: scores, plays: Math.max(older.game?.plays ?? 0, newer.game?.plays ?? 0) } } : {}),
     voiceSet: !!(older.voiceSet || newer.voiceSet),
     updatedAt: Math.max(older.updatedAt ?? 0, newer.updatedAt ?? 0),
   }

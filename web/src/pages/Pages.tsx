@@ -10,8 +10,8 @@ import { ProfilePage, UserPage } from './Profile'
 import { back, go, navigate } from './router'
 import { ARTICLES, SITE, UPDATED, type Article } from './content.js'
 
-export const PAGES: Record<string, { title: string; seoTitle?: string; description?: string; body: () => ReactNode; /** smaller text and spacing on phones (lists and numbers, not reading) */ compact?: boolean; /** the page draws its own heading */ bare?: boolean; /** a wider column (profiles) */ wide?: boolean }> = {
-  '/top': { title: 'Leaderboard', seoTitle: 'Leaderboard: today’s best singers · Lemody', body: TopPage, compact: true },
+export const PAGES: Record<string, { title: string; seoTitle?: string; description?: string; body: () => ReactNode; /** smaller text and spacing on phones (lists and numbers, not reading) */ compact?: boolean; /** the page draws its own heading */ bare?: boolean; /** a wider column (profiles) */ wide?: boolean; /** fits the screen: no scrolling, the footer always in sight */ fit?: boolean }> = {
+  '/top': { title: 'Leaderboard', seoTitle: 'Leaderboard: today’s best singers · Lemody', body: TopPage, compact: true, fit: true },
   '/stats': { title: 'Stats', body: StatsPage, compact: true },
   '/coming': { title: 'Song requests', body: ComingPage, compact: true },
   '/profile': { title: 'Profile', body: ProfilePage, compact: true, bare: true, wide: true },
@@ -64,15 +64,15 @@ export function SitePage({ path }: { path: string }) {
     // and the footer is the same one, in the same place, as on the home screen — so it never
     // seems to load again or jump
     <div ref={scroller} className="fixed inset-0 z-[70] bg-bg overflow-y-auto overscroll-contain">
-      <div className={`${page?.wide ? 'max-w-4xl' : 'max-w-2xl'} mx-auto px-4 sm:px-8 min-h-full flex flex-col`}>
+      <div className={`${page?.wide ? 'max-w-4xl' : 'max-w-2xl'} mx-auto px-4 sm:px-8 flex flex-col ${page?.fit ? 'h-full min-h-[480px]' : 'min-h-full'}`}>
         <header className="flex items-center gap-2 sm:gap-4 pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3 sticky top-0 bg-bg/90 backdrop-blur z-10">
           <a href="/" onClick={go} aria-label="Lemody home"><Wordmark /></a>
           <span className="flex-1" />
           <BackButton />
         </header>
-        <main key={path} className={cx('screen-in', page?.compact ? 'flex-1 py-4 sm:py-12' : 'flex-1 py-8 sm:py-12')}>
+        <main key={path} className={cx('screen-in flex-1', page?.fit ? 'min-h-0 flex flex-col pt-2 sm:pt-5' : page?.compact ? 'py-4 sm:py-12' : 'py-8 sm:py-12')}>
           {page ? (
-            <article className={page.compact ? 'prose-lemody prose-compact' : 'prose-lemody'}>
+            <article className={cx('prose-lemody', page.compact && 'prose-compact', page.fit && 'flex-1 min-h-0 flex flex-col [&>h1]:mb-2! [&>h1]:text-[21px]! sm:[&>h1]:text-[24px]!')}>
               {!page.bare && <h1>{page.title}</h1>}
               <page.body />
             </article>

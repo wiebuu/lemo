@@ -3,7 +3,7 @@
 // Phones first: compact type, small controls, the actions in a bar under the thumb.
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type ReactNode } from 'react'
-import { ArrowRight, AudioWaveform, Check, ChevronLeft, ChevronRight, Lock, Mic, MicVocal, PencilLine, RotateCcw, SkipForward, Star, Volume2 } from 'lucide-react'
+import { ArrowRight, AudioWaveform, Check, ChevronDown, ChevronLeft, ChevronRight, Gamepad2, Lock, Mic, MicVocal, PencilLine, RotateCcw, SkipForward, Star, Volume2 } from 'lucide-react'
 import { Wordmark, useAccentStroke } from '../components/Brand'
 import { cx } from '../components/ui'
 import { back, navigate } from '../pages/router'
@@ -12,20 +12,16 @@ import { BackButton } from '../pages/Pages'
 import { studio } from '../state/studio'
 import { median, midiToNoteName } from '../lib/music'
 import {
-  LESSONS, NOTATIONS, SCALE, STEPS, homeName, introText, label, lessonNotes, lessonSteps, lessonTitle, parseLine,
-  starsFor, toSemis, writeLine, type Notation, type StepKind,
+  LESSONS, NOTATIONS, SCALE, STEPS, UNITS, homeName, introText, isOpen, label, lessonNotes, lessonSteps, lessonTitle, parseLine,
+  starsFor, stepsFor, writeLine, type Notation, type StepKind,
 } from './course'
 import { IN_TUNE, Trainer, VoiceIO, loadProgress, saveProgress, type MicIssue, type Progress } from './trainer'
-import { COURSE_LOADED } from './progress'
+import { COURSE_LOADED, addPractice, dayKey, practiceStreak } from './progress'
+import { openLevel } from './game'
+import NoteRun from './NoteRun'
 import { syncCourseNow } from '../state/cloud'
 
-type Screen = { k: 'home' } | { k: 'voice'; then?: number } | { k: 'lesson'; i: number } | { k: 'free' }
-
-/** Two parts to the course: the scale, one note at a time; then moving around it. */
-const UNITS = [
-  { title: 'The scale, note by note', from: 0, to: 8 },
-  { title: 'Moving around', from: 8, to: LESSONS.length },
-]
+type Screen = { k: 'home' } | { k: 'voice'; then?: number } | { k: 'lesson'; i: number } | { k: 'free' } | { k: 'game' }
 
 /** Redraws at screen rate while on (the trainer changes ~94×/s; React just shows a copy). */
 function useFrames(on: boolean) {
@@ -42,8 +38,6 @@ function useFrames(on: boolean) {
   }, [on])
   return redraw
 }
-
-const unlocked = (p: Progress, i: number) => i === 0 || !!p.best[LESSONS[i - 1].id]
 
 export default function PracticeApp() {
   const [p, setP] = useState(loadProgress)
@@ -116,7 +110,9 @@ export default function PracticeApp() {
       </div>
 
       <main key={screenKey} className="screen-in max-w-3xl mx-auto px-4 sm:px-8 pt-3 sm:pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
-        {screen.k === 'home' && <CourseMap p={p} update={update} open={openLesson} free={() => setScreen({ k: 'free' })} voice={() => setScreen({ k: 'voice' })} />}
+        {screen.k === 'home' && <CourseMap p={p} update={update} open={openLesson} free={() => setScreen({ k: 'free' })} voice={() => setScreen({ k: 'voice' })}
+          game={() => setScreen(p.voiceSet ? { k: 'game' } : { k: 'voice' })} />}
+        {screen.k === 'game' && <NoteRun voice={voice} p={p} update={update} back={() => setScreen({ k: 'home' })} />}
         {screen.k === 'voice' && (
           <VoiceSetup voice={voice} p={p} back={() => setScreen({ k: 'home' })}
             done={(home) => {
@@ -137,12 +133,24 @@ export default function PracticeApp() {
 
 // =================================================================== course map
 
-function CourseMap({ p, update, open, free, voice }: { p: Progress; update: (x: Partial<Progress>) => void; open: (i: number) => void; free: () => void; voice: () => void }) {
+function CourseMap({ p, update, open, free, voice, game }: { p: Progress; update: (x: Partial<Progress>) => void; open: (i: number) => void; free: () => void; voice: () => void; game: () => void }) {
   const done = LESSONS.filter((l) => p.best[l.id]).length
   const stars = LESSONS.reduce((a, l) => a + (p.best[l.id]?.stars ?? 0), 0)
   const firstOpen = LESSONS.findIndex((l) => !p.best[l.id])
   const next = firstOpen >= 0 ? firstOpen : LESSONS.length - 1
   const l = LESSONS[next]
+  // the unit you're in is open; the rest fold away (it's a long course)
+  let from = 0
+  const units = UNITS.map((u) => {
+    const at = from
+    from += u.lessons.length
+    return { ...u, from: at }
+  })
+  const here = units.findIndex((u) => next >= u.from && next < u.from + u.lessons.length)
+  const [shown, setShown] = useState<number | null>(here)
+  const minutes = Math.round((p.log?.[dayKey()]?.sec ?? 0) / 60)
+  const streak = practiceStreak(p.log)
+  const level = openLevel(p.game?.best)
   return (
     <div>
       {/* the start screen's staff and sung line: shaky at first, steadier with every lesson done */}
@@ -151,7 +159,7 @@ function CourseMap({ p, update, open, free, voice }: { p: Progress; update: (x: 
       <div className="mt-1 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
         <div>
           <h1 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-[1.05] text-text">Learn to <span className="accent-text">sing</span> in tune</h1>
-          <p className="mt-1 text-[13px] text-sub">Hear a note, sing it, hold it. One new note each lesson.</p>
+          <p className="mt-1 text-[13px] text-sub">Hear a note, sing it, hold it. {LESSONS.length} lessons, from your first note to your finest.</p>
         </div>
         <NotationSwitch value={p.notation} onChange={(notation) => update({ notation })} />
       </div>
@@ -163,7 +171,7 @@ function CourseMap({ p, update, open, free, voice }: { p: Progress; update: (x: 
       ) : (
         <UpNext kicker={done === LESSONS.length ? 'Course complete · aim for ★★★' : `Lesson ${next + 1} · ${done ? 'up next' : 'start here'}`}
           title={lessonTitle(l, p.notation, p.home)} text={l.about}
-          glyph={<span className="w-11 h-11 rounded-xl bg-main/10 flex items-end justify-center pb-2.5 shrink-0"><StepGlyph notes={lessonNotes(l)} lit={l.adds !== undefined ? SCALE[l.adds] : undefined} size="md" /></span>}
+          glyph={<span className="w-11 h-11 rounded-xl bg-main/10 flex items-end justify-center pb-2.5 shrink-0"><StepGlyph notes={lessonNotes(l)} lit={l.adds} size="md" /></span>}
           onClick={() => open(next)} />
       )}
       <div className="mt-3 flex items-center gap-3 text-[11px] text-sub tabular-nums">
@@ -171,23 +179,49 @@ function CourseMap({ p, update, open, free, voice }: { p: Progress; update: (x: 
           <div className="h-full bg-main rounded-full transition-[width] duration-700" style={{ width: `${(done / LESSONS.length) * 100}%` }} />
         </div>
         <span>{done}/{LESSONS.length} lessons</span>
-        <span className="flex items-center gap-1"><Star size={10} className="fill-current text-main" />{stars}</span>
+        <span className="flex items-center gap-1"><Star size={10} className="fill-current text-main" />{stars}/{LESSONS.length * 3}</span>
       </div>
+      <p className="mt-1.5 text-[11px] text-sub tabular-nums">
+        {minutes ? `${minutes} min practised today` : 'Ten minutes a day is what makes it stick'}{streak > 1 ? ` · ${streak} days in a row` : ''}
+      </p>
 
-      {UNITS.map((u, ui) => {
-        const unitDone = LESSONS.slice(u.from, u.to).filter((x) => p.best[x.id]).length
+      {/* the game: for any day, and for after the lessons */}
+      <button type="button" onClick={game}
+        className="group mt-5 w-full text-left flex items-center gap-3.5 rounded-2xl bg-sub-alt/70 hover:bg-sub-alt p-3.5 sm:p-4 transition-colors active:scale-[.995]">
+        <span className="w-11 h-11 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0"><Gamepad2 size={18} /></span>
+        <span className="flex-1 min-w-0">
+          <span className="block text-[15px] font-semibold tracking-tight text-text">Note run</span>
+          <span className="block text-[12px] text-sub truncate">Sing the notes as they come</span>
+        </span>
+        <span className="text-[11px] text-sub tabular-nums shrink-0">level <b className="text-text text-[13px] font-semibold">{level}</b></span>
+        <ChevronRight size={15} className="text-sub shrink-0" />
+      </button>
+
+      {units.map((u, ui) => {
+        const unitDone = u.lessons.filter((x) => p.best[x.id]).length
+        const unitStars = u.lessons.reduce((a, x) => a + (p.best[x.id]?.stars ?? 0), 0)
+        const open_ = shown === ui
+        const locked = !isOpen(p.best, u.from)
         return (
-          <section key={u.title} className="mt-8">
-            <div className="flex items-baseline justify-between mb-2 px-1">
-              <Eyebrow>Unit {ui + 1} · {u.title}</Eyebrow>
-              <span className="text-[11px] text-sub tabular-nums">{unitDone}/{u.to - u.from}</span>
-            </div>
-            <div className="rounded-2xl border border-line divide-y divide-line overflow-hidden">
-              {LESSONS.slice(u.from, u.to).map((les, k) => {
-                const i = u.from + k
-                return <LessonRow key={les.id} n={i + 1} p={p} lesson={les} open={unlocked(p, i)} current={p.voiceSet && i === next && firstOpen >= 0} onClick={() => open(i)} />
-              })}
-            </div>
+          <section key={u.title} className={ui ? 'mt-2.5' : 'mt-8'}>
+            <button type="button" onClick={() => setShown(open_ ? null : ui)} aria-expanded={open_}
+              className="w-full text-left flex items-center gap-3 px-1 py-2">
+              <span className="flex-1 min-w-0">
+                <Eyebrow accent={ui === here && !open_}>Unit {ui + 1} · {u.title}</Eyebrow>
+                <span className="block mt-0.5 text-[11.5px] text-sub truncate">{u.about}</span>
+              </span>
+              <span className="text-[11px] text-sub tabular-nums shrink-0">{unitDone}/{u.lessons.length}{unitStars ? ` · ${unitStars}★` : ''}</span>
+              {locked && <Lock size={11} className="text-sub/50 shrink-0" />}
+              <ChevronDown size={15} className={cx('text-sub shrink-0 transition-transform', open_ && 'rotate-180')} />
+            </button>
+            {open_ && (
+              <div className="rounded-2xl border border-line divide-y divide-line overflow-hidden">
+                {u.lessons.map((les, k) => {
+                  const i = u.from + k
+                  return <LessonRow key={les.id} n={i + 1} p={p} lesson={les} open={isOpen(p.best, i)} current={p.voiceSet && i === next && firstOpen >= 0} onClick={() => open(i)} />
+                })}
+              </div>
+            )}
           </section>
         )
       })}
@@ -320,9 +354,9 @@ function LessonRow({ n, p, lesson, open, current, onClick }: { n: number; p: Pro
           <span className="truncate">{lessonTitle(lesson, p.notation, p.home)}</span>
           {current && <span className="shrink-0 text-[9.5px] font-medium uppercase tracking-[0.12em] text-main">next</span>}
         </span>
-        <span className={cx('block text-[11.5px] truncate', open ? 'text-sub' : 'text-sub/40')}>{lesson.about}</span>
+        <span className={cx('block text-[11.5px] truncate', open ? 'text-sub' : 'text-sub/40')}>{lesson.check ? '2★ to open the next unit · ' : ''}{lesson.about}</span>
       </span>
-      <span className={cx('shrink-0', !open && 'opacity-40')}><StepGlyph notes={lessonNotes(lesson)} lit={lesson.adds !== undefined ? SCALE[lesson.adds] : undefined} /></span>
+      <span className={cx('shrink-0', !open && 'opacity-40')}><StepGlyph notes={lessonNotes(lesson)} lit={lesson.adds} /></span>
       <span className="w-11 flex justify-end shrink-0">
         {!open ? <Lock size={12} className="text-sub/40" /> : best ? <Stars n={best.stars} size={9} /> : <ChevronRight size={15} className="text-sub" />}
       </span>
@@ -347,11 +381,11 @@ function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; t
 function StepGlyph({ notes, lit, size = 'sm' }: { notes: number[]; lit?: number; size?: 'sm' | 'md' }) {
   const unit = size === 'md' ? 3.8 : 2.9
   return (
-    <span className="flex items-end gap-[2px]" aria-hidden>
-      {SCALE.map((s, k) => (
-        <span key={s} className={cx('rounded-[1px]', size === 'md' ? 'w-[3px]' : 'w-[2.5px]',
+    <span className={cx('flex items-end', stepsFor(notes).length > 11 ? 'gap-px' : 'gap-[2px]')} aria-hidden>
+      {stepsFor(notes).map((s, k, all) => (
+        <span key={s} className={cx('rounded-[1px]', all.length > 15 ? 'w-px' : all.length > 11 ? 'w-[1.5px]' : size === 'md' ? 'w-[3px]' : 'w-[2.5px]',
           s === lit ? 'bg-main' : notes.includes(s) ? 'bg-sub/70' : 'bg-line')}
-          style={{ height: 4 + k * unit * (size === 'md' ? 0.75 : 0.7) }} />
+          style={{ height: 4 + (k * (8 / Math.max(8, all.length))) * unit * (size === 'md' ? 0.75 : 0.7) }} />
       ))}
     </span>
   )
@@ -505,6 +539,7 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
   const [mic, setMic] = useState<'starting' | 'on' | string>('starting')
   const step = steps[stepI]
   const known = lessonNotes(lesson)
+  trainer.tolerance = lesson.tol ?? IN_TUNE
 
   useFrames(phase === 'run' && mic === 'on')
 
@@ -538,12 +573,17 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
       n[stepI] = r
       return n
     })
+    const log = addPractice(p.log, practised(t), t.results.length - t.skipped)
     if (step.kind === 'test') {
       const best = p.best[lesson.id]
-      if (!best || r.stars > best.stars || (r.stars === best.stars && r.acc > best.acc)) update({ best: { ...p.best, [lesson.id]: { acc: r.acc, stars: r.stars } } })
+      const better = !best || r.stars > best.stars || (r.stars === best.stars && r.acc > best.acc)
+      update({ log, ...(better ? { best: { ...p.best, [lesson.id]: { acc: r.acc, stars: r.stars } } } : {}) })
       setPhase('finished')
-    } else setPhase('done')
-  }, [trainer, stepI, step, p.best, lesson.id, update])
+    } else {
+      update({ log })
+      setPhase('done')
+    }
+  }, [trainer, stepI, step, p.best, p.log, lesson.id, update])
 
   useEffect(() => {
     voice.onReading = (r, quiet) => {
@@ -598,7 +638,8 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
 
   if (phase === 'finished' && results[stepI]) {
     return <LessonDone n={i + 1} title={title} steps={steps} results={results} trainer={trainer} p={p} best={p.best[lesson.id]}
-      again={redo} next={i + 1 < LESSONS.length ? next : undefined} home={home} r={results[stepI]!} />
+      again={redo} next={i + 1 < LESSONS.length && isOpen(p.best, i + 1) ? next : undefined} home={home} r={results[stepI]!}
+      gate={lesson.check && i + 1 < LESSONS.length && !isOpen(p.best, i + 1) ? 'Two stars here opens the next unit.' : undefined} />
   }
 
   return (
@@ -609,7 +650,7 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
       </div>
 
       {/* the stages, as a segmented track */}
-      <div className="mt-4 grid grid-cols-4 gap-1.5">
+      <div className="mt-4 grid gap-1.5" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
         {steps.map((s, k) => {
           const r = results[k]
           const now = k === stepI && phase === 'run'
@@ -633,7 +674,7 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
       {phase === 'done' && results[stepI] ? (
         <StepDone kind={step.kind} r={results[stepI]!} again={redo} next={advance} nextName={STEPS[steps[stepI + 1].kind].name} />
       ) : (
-        <Exercise trainer={trainer} p={p} hold={lesson.hold} known={known} lit={lesson.adds !== undefined ? SCALE[lesson.adds] : undefined}
+        <Exercise trainer={trainer} p={p} hold={lesson.hold} known={known} lit={lesson.adds}
           kind={step.kind} mic={mic} retryMic={() => void startMic()} hint={hint} skip={skip} />
       )}
     </div>
@@ -675,7 +716,7 @@ function Exercise({ trainer: t, p, hold, known, lit, kind, mic, retryMic, hint, 
         mic === 'starting' ? <p className="mt-10 text-center text-[13px] text-sub">Starting the microphone…</p> : <MicProblem message={mic} retry={retryMic} />
       ) : (
         <>
-          <Readout target={cur} cents={t.cents} inTune={t.inTune} sung={t.sung} progress={progress} p={p} issue={t.health.issue} />
+          <Readout target={cur} cents={t.cents} inTune={t.inTune} sung={t.sung} progress={progress} p={p} issue={t.health.issue} tol={t.tolerance} />
 
           {/* the numbers, in one quiet line */}
           <div className="mt-5 grid grid-cols-4 divide-x divide-line text-center">
@@ -685,7 +726,7 @@ function Exercise({ trainer: t, p, hold, known, lit, kind, mic, retryMic, hint, 
             <Figure value={String(counted ? t.hints : t.skipped)} label={counted ? 'hints' : 'skipped'} />
           </div>
 
-          <Stairs p={p} known={known} target={cur} lit={lit} cents={t.cents} inTune={t.inTune} />
+          <Stairs p={p} known={known} target={cur} lit={lit} cents={t.cents} inTune={t.inTune} tol={t.tolerance} />
 
           {/* the two actions: under the thumb on phones, quietly centred on desktop */}
           <div className="h-20 sm:hidden" />
@@ -711,7 +752,7 @@ function Figure({ value, label: l }: { value: string; label: string }) {
 }
 
 /** The note to sing inside a ring that fills while you hold it, and what to do now. */
-function Readout({ target, cents, inTune, sung, progress, p, issue }: { target?: number; cents: number | null; inTune: boolean; sung: number | null; progress: number; p: Progress; issue: MicIssue }) {
+function Readout({ target, cents, inTune, sung, progress, p, issue, tol }: { target?: number; cents: number | null; inTune: boolean; sung: number | null; progress: number; p: Progress; issue: MicIssue; tol: number }) {
   const hint = cents === null ? 'Sing it' : inTune ? (progress > 0.08 ? 'Hold it…' : 'There!')
     : cents < 0 ? (cents < -150 ? 'Much higher' : 'A little higher') : cents > 150 ? 'Much lower' : 'A little lower'
   // the dot glides after your voice (a semitone each way), and rests where it was between notes
@@ -732,7 +773,7 @@ function Readout({ target, cents, inTune, sung, progress, p, issue }: { target?:
         </div>
         {/* a small needle: left = low, right = high (a semitone each way), the middle band is in tune */}
         <div className="mt-2.5 relative h-[3px] rounded-full bg-line">
-          <div className="absolute inset-y-0 rounded-full bg-main/30" style={{ left: `${50 - IN_TUNE / 2}%`, right: `${50 - IN_TUNE / 2}%` }} />
+          <div className="absolute inset-y-0 rounded-full bg-main/30" style={{ left: `${50 - tol / 2}%`, right: `${50 - tol / 2}%` }} />
           <div className="absolute -top-1 -bottom-1 left-1/2 w-px bg-sub/40" />
           {dot !== null && (
             <div className={cx('absolute top-1/2 w-2.5 h-2.5 -mt-[5px] -ml-[5px] rounded-full ring-2 ring-bg transition-[background-color,opacity] duration-200', inTune ? 'bg-main' : 'bg-text', cents === null && 'opacity-30')}
@@ -773,8 +814,10 @@ function MicHint({ issue }: { issue: Exclude<MicIssue, null> }) {
  * Near the note the line moves 4× more than the steps would (a few cents shows), so you
  * can see your voice wobble and settle; further off it falls back to the steps' scale.
  */
-function Stairs({ p, known, target, lit, cents, inTune }: { p: Progress; known: number[]; target?: number; lit?: number; cents: number | null; inTune: boolean }) {
-  const lvl = (s: number) => 14 + (s + 1) * 6.5
+function Stairs({ p, known, target, lit, cents, inTune, tol }: { p: Progress; known: number[]; target?: number; lit?: number; cents: number | null; inTune: boolean; tol: number }) {
+  const steps = stepsFor(known)
+  const low = Math.min(0, steps[0])
+  const lvl = (s: number) => 14 + (s - low + 1) * (low < 0 ? 5.4 : 6.5)
   const H = lvl(13.5)
   const ZOOM = 0.25 // px per cent near the note (the steps: 0.065)
   const off = (c: number) => Math.sign(c) * (Math.abs(c) <= 100 ? Math.abs(c) * ZOOM : 100 * ZOOM + (Math.abs(c) - 100) * 0.065)
@@ -783,7 +826,7 @@ function Stairs({ p, known, target, lit, cents, inTune }: { p: Progress; known: 
   return (
     <div className="mt-7 relative" style={{ height: H }} aria-hidden>
       <div className="absolute inset-0 flex items-end gap-[3px] sm:gap-1">
-        {SCALE.map((s) => {
+        {steps.map((s) => {
           const on = s === target
           const has = known.includes(s)
           return (
@@ -791,8 +834,8 @@ function Stairs({ p, known, target, lit, cents, inTune }: { p: Progress; known: 
               on ? 'bg-main/15 border-main' : s === lit ? 'bg-sub-alt border-main/40' : has ? 'bg-sub-alt border-line' : 'bg-sub-alt/40 border-transparent')}
               style={{ height: lvl(s) }}>
               {/* where "in tune" is: a soft band around the top of the lit step */}
-              {on && <span className="absolute inset-x-0 bg-main/20 rounded-sm" style={{ top: -IN_TUNE * ZOOM, height: IN_TUNE * ZOOM * 2 }} />}
-              <span className={cx('absolute top-2 inset-x-0 text-center font-mono text-[10px] sm:text-[11px]', on ? 'text-text' : has ? 'text-sub' : 'text-sub/30')}>
+              {on && <span className="absolute inset-x-0 bg-main/20 rounded-sm" style={{ top: -tol * ZOOM, height: tol * ZOOM * 2 }} />}
+              <span className={cx('absolute top-2 inset-x-0 text-center font-mono sm:text-[11px]', steps.length > 11 ? 'text-[8.5px]' : 'text-[10px]', on ? 'text-text' : has ? 'text-sub' : 'text-sub/30')}>
                 <NoteText s={s} p={p} />
               </span>
             </div>
@@ -833,7 +876,8 @@ function StepDone({ kind, r, again, next, nextName }: { kind: StepKind; r: StepR
   )
 }
 
-function LessonDone({ n, title, steps, results, trainer, p, best, again, next, home, r }: {
+function LessonDone({ n, title, steps, results, trainer, p, best, again, next, home, r, gate }: {
+  gate?: string
   n: number; title: string; steps: { kind: StepKind }[]; results: (StepResult | undefined)[]; trainer: Trainer; p: Progress
   best?: { acc: number; stars: number }; again: () => void; next?: () => void; home: () => void; r: StepResult
 }) {
@@ -900,6 +944,7 @@ function LessonDone({ n, title, steps, results, trainer, p, best, again, next, h
         </div>
       </div>
 
+      {gate && <p className="mt-4 text-center text-[12px] text-sub">{gate}</p>}
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Btn onClick={again}><RotateCcw size={13} /> Test again</Btn>
         {next ? <Btn primary onClick={next}>Next lesson <ArrowRight size={14} /> <Kbd dark>enter</Kbd></Btn> : <Btn primary onClick={home}>All lessons</Btn>}
@@ -917,10 +962,11 @@ const verdict = (r: StepResult) =>
 // =================================================================== free practice
 
 const SUGGESTIONS = [[1, 2, 3, 4, 5], [1, 3, 5, 8, 5, 3, 1], [1, 2, 1, 2, 3, 4, 3, 4], [5, 4, 3, 2, 1], [1, 5, 8, 5, 1], [1, 2, 3, 4, 5, 6, 7, 8]]
+const degrees = (d: number[]) => d.map((x) => SCALE[x - 1])
 
 function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress; update: (x: Partial<Progress>) => void; back: () => void }) {
   const f = p.free
-  const [text, setText] = useState(f.line || writeLine(toSemis(SUGGESTIONS[0]), p.notation, p.home))
+  const [text, setText] = useState(f.line || writeLine(degrees(SUGGESTIONS[0]), p.notation, p.home))
   const notes = useMemo(() => parseLine(text, p.home), [text, p.home])
   const trainer = useMemo(() => new Trainer(), [])
   const [running, setRunning] = useState(false)
@@ -949,13 +995,15 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
     voice.onReading = (r, quiet) => {
       if (!running || finished) return
       if (!trainer.push(r, p.home, f.hold, quiet)) return
-      if (trainer.done) setFinished(true)
-      else if (f.autoplay) voice.play(p.home + trainer.current!)
+      if (trainer.done) {
+        setFinished(true)
+        update({ log: addPractice(p.log, practised(trainer), trainer.results.length - trainer.skipped) })
+      } else if (f.autoplay) voice.play(p.home + trainer.current!)
     }
     return () => {
       voice.onReading = null
     }
-  }, [voice, trainer, running, finished, p.home, f.hold, f.autoplay])
+  }, [voice, trainer, running, finished, p.home, p.log, update, f.hold, f.autoplay])
 
   const hint = useCallback(() => {
     if (!running || trainer.current === undefined) return
@@ -981,7 +1029,7 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
     return () => window.removeEventListener('keydown', onKey)
   }, [hint, running, start, finished])
 
-  const example = writeLine(toSemis([1, 2, 3, 4, 5]), p.notation, p.home)
+  const example = writeLine(degrees([1, 2, 3, 4, 5]), p.notation, p.home)
   return (
     <div>
       <BackLink onClick={running ? () => setRunning(false) : back}>{running ? 'Change the line' : 'Course'}</BackLink>
@@ -1003,7 +1051,7 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
           </div>
           <div className="mt-3 -mx-4 px-4 flex gap-1.5 overflow-x-auto [scrollbar-width:none] sm:flex-wrap sm:mx-0 sm:px-0">
             {SUGGESTIONS.map((sg, k) => {
-              const line = writeLine(toSemis(sg), p.notation, p.home)
+              const line = writeLine(degrees(sg), p.notation, p.home)
               return <button key={k} type="button" onClick={() => { setText(line); setFree({ line }) }}
                 className={cx('shrink-0 h-7 rounded-full border px-3 text-[11.5px] font-mono transition-colors', line === text ? 'border-main/60 text-text' : 'border-line text-sub hover:text-text')}>{line}</button>
             })}
@@ -1034,7 +1082,7 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
         <StepDone kind="practice" again={() => void start()} next={() => setRunning(false)} nextName="new line"
           r={{ acc: trainer.accuracy, find: trainer.findTime, stars: starsFor(trainer.accuracy, trainer.findTime), hints: trainer.hints, skipped: trainer.skipped, seconds: trainer.seconds }} />
       ) : (
-        <Exercise trainer={trainer} p={p} hold={f.hold} known={SCALE} kind={f.autoplay ? 'drill' : 'practice'}
+        <Exercise trainer={trainer} p={p} hold={f.hold} known={notes} kind={f.autoplay ? 'drill' : 'practice'}
           mic={mic} retryMic={() => void start()} hint={hint} skip={skip} />
       )}
     </div>
@@ -1113,3 +1161,6 @@ function Kbd({ children, dark }: { children: ReactNode; dark?: boolean }) {
 }
 
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
+
+/** Time that counts as practice: from the first sound to the last note (a long walk away doesn't). */
+const practised = (t: Trainer) => Math.min(t.seconds, t.results.length * 20)

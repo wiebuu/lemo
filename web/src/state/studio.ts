@@ -1931,7 +1931,9 @@ export class Studio {
     const g = liveGuidance({
       userMidi,
       targetMidi: target,
-      keyOffset: this.live.keyOffset,
+      // against the song's own key, as the line is drawn: high reads high (scoring still forgives a key)
+      keyOffset: null,
+      octave: this.renderer?.usualOctave ?? 0,
       exact,
       tolerance: this.snap.settings.toleranceCents,
       prevPitch: this.live.guidance.pitch,

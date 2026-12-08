@@ -5,32 +5,51 @@
 import type { LineDetail } from '../state/persist'
 
 /**
- * Onto the melody ("shape" view): each moment goes into the octave of the
- * original's note right then — but the octave only changes when you're clearly
- * (more than 7 semitones) away from it, so singing about half an octave off
- * doesn't make the line flip between octaves. A brief pitch-tracker octave slip
- * is still folded back.
- *
- * `anchors[i]`: the melody note at frame i — or every note around then (a fraction
- * of a second either side). On a big leap you never land at the exact instant the
- * melody does; judged against that one note, the frames in between looked an octave
- * off and the line flipped down (or up) for a moment. Close to any of them is fine.
+ * Which octave a stretch of singing belongs to, compared with the melody. Only when you're
+ * really near another octave of the notes (a low voice on a high song) is it moved there;
+ * otherwise it stays in the singer's usual one (`usual`). So singing far too high is drawn
+ * high and far too low is drawn low — never wrapped round to the other side.
  */
-export function placeOnMelody(vals: number[], anchors: (number | number[])[], offset: number): number[] {
-  let k: number | null = null
-  return vals.map((m, i) => {
-    const around = anchors[i]
-    const list = typeof around === 'number' ? [around] : around
-    const rels = list.map((a) => m - offset - a)
-    const fits = (kk: number) => rels.some((r) => Math.abs(r - 12 * kk) <= 7)
-    if (k === null || !fits(k)) {
-      // the octave that puts you nearest to one of the melody's notes
-      let best = rels[0]
-      for (const r of rels) if (Math.abs(r - 12 * Math.round(r / 12)) < Math.abs(best - 12 * Math.round(best / 12))) best = r
-      k = Math.round(best / 12)
-    }
-    return m - offset - 12 * k
+export function runOctave(vals: number[], anchors: (number | number[])[], usual = 0): number {
+  const rels = vals.map((m, i) => nearestRel(m, anchors[i])).sort((a, b) => a - b)
+  if (!rels.length) return usual
+  const mid = rels[rels.length >> 1]
+  const k = Math.round(mid / 12)
+  return Math.abs(mid - 12 * k) <= (k === usual ? 3 : 1.8) ? k : usual
+}
+
+/** How far a reading is from whichever of the notes it's closest to (any octave). */
+function nearestRel(m: number, around: number | number[]): number {
+  const list = typeof around === 'number' ? [around] : around
+  const off = (r: number) => Math.abs(r - 12 * Math.round(r / 12))
+  let best = m - list[0]
+  for (const a of list) if (off(m - a) < off(best)) best = m - a
+  return best
+}
+
+/**
+ * Onto the melody: one octave for the whole stretch (`octave`, or worked out from it), so the
+ * line moves only where you moved. A brief octave slip of the pitch tracker is folded back.
+ *
+ * `anchors[i]`: the melody note at frame i — or every note around then (a fraction of a
+ * second either side), since on a leap you never land at the instant the melody does.
+ */
+export function placeOnMelody(vals: number[], anchors: (number | number[])[], offset: number, octave?: number): number[] {
+  const k = octave ?? runOctave(vals.map((m) => m - offset), anchors)
+  const out = vals.map((m) => m - offset - 12 * k)
+  // a slip: a few readings sitting almost exactly an octave from the melody, with the rest not
+  const slip = out.map((m, i) => {
+    const r = nearestRel(m, anchors[i])
+    const j = Math.round(r / 12)
+    return j !== 0 && Math.abs(r - 12 * j) <= 1.5 ? j : 0
   })
+  for (let a = 0; a < out.length; ) {
+    let b = a + 1
+    while (b < out.length && slip[b] === slip[a]) b++
+    if (slip[a] && b - a < 5) for (let i = a; i < b; i++) out[i] -= 12 * slip[a]
+    a = b
+  }
+  return out
 }
 
 /**

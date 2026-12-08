@@ -6,10 +6,23 @@ import { tidyTitle } from '../lib/titles'
 const FEW = 3
 
 /** "You're on today's top": your places there, each one a tap away from its row. */
-export function MyPlaces({ entries, onPick }: { entries: TopEntry[]; onPick: (e: TopEntry) => void }) {
+export function MyPlaces({ entries, onPick, slim }: { entries: TopEntry[]; onPick: (e: TopEntry) => void; /** one line, for your best place (the leaderboard, which has to fit the screen) */ slim?: boolean }) {
   const [all, setAll] = useState(false)
   const mine = entries.filter((e) => e.mine)
   if (!mine.length) return null
+  if (slim) {
+    const best = mine[0]
+    return (
+      <button type="button" onClick={() => onPick(best)} className="not-prose w-full flex items-center gap-2 rounded-xl border border-main/30 bg-main/10 px-3 h-9 text-left">
+        <Crown size={13} className="text-main shrink-0" />
+        <span className="flex-1 min-w-0 truncate text-[12px] sm:text-sm text-text">
+          You’re <b className="text-main">#{best.rank}</b> with {tidyTitle(best.title ?? '', best.artist ?? '').title || 'a song'}{mine.length > 1 ? ` · ${mine.length - 1} more` : ''}
+        </span>
+        <span className="text-main tabular-nums text-[12.5px] sm:text-sm font-medium shrink-0">{(best.score * 100).toFixed(2)}%</span>
+        <ChevronRight size={14} className="text-sub shrink-0" />
+      </button>
+    )
+  }
   return (
     <div className="not-prose rounded-xl border border-main/30 bg-main/10 px-2 py-2">
       <div className="flex items-center gap-1.5 px-1 pb-1 text-[10px] sm:text-[11px] uppercase tracking-wider text-text">

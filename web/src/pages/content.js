@@ -31,7 +31,7 @@ const HELP_FAQ = [
   ['What do the scores mean?', 'Melody shape: how closely you follow the tune. Rhythm: whether notes start and end on time. Stability: how steadily you hold notes. Tone and dynamics: how your loudness and expression follow the original. They’re a practice guide, not a verdict on your voice.'],
   ['My voice line is a little behind the music.', 'That’s latency, common with Bluetooth. Run Settings → sound → calibrate once and it lines up.'],
   ['The lyrics are wrong or out of time.', 'Open the lyrics editor (the pencil icon) to search other sources, edit lines, or fix the timing. Your edits are saved to your account.'],
-  ['What is the singing course?', 'Twelve short lessons that teach you to hit a note and hold it in tune, one note at a time, the way a typing course adds one key at a time. Each lesson has four stages: meet the note, a drill where every note is played for you, practice where you ask for help only when stuck, and a test on your own. Open it from the practice button at the top, or go to <a href="/learn-to-sing">learn to sing</a>.'],
+  ['What is the singing course?', 'More than sixty short lessons that teach you to hit a note and hold it in tune, one note at a time, the way a typing course adds one key at a time. Each lesson has four stages: meet the note, a drill where every note is played for you, practice where you ask for help only when stuck, and a test on your own. After the first notes come long notes, jumps, patterns, low notes, flats and sharps, and other scales and ragas. There’s also Note run, a game with endless levels where you sing each note as it comes. Open it from the practice button at the top, or go to <a href="/learn-to-sing">learn to sing</a>.'],
   ['Sa Re Ga or Do Re Mi?', 'Both, and more. The singing course writes notes the way you learned them: Do Re Mi (solfège), Sa Re Ga (sargam), C D E (note names) or 1 2 3 (numbers). Switch at any time; your progress stays.'],
   ['What is my home note?', 'The note the whole scale is built on (your Sa or Do). The first time you open the course, sing an easy “aah” and Lemody picks a home note that suits your voice. A low or high voice both fit. Change it any time from the note at the top of the course.'],
   ['Can I find a song by its lyrics?', 'Yes. Type a line you remember, spelled any way (Hindi in English letters works too), and the search finds the song.'],
@@ -80,7 +80,7 @@ export const ARTICLES = [
 <li>When the last line is sung, the lyrics fade away and the song’s name and singer appear.</li>
 </ul>
 <h2>A singing course</h2>
-<p>Never sung before? The <a href="/learn-to-sing">singing course</a> teaches the most important skill first: hitting a note and holding it in tune. Twelve short lessons add one note at a time, like a typing course adds one key. Lemody plays the note, listens, and shows whether you’re high or low until you land it. Write the notes as Do Re Mi, Sa Re Ga, C D E or 1 2 3, and the course sets itself to your own voice.</p>
+<p>Never sung before? The <a href="/learn-to-sing">singing course</a> teaches the most important skill first: hitting a note and holding it in tune. It starts by adding one note at a time, like a typing course adds one key, and grows into more than sixty lessons and an endless note game. Lemody plays the note, listens, and shows whether you’re high or low until you land it. Write the notes as Do Re Mi, Sa Re Ga, C D E or 1 2 3, and the course sets itself to your own voice.</p>
 <h2>Sing with others</h2>
 <ul>
 <li><a href="/top">Today’s top</a>: the 100 best takes of the day. Make the board and you can keep your cover.</li>
@@ -133,7 +133,7 @@ ${faqHtml(HELP_FAQ)}
 <p>This is kept in our database (Google Firebase) so it follows you across devices. Your browser keeps a small copy of your settings so the app works smoothly.</p>
 
 <h2>The singing course</h2>
-<p>The singing course listens through your microphone in your browser, exactly like the rest of Lemody: nothing you sing is recorded or uploaded. Your progress (lessons done, stars, your home note and how notes are written) is kept in your browser only.</p>
+<p>The singing course listens through your microphone in your browser, exactly like the rest of Lemody: nothing you sing is recorded or uploaded. Your progress (lessons done, stars, game scores, minutes practised, your home note and how notes are written) is kept in your browser, and saved to your account when you’re signed in.</p>
 
 <h2>Your profile</h2>
 <p>If you sign in, you get a username and a profile with the days you sang, your time singing, your tests and your scores. Your public profile (at /u/your-username) shows others your username, picture, when you joined, your numbers and the days you sang. It never shows which songs you sang or your voice. You can change your username at any time.</p>
@@ -425,12 +425,18 @@ ${tryIt('Start the singing course', '/practice')}
 <li><b>Test.</b> You hear your home note, then find the rest by ear. That’s the skill that carries into real songs.</li>
 </ol>
 <p>Hold a note in tune for a second and the next one lights up. If you drift, an arrow says “a little higher” or “a little lower”, and a line shows your voice against the note.</p>
-<h2>Twelve lessons</h2>
+<h2>Ten units, more than sixty lessons</h2>
 <ul>
-<li><b>The scale, note by note:</b> your home note, then one new step each lesson, up to the high home note.</li>
-<li><b>Moving around:</b> the full scale up and down, skips, big leaps, and long held notes.</li>
+<li><b>The scale, note by note</b> and <b>moving around it</b>: up and down, skips and leaps.</li>
+<li><b>A steady voice:</b> holding notes for up to five seconds without wobbling.</li>
+<li><b>Jumps and patterns:</b> every distance from home, and the classic alankars.</li>
+<li><b>Below home and in between:</b> low notes, then flats and sharps (komal and tivra).</li>
+<li><b>Moods and ragas:</b> pentatonic (Bhoopali), minor (Asavari), Kafi, Khamaj, Kalyan, Bhairavi and Bhairav.</li>
+<li><b>Sharp ear and mastery:</b> stricter tuning and long lines.</li>
 </ul>
-<p>Each test gives you stars for how close you were and how quickly you found each note, and the next lesson unlocks.</p>
+<p>Each test gives you stars for how close you were and how quickly you found each note. The last lesson of a unit needs two stars to open the next.</p>
+<h2>Note run: the game</h2>
+<p>Notes slide across the screen and you sing each one while it crosses the line; the block fills while you’re on it. Score 60% to open the next level. The levels never end: they get faster, wider and stricter.</p>
 <h2>Your notes, your way</h2>
 <ul>
 <li><b>Sa Re Ga Ma Pa Dha Ni</b>: sargam, as in Indian classical music and riyaz.</li>

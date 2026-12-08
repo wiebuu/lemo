@@ -4,7 +4,8 @@
 import { discoLive } from '../lib/discoState'
 import { midiToNoteName, isNatural, formatTime } from '../lib/music'
 import { noteAt } from '../lib/scoring'
-import { cleanVoice, foldOctaveSlips, placeOnMelody, runStart } from '../lib/voiceLine'
+import { cleanVoice, foldOctaveSlips, placeOnMelody, runOctave, runStart } from '../lib/voiceLine'
+import { SongClock, Spring } from './smooth'
 import type { LiveState } from '../lib/scoring'
 import type { LoopRegion } from '../lib/timeline'
 import type { BreathMark, LoudnessEnvelope, NoteResult, Phrase, PitchContour, ReferenceNote, UserFrame } from '../lib/types'
@@ -78,6 +79,16 @@ export class GraphRenderer {
    * made the line jump up and down.
    */
   private runKey = new WeakMap<UserFrame, number>()
+  /** the octave you usually sing in against this song (see runOctave) */
+  usualOctave = 0
+  private clock = new SongClock()
+  private eyeY = new Spring(64, 3.2)
+  private eyeSpan = new Spring(0, 2.6)
+  private wantCenter: number | null = null
+  private wantSpan = 0
+  private zoom = 0
+  private drawnAt = 0
+  private song: GraphView['notes'] | null = null
   /**
    * A new song's melody draws itself in, left to right, with a glowing dot at the tip,
    * and the dot settles with a soft pulse where you'll start singing.
@@ -113,8 +124,13 @@ export class GraphRenderer {
     return v.time + (x - this.w * PLAYHEAD) / v.pxPerSec
   }
 
-  draw(v: GraphView) {
+  draw(view: GraphView) {
     const { ctx, w, h, p } = this
+    const now = performance.now() / 1000
+    const step = this.drawnAt && now - this.drawnAt < 0.5 ? Math.min(0.05, now - this.drawnAt) : 1 / 60
+    this.drawnAt = now
+    // everything is drawn against the glided song time, so the scroll never shivers
+    const v = { ...view, time: this.clock.read(view.time, now) }
     if (!w || !h) return
     this.stale = false
     ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0)
@@ -128,21 +144,42 @@ export class GraphRenderer {
     const t1 = v.time + (w - px) / v.pxPerSec
     const X = (t: number) => px + (t - v.time) * v.pxPerSec
 
-    // Follow the melody vertically (smoothly).
+    if (v.notes !== this.song) {
+      // another song: look at it straight away, and don't carry over the last one's octave
+      this.song = v.notes
+      this.wantCenter = null
+      this.wantSpan = 0
+      this.usualOctave = 0
+    }
+
+    // Follow the melody vertically, like a camera: it looks a few seconds ahead and eases
+    // there on a spring, height and zoom alike, so nothing ever lurches.
     let lo = Infinity, hi = -Infinity
     for (const n of v.notes) {
-      if (n.endTime < t0 - 2 || n.startTime > t1 + 2) continue
+      if (n.endTime < t0 - 1 || n.startTime > t1 + 3) continue
       lo = Math.min(lo, n.midiPitch + v.transpose)
       hi = Math.max(hi, n.midiPitch + v.transpose)
     }
-    if (lo === Infinity && v.live.midi !== null) lo = hi = v.live.midi
+    if (lo === Infinity && v.live.midi !== null && this.wantCenter === null) lo = hi = v.live.midi
+    const zoomed = v.semitoneSpan !== this.zoom // you changed the zoom: follow your fingers
+    this.zoom = v.semitoneSpan
     if (lo !== Infinity) {
-      const target = (lo + hi) / 2
-      this.center += (target - this.center) * (Math.abs(target - this.center) > 18 ? 1 : 0.06)
+      const first = this.wantCenter === null || Math.abs((lo + hi) / 2 - this.eyeY.x) > 18
+      this.wantCenter = (lo + hi) / 2
+      this.wantSpan = Math.max(v.semitoneSpan, hi - lo + 4)
+      if (first) this.eyeY.snap(this.wantCenter)
+      if (first || zoomed) this.eyeSpan.snap(this.wantSpan)
+    } else if (!this.wantSpan || zoomed) {
+      this.wantSpan = v.semitoneSpan // between phrases the view just stays where it was
+      this.eyeSpan.snap(this.wantSpan)
     }
-    const span = Math.max(v.semitoneSpan, lo === Infinity ? 0 : hi - lo + 4)
+    if (this.wantCenter !== null) this.center = this.eyeY.step(this.wantCenter, step)
+    const span = this.eyeSpan.step(this.wantSpan, step)
+    const gliding = this.clock.running || this.eyeSpan.moving(this.wantSpan) || (this.wantCenter !== null && this.eyeY.moving(this.wantCenter))
     const sp = plotH / span
     const Y = (m: number) => plotH / 2 - (m - this.center) * sp
+    // your voice never leaves the graph: far too high rides the top edge, far too low the bottom
+    const yourY = (m: number) => Math.max(5, Math.min(plotH - 5, Y(m)))
 
     // Singing (not the results): the feedback that makes it feel alive
     const live = !v.review && !v.focus && v.live.state !== 'idle'
@@ -275,9 +312,9 @@ export class GraphRenderer {
     // song's key; exact = true pitch (faded when both are shown).
     const showShape = v.layers.shape
     const showExact = v.layers.exact
-    if (showShape || showExact) this.drawUser(v.ghost, v, X, Y, t0, t1, 'ghost', showShape)
-    if (showExact) this.drawUser(v.frames, v, X, Y, t0, t1, showShape ? 'faded' : 'main', false)
-    const head = showShape || showExact ? this.drawUser(v.frames, v, X, Y, t0, t1, 'main', showShape) : null
+    if (showShape || showExact) this.drawUser(v.ghost, v, X, yourY, t0, t1, 'ghost', showShape)
+    if (showExact) this.drawUser(v.frames, v, X, yourY, t0, t1, showShape ? 'faded' : 'main', false)
+    const head = showShape || showExact ? this.drawUser(v.frames, v, X, yourY, t0, t1, 'main', showShape) : null
 
     // Playhead + live dot (at the smoothed current pitch)
     const ph = ctx.createLinearGradient(0, 0, 0, plotH)
@@ -334,7 +371,7 @@ export class GraphRenderer {
       }
     }
     // still moving: draw the next frame even if nothing else changed (paused, results)
-    if (this.juice.busy || this.halo > 0.01 || performance.now() - this.intro.at < (this.intro.dur + INTRO_PULSE) * 1000) this.stale = true
+    if (gliding || this.juice.busy || this.halo > 0.01 || performance.now() - this.intro.at < (this.intro.dur + INTRO_PULSE) * 1000) this.stale = true
   }
 
   /** How far the intro has drawn the melody: 0 → 1 (eased), or 1 once it's done. */
@@ -814,12 +851,19 @@ export class GraphRenderer {
             const nj = noteAt(v.notes, f.t)
             return near.length ? near : [nj >= 0 ? v.notes[nj].midiPitch + v.transpose : runAnchor]
           })
-          let off = this.runKey.get(r[0])
-          if (off === undefined) {
-            off = v.keyOffset ?? 0
-            if (v.keyOffset !== null) this.runKey.set(r[0], off)
+          // one octave for the whole stretch, settled from its first fifth of a second, so
+          // what's drawn never moves: only where your voice goes does the line go. Your own
+          // key is not taken out — singing high is drawn high.
+          let k = this.runKey.get(r[0])
+          if (k === undefined) {
+            const head = Math.min(vals.length, 20)
+            k = runOctave(vals.slice(0, head), anchors.slice(0, head), this.usualOctave)
+            if (vals.length >= 20) {
+              this.runKey.set(r[0], k)
+              if (style === 'main') this.usualOctave = k
+            }
           }
-          vals = placeOnMelody(vals, anchors, off)
+          vals = placeOnMelody(vals, anchors, 0, k)
         }
         return { r, vals }
       })

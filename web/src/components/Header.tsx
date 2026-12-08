@@ -183,7 +183,7 @@ function CourseButton() {
       <Tip preview={<CoursePreview />} tip={
         <span className="block">
           <b className="font-semibold">Singing course</b>
-          <span className="block opacity-75 mt-0.5">{done ? `${done} of 12 lessons done — pick up where you left off.` : 'Learn to hit a note and hold it in tune, one note at a time.'}</span>
+          <span className="block opacity-75 mt-0.5">{done ? `${done} ${done === 1 ? 'lesson' : 'lessons'} done — pick up where you left off.` : 'Learn to hit a note and hold it in tune, one note at a time.'}</span>
           <span className="flex items-center gap-1 mt-1.5 font-medium">{done ? 'Continue' : 'Start lesson 1'} <ArrowRight size={11} /></span>
         </span>
       }>

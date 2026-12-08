@@ -777,6 +777,8 @@ export function liveGuidance(i: {
   userLevelRel: number | null
   refLevelRel: number | null
   levelReliable: boolean
+  /** the octave you've been singing in (-1 = one below the song) */
+  octave?: number
 }): LiveGuidance {
   let pitch: LiveGuidance['pitch'] = null
   let cents: number | null = null
@@ -784,10 +786,12 @@ export function liveGuidance(i: {
     let dev = i.userMidi - i.targetMidi
     if (!i.exact) {
       if (i.keyOffset !== null) dev -= i.keyOffset
-      dev -= 12 * Math.round(dev / 12) // octave is free in shape mode
+      // octave is free in shape mode — when you're near one; far too high stays "too high"
+      const k = Math.round(dev / 12)
+      dev -= 12 * (Math.abs(dev - 12 * k) <= 2.5 ? k : (i.octave ?? 0))
     }
     cents = dev * 100
-    if (Math.abs(cents) <= 600) {
+    if (Math.abs(cents) <= (i.exact ? 600 : 1900)) {
       const band = i.prevPitch === 'on' ? i.tolerance + 8 : i.tolerance - 4
       pitch = Math.abs(cents) <= band ? 'on' : cents > 0 ? 'lower' : 'higher'
     }

@@ -95,23 +95,24 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
   )
 }
 
-/** One counter on the leaderboard strip: an icon, a big number, what it counts. */
+/** One cell of the leaderboard strip: a small icon and number, what it counts, the best place. */
 function Board({ icon: Icon, value, label, sub, tone }: { icon: typeof Crown; value: string; label: string; sub: string; tone: string }) {
   return (
-    <a href="/top" onClick={go} className="group min-w-0 rounded-2xl bg-sub-alt/50 hover:bg-sub-alt/80 transition-colors p-2.5 sm:p-4 flex flex-col gap-1.5 sm:gap-2">
-      <span className={cx('w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center', tone)}><Icon size={15} className="sm:w-[18px] sm:h-[18px]" /></span>
-      <span className="text-text text-xl sm:text-3xl font-semibold tabular-nums leading-none">{value}</span>
-      <span className="min-w-0">
-        <span className="block text-[10.5px] sm:text-xs text-text truncate">{label}</span>
-        <span className="block text-[10px] sm:text-[11px] text-sub truncate">{sub}</span>
+    <button type="button" onClick={() => navigate('/top')}
+      className="min-w-0 text-left px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-sub-alt/40 transition-colors">
+      <span className="flex items-center gap-1.5">
+        <Icon size={13} className={cx('shrink-0', tone)} />
+        <span className="text-text text-base sm:text-lg font-semibold tabular-nums leading-none">{value}</span>
       </span>
-    </a>
+      <span className="block mt-1 text-[10.5px] sm:text-xs text-text/80 truncate">{label}</span>
+      <span className="block text-[10px] sm:text-[11px] text-sub truncate">{sub}</span>
+    </button>
   )
 }
 
 /**
  * The leaderboard, for this singer: how often they made today's top and the practice-today
- * 100, and their all-time practice place (only while they're in that 100).
+ * 100, and their all-time practice place (only while they're in that 100). One quiet strip.
  */
 function Leaderboard({ t }: { t: ProfileTotals }) {
   const top = t.topPlaces ?? 0
@@ -119,12 +120,12 @@ function Leaderboard({ t }: { t: ProfileTotals }) {
   return (
     <section className="mt-4 sm:mt-6">
       <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
-      <div className={cx('grid gap-2 sm:gap-3', t.allTimePlace ? 'grid-cols-3' : 'grid-cols-2')}>
-        <Board icon={Crown} value={num(top)} label="today’s top" tone="bg-main/15 text-main"
-          sub={top ? `${top === 1 ? 'time' : 'times'} · best #${t.bestPlace}` : 'not yet'} />
-        <Board icon={Timer} value={num(days)} label="practice today" tone="bg-flat/15 text-flat"
-          sub={days ? `${days === 1 ? 'day' : 'days'} · best #${t.bestPracticePlace}` : 'not yet'} />
-        {t.allTimePlace && <Board icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="bg-sharp/15 text-sharp" sub="your place" />}
+      <div className={cx('grid divide-x divide-line rounded-xl border border-line overflow-hidden', t.allTimePlace ? 'grid-cols-3' : 'grid-cols-2')}>
+        <Board icon={Crown} value={top ? num(top) : '–'} label="today’s top" tone="text-main"
+          sub={top ? `${top === 1 ? 'once' : `${num(top)} times`} · best #${t.bestPlace}` : 'not yet'} />
+        <Board icon={Timer} value={days ? num(days) : '–'} label="practice today" tone="text-flat"
+          sub={days ? `${days === 1 ? '1 day' : `${num(days)} days`} · best #${t.bestPracticePlace}` : 'not yet'} />
+        {t.allTimePlace && <Board icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="text-sharp" sub="top 100" />}
       </div>
     </section>
   )

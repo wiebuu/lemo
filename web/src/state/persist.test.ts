@@ -13,6 +13,16 @@ vi.stubGlobal('localStorage', {
 
 const { persist, DEFAULT_SETTINGS } = await import('./persist')
 
+describe('the line by default', () => {
+  it('natural, for new singers and once for everyone; a later pick stays', () => {
+    expect(persist.settings().lineDetail).toBe('natural')
+    store.set('lemo.settings', JSON.stringify({ lineDetail: 'smooth', layersVersion: 4 }))
+    expect(persist.settings().lineDetail).toBe('natural')
+    persist.saveSettings({ ...DEFAULT_SETTINGS, lineDetail: 'smooth' }, { fromCloud: true })
+    expect(persist.settings().lineDetail).toBe('smooth')
+  })
+})
+
 describe('graph layers by default', () => {
   beforeEach(() => store.clear())
 

@@ -90,7 +90,7 @@ export const DEFAULT_SETTINGS: Settings = {
   showGrid: true,
   showNoteNames: true,
   melodyView: 'line',
-  lineDetail: 'smooth',
+  lineDetail: 'natural',
   backingVolume: 0.8,
   guideVolume: 0.5,
   voiceVolume: 1,
@@ -106,7 +106,7 @@ export const DEFAULT_SETTINGS: Settings = {
   lyricsOnly: false,
   lyricsScale: 1,
   layers: { shape: true, loudness: false, exact: true, timing: false },
-  layersVersion: 4,
+  layersVersion: 5,
   disco: false,
   shareTop: true,
   sfx: true,
@@ -165,7 +165,7 @@ function pickTheme(saved: Partial<Settings>): ThemeName {
 }
 
 /** Bumped when the default graph layers change, to switch everyone over once. */
-const LAYERS_VERSION = 4
+const LAYERS_VERSION = 5
 
 export const persist = {
   settings: (): Settings => {
@@ -177,7 +177,8 @@ export const persist = {
       theme: pickTheme(saved),
       mode: saved.mode === 'light' ? 'light' : 'dark',
       melodyView: saved.melodyView === 'bars' ? 'bars' : 'line',
-      lineDetail: (['smooth', 'natural', 'detailed'] as const).includes(saved.lineDetail as LineDetail) ? saved.lineDetail! : 'smooth',
+      // 5: the natural line by default (switched over once; after that, what you pick stays)
+      lineDetail: (saved.layersVersion ?? 0) >= 5 && (['smooth', 'natural', 'detailed'] as const).includes(saved.lineDetail as LineDetail) ? saved.lineDetail! : 'natural',
       weights: { ...DEFAULT_WEIGHTS, ...(saved.weights ?? {}) },
       // saved before the defaults changed: switched over once; after that, what you pick stays.
       // 3: timing off, real pitch on. 4: the loudness graph closed.

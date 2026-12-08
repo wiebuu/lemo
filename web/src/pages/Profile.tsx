@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Crown, Pencil, Timer, Trophy } from 'lucide-react'
-import { analyzer, type TopEntry, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
+import { analyzer, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { METRIC_LABELS } from '../lib/evaluation'
 import { tidyTitle } from '../lib/titles'
@@ -9,8 +9,6 @@ import { cx, InfoTip, Pager, Tip, usePaged } from '../components/ui'
 import type { MetricKey } from '../lib/types'
 import { go, navigate } from './router'
 import { About, AboutEditor } from '../components/ProfileAbout'
-import { MyPlaces } from '../components/MyPlaces'
-import { showOnTop } from './topPlace'
 import { CourseStats } from '../practice/CourseStats'
 
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${(v * 100).toFixed(2)}%`)
@@ -427,20 +425,6 @@ export function ProfilePage() {
   )
 }
 
-/** Your places on today's top, if you have any: tap one to see it there. */
-function OnTopToday() {
-  const [entries, setEntries] = useState<TopEntry[]>([])
-  useEffect(() => {
-    let live = true
-    analyzer.top().then((d) => live && setEntries(d.entries), () => {}) // offline: the profile does without it
-    return () => {
-      live = false
-    }
-  }, [])
-  if (!entries.some((e) => e.mine)) return null
-  return <div className="mt-4"><MyPlaces entries={entries} onPick={(e) => showOnTop(e.id)} /></div>
-}
-
 /** A signed-in singer's own profile, once loaded. */
 export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d: MyProfile) => void }) {
   const [editing, setEditing] = useState(false)
@@ -452,7 +436,6 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
         footer={<Totals t={data} days={data.days} />}>
         <NameEdit name={data.username} editing={editing} onEdit={() => setEditing(true)} />
       </Header>
-      <OnTopToday />
       <Leaderboard t={data} />
       <CourseStats />
       <ActivityCalendar days={data.days} />

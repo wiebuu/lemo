@@ -1426,6 +1426,14 @@ export class Studio {
 
   // ---- settings -------------------------------------------------------------
 
+  /** Signed in or out: the theme becomes the singer's own pick, or ocean again. */
+  applyAccountTheme() {
+    const theme = persist.settings().theme
+    if (theme === this.snap.settings.theme) return
+    this.set({ settings: { ...this.snap.settings, theme } })
+    requestAnimationFrame(() => this.renderer?.refreshTheme())
+  }
+
   /** Settings that came from your account (newer than this browser's). */
   applyCloudSettings(incoming: Partial<Settings>, at: number) {
     const settings = { ...persist.settings(), ...incoming } as Settings

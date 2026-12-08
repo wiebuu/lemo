@@ -21,7 +21,7 @@ import { TopCelebration } from './components/TopCelebration'
 import { LikeAsk } from './components/Like'
 import { SignInAsk } from './components/SignInAsk'
 import { askToSaveResultsOnce } from './state/signInAsk'
-import { signedIn } from './auth/firebase'
+import { signedIn, useAuth } from './auth/firebase'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
@@ -50,6 +50,11 @@ export default function App() {
     return () => clearTimeout(t)
   }, [s.lastResult]) // eslint-disable-line react-hooks/exhaustive-deps
   const lyricsOnly = s.settings.lyricsOnly
+  // ocean until a signed-in singer picks a theme: signing in brings theirs, signing out ocean back
+  const authStatus = useAuth().status
+  useEffect(() => {
+    if (authStatus === 'signed-in' || authStatus === 'signed-out') studio.applyAccountTheme()
+  }, [authStatus])
 
   useEffect(() => {
     document.documentElement.dataset.theme = s.settings.theme

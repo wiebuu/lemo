@@ -111,7 +111,7 @@
       // match the saved theme's colours, so the loading screen doesn't flash a different background
       try {
         var s = JSON.parse(localStorage.getItem('lemo.settings') || '{}') || {}
-        var t = s.themePicked ? s.theme : 'ocean'
+        var t = s.themePicked && localStorage.getItem('lemo.signedIn') === '1' ? s.theme : 'ocean'
         var c = {
           'mono-dark': ['#111111', '#f0f0f0', '#eeeeee', '#7a7a7a', '#1a1a1a'],
           'mono-light': ['#f2f2f0', '#1c1c1c', '#161616', '#666666', '#e6e6e3'],

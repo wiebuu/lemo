@@ -37,6 +37,13 @@ let state: AuthState = firebaseConfigured ? { status: 'loading' } : { status: 'u
 const listeners = new Set<() => void>()
 const setState = (s: AuthState) => {
   state = s
+  // remembered for the next visit's first paint (the theme), before sign-in has been checked
+  try {
+    if (s.status === 'signed-in') localStorage.setItem('lemo.signedIn', '1')
+    else if (s.status === 'signed-out') localStorage.removeItem('lemo.signedIn')
+  } catch {
+    /* storage blocked */
+  }
   listeners.forEach((l) => l())
 }
 

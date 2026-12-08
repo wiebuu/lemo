@@ -148,8 +148,17 @@ function write(key: string, value: unknown) {
   }
 }
 
+function signedInBefore(): boolean {
+  try {
+    return localStorage.getItem('lemo.signedIn') === '1'
+  } catch {
+    return false
+  }
+}
+
 function pickTheme(saved: Partial<Settings>): ThemeName {
-  if (!saved.themePicked || !saved.theme) return DEFAULT_SETTINGS.theme // the default, until you pick one
+  // ocean for everyone, until a signed-in singer picks another (a guest's pick lasts the visit only)
+  if (!saved.themePicked || !saved.theme || !signedInBefore()) return DEFAULT_SETTINGS.theme
   // a current name is kept as it is ("neon" was once another theme's name and is one again)
   const t = THEMES.includes(saved.theme) ? saved.theme : RENAMED[saved.theme]
   return t && THEMES.includes(t) ? t : DEFAULT_SETTINGS.theme

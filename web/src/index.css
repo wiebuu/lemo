@@ -1166,4 +1166,9 @@ input[type='range'].fx-range::-moz-range-thumb { width: 16px; height: 16px; back
 .tour-card { animation: wl-in 0.3s ease-out both; }
 .tour-tap { animation: tour-tap 1.2s ease-in-out infinite; }
 @keyframes tour-tap { 50% { transform: translateY(-2px); opacity: .75; } }
-@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-tap { animation: none; } }
+/* the hand that taps the lit thing, and the ripple where it lands */
+.tour-hand { animation: tour-hand 1.5s ease-in-out infinite; }
+@keyframes tour-hand { 0%, 100% { transform: translate(6px, 10px); } 40% { transform: translate(0, 0) scale(.92); } 55% { transform: translate(0, 0) scale(.92); } }
+.tour-ripple { opacity: 0; animation: tour-ripple 1.5s ease-out infinite; }
+@keyframes tour-ripple { 0%, 38% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
+@media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-tap, .tour-hand, .tour-ripple { animation: none; } }

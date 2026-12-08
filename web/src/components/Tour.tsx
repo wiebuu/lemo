@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { ArrowRight, Info, X } from 'lucide-react'
+import { ArrowRight, Info, Pointer, X } from 'lucide-react'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { endTour, tourStep, useTour } from '../state/tour'
 import { cx, useStudio } from './ui'
@@ -28,10 +28,10 @@ interface Step {
 const STEPS: Step[] = [
   { on: 'home', target: '[data-tour="featured"]', title: 'Songs people know', body: 'The best-known songs in your language, in a new order each visit. Swipe sideways for more, or tap ▷ to hear 10 seconds.' },
   { on: 'home', target: 'button[aria-label="search songs, upload one or paste a link"]', title: 'Find any song', body: 'Search by title, artist or a line of the lyrics. You can also paste a YouTube link to add a song that isn’t here yet.' },
-  { on: 'home', target: '[data-tour="featured"] button[aria-label^="sing "]', title: 'Open a song', body: 'Let’s try one. Tap this song to open it.', press: true, hint: 'tap the song' },
+  { on: 'home', target: '[data-tour="featured"] button[aria-label^="sing "]', title: 'Open a song', body: 'Let’s try one. Tap this song to open it.', press: true, hint: 'Tap the song' },
   { on: 'song', target: '[aria-label^="pitch graph"]', title: 'The pitch graph', body: 'Time moves right to left past the line in the middle. The grey line is how the original singer sings; higher on the graph means a higher note.' },
-  { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song to hear how it goes, with the melody moving across the graph. Press it again to pause.', press: true, hint: 'tap play' },
-  { on: 'song', target: 'button[aria-label="microphone"]', title: 'Turn on your mic', body: 'Sing and your voice draws a coloured line on the graph, right on top of the singer’s. Your browser asks for permission once. Earphones work best.', press: true, hint: 'tap the mic' },
+  { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song to hear how it goes, with the melody moving across the graph. Press it again to pause.', press: true, hint: 'Tap play' },
+  { on: 'song', target: 'button[aria-label="microphone"]', title: 'Turn on your mic', body: 'Sing and your voice draws a coloured line on the graph, right on top of the singer’s. Your browser asks for permission once. Earphones work best.', press: true, hint: 'Tap the mic' },
   { on: 'song', target: 'button[aria-label="start test"]', title: 'Get a score', body: 'When you’re ready, start a test and sing along. Stop whenever you like: you get a score for pitch, key, rhythm and more. 45 seconds or more can land you on the leaderboard.' },
   { on: 'song', target: '[data-tour="settings-bar"]', title: 'Practice tools', body: 'Slow the song down, change the difficulty and scoring, choose what the graph shows, and pick the lyrics’ script.' },
   { on: 'song', target: '[data-tour="lyrics"]', title: 'Lyrics', body: 'The lyrics follow the song word by word. Pinch to make them bigger or smaller.' },
@@ -123,6 +123,14 @@ export function Tour() {
           </>
         ) : block(0, 0, vw, vh, 'all')}
       </div>
+      {hole && cur.press && (
+        <div className="fixed pointer-events-none" style={{ left: hole.x + hole.w / 2, top: hole.y + hole.h / 2 }} aria-hidden>
+          <span className="tour-ripple absolute -left-5 -top-5 w-10 h-10 rounded-full border-2 border-main" />
+          <span className="tour-hand absolute left-0 top-1 text-text drop-shadow-[0_2px_6px_rgba(0,0,0,.6)]">
+            <Pointer size={30} strokeWidth={1.8} className="fill-bg" />
+          </span>
+        </div>
+      )}
       {hole ? (
         <div className="tour-hole fixed rounded-xl" style={{ left: hole.x, top: hole.y, width: hole.w, height: hole.h }} />
       ) : (
@@ -143,7 +151,9 @@ export function Tour() {
           <span className="flex-1" />
           {cur.press && !last ? (
             <>
-              <span className="tour-tap text-[12px] text-main font-medium">👆 {cur.hint}</span>
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-main/15 text-main text-[12px] font-medium pl-2 pr-2.5 h-8">
+                <Pointer size={14} className="tour-tap" /> {cur.hint}
+              </span>
               {cur.on === 'song' && (
                 <button type="button" onClick={() => tourStep(step + 1)} className="text-[12px] text-sub hover:text-text underline-offset-2 hover:underline">skip</button>
               )}

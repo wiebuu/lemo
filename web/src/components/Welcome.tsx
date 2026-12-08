@@ -408,7 +408,7 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
       <div className="flex flex-col">
         <GraphPic />
         <h2 className="mt-3 sm:mt-4 text-lg sm:text-2xl font-semibold text-text tracking-tight">
-          {fresh ? `You’re in${name ? `, ${name}` : ''} 🎉` : 'Sing any song. See your voice.'}
+          {fresh ? `You’re in${name ? `, ${name}` : ''}` : 'Sing any song. See your voice.'}
         </h2>
         <p className="mt-1.5 text-[13px] sm:text-sm text-sub leading-relaxed">
           {fresh

@@ -111,6 +111,21 @@ CREATE TABLE IF NOT EXISTS lemo_tests (
   scores    jsonb
 );
 CREATE INDEX IF NOT EXISTS lemo_tests_uid_at ON lemo_tests (uid, at DESC);
+CREATE INDEX IF NOT EXISTS lemo_tests_at ON lemo_tests (at);
+-- when the original singer sings in each song (merged note spans), worked out once
+CREATE TABLE IF NOT EXISTS lemo_song_vocal (
+  song_id text PRIMARY KEY,
+  spans   jsonb NOT NULL,
+  seconds double precision NOT NULL
+);
+-- every place a singer had on today's top, kept after the day ends (the profile counts them)
+CREATE TABLE IF NOT EXISTS lemo_top_hits (
+  day     text NOT NULL,
+  uid     text NOT NULL REFERENCES lemo_users(uid) ON DELETE CASCADE,
+  song_id text NOT NULL,
+  rank    integer NOT NULL,
+  PRIMARY KEY (day, uid, song_id)
+);
 -- news for one person from Lemody itself (e.g. the admin changed a score): shown in the app's notifications
 CREATE TABLE IF NOT EXISTS lemo_notices (
   id    bigserial PRIMARY KEY,
@@ -449,7 +464,45 @@ def top_add(entry: dict) -> tuple[int | None, list[str]]:
         entry["score"], entry["seconds"], time.time(), _json(entry.get("meta") or {})))
     gone = top_prune(entry["day"]) + [r["id"] for r in old]
     row = _q(f"SELECT rank FROM ({_RANKED}) r WHERE id = %s", (entry["day"], entry["id"]), one=True)
-    return (int(row["rank"]) if row else None), gone
+    rank = int(row["rank"]) if row else None
+    if rank and not entry["uid"].startswith(GUEST):
+        _q("""INSERT INTO lemo_top_hits (day, uid, song_id, rank) VALUES (%s, %s, %s, %s)
+              ON CONFLICT (day, uid, song_id) DO UPDATE SET rank = LEAST(lemo_top_hits.rank, EXCLUDED.rank)""",
+           (entry["day"], entry["uid"], entry["songId"], rank))
+    return rank, gone
+
+
+def song_vocal(song_id: str) -> list[list[float]] | None:
+    row = _q("SELECT spans FROM lemo_song_vocal WHERE song_id = %s", (song_id,), one=True)
+    return row["spans"] if row else None
+
+
+def save_song_vocal(song_id: str, spans: list[list[float]]) -> None:
+    _q("""INSERT INTO lemo_song_vocal (song_id, spans, seconds) VALUES (%s, %s, %s)
+          ON CONFLICT (song_id) DO UPDATE SET spans = EXCLUDED.spans, seconds = EXCLUDED.seconds""",
+       (song_id, _json(spans), sum(b - a for a, b in spans)))
+
+
+def forget_song_vocal(song_id: str) -> None:
+    """The song was analysed again: work its singing out afresh next time."""
+    _q("DELETE FROM lemo_song_vocal WHERE song_id = %s", (song_id,))
+
+
+BOARD_SIZE = 100
+
+
+def practice_board(since: float | None, uid: str | None) -> list[dict]:
+    """The singers who practised longest (since a time, or ever), best first: the top 100."""
+    where = "AND t.at >= %s" if since is not None else ""
+    args = (GUEST + "%", *((since,) if since is not None else ()), BOARD_SIZE)
+    rows = _q(f"""SELECT t.uid, SUM(t.seconds) AS seconds, COUNT(*) FILTER (WHERE t.finished) AS tests,
+                         u.name, u.photo, u.username
+                  FROM lemo_tests t JOIN lemo_users u ON u.uid = t.uid
+                  WHERE t.uid NOT LIKE %s {where}
+                  GROUP BY t.uid, u.name, u.photo, u.username HAVING SUM(t.seconds) >= 1
+                  ORDER BY seconds DESC, MIN(t.at) LIMIT %s""", args)
+    return [{"rank": i + 1, "name": r["username"] or r["name"] or "a singer", "photo": r["photo"], "username": r["username"],
+             "seconds": float(r["seconds"]), "tests": int(r["tests"]), "mine": r["uid"] == uid} for i, r in enumerate(rows)]
 
 
 def top_prune(day: str) -> list[str]:
@@ -646,7 +699,9 @@ def _totals(uid: str) -> dict:
     last = _q("""SELECT AVG(score) AS avg FROM (SELECT score FROM lemo_tests WHERE uid = %s AND finished AND score IS NOT NULL
                  ORDER BY at DESC LIMIT 10) t""", (uid,), one=True)
     # every completed test was started (tests from before starts were kept have no start of their own)
+    hits = _q("SELECT COUNT(*) AS n, MIN(rank) AS best FROM lemo_top_hits WHERE uid = %s", (uid,), one=True)
     return {"testsStarted": max(int(tot["started"]), int(tot["finished"])), "testsFinished": int(tot["finished"]), "seconds": float(tot["seconds"]),
+            "topPlaces": int(hits["n"]), "bestPlace": int(hits["best"]) if hits["best"] is not None else None,
             "average": float(tot["avg"]) if tot["avg"] is not None else None,
             "last10": float(last["avg"]) if last["avg"] is not None else None}
 

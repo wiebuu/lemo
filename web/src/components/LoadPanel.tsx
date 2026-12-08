@@ -3,6 +3,7 @@ import { early } from '../lib/staleBuild'
 import { ArrowDownWideNarrow, AudioLines, Check, HardDrive, Loader2, Play, Search, Trash2, Upload, X } from 'lucide-react'
 import { ApiError, analyzer, type AnalyzerHealth, type CatalogItem, type FeaturedItem, type JobStage, type JobStatus, type SongRequest } from '../api/analyzer'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
+import { askSignIn } from '../state/signInAsk'
 import { tidyTitle } from '../lib/titles'
 import { searchSongs } from '../lib/songSearch'
 import { songLink } from '../lib/songLinks'
@@ -206,6 +207,7 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
   // "we'll do it for you": added by hand within a week, then it's in your songs
   const [asked, setAsked] = useState<string | null>(null)
   const askLemody = async (u: string) => {
+    if (!signedIn()) return askSignIn('request') // requests are kept in an account
     setSearching(false)
     setChoosing(null)
     setOnDevice(null)

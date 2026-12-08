@@ -25,6 +25,9 @@ IST = timezone(timedelta(hours=5, minutes=30))
 MIN_SECONDS = 45  # at least 45 seconds of the song
 EASY_MIN_SCORE = 0.5  # on easy, a take needs at least 50
 MIN_SCORE = 0.35  # on normal and strict, at least 35
+# of the time the original singer sings in the part you sang, how much you must sing too
+# (the same on every difficulty; a chorus you mostly sat out doesn't count)
+SUNG_SHARE = {100: 0.5, 50: 0.5, 25: 0.5}
 VOICE = "voice.m4a"
 PRIVATE = "private"  # marker: the voice is kept for its singer only
 COVER = "cover.m4a"  # the whole song with the singer's voice in it (made on first download)
@@ -105,7 +108,40 @@ def _encode(voice_wav: Path, d: Path) -> None:
     (d / COVER).unlink(missing_ok=True)  # made again from the new voice
 
 
-def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None) -> dict:
+def vocal_spans(notes: list[dict]) -> list[list[float]]:
+    """When the original singer sings: their notes joined into spans (gaps under 0.15 s closed)."""
+    out: list[list[float]] = []
+    for n in sorted((n for n in notes if n.get("sung", True)), key=lambda n: n["startTime"]):
+        a, b = float(n["startTime"]), float(n["endTime"])
+        if out and a - out[-1][1] < 0.15:
+            out[-1][1] = max(out[-1][1], b)
+        else:
+            out.append([a, b])
+    return [[round(a, 2), round(b, 2)] for a, b in out]
+
+
+def sung_share(frames: dict, spans: list[list[float]], start: float, end: float) -> float:
+    """Of the time the original singer sings between start and end, the share the singer sang
+    too (a pitch heard while the original sings). 0 when the original doesn't sing there."""
+    part = [(max(a, start), min(b, end)) for a, b in spans if b > start and a < end]
+    total = sum(b - a for a, b in part)
+    if total <= 0:
+        return 0.0
+    ts, ms = frames["t"], frames["m"]
+    gaps = sorted(ts[i + 1] - ts[i] for i in range(min(len(ts) - 1, 2000)) if ts[i + 1] > ts[i])
+    step = min(0.05, max(0.005, gaps[len(gaps) // 2])) if gaps else 0.01
+    i, n = 0, 0
+    for t, m in sorted((t, m) for t, m in zip(ts, ms) if m is not None):
+        while i < len(part) and part[i][1] < t:
+            i += 1
+        if i == len(part):
+            break
+        if part[i][0] <= t <= part[i][1]:
+            n += 1
+    return min(1.0, n * step / total)
+
+
+def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None, spans: list[list[float]] | None = None) -> dict:
     """Keep a take if it makes today's 100 (the voice only if the singer shares it, now or
     later). Returns {rank, id} (rank None: it didn't make it)."""
     score, seconds = meta.get("score"), meta.get("seconds")
@@ -123,9 +159,14 @@ def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None) 
     day = today()
     if not isinstance(meta.get("songId"), str) or not meta["songId"]:
         raise Rejected("which song?")
+    frames = _frames(frames_raw)
+    if spans is not None:
+        need = SUNG_SHARE.get(int(tol), 0.5)
+        start, end = _num(meta.get("from"), 0), _num(meta.get("to"), 0)
+        if sung_share(frames, spans, start, end) < need:
+            raise Rejected(f"sing at least {round(need * 100)}% of the original singer's lines in the part you sang to make today's top")
     if userdata.top_rank(day, uid, float(score), meta["songId"])["rank"] is None:
         return {"rank": None, "id": None}
-    frames = _frames(frames_raw)
     take_id = secrets.token_hex(8)
     d = take_dir(take_id)
     d.mkdir(parents=True)

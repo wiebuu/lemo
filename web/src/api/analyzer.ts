@@ -233,7 +233,7 @@ export function localDay(d = new Date()): string {
 
 export interface TestDetails { title?: string | null; artist?: string | null; score?: number | null; scores?: Record<string, number | null> }
 export interface ActivityDay { day: string; tests: number; seconds: number }
-export interface ProfileTotals { testsStarted: number; testsFinished: number; seconds: number; average: number | null; last10: number | null }
+export interface ProfileTotals { testsStarted: number; testsFinished: number; seconds: number; average: number | null; last10: number | null; /** places on today's top 100, ever (one per song a day) */ topPlaces?: number; bestPlace?: number | null }
 export interface PublicProfile extends ProfileTotals { username: string; photo: string | null; joined: number | null; days: ActivityDay[] }
 export interface HistoryTest {
   id: number
@@ -249,6 +249,10 @@ export interface HistoryTest {
 export interface MyProfile extends PublicProfile {
   history: HistoryTest[]
 }
+
+/** Who practised longest (today or all time): the top 100. */
+export interface PracticeEntry { rank: number; name: string; photo: string | null; username: string | null; seconds: number; tests: number; mine: boolean }
+export interface PracticeBoardData { kind: 'today' | 'all'; resetsAt: number; entries: PracticeEntry[] }
 
 export interface SiteStats {
   singers: number
@@ -327,6 +331,7 @@ export const analyzer = {
     return { blob: await r.blob(), name: m ? decodeURIComponent(m[1]) : 'my Lemody cover.m4a' }
   },
   stats: () => fetch('/api/stats').then((r) => json<SiteStats>(r)),
+  leaderboard: (kind: 'today' | 'all') => fetch(`/api/leaderboard/${kind}`).then((r) => json<PracticeBoardData>(r)),
   /** a test started, or finished after `seconds` of singing (for the stats page) */
   countTest: (finished: boolean, seconds = 0, songId?: string | null, more: TestDetails = {}) =>
     fetch('/api/stats/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ finished, seconds, songId, day: localDay(), ...more }) }).catch(() => undefined),

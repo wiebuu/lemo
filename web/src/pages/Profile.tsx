@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Check, Pencil, X } from 'lucide-react'
+import { Crown, Check, Pencil, X } from 'lucide-react'
 import { analyzer, type TopEntry, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { METRIC_LABELS } from '../lib/evaluation'
@@ -90,6 +90,13 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
           <div className="text-text text-[15px] sm:text-xl font-medium tabular-nums leading-tight mt-0.5 truncate">{value}</div>
         </div>
       ))}
+      {!!t.topPlaces && (
+        <a href="/top" onClick={go} className="col-span-full -mt-0.5 mb-1 inline-flex items-center gap-1.5 self-start w-fit rounded-full bg-main/10 border border-main/30 px-2.5 py-1 text-[11px] sm:text-xs text-text">
+          <Crown size={12} className="text-main" />
+          in today’s top 100 <b className="text-main tabular-nums">{num(t.topPlaces)}</b> {t.topPlaces === 1 ? 'time' : 'times'}
+          {t.bestPlace ? <span className="text-sub">· best #{t.bestPlace}</span> : null}
+        </a>
+      )}
     </div>
   )
 }

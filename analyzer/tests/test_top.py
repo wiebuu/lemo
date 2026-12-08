@@ -5,6 +5,7 @@ import json
 import os
 import struct
 import tempfile
+import time
 import unittest
 import wave
 from pathlib import Path
@@ -36,7 +37,7 @@ class TopTests(unittest.TestCase):
     def setUp(self):
         userdata.use(TEST_DSN)
         userdata.status()
-        userdata._q("TRUNCATE lemo_tests, lemo_likes, lemo_song_stats, lemo_top, lemo_daily, lemo_requests, lemo_prefs, lemo_songs, lemo_users")
+        userdata._q("TRUNCATE lemo_top_hits, lemo_song_vocal, lemo_tests, lemo_likes, lemo_song_stats, lemo_top, lemo_daily, lemo_requests, lemo_prefs, lemo_songs, lemo_users")
         tokens = {"Bearer a": ALICE, "Bearer b": BOB}
 
         def verify(header):
@@ -184,6 +185,41 @@ class TopTests(unittest.TestCase):
             self.assertEqual(r.status_code, 422)
             self.assertIn("at least 35", r.json()["detail"])
         self.assertEqual(self.submit(0.35).json()["rank"], 1)
+
+    def test_you_must_sing_half_of_the_singers_lines(self):
+        spans = [[10.0, 30.0], [40.0, 60.0]]  # the original sings 40 s of the 10-85 part
+        userdata.save_song_vocal(SONG, spans)
+        def frames(until):  # sung (a pitch every 10 ms) from 10 s up to `until`
+            t = [10 + i / 100 for i in range(7500)]
+            return json.dumps({"t": t, "m": [60.0 if x < until else None for x in t], "c": [0.9] * 7500})
+        def post(until, tol=50):
+            meta = {"songId": SONG, "score": 0.8, "seconds": 75.0, "from": 10.0, "to": 85.0, "start": 9.5, "toleranceCents": tol}
+            return self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
+                               files={"frames": ("frames.json", frames(until), "application/json")})
+        r = post(25)  # 15 of 40 s
+        self.assertEqual(r.status_code, 422)
+        self.assertIn("50%", r.json()["detail"])
+        self.assertEqual(post(25, tol=100).status_code, 422)  # easy: the same
+        self.assertEqual(post(45).json()["rank"], 1)  # 20 + 5 = 25 of 40 s
+        self.assertEqual(top.sung_share(json.loads(frames(85)), spans, 10, 85), 1.0)
+        self.assertEqual(top.vocal_spans([{"startTime": 1, "endTime": 2}, {"startTime": 2.1, "endTime": 3},
+                                          {"startTime": 5, "endTime": 6, "sung": False}]), [[1.0, 3.0]])
+
+    def test_places_are_counted_for_the_profile_and_practice_boards(self):
+        self.submit(0.8)
+        self.submit(0.7, song="yt-zyxwvutsrqp")
+        self.submit(0.9)  # the same song, better: still one place
+        prof = self.c.get("/api/me/profile", headers={"Authorization": "Bearer a"}).json()
+        self.assertEqual((prof["topPlaces"], prof["bestPlace"]), (2, 1))
+        day = top.today()
+        userdata._ensure_user(BOB["uid"])
+        userdata._q("INSERT INTO lemo_tests (uid, day, at, finished, seconds) VALUES (%s, %s, %s, true, 300), (%s, %s, %s, true, 100), (%s, %s, 1, true, 5000)",
+                    (ALICE["uid"], day, time.time(), BOB["uid"], day, time.time(), BOB["uid"], day))
+        today = self.c.get("/api/leaderboard/today", headers={"Authorization": "Bearer b"}).json()["entries"]
+        self.assertEqual([(round(e["seconds"]), e["mine"]) for e in today], [(300, False), (100, True)])
+        ever = self.get("/api/leaderboard/all").json()["entries"]
+        self.assertEqual([round(e["seconds"]) for e in ever], [5100, 300])
+        self.assertEqual(self.c.get("/api/leaderboard/week").status_code, 404)
 
     def test_less_than_45_seconds_does_not_count(self):
         self.assertEqual(self.submit(0.9, seconds=44).status_code, 422)

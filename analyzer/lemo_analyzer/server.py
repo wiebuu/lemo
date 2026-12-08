@@ -38,7 +38,7 @@ def _to_store(request: Request, url: str):
 # sign-in (see auth.py).
 OPEN_PATHS = {"/api/health", "/api/stats", "/api/a/hit", "/api/a/edge"}
 GUEST_READS = re.compile(
-    r"/api/(catalog|featured|search/lyrics|songs/match|lyrics|top(/[\w-]+(/voice)?)?|requests|requests/all"
+    r"/api/(catalog|featured|search/lyrics|songs/match|lyrics|top(/[\w-]+(/voice)?)?|leaderboard/\w+|requests|requests/all"
     r"|songs/[\w-]+/(preview|status|reference|render-status|audio/\w+)|users(/[\w.-]+)?|me/notices)"
 )
 # counted; a guest's take can go on today's top (as "a guest singer"; its voice kept private);
@@ -584,6 +584,10 @@ async def restore(song_id: str, reference: UploadFile, backing: UploadFile, voca
             (d / f"{stem}.wav").unlink(missing_ok=True)
         ref.pop("featured", None)
         (d / "reference.json").write_text(json.dumps(ref))
+        try:
+            userdata.forget_song_vocal(song_id)  # new notes: today's top works out the singing again
+        except Exception:
+            pass
     except BaseException:
         if not (d / "reference.json").exists():
             shutil.rmtree(d, ignore_errors=True)
@@ -1178,6 +1182,34 @@ async def _wav_upload(voice: UploadFile, tmp: str) -> Path:
     return wav
 
 
+def _vocal_spans(song_id: str) -> list[list[float]] | None:
+    """When the original singer sings in a song: worked out from its notes once, then kept in
+    the database. None when the song's notes can't be read (the take isn't held back for it)."""
+    spans = userdata.song_vocal(song_id)
+    if spans is not None:
+        return spans
+    d = _song(song_id)
+    try:
+        if not _here(d):
+            return None
+        spans = top.vocal_spans(json.loads((d / "reference.json").read_text()).get("notes") or [])
+    except (OSError, ValueError, KeyError):
+        return None
+    if spans:
+        userdata.save_song_vocal(song_id, spans)
+    return spans or None
+
+
+@app.get("/api/leaderboard/{kind}")
+def leaderboard(request: Request, kind: str) -> dict:
+    """Who practised longest: today (India time, as today's top) or all time. The top 100."""
+    if kind not in {"today", "all"}:
+        raise HTTPException(404, "no such board")
+    uid = None if request.state.user is None else _uid(request)
+    since = top.resets_at() - 86400 if kind == "today" else None
+    return _data(lambda: {"kind": kind, "resetsAt": top.resets_at(), "entries": userdata.practice_board(since, uid)})
+
+
 @app.post("/api/top/submit")
 async def top_submit(request: Request, frames: UploadFile, voice: UploadFile | None = None, meta: str = Form(...)) -> dict:
     """A take that made today's top: its result and pitch line — and the voice, if the singer
@@ -1200,7 +1232,7 @@ async def top_submit(request: Request, frames: UploadFile, voice: UploadFile | N
             def run():
                 if request.state.user is not None:
                     userdata.touch_user(request.state.user)  # the name and photo shown with the take
-                return top.add(_uid(request), m, fr, wav)
+                return top.add(_uid(request), m, fr, wav, _vocal_spans(sid))
 
             return await run_in_threadpool(lambda: _data(run))
         except top.Rejected as e:

@@ -36,7 +36,7 @@ class UserDataTests(unittest.TestCase):
         self.addCleanup(no_mail.stop)
         userdata.use(TEST_DSN)
         userdata.status()  # connect + create tables
-        userdata._q("TRUNCATE lemo_tests, lemo_likes, lemo_song_stats, lemo_top, lemo_daily, lemo_requests, lemo_prefs, lemo_songs, lemo_users")
+        userdata._q("TRUNCATE lemo_top_hits, lemo_song_vocal, lemo_tests, lemo_likes, lemo_song_stats, lemo_top, lemo_daily, lemo_requests, lemo_prefs, lemo_songs, lemo_users")
         userdata._sung["at"] = 0.0
         tokens = {"Bearer a": ALICE, "Bearer b": BOB}
 
@@ -228,7 +228,7 @@ class UserDataTests(unittest.TestCase):
         self.assertEqual(p["history"][0]["title"], "Song")
         self.assertEqual(p["days"], [{"day": "2026-11-20", "tests": 1, "seconds": 90.0}])
         pub = self.call("GET", "/api/users/alice", who=None).json()
-        self.assertEqual(set(pub), {"username", "photo", "joined", "days", "testsStarted", "testsFinished", "seconds", "average", "last10"})
+        self.assertEqual(set(pub), {"username", "photo", "joined", "days", "testsStarted", "testsFinished", "seconds", "average", "last10", "topPlaces", "bestPlace"})
         self.assertEqual((pub["testsFinished"], pub["last10"]), (1, 0.8))
         self.assertNotIn("history", pub)
         self.assertEqual(self.call("GET", "/api/users/nobody", who=None).status_code, 404)

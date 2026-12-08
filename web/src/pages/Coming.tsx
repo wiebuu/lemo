@@ -1,3 +1,5 @@
+import { signedIn } from '../auth/firebase'
+import { askSignIn } from '../state/signInAsk'
 import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { early } from '../lib/staleBuild'
 import { ExternalLink, Link2, Play, Plus, Upload, X } from 'lucide-react'
@@ -103,7 +105,7 @@ export function ComingPage() {
           </div>
         </InfoTip>
       </div>
-      <button type="button" onClick={() => setAsking(true)}
+      <button type="button" onClick={() => (signedIn() ? setAsking(true) : askSignIn('request'))}
         className="not-prose mb-4 rounded-full bg-main text-bg text-[13px] font-medium px-4 py-2 inline-flex items-center gap-1.5">
         <Plus size={14} /> ask for a song
       </button>

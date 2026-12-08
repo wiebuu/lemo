@@ -6,7 +6,7 @@ export const FOOTER_LINKS: [string, string][] = [
   ['/songs', 'Songs'],
   ['/guides', 'Guides'],
   ['/practice', 'Singing course'],
-  ['/top', 'Today’s top'],
+  ['/top', 'Leaderboard'],
   ['/stats', 'Stats'],
   ['/coming', 'Song requests'],
   ['/about', 'About'],

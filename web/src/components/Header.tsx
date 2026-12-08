@@ -40,7 +40,7 @@ export function Header({ open }: { open: (p: Panel) => void }) {
         <IconToggle tip="Lyrics & breath marks" onClick={() => open('lyrics')} disabled={!t} why="Load a song first.">
           <PencilLine size={17} />
         </IconToggle>
-        <IconToggle tip="Today's top" onClick={() => navigate('/top')}>
+        <IconToggle tip="Leaderboard" onClick={() => navigate('/top')}>
           <Crown size={17} />
         </IconToggle>
         {/* phones: no room for every icon (Stats is in the footer) */}

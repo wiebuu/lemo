@@ -11,7 +11,7 @@ import { back, go, navigate } from './router'
 import { ARTICLES, SITE, UPDATED, type Article } from './content.js'
 
 export const PAGES: Record<string, { title: string; seoTitle?: string; description?: string; body: () => ReactNode; /** smaller text and spacing on phones (lists and numbers, not reading) */ compact?: boolean; /** the page draws its own heading */ bare?: boolean; /** a wider column (profiles) */ wide?: boolean }> = {
-  '/top': { title: 'Today’s top', body: TopPage, compact: true },
+  '/top': { title: 'Leaderboard', seoTitle: 'Leaderboard: today’s best singers · Lemody', body: TopPage, compact: true },
   '/stats': { title: 'Stats', body: StatsPage, compact: true },
   '/coming': { title: 'Song requests', body: ComingPage, compact: true },
   '/profile': { title: 'Profile', body: ProfilePage, compact: true, bare: true, wide: true },

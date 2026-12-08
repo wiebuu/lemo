@@ -37,7 +37,7 @@ import { beatAt, trackBeats } from '../lib/beats'
 import type { FxIn, FxOut } from '../audio/voiceFx.worker'
 import { persist, type Settings, type SongPrefs } from './persist'
 import type { ShareInfo } from '../lib/shareCard'
-import { packFrames, topMinScore, TOP_MIN_SECONDS, unpackFrames, wavOf } from '../lib/topTake'
+import { packFrames, sungShare, topMinScore, TOP_MIN_SECONDS, TOP_SUNG_SHARE, unpackFrames, wavOf } from '../lib/topTake'
 
 export type MicState = 'off' | 'starting' | 'on' | 'error'
 
@@ -1109,6 +1109,8 @@ export class Studio {
     const score = ev.overall.score
     if (score === null) return
     if (score < topMinScore(mode.toleranceCents)) return // easy: 50 and up; normal and strict: 35
+    // you sang along for at least half of the original singer's lines in that part (not just played it)
+    if (sungShare(take.frames, track.notes, take.from, take.to) < TOP_SUNG_SHARE) return
     try {
       const { rank } = await analyzer.topCheck(score, songId)
       if (!rank || this.lastTake !== take) return

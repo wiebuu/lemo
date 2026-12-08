@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { Crown, Lock, MicVocal, Play } from 'lucide-react'
-import { analyzer, type SiteStats, type TopBoard, type TopEntry } from '../api/analyzer'
+import { ChevronRight, Crown, Lock, MicVocal, Play } from 'lucide-react'
+import { analyzer, type PracticeBoardData, type SiteStats, type TopBoard, type TopEntry } from '../api/analyzer'
 import { useAuth } from '../auth/firebase'
 import { formatTime } from '../lib/music'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
-import { cx, InfoTip } from '../components/ui'
+import { cx, InfoTip, Pager, usePaged } from '../components/ui'
 import { MyPlaces } from '../components/MyPlaces'
 import { takeWanted } from './topPlace'
 import { SingerName, SingerPhoto } from '../components/SingerName'
@@ -51,14 +51,53 @@ function Avatar({ e }: { e: Pick<TopEntry, 'name' | 'photo' | 'username'> }) {
   )}</SingerPhoto>
 }
 
-/** Today's top: the best 100, all on one page; open one to see and hear how they sang it. */
+type Board = 'top' | 'today' | 'all'
+const BOARDS: { id: Board; label: string; short: string }[] = [
+  { id: 'top', label: 'today’s top', short: 'top songs' },
+  { id: 'today', label: 'practice today', short: 'today' },
+  { id: 'all', label: 'practice all time', short: 'all time' },
+]
+const PER_PAGE = 10
+
+/** Hours and minutes of practice, short. */
+function practised(s: number): string {
+  const m = Math.round(s / 60)
+  if (m < 60) return `${Math.max(1, m)} min`
+  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')}`
+}
+
+/** The leaderboard: today's best takes, and who practised longest today and of all time. */
 export function TopPage() {
+  const [board, setBoard] = useState<Board>('top')
+  return (
+    <>
+      <div className="not-prose flex gap-1 p-1 mb-3 sm:mb-4 rounded-full bg-sub-alt/60 w-full sm:w-auto sm:inline-flex" role="tablist">
+        {BOARDS.map((b) => (
+          <button key={b.id} type="button" role="tab" aria-selected={board === b.id} onClick={() => setBoard(b.id)}
+            className={cx('flex-1 sm:flex-none rounded-full px-2 sm:px-4 py-1.5 text-[12px] sm:text-[13px] whitespace-nowrap transition-colors',
+              board === b.id ? 'bg-main text-bg font-medium' : 'text-sub hover:text-text')}>
+            <span className="sm:hidden">{b.short}</span><span className="hidden sm:inline">{b.label}</span>
+          </button>
+        ))}
+      </div>
+      {board === 'top' ? <TopTakes /> : <PracticeBoard key={board} kind={board} />}
+    </>
+  )
+}
+
+/** Today's top: the best 100 takes; open one to see and hear how they sang it. */
+function TopTakes() {
   const { data, error } = useLoad<TopBoard>(analyzer.top)
+  const entries = data?.entries ?? []
+  const page = usePaged(entries, null, PER_PAGE)
   const [flash, setFlash] = useState<string | null>(null)
-  /** bring a take's row to the middle of the screen and light it up for a moment */
+  /** turn to a take's page, bring its row to the middle of the screen and light it up for a moment */
   const show = (id: string) => {
+    const i = entries.findIndex((e) => e.id === id)
+    if (i < 0) return
+    page.go(Math.floor(i / PER_PAGE))
     // at once, not a smooth glide: browsers drop those on a page that has only just drawn
-    requestAnimationFrame(() => document.getElementById(`top-${id}`)?.scrollIntoView({ block: 'center', behavior: 'instant' }))
+    setTimeout(() => requestAnimationFrame(() => document.getElementById(`top-${id}`)?.scrollIntoView({ block: 'center', behavior: 'instant' })), 30)
     setFlash(id)
     setTimeout(() => setFlash((f) => (f === id ? null : f)), 2600)
   }
@@ -67,49 +106,49 @@ export function TopPage() {
     if (!data) return
     const id = takeWanted()
     if (id) show(id)
-  }, [data])
+  }, [data]) // eslint-disable-line react-hooks/exhaustive-deps
   const open = (e: TopEntry) => {
     navigate('/')
     void studio.openTopTake(e.id)
   }
   return (
     <>
-      <div className="lead flex items-center gap-1.5 mb-4">
+      <div className="lead flex items-center gap-1.5 mb-3 sm:mb-4 text-[13px] sm:text-base">
         The best takes sung today.
         <InfoTip>
-          <div>Tap a take to open its full result, and hear the singer where they shared their voice (🎤).</div>
-          <div className="mt-2">
-            Each singer’s best take of each song counts: at least {data?.minSeconds ?? 45} seconds of a library song, at normal speed, in the
-            original key, with a score of 35 or more (50 or more on easy). The best 100 are listed.
-          </div>
+          <div className="font-medium text-text">How to get on today’s top</div>
+          <ul className="mt-1 list-disc pl-4 space-y-0.5">
+            <li>Sing at least {data?.minSeconds ?? 45} seconds of a song from Lemody’s library.</li>
+            <li>Sing along for at least half of the time the original singer sings in that part. Playing the song without singing doesn’t count.</li>
+            <li>Score 35 or more (50 or more on easy).</li>
+          </ul>
+          <div className="mt-2">Your best take of each song counts, and the best 100 are listed. Tap a take to see its result and hear the singer if they shared their voice (🎤).</div>
           <div className="mt-2">Singers who aren’t signed in share one place per song: the best guest take of it.</div>
           {data && <div className="mt-2">Starts again in <b>{until(data.resetsAt)}</b> (midnight, India time).</div>}
         </InfoTip>
       </div>
       {error && <p className="card">{error}</p>}
       {!data && !error && <p className="text-sub">loading…</p>}
-      {data && data.entries.length === 0 && (
+      {data && entries.length === 0 && (
         <div className="card">
           <div className="card-title">No takes yet today</div>
           <p>Sing a song for 45 seconds or more and yours could be the first. <a href="/" onClick={go}>Start singing</a></p>
         </div>
       )}
-      {data && data.entries.some((e) => e.mine) && (
-        <div className="mb-3"><MyPlaces entries={data.entries} onPick={(e) => show(e.id)} /></div>
+      {data && entries.some((e) => e.mine) && (
+        <div className="mb-3"><MyPlaces entries={entries} onPick={(e) => show(e.id)} /></div>
       )}
-      {data && data.entries.length > 0 && (
+      {entries.length > 0 && (
         // no dividing lines: each row is its own rounded highlight (on hover, and your own take),
         // so the highlight never runs into a line above or below it
-        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-1" style={{ listStyle: 'none', padding: 0 }}>
-          {data.entries.map((e) => {
+        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-0.5 sm:gap-1" style={{ listStyle: 'none', padding: 0 }}>
+          {page.items.map((e) => {
             const t = tidyTitle(e.title ?? '', e.artist ?? '')
             return (
               <li key={e.id} id={`top-${e.id}`} style={{ margin: 0, padding: 0 }}>
                 <button type="button" onClick={() => open(e)}
-                  className={cx('group w-full flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-2 sm:py-2.5 text-left rounded-xl transition-colors hover:bg-sub-alt/70', e.mine && 'bg-sub-alt/50', flash === e.id && 'bg-main/20 ring-1 ring-inset ring-main')}>
-                  <span className={cx('w-5 sm:w-7 text-right text-xs sm:text-base tabular-nums shrink-0', e.rank <= 3 ? 'text-main font-semibold' : 'text-sub')}>
-                    {e.rank === 1 ? <Crown size={14} className="inline -mt-0.5" /> : e.rank}
-                  </span>
+                  className={cx('group w-full flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 sm:py-2.5 text-left rounded-xl transition-colors hover:bg-sub-alt/70', e.mine && 'bg-sub-alt/50', flash === e.id && 'bg-main/20 ring-1 ring-inset ring-main')}>
+                  <Rank n={e.rank} />
                   <Avatar e={e} />
                   <span className="flex-1 min-w-0 leading-tight">
                     <span className="flex items-center gap-1 text-[13px] sm:text-base text-text min-w-0">
@@ -125,7 +164,7 @@ export function TopPage() {
                       {e.adjusted && <span title="Lemody checked this take and changed its score"> · score changed</span>}
                     </span>
                   </span>
-                  <span className="text-main text-sm sm:text-lg tabular-nums font-medium shrink-0">{pct(e.score)}</span>
+                  <span className="text-main text-[13px] sm:text-lg tabular-nums font-medium shrink-0">{pct(e.score)}</span>
                   <Play size={12} className="text-sub group-hover:text-text shrink-0" />
                 </button>
               </li>
@@ -133,6 +172,77 @@ export function TopPage() {
           })}
         </ol>
       )}
+      <Pager at={page.at} pages={page.pages} onPage={page.go} />
+    </>
+  )
+}
+
+function Rank({ n }: { n: number }) {
+  return (
+    <span className={cx('w-5 sm:w-7 text-right text-xs sm:text-base tabular-nums shrink-0', n <= 3 ? 'text-main font-semibold' : 'text-sub')}>
+      {n === 1 ? <Crown size={14} className="inline -mt-0.5" /> : n}
+    </span>
+  )
+}
+
+/** Who practised longest: today, or of all time (signed-in singers; the top 100). */
+function PracticeBoard({ kind }: { kind: 'today' | 'all' }) {
+  const { data, error } = useLoad<PracticeBoardData>(() => analyzer.leaderboard(kind))
+  const entries = data?.entries ?? []
+  const page = usePaged(entries, kind, PER_PAGE)
+  const me = entries.find((e) => e.mine)
+  const jump = () => {
+    if (!me) return
+    page.go(Math.floor((me.rank - 1) / PER_PAGE))
+    setTimeout(() => requestAnimationFrame(() => document.getElementById(`time-${me.rank}`)?.scrollIntoView({ block: 'center', behavior: 'instant' })), 30)
+  }
+  return (
+    <>
+      <div className="lead flex items-center gap-1.5 mb-3 sm:mb-4 text-[13px] sm:text-base">
+        {kind === 'today' ? 'Who practised longest today.' : 'Who practised longest, ever.'}
+        <InfoTip>
+          <div>Time spent singing in tests on Lemody, by signed-in singers. The top 100 are listed.</div>
+          {kind === 'today' && data && <div className="mt-2">Today ends in <b>{until(data.resetsAt)}</b> (midnight, India time).</div>}
+        </InfoTip>
+      </div>
+      {error && <p className="card">{error}</p>}
+      {!data && !error && <p className="text-sub">loading…</p>}
+      {data && entries.length === 0 && (
+        <div className="card">
+          <div className="card-title">No practice yet{kind === 'today' ? ' today' : ''}</div>
+          <p>Sign in and finish a test, and your time shows here. <a href="/" onClick={go}>Start singing</a></p>
+        </div>
+      )}
+      {me && (
+        <button type="button" onClick={jump}
+          className="not-prose mb-3 w-full flex items-center gap-2 rounded-xl border border-main/30 bg-main/10 px-3 py-2 text-left">
+          <Crown size={13} className="text-main shrink-0" />
+          <span className="flex-1 text-[12px] sm:text-sm text-text">You’re <b className="text-main">#{me.rank}</b>{kind === 'today' ? ' today' : ' of all time'}</span>
+          <span className="text-main tabular-nums text-[13px] sm:text-sm font-medium">{practised(me.seconds)}</span>
+          <ChevronRight size={14} className="text-sub shrink-0" />
+        </button>
+      )}
+      {entries.length > 0 && (
+        <ol className="not-prose -mx-2 sm:mx-0 flex flex-col gap-0.5 sm:gap-1" style={{ listStyle: 'none', padding: 0 }}>
+          {page.items.map((e) => (
+            <li key={e.rank} id={`time-${e.rank}`} style={{ margin: 0, padding: 0 }}>
+              <div className={cx('flex items-center gap-2 sm:gap-3 px-2 sm:px-3 py-1.5 sm:py-2.5 rounded-xl', e.mine && 'bg-sub-alt/50')}>
+                <Rank n={e.rank} />
+                <Avatar e={e} />
+                <span className="flex-1 min-w-0 leading-tight">
+                  <span className="flex items-center gap-1 text-[13px] sm:text-base text-text min-w-0">
+                    <SingerName name={e.name} username={e.username} className="truncate" />
+                    {e.mine && <span className="text-main text-xs shrink-0">· you</span>}
+                  </span>
+                  <span className="block text-[11px] sm:text-xs text-sub">{e.tests} {e.tests === 1 ? 'test' : 'tests'}</span>
+                </span>
+                <span className="text-main text-[13px] sm:text-lg tabular-nums font-medium shrink-0">{practised(e.seconds)}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      )}
+      <Pager at={page.at} pages={page.pages} onPage={page.go} />
     </>
   )
 }

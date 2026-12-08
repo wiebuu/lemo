@@ -8,6 +8,31 @@ export const TOP_MIN_SECONDS = 45
 /** A take also needs at least this score: more on easy than on normal or strict. */
 export const topMinScore = (toleranceCents: number) => (toleranceCents >= 100 ? 0.5 : 0.35)
 export const TOP_RATE = 22050
+/** Of the time the original singer sings in the part you sang, how much you must sing too. */
+export const TOP_SUNG_SHARE = 0.5
+
+/** Of the time the original sings between `from` and `to`, the share you sang too (as the server works it out). */
+export function sungShare(frames: UserFrame[], notes: { startTime: number; endTime: number; sung?: boolean }[], from: number, to: number): number {
+  const spans: [number, number][] = []
+  for (const n of [...notes].filter((n) => n.sung !== false).sort((a, b) => a.startTime - b.startTime)) {
+    const last = spans[spans.length - 1]
+    if (last && n.startTime - last[1] < 0.15) last[1] = Math.max(last[1], n.endTime)
+    else spans.push([n.startTime, n.endTime])
+  }
+  const part = spans.filter(([a, b]) => b > from && a < to).map(([a, b]) => [Math.max(a, from), Math.min(b, to)] as const)
+  const total = part.reduce((s, [a, b]) => s + b - a, 0)
+  if (total <= 0) return 0
+  const ts = frames.map((f) => f.t)
+  const gaps = ts.slice(1, 2001).map((t, i) => t - ts[i]).filter((d) => d > 0).sort((a, b) => a - b)
+  const step = gaps.length ? Math.min(0.05, Math.max(0.005, gaps[gaps.length >> 1])) : 0.01
+  let i = 0, n = 0
+  for (const f of [...frames].filter((f) => f.midi !== null).sort((a, b) => a.t - b.t)) {
+    while (i < part.length && part[i][1] < f.t) i++
+    if (i === part.length) break
+    if (part[i][0] <= f.t && f.t <= part[i][1]) n++
+  }
+  return Math.min(1, (n * step) / total)
+}
 
 const r = (v: number, d: number) => Math.round(v * d) / d
 

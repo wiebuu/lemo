@@ -8,6 +8,7 @@ import { studio } from '../state/studio'
 import { cx, InfoTip, Pager, Tip, usePaged } from '../components/ui'
 import type { MetricKey } from '../lib/types'
 import { go, navigate } from './router'
+import { About, AboutEditor } from '../components/ProfileAbout'
 import { MyPlaces } from '../components/MyPlaces'
 import { showOnTop } from './topPlace'
 import { CourseStats } from '../practice/CourseStats'
@@ -96,9 +97,9 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
 }
 
 /** One cell of the leaderboard strip: a small icon and number, what it counts, the best place. */
-function Board({ icon: Icon, value, label, sub, tone }: { icon: typeof Crown; value: string; label: string; sub: string; tone: string }) {
+function Board({ icon: Icon, value, label, sub, tone, to }: { icon: typeof Crown; value: string; label: string; sub: string; tone: string; /** the leaderboard tab it opens */ to: string }) {
   return (
-    <button type="button" onClick={() => navigate('/top')}
+    <button type="button" onClick={() => navigate(to)}
       className="min-w-0 text-left px-3 sm:px-4 py-2.5 sm:py-3 hover:bg-sub-alt/40 transition-colors">
       <span className="flex items-center gap-1.5">
         <Icon size={13} className={cx('shrink-0', tone)} />
@@ -121,11 +122,11 @@ function Leaderboard({ t }: { t: ProfileTotals }) {
     <section className="mt-4 sm:mt-6">
       <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
       <div className={cx('grid divide-x divide-line rounded-xl border border-line overflow-hidden', t.allTimePlace ? 'grid-cols-3' : 'grid-cols-2')}>
-        <Board icon={Crown} value={top ? num(top) : '–'} label="today’s top" tone="text-main"
+        <Board icon={Crown} value={top ? num(top) : '–'} label="today’s top" tone="text-main" to="/top"
           sub={top ? `${top === 1 ? 'once' : `${num(top)} times`} · best #${t.bestPlace}` : 'not yet'} />
-        <Board icon={Timer} value={days ? num(days) : '–'} label="practice today" tone="text-flat"
+        <Board icon={Timer} value={days ? num(days) : '–'} label="practice today" tone="text-flat" to="/top?board=today"
           sub={days ? `${days === 1 ? '1 day' : `${num(days)} days`} · best #${t.bestPracticePlace}` : 'not yet'} />
-        {t.allTimePlace && <Board icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="text-sharp" sub="top 100" />}
+        {t.allTimePlace && <Board icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="text-sharp" to="/top?board=all" sub="top 100" />}
       </div>
     </section>
   )
@@ -471,6 +472,7 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
       <Header who={{ username: data.username, photo: data.photo }} joined={data.joined}>
         <Username name={data.username} onChange={(username) => onChange({ ...data, username })} />
       </Header>
+      <AboutEditor bio={data.bio ?? ''} links={data.links ?? []} onSaved={(v) => onChange({ ...data, ...v })} />
       <OnTopToday />
       <Totals t={data} days={data.days} />
       <Leaderboard t={data} />
@@ -503,6 +505,7 @@ export function UserPage({ username }: { username: string }) {
   return (
     <div className="not-prose">
       <Header who={data} joined={data.joined} />
+      <About bio={data.bio ?? ''} links={data.links ?? []} />
       <Totals t={data} days={data.days} />
       <Leaderboard t={data} />
       <ActivityCalendar days={data.days} />

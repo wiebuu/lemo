@@ -94,7 +94,15 @@ function practised(s: number): string {
 
 /** The leaderboard: today's best takes, and who practised longest today and of all time. */
 export function TopPage() {
-  const [board, setBoard] = useState<Board>('top')
+  // /top?board=today or =all opens that tab (from a profile's counters); the address follows the tab
+  const [board, setBoardState] = useState<Board>(() => {
+    const b = new URLSearchParams(location.search).get('board')
+    return b === 'today' || b === 'all' ? b : 'top'
+  })
+  const setBoard = (b: Board) => {
+    setBoardState(b)
+    history.replaceState(history.state, '', b === 'top' ? '/top' : `/top?board=${b}`)
+  }
   return (
     <>
       <div className="not-prose flex gap-1 p-1 mb-2 sm:mb-3 self-stretch sm:self-start shrink-0 rounded-full bg-sub-alt/60 w-full sm:w-auto sm:inline-flex" role="tablist">

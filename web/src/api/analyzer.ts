@@ -234,7 +234,8 @@ export function localDay(d = new Date()): string {
 export interface TestDetails { title?: string | null; artist?: string | null; score?: number | null; scores?: Record<string, number | null> }
 export interface ActivityDay { day: string; tests: number; seconds: number }
 export interface ProfileTotals { testsStarted: number; testsFinished: number; seconds: number; average: number | null; last10: number | null; /** places on today's top 100, ever (one per song a day) */ topPlaces?: number; bestPlace?: number | null; /** days in the practice-today 100 */ practiceDays?: number; bestPracticePlace?: number | null; /** place on the all-time practice board, while in its 100 */ allTimePlace?: number | null }
-export interface PublicProfile extends ProfileTotals { username: string; photo: string | null; joined: number | null; days: ActivityDay[] }
+export interface ProfileLink { kind: 'instagram' | 'youtube' | 'x' | 'facebook' | 'tiktok' | 'spotify' | 'soundcloud' | 'threads' | 'snapchat' | 'linkedin' | 'website'; url: string }
+export interface PublicProfile extends ProfileTotals { username: string; photo: string | null; joined: number | null; days: ActivityDay[]; bio?: string; links?: ProfileLink[] }
 export interface HistoryTest {
   id: number
   day: string
@@ -337,6 +338,9 @@ export const analyzer = {
     fetch('/api/stats/test', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ finished, seconds, songId, day: localDay(), ...more }) }).catch(() => undefined),
   /** your profile: name, totals, the days you sang and every finished test */
   profile: () => fetch('/api/me/profile').then((r) => json<MyProfile>(r)),
+  /** your bio and up to two links (on your public profile) */
+  setAbout: (bio: string, links: ProfileLink[]) =>
+    fetch('/api/me/about', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bio, links }) }).then((r) => json<{ bio: string; links: ProfileLink[] }>(r)),
   setUsername: (username: string) =>
     fetch('/api/me/username', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username }) }).then((r) => json<{ username: string }>(r)),
   /** anyone's profile: their name, picture, when they joined and the days they sang */

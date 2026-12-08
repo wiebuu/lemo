@@ -224,6 +224,18 @@ class TopTests(unittest.TestCase):
         self.assertEqual((mine["practiceDays"], mine["bestPracticePlace"], mine["allTimePlace"]), (2, 1, 1))  # first on day one, second today
         self.assertEqual(self.c.get("/api/me/profile", headers={"Authorization": "Bearer a"}).json()["allTimePlace"], 2)
 
+    def test_a_bio_and_two_links_on_the_public_profile(self):
+        put = lambda body: self.c.put("/api/me/about", headers={"Authorization": "Bearer a"}, json=body)
+        r = put({"bio": "  I sing in the shower  ", "links": [{"kind": "instagram", "url": "instagram.com/alice"}, {"kind": "nope", "url": "https://alice.dev"}, {"kind": "x", "url": ""}]})
+        self.assertEqual(r.json(), {"bio": "I sing in the shower", "links": [{"kind": "instagram", "url": "https://instagram.com/alice"}, {"kind": "website", "url": "https://alice.dev"}]})
+        self.assertEqual(put({"bio": "x" * 161}).status_code, 400)
+        self.assertEqual(put({"links": [{"url": "not a link"}]}).status_code, 400)
+        self.assertEqual(put({"links": [{"url": "a.com"}, {"url": "b.com"}, {"url": "c.com"}]}).status_code, 400)
+        name = self.c.get("/api/me/profile", headers={"Authorization": "Bearer a"}).json()["username"]
+        pub = self.get(f"/api/users/{name}").json()
+        self.assertEqual((pub["bio"], len(pub["links"])), ("I sing in the shower", 2))
+        self.assertEqual(self.c.put("/api/me/about", json={"bio": "hi"}).status_code, 401)  # guests can't
+
     def test_less_than_45_seconds_does_not_count(self):
         self.assertEqual(self.submit(0.9, seconds=44).status_code, 422)
         self.assertEqual(self.get("/api/top").json()["entries"], [])

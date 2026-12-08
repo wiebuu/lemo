@@ -1398,6 +1398,15 @@ def my_username(request: Request, body: dict = Body(...)) -> dict:
         raise HTTPException(400, str(e)) from e
 
 
+@app.put("/api/me/about")
+def my_about(request: Request, body: dict = Body(...)) -> dict:
+    """Your bio and up to two links (shown on your public profile)."""
+    try:
+        return _data(lambda: userdata.set_about(_uid(request), body.get("bio"), body.get("links")))
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
 @app.get("/api/users")
 def users_find(q: str = "") -> list:
     return _data(lambda: userdata.find_users(q))

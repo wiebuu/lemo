@@ -95,6 +95,9 @@ CREATE TABLE IF NOT EXISTS lemo_likes (
 -- tests started / finished on each song (the library's "most sung on Lemody")
 -- a singer's name on Lemody (their profile is /u/<username>); unique ignoring case
 ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS username text;
+-- a few words about yourself and up to two links, shown on your public profile
+ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS bio text;
+ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS links jsonb;
 CREATE UNIQUE INDEX IF NOT EXISTS lemo_users_username ON lemo_users (lower(username));
 -- every test a signed-in singer starts and finishes (their profile: activity, time sung, history)
 CREATE TABLE IF NOT EXISTS lemo_tests (
@@ -672,6 +675,36 @@ def set_username(uid: str, name: str) -> str:
     return name
 
 
+BIO_MAX = 160
+LINK_KINDS = {"instagram", "youtube", "x", "facebook", "tiktok", "spotify", "soundcloud", "threads", "snapchat", "linkedin", "website"}
+_URL = re.compile(r"^https?://[^\s/$.?#][^\s]*$", re.I)
+
+
+def set_about(uid: str, bio, links) -> dict:
+    """Your bio and up to two links. Raises ValueError with the reason when one can't be used."""
+    bio = re.sub(r"\n{3,}", "\n\n", (bio or "").strip()) if isinstance(bio, str) else ""
+    if len(bio) > BIO_MAX:
+        raise ValueError(f"the bio can be up to {BIO_MAX} characters")
+    clean = []
+    for l in links if isinstance(links, list) else []:
+        if not isinstance(l, dict):
+            continue
+        url = str(l.get("url") or "").strip()
+        if not url:
+            continue
+        if not re.match(r"^https?://", url, re.I):
+            url = "https://" + url
+        if len(url) > 200 or not _URL.match(url):
+            raise ValueError("that link doesn't look right")
+        kind = l.get("kind") if l.get("kind") in LINK_KINDS else "website"
+        clean.append({"kind": kind, "url": url})
+    if len(clean) > 2:
+        raise ValueError("up to two links")
+    _ensure_user(uid)
+    _q("UPDATE lemo_users SET bio = %s, links = %s WHERE uid = %s", (bio or None, _json(clean), uid))
+    return {"bio": bio, "links": clean}
+
+
 def log_test(uid: str, entry: dict) -> None:
     """One test started or finished, for the singer's own profile."""
     if uid.startswith(GUEST):
@@ -720,11 +753,12 @@ def _totals(uid: str) -> dict:
 
 def profile(uid: str) -> dict:
     """Your own profile: name, totals, activity and every finished test (newest first)."""
-    u = _q("SELECT username, name, photo, created_at FROM lemo_users WHERE uid = %s", (uid,), one=True) or {}
+    u = _q("SELECT username, name, photo, created_at, bio, links FROM lemo_users WHERE uid = %s", (uid,), one=True) or {}
     hist = _q("""SELECT id, day, at, song_id, title, artist, seconds, score, scores FROM lemo_tests
                  WHERE uid = %s AND finished ORDER BY at DESC LIMIT 1000""", (uid,))
     return {
         "username": u.get("username"), "photo": u.get("photo"), "joined": u.get("created_at"),
+        "bio": u.get("bio") or "", "links": u.get("links") or [],
         **_totals(uid),
         "days": _days(uid),
         "history": [{"id": r["id"], "day": r["day"], "at": r["at"], "songId": r["song_id"], "title": r["title"], "artist": r["artist"],
@@ -735,10 +769,11 @@ def profile(uid: str) -> dict:
 def public_profile(username: str) -> dict | None:
     """What anyone can see of a singer: their name, picture, when they joined, their totals and the days they sang
     (not which songs, nor their voice)."""
-    u = _q("SELECT uid, username, photo, created_at FROM lemo_users WHERE lower(username) = lower(%s)", (username,), one=True)
+    u = _q("SELECT uid, username, photo, created_at, bio, links FROM lemo_users WHERE lower(username) = lower(%s)", (username,), one=True)
     if not u:
         return None
-    return {"username": u["username"], "photo": u["photo"], "joined": u["created_at"], **_totals(u["uid"]), "days": _days(u["uid"])}
+    return {"username": u["username"], "photo": u["photo"], "joined": u["created_at"], "bio": u["bio"] or "", "links": u["links"] or [],
+            **_totals(u["uid"]), "days": _days(u["uid"])}
 
 
 def find_users(q: str, limit: int = 10) -> list[dict]:

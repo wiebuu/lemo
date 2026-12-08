@@ -100,7 +100,7 @@ ${tryIt('Warm up, then sing')}`,
 <h2>How to practise it</h2>
 <ol>
 <li>Sing a song once and look at your results. Which lines are mostly blue or orange?</li>
-<li>Loop the worst line and sing it five times.</li>
+<li>Loop the worst line, slow it to 0.75×, and sing it five times.</li>
 <li>Watch only the long notes first: get those steady, then the quick ones.</li>
 <li>Sing the whole song again and compare scores.</li>
 </ol>

@@ -418,22 +418,16 @@ export class Studio {
       // YouTube titles carry cast lists, "8K Video Song" etc.: keep the song name and singer
       const ref = { ...raw, ...tidyTitle(raw.title, raw.artist) }
       this.analyzerId = id
-      const fetchStem = async (ctx: BaseAudioContext, stem: 'backing' | 'vocals', speed: number, semis: number, signal: AbortSignal) => {
-        const original = speed === 1 && semis === 0
-        // A new key / speed is converted on the analyzer first: follow its progress.
-        let converting = !original
-        if (converting) void this.followRender(id, stem, speed, semis, () => converting && !signal.aborted)
-        const res = await this.fromAnalyzer(id, () => fetch(analyzer.stemUrl(id, stem, speed, semis), { signal }))
-        converting = false
+      const fetchStem = async (ctx: BaseAudioContext, stem: 'backing' | 'vocals', signal: AbortSignal) => {
+        const res = await this.fromAnalyzer(id, () => fetch(analyzer.stemUrl(id, stem, 1, 0), { signal }))
         // The song opens once its first part has arrived; the rest loads while you sing.
-        const from = original ? 0 : 0.6
-        const head = Math.min(ref.duration / speed, Math.max(OPEN_MIN_SEC, (ref.duration / speed) * OPEN_SHARE))
+        const head = Math.min(ref.duration, Math.max(OPEN_MIN_SEC, ref.duration * OPEN_SHARE))
         const track = await streamStem(ctx, res, signal, (got, total) => {
-          if (total) this.stemProgress(stem, from + (1 - from) * Math.min(1, got / total / OPEN_SHARE) * 0.5, '')
+          if (total) this.stemProgress(stem, Math.min(1, got / total / OPEN_SHARE) * 0.5, '')
         })
         await new Promise<void>((resolve, reject) => {
           const check = () => {
-            this.stemProgress(stem, from + (1 - from) * Math.min(1, track.loaded / head), '')
+            this.stemProgress(stem, Math.min(1, track.loaded / head), '')
             if (signal.aborted) return (off(), reject(new DOMException('aborted', 'AbortError')))
             if (track.done || track.loaded >= head) return (off(), resolve())
           }
@@ -442,7 +436,10 @@ export class Studio {
         })
         return track
       }
-      await this.loadTrack(ref, analyzerSource(ref.duration, fetchStem), 'loading audio', seq)
+      const stretching = (f: number) => {
+        if (this.snap.busy) this.set({ busyProgress: f, busyDetail: null })
+      }
+      await this.loadTrack(ref, analyzerSource(ref.duration, fetchStem, stretching), 'loading audio', seq)
       if (seq !== this.loadSeq) return
       // on your song list (in your account), so it's one tap away on any device
       if (!ref.featured && this.analyzerId === id) {
@@ -472,22 +469,6 @@ export class Studio {
     const label = !text ? null : text.startsWith('downloading') ? text : `${which} · ${text}`
     this.snap = { ...this.snap, busyProgress: (fr.backing + fr.vocals) / 2, busyDetail: label }
     this.listeners.forEach((l) => l())
-  }
-
-  /** Poll the analyzer's progress converting a stem to a new key / speed. */
-  private async followRender(id: string, stem: 'backing' | 'vocals', speed: number, semis: number, going: () => boolean) {
-    const q = new URLSearchParams({ stem, speed: String(speed), semitones: String(semis) })
-    while (going()) {
-      try {
-        const st = (await (await fetch(`/api/songs/${id}/render-status?${q}`)).json()) as { state: string; progress: number }
-        if (!going()) break
-        if (st.state === 'queued') this.stemProgress(stem, 0, 'waiting for the analyzer')
-        else if (st.state === 'rendering') this.stemProgress(stem, 0.6 * st.progress, `converting on the analyzer · ${Math.round(st.progress * 100)}%`)
-      } catch {
-        /* the stem request itself reports failures */
-      }
-      await new Promise((r) => setTimeout(r, 350))
-    }
   }
 
   /** A request to the analyzer about a song. */
@@ -1378,18 +1359,12 @@ export class Studio {
     this.set({ loop })
   }
 
-  toggleMetronome() {
-    if (!this.engine?.tempo || this.snap.session) return
-    this.engine.metronome = !this.engine.metronome
-    this.set({ metronome: this.engine.metronome })
-  }
-
   async setVariant(speed: number, transpose: number) {
     const e = this.engine
     if (!e || !this.snap.caps || this.snap.session) return
     this.endTake()
-    const label = speed !== this.snap.speed ? `rendering ${speed}×` : `transposing ${transpose > 0 ? '+' : ''}${transpose}`
-    this.set({ busy: label, error: null })
+    const label = speed !== this.snap.speed ? `${speed < 1 ? 'slowing down' : speed > 1 ? 'speeding up' : 'back'} to ${speed}×` : `transposing ${transpose > 0 ? '+' : ''}${transpose}`
+    this.set({ busy: label, busyProgress: 0, busyDetail: null, error: null })
     try {
       await e.setVariant(speed, transpose)
       this.results.clear()

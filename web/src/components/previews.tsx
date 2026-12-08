@@ -81,12 +81,6 @@ export const PREVIEW = {
       <path d="M140 12 C150 2 160 12 150 18 M150 18 L146 12 M150 18 L156 15" fill="none" stroke="var(--main)" strokeWidth="1.5" />
     </Box>
   ),
-  metronome: (
-    <Box>
-      {ref(0.35)}
-      {[20, 60, 100, 140, 180].map((x, i) => <rect key={x} x={x - 1} y={i === 0 ? 4 : 10} width="2" height={i === 0 ? 48 : 36} fill="var(--sub)" fillOpacity={i === 0 ? 0.7 : 0.35} />)}
-    </Box>
-  ),
   breath: (
     <Box>
       {ref()}

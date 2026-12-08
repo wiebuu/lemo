@@ -96,7 +96,6 @@ export default function App() {
       t: () => studio.toggleTest(),
       n: () => studio.snap.mic === 'on' && studio.toggleMute(),
       b: () => studio.addBreath(),
-      k: () => studio.toggleMetronome(),
       v: () => studio.toggleListenSource(),
     }
     const SWALLOW = new Set([' ', 'enter', 'tab', 'arrowleft', 'arrowright', 'arrowup', 'arrowdown', 'home', 'end', 'pageup', 'pagedown'])
@@ -197,7 +196,7 @@ export default function App() {
         {s.track ? (
           <Tip wide tip={
             <span className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-              {[['space', 'play / pause'], ['tab', 'try the phrase again'], ['← →', 'previous / next phrase'], ['L', 'loop phrase'], ['M', 'microphone on / off'], ['N', 'mute'], ['B', 'breath mark'], ['K', 'metronome'], ['T', 'start / end a test'], ['V', 'results: hear you / the original'], ['Esc', 'end the test · close the results']].map(([k, v]) => (
+              {[['space', 'play / pause'], ['tab', 'try the phrase again'], ['← →', 'previous / next phrase'], ['L', 'loop phrase'], ['M', 'microphone on / off'], ['N', 'mute'], ['B', 'breath mark'], ['T', 'start / end a test'], ['V', 'results: hear you / the original'], ['Esc', 'end the test · close the results']].map(([k, v]) => (
                 <span key={k} className="contents"><b>{k}</b><span>{v}</span></span>
               ))}
             </span>

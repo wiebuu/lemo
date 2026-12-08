@@ -68,11 +68,12 @@ export const ARTICLES = [
 </ol>
 <h2>Practice tools</h2>
 <ul>
+<li>Slow the song down without changing its pitch.</li>
 <li>Loop a single phrase until it sits right.</li>
 <li>Synced lyrics in their own script, in Hindi or Urdu script, or written in English letters for any language (Hinglish, romaji, …).</li>
 <li>A live coach that tells you when the mic can’t hear you, the room is noisy, or you’re too loud.</li>
 <li>Sing in any key or octave: by default only the shape of the melody counts.</li>
-<li>Hear yourself next to the original on any phrase, with breath marks and a metronome to lean on.</li>
+<li>Hear yourself next to the original on any phrase, with breath marks to lean on.</li>
 <li>Lyrics that follow the singer’s own voice, a lyrics-only view you can pinch bigger, and a lyrics editor for fixes.</li>
 <li>Find a song by a line of its lyrics, spelled any way.</li>
 <li>Fifteen themes in dark or light, and disco lights that pulse with the beat.</li>
@@ -318,7 +319,7 @@ ${tryIt('Sing karaoke now')}
 <li><b>Synced lyrics.</b> Words light up as they’re sung, in Hindi or Urdu script, or in English letters for any language (Hinglish, romaji, …).</li>
 <li><b>An honest score.</b> Separate marks for melody, rhythm, stability and dynamics, not one random number.</li>
 <li><b>Any key.</b> Sing higher or lower than the original. Only the shape of the melody counts.</li>
-<li><b>Practice tools.</b> Loop one line until it sits right.</li>
+<li><b>Practice tools.</b> Slow the song down, loop one line.</li>
 <li><b>Challenge friends.</b> Share your score with a link to the same song, and try for <a href="/top">today’s top</a>.</li>
 </ul>
 <h2>Songs to sing</h2>
@@ -472,9 +473,9 @@ ${tryIt('Start the singing course', '/practice')}
 <p>The thin lane at the bottom compares your loudness with the original. It is relative to you, so your mic volume doesn’t matter. It shows whether you get louder and softer in the same places as the singer.</p>
 <h2>What patterns mean</h2>
 <ul>
-<li><b>Line always a bit high or low:</b> you’re hearing the note but aiming off. Loop that line and match one note at a time.</li>
+<li><b>Line always a bit high or low:</b> you’re hearing the note but aiming off. Slow the song down and match one note at a time.</li>
 <li><b>Line wobbling around the pill:</b> breath support. See <a href="/guides/how-to-improve-your-singing-voice">how to improve your singing voice</a>.</li>
-<li><b>Line starting late:</b> you’re following the singer instead of the beat. Turn on the metronome (K).</li>
+<li><b>Line starting late:</b> you’re following the singer instead of the beat. Tap the beat with your foot and start with it.</li>
 <li><b>Line sliding into notes:</b> common on big jumps. Loop the phrase and aim for the note’s start.</li>
 </ul>
 ${tryIt('Try it on a song')}`,
@@ -495,8 +496,8 @@ ${tryIt('Try it on a song')}`,
 <p>Five minutes is enough. Hum, do lip trills, then slide gently from low to high and back. Never start on your hardest song.</p>
 <h2>4. Train your ear</h2>
 <p>Singing in tune starts with hearing. Sing one note, hold it, and check it. The free <a href="/learn-to-sing">singing course</a> does exactly this, one note at a time. Then try short phrases on a <a href="/pitch-checker">pitch checker</a>. The more you see your pitch, the faster your ear learns.</p>
-<h2>5. Loop the hard line</h2>
-<p>Hard line? Loop just that line and sing it five times. Then sing it inside the whole song.</p>
+<h2>5. Slow it down</h2>
+<p>Hard line? Slow the song down without changing its key, loop just that line, and sing it five times. Then speed it back up.</p>
 <h2>6. Record and listen</h2>
 <p>You sound different from the inside. Listen back to your take next to the original. Notice one thing to fix, not ten.</p>
 <h2>7. Look after your voice</h2>
@@ -540,7 +541,7 @@ ${tryIt('Start practising')}`,
 <p>Pick one verse or chorus, not the whole song.</p>
 <ol>
 <li>Listen once while reading the lyrics.</li>
-<li>Loop it and sing it three times.</li>
+<li>Loop it and sing it three times. Slow it down if needed.</li>
 <li>Do one test take. Note your score.</li>
 </ol>
 <h2>Minutes 14–15: cool down</h2>

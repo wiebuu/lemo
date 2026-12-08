@@ -5,6 +5,7 @@
 
 import { clampSeek, ctxTimeFor, loopJump, songTimeAt, type ClockAnchor, type LoopRegion } from '../lib/timeline'
 import { VoiceChain } from './voiceChain'
+import { allOf, stretchStem } from './stretchStem'
 import { setAudioSession } from './mic'
 import { wholeTrack, type StemTrack } from './stream'
 import { sungLevel } from '../lib/level'
@@ -30,6 +31,8 @@ export interface AudioSource {
   hasGuide: boolean
   canSpeed: boolean
   canTranspose: boolean
+  /** Stop anything still downloading: the song is being left. */
+  dispose?: () => void
   /** Render/fetch stems for this speed + transpose. */
   load(ctx: BaseAudioContext, speed: number, semitones: number, signal: AbortSignal): Promise<StemSet>
 }
@@ -287,6 +290,7 @@ export class PlaybackEngine {
     this.buffering = false
     this.unwatch?.()
     this.loadAbort?.abort()
+    this.source?.dispose?.()
     this.source = source
     this.variants.clear()
     this.stems = null
@@ -632,7 +636,7 @@ function click(ctx: BaseAudioContext, out: AudioNode, when: number, accent: bool
 
 // ---- sources --------------------------------------------------------------
 
-/** A plain local audio file: no stems, no speed/transpose without the analyzer. */
+/** A plain local audio file: no stems, no speed or key change. */
 export function fileSource(buffer: AudioBuffer): AudioSource {
   return {
     duration: buffer.duration,
@@ -644,23 +648,40 @@ export function fileSource(buffer: AudioBuffer): AudioSource {
 }
 
 /**
- * Stems of an analysed song. `fetchStem` returns the encoded audio for a
- * variant (from this browser's copy or the analyzer, which renders other
- * speeds / keys with Rubber Band).
+ * Stems of an analysed song, downloaded once at the original speed. Other speeds are made
+ * from them in the browser (same pitch) — the server isn't asked to convert anything.
  */
 export function analyzerSource(
   duration: number,
   /** The stem, ready to play: open once its first part has arrived (see stream.ts). */
-  fetchStem: (ctx: BaseAudioContext, stem: 'backing' | 'vocals', speed: number, semis: number, signal: AbortSignal) => Promise<StemTrack>,
+  fetchStem: (ctx: BaseAudioContext, stem: 'backing' | 'vocals', signal: AbortSignal) => Promise<StemTrack>,
+  /** 0..1 while another speed is being made */
+  onStretch: (f: number) => void = () => {},
 ): AudioSource {
+  // the download is the source's own: picking a speed while it's still arriving mustn't stop it
+  const own = new AbortController()
+  let original: Promise<[StemTrack, StemTrack]> | null = null
   return {
     duration,
     hasGuide: true,
     canSpeed: true,
-    canTranspose: true,
-    load: async (ctx, speed, semis, signal) => {
-      const [backing, guide] = await Promise.all((['backing', 'vocals'] as const).map((stem) => fetchStem(ctx, stem, speed, semis, signal)))
-      return { backing, guide }
+    canTranspose: false,
+    dispose: () => own.abort(),
+    load: async (ctx, speed, _semis, signal) => {
+      original ??= Promise.all([fetchStem(ctx, 'backing', own.signal), fetchStem(ctx, 'vocals', own.signal)])
+      original.catch(() => (original = null)) // failed: try again next time
+      const [backing, guide] = await original
+      if (speed === 1) return { backing, guide }
+      await Promise.all([allOf(backing, signal), allOf(guide, signal)])
+      const done = [0, 0]
+      const part = (i: number) => (f: number) => {
+        done[i] = f
+        onStretch((done[0] + done[1]) / 2)
+      }
+      // one after the other: easier on a phone's memory and processor
+      const music = await stretchStem(ctx, backing.buffer, speed, false, signal, part(0))
+      const voice = await stretchStem(ctx, guide.buffer, speed, true, signal, part(1))
+      return { backing: music, guide: voice }
     },
   }
 }

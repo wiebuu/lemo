@@ -131,8 +131,8 @@ function Leaderboard({ t }: { t: ProfileTotals }) {
   const top = t.topPlaces ?? 0
   const days = t.practiceDays ?? 0
   const cells = [
-    top > 0 && <Board key="top" icon={Crown} value={`${num(top)}×`} label="today’s top" best={t.bestPlace} tone="text-main" to="/top" />,
-    days > 0 && <Board key="today" icon={Timer} value={num(days)} unit={days === 1 ? 'day' : 'days'} label="practice today" best={t.bestPracticePlace} tone="text-flat" to="/top?board=today" />,
+    top > 0 && <Board key="top" icon={Crown} value={`${num(top)}×`} label="today’s top" tone="text-main" to="/top" />,
+    days > 0 && <Board key="today" icon={Timer} value={`${num(days)}×`} label="practice today" tone="text-flat" to="/top?board=today" />,
     t.allTimePlace && <Board key="all" icon={Trophy} value={`#${t.allTimePlace}`} label="all time" tone="text-sharp" to="/top?board=all" />,
   ].filter(Boolean)
   if (!cells.length) return null

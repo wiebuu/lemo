@@ -220,6 +220,9 @@ class TopTests(unittest.TestCase):
         ever = self.get("/api/leaderboard/all").json()["entries"]
         self.assertEqual([round(e["seconds"]) for e in ever], [5100, 300])
         self.assertEqual(self.c.get("/api/leaderboard/week").status_code, 404)
+        mine = self.c.get("/api/me/profile", headers={"Authorization": "Bearer b"}).json()
+        self.assertEqual((mine["practiceDays"], mine["bestPracticePlace"], mine["allTimePlace"]), (2, 1, 1))  # first on day one, second today
+        self.assertEqual(self.c.get("/api/me/profile", headers={"Authorization": "Bearer a"}).json()["allTimePlace"], 2)
 
     def test_less_than_45_seconds_does_not_count(self):
         self.assertEqual(self.submit(0.9, seconds=44).status_code, 422)

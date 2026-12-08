@@ -233,7 +233,7 @@ export function localDay(d = new Date()): string {
 
 export interface TestDetails { title?: string | null; artist?: string | null; score?: number | null; scores?: Record<string, number | null> }
 export interface ActivityDay { day: string; tests: number; seconds: number }
-export interface ProfileTotals { testsStarted: number; testsFinished: number; seconds: number; average: number | null; last10: number | null; /** places on today's top 100, ever (one per song a day) */ topPlaces?: number; bestPlace?: number | null }
+export interface ProfileTotals { testsStarted: number; testsFinished: number; seconds: number; average: number | null; last10: number | null; /** places on today's top 100, ever (one per song a day) */ topPlaces?: number; bestPlace?: number | null; /** days in the practice-today 100 */ practiceDays?: number; bestPracticePlace?: number | null; /** place on the all-time practice board, while in its 100 */ allTimePlace?: number | null }
 export interface PublicProfile extends ProfileTotals { username: string; photo: string | null; joined: number | null; days: ActivityDay[] }
 export interface HistoryTest {
   id: number

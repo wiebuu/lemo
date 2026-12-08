@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Crown, Check, Pencil, X } from 'lucide-react'
+import { Crown, Check, Pencil, X, Timer, Trophy } from 'lucide-react'
 import { analyzer, type TopEntry, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { METRIC_LABELS } from '../lib/evaluation'
@@ -91,14 +91,42 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
           <div className="text-text text-[15px] sm:text-xl font-medium tabular-nums leading-tight mt-0.5 truncate">{value}</div>
         </div>
       ))}
-      {!!t.topPlaces && (
-        <a href="/top" onClick={go} className="col-span-full -mt-0.5 mb-1 inline-flex items-center gap-1.5 self-start w-fit rounded-full bg-main/10 border border-main/30 px-2.5 py-1 text-[11px] sm:text-xs text-text">
-          <Crown size={12} className="text-main" />
-          in today’s top 100 <b className="text-main tabular-nums">{num(t.topPlaces)}</b> {t.topPlaces === 1 ? 'time' : 'times'}
-          {t.bestPlace ? <span className="text-sub">· best #{t.bestPlace}</span> : null}
-        </a>
-      )}
     </div>
+  )
+}
+
+/** One counter on the leaderboard strip: an icon, a big number, what it counts. */
+function Board({ icon: Icon, value, label, sub, tone }: { icon: typeof Crown; value: string; label: string; sub: string; tone: string }) {
+  return (
+    <a href="/top" onClick={go} className="group min-w-0 rounded-2xl bg-sub-alt/50 hover:bg-sub-alt/80 transition-colors p-2.5 sm:p-4 flex flex-col gap-1.5 sm:gap-2">
+      <span className={cx('w-7 h-7 sm:w-9 sm:h-9 rounded-full flex items-center justify-center', tone)}><Icon size={15} className="sm:w-[18px] sm:h-[18px]" /></span>
+      <span className="text-text text-xl sm:text-3xl font-semibold tabular-nums leading-none">{value}</span>
+      <span className="min-w-0">
+        <span className="block text-[10.5px] sm:text-xs text-text truncate">{label}</span>
+        <span className="block text-[10px] sm:text-[11px] text-sub truncate">{sub}</span>
+      </span>
+    </a>
+  )
+}
+
+/**
+ * The leaderboard, for this singer: how often they made today's top and the practice-today
+ * 100, and their all-time practice place (only while they're in that 100).
+ */
+function Leaderboard({ t }: { t: ProfileTotals }) {
+  const top = t.topPlaces ?? 0
+  const days = t.practiceDays ?? 0
+  return (
+    <section className="mt-4 sm:mt-6">
+      <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
+      <div className={cx('grid gap-2 sm:gap-3', t.allTimePlace ? 'grid-cols-3' : 'grid-cols-2')}>
+        <Board icon={Crown} value={num(top)} label="today’s top" tone="bg-main/15 text-main"
+          sub={top ? `${top === 1 ? 'time' : 'times'} · best #${t.bestPlace}` : 'not yet'} />
+        <Board icon={Timer} value={num(days)} label="practice today" tone="bg-flat/15 text-flat"
+          sub={days ? `${days === 1 ? 'day' : 'days'} · best #${t.bestPracticePlace}` : 'not yet'} />
+        {t.allTimePlace && <Board icon={Trophy} value={`#${t.allTimePlace}`} label="all-time practice" tone="bg-sharp/15 text-sharp" sub="your place" />}
+      </div>
+    </section>
   )
 }
 
@@ -444,6 +472,7 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
       </Header>
       <OnTopToday />
       <Totals t={data} days={data.days} />
+      <Leaderboard t={data} />
       <CourseStats />
       <ActivityCalendar days={data.days} />
       <ScoreChart history={data.history} />
@@ -474,6 +503,7 @@ export function UserPage({ username }: { username: string }) {
     <div className="not-prose">
       <Header who={data} joined={data.joined} />
       <Totals t={data} days={data.days} />
+      <Leaderboard t={data} />
       <ActivityCalendar days={data.days} />
     </div>
   )

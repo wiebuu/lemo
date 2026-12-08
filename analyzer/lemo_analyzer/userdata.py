@@ -700,8 +700,20 @@ def _totals(uid: str) -> dict:
                  ORDER BY at DESC LIMIT 10) t""", (uid,), one=True)
     # every completed test was started (tests from before starts were kept have no start of their own)
     hits = _q("SELECT COUNT(*) AS n, MIN(rank) AS best FROM lemo_top_hits WHERE uid = %s", (uid,), one=True)
+    # the practice boards: days this singer was in the 100 who practised longest that day
+    # (India time, as the board), and their place of all time (only while it's in the 100)
+    day = "floor((t.at + 19800) / 86400)"
+    prac = _q(f"""SELECT COUNT(*) AS n, MIN(r) AS best FROM (
+                    SELECT uid, rank() OVER (PARTITION BY d ORDER BY s DESC) AS r FROM (
+                      SELECT t.uid, {day} AS d, SUM(t.seconds) AS s FROM lemo_tests t
+                      WHERE t.uid NOT LIKE %s GROUP BY t.uid, {day} HAVING SUM(t.seconds) >= 1) x) y
+                  WHERE uid = %s AND r <= %s""", (GUEST + "%", uid, BOARD_SIZE), one=True)
+    ever = _q("""SELECT r FROM (SELECT uid, rank() OVER (ORDER BY SUM(seconds) DESC) AS r FROM lemo_tests
+                 WHERE uid NOT LIKE %s GROUP BY uid HAVING SUM(seconds) >= 1) x WHERE uid = %s""", (GUEST + "%", uid), one=True)
     return {"testsStarted": max(int(tot["started"]), int(tot["finished"])), "testsFinished": int(tot["finished"]), "seconds": float(tot["seconds"]),
             "topPlaces": int(hits["n"]), "bestPlace": int(hits["best"]) if hits["best"] is not None else None,
+            "practiceDays": int(prac["n"]), "bestPracticePlace": int(prac["best"]) if prac["best"] is not None else None,
+            "allTimePlace": int(ever["r"]) if ever and ever["r"] <= BOARD_SIZE else None,
             "average": float(tot["avg"]) if tot["avg"] is not None else None,
             "last10": float(last["avg"]) if last["avg"] is not None else None}
 

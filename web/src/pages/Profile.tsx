@@ -52,7 +52,7 @@ function Label({ children, note }: { children: string; note?: React.ReactNode })
 }
 
 function Avatar({ name, photo }: { name: string; photo: string | null }) {
-  const cls = 'w-10 h-10 sm:w-14 sm:h-14 text-base sm:text-xl rounded-full shrink-0'
+  const cls = 'w-12 h-12 sm:w-20 sm:h-20 text-lg sm:text-2xl rounded-full shrink-0 object-cover'
   return photo ? (
     <img src={photo} alt="" referrerPolicy="no-referrer" className={cls} />
   ) : (
@@ -60,14 +60,30 @@ function Avatar({ name, photo }: { name: string; photo: string | null }) {
   )
 }
 
-function Header({ who, joined, children }: { who: { username: string; photo: string | null }; joined: number | null; children?: React.ReactNode }) {
+/**
+ * Who this is, in one card: the picture, name and when they joined, their bio and links
+ * beside them, and their numbers along the bottom.
+ */
+function Header({ who, joined, children, about, footer }: {
+  who: { username: string; photo: string | null }
+  joined: number | null
+  children?: React.ReactNode
+  /** the bio and links (or your editor for them) */
+  about?: React.ReactNode
+  /** the numbers, under a line */
+  footer?: React.ReactNode
+}) {
   return (
-    <div className="flex items-center gap-3 sm:gap-4">
-      <Avatar name={who.username} photo={who.photo} />
-      <div className="min-w-0 flex-1">
-        {children ?? <div className="text-lg sm:text-2xl font-semibold text-text tracking-tight truncate">{who.username}</div>}
-        {joined && <div className="text-[11px] sm:text-xs text-sub">joined {longDate(new Date(joined * 1000))}</div>}
+    <div className="rounded-2xl border border-line bg-sub-alt/25 overflow-hidden">
+      <div className="flex items-start gap-3 sm:gap-5 p-3.5 sm:p-6">
+        <Avatar name={who.username} photo={who.photo} />
+        <div className="min-w-0 flex-1 sm:pt-1">
+          {children ?? <div className="text-lg sm:text-2xl font-semibold text-text tracking-tight truncate">{who.username}</div>}
+          {joined && <div className="text-[11px] sm:text-xs text-sub">joined {longDate(new Date(joined * 1000))}</div>}
+          {about}
+        </div>
       </div>
+      {footer && <div className="border-t border-line px-3.5 sm:px-6">{footer}</div>}
     </div>
   )
 }
@@ -85,7 +101,7 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
     ['streak', `${n} ${n === 1 ? 'day' : 'days'}`],
   ]
   return (
-    <div className="grid grid-cols-3 md:grid-cols-6 gap-x-3 sm:gap-x-5 border-t border-line mt-4 sm:mt-5">
+    <div className="grid grid-cols-3 md:grid-cols-6 gap-x-3 sm:gap-x-5 py-1 sm:py-1.5">
       {stats.map(([label, value]) => (
         <div key={label} className="py-2 sm:py-3 min-w-0">
           <div className="text-[9px] sm:text-[10.5px] uppercase tracking-wider text-sub truncate">{label}</div>
@@ -127,9 +143,9 @@ function Leaderboard({ t }: { t: ProfileTotals }) {
   ].filter(Boolean)
   if (!cells.length) return null
   return (
-    <section className="mt-4 sm:mt-6">
+    <section className="mt-5 sm:mt-7">
       <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
-      <div className={cx('grid gap-1.5 sm:gap-2.5', ['', 'grid-cols-1', 'grid-cols-2', 'grid-cols-3'][cells.length])}>{cells}</div>
+      <div className={cx('grid gap-1.5 sm:gap-2.5', ['', 'grid-cols-1 sm:grid-cols-[minmax(0,15rem)]', 'grid-cols-2 sm:grid-cols-[repeat(2,minmax(0,15rem))]', 'grid-cols-3 sm:grid-cols-[repeat(3,minmax(0,15rem))]'][cells.length])}>{cells}</div>
     </section>
   )
 }
@@ -471,12 +487,12 @@ function OnTopToday() {
 export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d: MyProfile) => void }) {
   return (
     <div className="not-prose">
-      <Header who={{ username: data.username, photo: data.photo }} joined={data.joined}>
+      <Header who={{ username: data.username, photo: data.photo }} joined={data.joined}
+        about={<AboutEditor bio={data.bio ?? ''} links={data.links ?? []} onSaved={(v) => onChange({ ...data, ...v })} />}
+        footer={<Totals t={data} days={data.days} />}>
         <Username name={data.username} onChange={(username) => onChange({ ...data, username })} />
       </Header>
-      <AboutEditor bio={data.bio ?? ''} links={data.links ?? []} onSaved={(v) => onChange({ ...data, ...v })} />
       <OnTopToday />
-      <Totals t={data} days={data.days} />
       <Leaderboard t={data} />
       <CourseStats />
       <ActivityCalendar days={data.days} />
@@ -506,9 +522,8 @@ export function UserPage({ username }: { username: string }) {
   if (!data) return <Loading error={error} />
   return (
     <div className="not-prose">
-      <Header who={data} joined={data.joined} />
-      <About bio={data.bio ?? ''} links={data.links ?? []} />
-      <Totals t={data} days={data.days} />
+      <Header who={data} joined={data.joined} about={<About bio={data.bio ?? ''} links={data.links ?? []} />}
+        footer={<Totals t={data} days={data.days} />} />
       <Leaderboard t={data} />
       <ActivityCalendar days={data.days} />
     </div>

@@ -56,7 +56,7 @@ function linkText(l: ProfileLink): string {
 export function About({ bio, links }: { bio: string; links: ProfileLink[] }) {
   if (!bio && !links.length) return null
   return (
-    <div className="mt-2.5 sm:mt-3 min-w-0">
+    <div className="mt-2 sm:mt-2.5 min-w-0">
       {bio && <p className="text-[12.5px] sm:text-sm text-text/90 leading-snug whitespace-pre-line break-words">{bio}</p>}
       {links.length > 0 && (
         <div className={cx('flex flex-wrap gap-1.5', bio && 'mt-2')}>
@@ -108,8 +108,8 @@ export function AboutEditor({ bio, links, onSaved }: { bio: string; links: Profi
       <div className="min-w-0">
         <About bio={bio} links={links} />
         <button type="button" onClick={start}
-          className={cx('inline-flex items-center gap-1 text-[11px] sm:text-xs text-sub hover:text-text', empty ? 'mt-2.5' : 'mt-1.5')}>
-          {empty ? <><Plus size={12} /> add a bio and links</> : <><Pencil size={11} /> edit</>}
+          className={cx('inline-flex items-center gap-1 rounded-full text-[11px] sm:text-xs text-sub hover:text-text', empty ? 'mt-2 bg-sub-alt/60 hover:bg-sub-alt px-2.5 py-1' : 'mt-1.5')}>
+          {empty ? <><Plus size={12} /> add a bio and links</> : <><Pencil size={11} /> edit bio and links</>}
         </button>
       </div>
     )

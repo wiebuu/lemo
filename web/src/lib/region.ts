@@ -61,7 +61,7 @@ export function visitorHome(): string | null {
 
 /** The languages people sing in, by country (from its home language), most spoken first. */
 const SPOKEN: Record<string, string[]> = {
-  india: ['gw', 'hi', 'en'],
+  india: ['hi', 'pa', 'en'],
   ja: ['ja', 'en', 'ko'],
   id: ['id', 'en', 'ms'],
   ms: ['ms', 'en', 'id'],
@@ -78,12 +78,11 @@ const SPOKEN: Record<string, string[]> = {
 export const SHELVES = 3
 
 /**
- * The featured shelves' languages, in order: the visitor's own country's languages first
- * (those Lemody has songs in), filled up with English and then Spanish — never Garhwali or
- * Hindi outside India (few sing them there). India keeps garhwali, hindi, english.
+ * The featured shelves' languages, in order: only what people sing in the visitor's own
+ * country (those Lemody has songs in), and English, heard everywhere. India: Hindi,
+ * Punjabi, English (Garhwali stays in Explore: on the front page it only confused people).
  */
 export function shelfLanguages(home: string | null, has: (code: string) => boolean): string[] {
-  if (home === 'india') return SPOKEN.india
   const own = home ? (SPOKEN[home] ?? [home, 'en']) : ['en']
-  return [...new Set([...own, 'en', 'es'])].filter(has).slice(0, SHELVES)
+  return [...new Set([...own, 'en'])].filter(has).slice(0, SHELVES)
 }

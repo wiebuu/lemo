@@ -28,17 +28,19 @@ describe('visitor region', () => {
     expect(homeLanguage('Asia/Dubai', ['xx'])).toBeNull()
     expect(homeLanguage(undefined, [])).toBeNull()
   })
-  it('three shelves: the country’s own languages first, then english and spanish; India keeps its order', () => {
+  it('only the country’s own languages and english; India: hindi, punjabi, english', () => {
     const all = () => true
     expect(shelfLanguages('id', all)).toEqual(['id', 'en', 'ms'])
     expect(shelfLanguages('ja', all)).toEqual(['ja', 'en', 'ko'])
-    expect(shelfLanguages('fr', all)).toEqual(['fr', 'en', 'es'])
-    expect(shelfLanguages(null, all)).toEqual(['en', 'es'])
-    expect(shelfLanguages('india', all)).toEqual(['gw', 'hi', 'en'])
+    expect(shelfLanguages('fr', all)).toEqual(['fr', 'en'])
+    expect(shelfLanguages('es', all)).toEqual(['es', 'en', 'pt'])
+    expect(shelfLanguages(null, all)).toEqual(['en'])
+    expect(shelfLanguages('india', all)).toEqual(['hi', 'pa', 'en'])
     // a language Lemody has (almost) no songs in is skipped
-    expect(shelfLanguages('ru', (c) => c !== 'ru')).toEqual(['en', 'es'])
-    expect(shelfLanguages('ur', (c) => c !== 'pa')).toEqual(['ur', 'en', 'es'])
-    // never garhwali or hindi outside India
+    expect(shelfLanguages('ru', (c) => c !== 'ru')).toEqual(['en'])
+    expect(shelfLanguages('ur', (c) => c !== 'pa')).toEqual(['ur', 'en'])
+    // never garhwali, anywhere; hindi only in India
+    expect(shelfLanguages('india', all)).not.toContain('gw')
     for (const home of [null, 'id', 'ja', 'fr', 'de', 'tl', 'es', 'pt', 'ru', 'bn', 'ur']) {
       expect(shelfLanguages(home, all)).not.toContain('hi')
       expect(shelfLanguages(home, all)).not.toContain('gw')

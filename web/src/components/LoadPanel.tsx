@@ -7,7 +7,7 @@ import { askSignIn } from '../state/signInAsk'
 import { tidyTitle } from '../lib/titles'
 import { searchSongs } from '../lib/songSearch'
 import { songLink } from '../lib/songLinks'
-import { countsLine, inLanguage, languageName, languagesIn, shortCount, SORTS, sortSongs, youtubeSearch, type SortOrder } from '../lib/library'
+import { countsLine, inLanguage, languageName, languagesIn, shortCount, SORTS, sortSongs, youtubeSearch, type SortOrder, type Counted, shuffled, visitSeed } from '../lib/library'
 import { setCatalog as shareCatalog, useLikes } from '../state/library'
 import { cloudSongs, refreshCloudSongs } from '../state/cloud'
 import { events } from '../state/events'
@@ -448,6 +448,8 @@ function forgetJob() {
 
 /** The visitor's own language (from their time zone): its shelf comes first, then english. */
 const HOME = visitorHome()
+/** this visit's order for the featured shelves */
+const SEED = visitSeed()
 /** at most this many songs on the visitor's own-language shelf, and at least this many to show it */
 const LOCAL_MAX = 30
 const LOCAL_MIN = 4
@@ -560,9 +562,8 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
     }), sort),
     [featured, byId, shownLang, sort],
   )
-  // The featured shelves: three languages — the visitor's own country's first (Indonesian,
-  // English, Malay in Indonesia), filled with English and Spanish; India: garhwali, hindi,
-  // english. A language chip picked: just that language's shelf.
+  // The featured shelves: up to three languages — only what the visitor's country sings in,
+  // and English (Indonesian, English, Malay in Indonesia; India: Hindi, Punjabi, English). A language chip picked: just that language's shelf.
   const songsIn = useMemo(() => {
     const n = new Map<string, number>()
     for (const c of catalog) if (c.lang) n.set(c.lang, (n.get(c.lang) ?? 0) + 1)
@@ -576,15 +577,20 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   const shelves = useMemo(() => shelfLangs.map((code) => {
     // its featured songs first (Lemody's picks), then — when there are few — the most sung of
     // the rest (India's shelves are Lemody's picks only, as always)
+    // Lemody's picks and every other song in the language, the most heard first (by YouTube
+    // views): songs people know, the ones they'll actually press play on. "Lemody's order"
+    // keeps the picks first.
     const picks = featuredShown.filter((f) => langOf(f) === code && (!f.group || SHELF_GROUPS.has(f.group)))
     const seen = new Set(picks.map((f) => f.id))
-    const more = picks.length >= LOCAL_MAX || HOME === 'india' ? [] : sortSongs(catalog.filter((c) => c.lang === code && !seen.has(c.id)), sort === 'lemody' ? 'popular' : sort)
-      .slice(0, LOCAL_MAX - picks.length)
-      .map((c): FeaturedItem => ({
-        id: c.id, title: c.title, artist: c.artist ?? undefined, lang: c.lang ?? undefined,
-        duration: c.duration ?? null, ready: true, stage: null, progress: 1,
-      }))
-    return { id: code, label: languageName(code).toLowerCase(), items: [...picks, ...more] }
+    const rest = catalog.filter((c) => c.lang === code && !seen.has(c.id)).map((c) => ({
+      id: c.id, title: c.title, artist: c.artist ?? undefined, lang: c.lang ?? undefined,
+      duration: c.duration ?? null, ready: true, stage: null, progress: 1, views: c.views, sung: c.sung, addedAt: c.addedAt,
+    } as FeaturedItem & Counted))
+    const items = sort === 'lemody' ? [...picks, ...sortSongs(rest, 'popular')] : sortSongs([...picks, ...rest], sort)
+    // most heard (the default): the best-known songs only, in a new order each visit, so the
+    // first cards aren't always the same ones and people try different songs
+    const top = items.slice(0, LOCAL_MAX)
+    return { id: code, label: languageName(code).toLowerCase(), items: sort === 'popular' ? shuffled(top, SEED + code.charCodeAt(0)) : top }
   }), [shelfLangs, featuredShown, catalog, sort])
   const ownLyrics = useLyricHits(tab === 'mine' ? find : '')
   const ownShown: ((typeof own)[number] & { line?: string })[] = find.trim() ? withLyricHits(searchSongs(own, find, 500), own, ownLyrics.hits) : own

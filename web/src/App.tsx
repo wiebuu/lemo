@@ -22,6 +22,7 @@ import { LikeAsk } from './components/Like'
 import { SignInAsk } from './components/SignInAsk'
 import { askToSaveResultsOnce } from './state/signInAsk'
 import { signedIn, useAuth } from './auth/firebase'
+import { firstVisitWelcome, freshAccount } from './state/welcome'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
@@ -33,6 +34,7 @@ const LyricsEditor = lazy(early(() => import('./components/LyricsEditor').then((
 const FixLyrics = lazy(early(() => import('./components/FixLyrics').then((m) => ({ default: m.FixLyrics }))))
 const SettingsPanel = lazy(early(() => import('./components/SettingsPanel').then((m) => ({ default: m.SettingsPanel }))))
 const Disco = lazy(early(() => import('./components/Disco').then((m) => ({ default: m.Disco }))))
+const Welcome = lazy(early(() => import('./components/Welcome').then((m) => ({ default: m.Welcome }))))
 const Tutorial = lazy(early(() => import('./components/Tutorial').then((m) => ({ default: m.Tutorial }))))
 
 export default function App() {
@@ -50,6 +52,24 @@ export default function App() {
     return () => clearTimeout(t)
   }, [s.lastResult]) // eslint-disable-line react-hooks/exhaustive-deps
   const lyricsOnly = s.settings.lyricsOnly
+  // the welcome guide: a first visit (before any song), and once more for a brand-new account
+  const authNow = useAuth()
+  const [welcome, setWelcome] = useState<{ fresh: boolean; name?: string } | null>(null)
+  useEffect(() => {
+    if (welcome || s.track) return
+    if (firstVisitWelcome(s.settings)) {
+      const t = setTimeout(() => setWelcome({ fresh: false }), 700)
+      return () => clearTimeout(t)
+    }
+  }, [s.track, s.settings.welcomeDone]) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => {
+    const f = freshAccount(authNow)
+    if (f) setWelcome({ fresh: true, name: f.name })
+  }, [authNow.status]) // eslint-disable-line react-hooks/exhaustive-deps
+  const closeWelcome = useCallback(() => {
+    setWelcome(null)
+    studio.updateSettings({ welcomeDone: true, tutorialDone: true }) // the song tutorial would only repeat it
+  }, [])
   // ocean until a signed-in singer picks a theme: signing in brings theirs, signing out ocean back
   const authStatus = useAuth().status
   useEffect(() => {
@@ -241,6 +261,7 @@ export default function App() {
       )}
       <Suspense fallback={null}>
         {headphones.show && <HeadphoneNote onClose={headphones.close} />}
+        {welcome && <Welcome fresh={welcome.fresh} name={welcome.name} onClose={closeWelcome} />}
         {s.settings.disco && s.track && !phone && <Disco />}
       </Suspense>
       {(s.error || s.micError) && (

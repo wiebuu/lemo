@@ -64,3 +64,29 @@ export function countsLine(c: Pick<Counted, 'views' | 'sung'>): string {
 
 /** A YouTube search for a song that isn't in the library yet (its link can then be pasted in). */
 export const youtubeSearch = (q: string) => `https://www.youtube.com/results?${new URLSearchParams({ search_query: q.trim() })}`
+
+/** A number that stays the same for this visit and changes on the next one. */
+export function visitSeed(): number {
+  try {
+    const k = 'lemo.visitSeed'
+    const had = sessionStorage.getItem(k)
+    if (had) return Number(had)
+    const v = Math.floor(Math.random() * 2 ** 31)
+    sessionStorage.setItem(k, String(v))
+    return v
+  } catch {
+    return 1
+  }
+}
+
+/** The same items in an order fixed by `seed` (each visit gets its own order). */
+export function shuffled<T>(items: T[], seed: number): T[] {
+  const out = [...items]
+  let x = seed || 1
+  const rnd = () => ((x = (x * 16807) % 2147483647) / 2147483647)
+  for (let i = out.length - 1; i > 0; i--) {
+    const j = Math.floor(rnd() * (i + 1))
+    ;[out[i], out[j]] = [out[j], out[i]]
+  }
+  return out
+}

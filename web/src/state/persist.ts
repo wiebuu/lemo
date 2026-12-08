@@ -49,6 +49,8 @@ export interface Settings {
   pxPerSec: number
   semitoneSpan: number
   tutorialDone: boolean
+  /** the welcome guide was shown (first visit) */
+  welcomeDone: boolean
   scoringMode: ScoringMode
   weights: Weights
   showOverall: boolean
@@ -97,6 +99,7 @@ export const DEFAULT_SETTINGS: Settings = {
   pxPerSec: 140,
   semitoneSpan: 16,
   tutorialDone: false,
+  welcomeDone: false,
   scoringMode: 'shape',
   weights: DEFAULT_WEIGHTS,
   showOverall: true,

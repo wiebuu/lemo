@@ -79,8 +79,8 @@ export function TopPage() {
         <InfoTip>
           <div>Tap a take to open its full result, and hear the singer where they shared their voice (🎤).</div>
           <div className="mt-2">
-            Each singer’s best take of each song counts: at least {data?.minSeconds ?? 45} seconds of a library song, at normal speed, in the
-            original key, with a score of 35 or more (50 or more on easy). The best 100 are listed.
+            Each singer’s best take of each song counts: at least {data?.minSeconds ?? 45} seconds of a library song,
+            with a score of 35 or more (50 or more on easy). The best 100 are listed.
           </div>
           <div className="mt-2">Singers who aren’t signed in share one place per song: the best guest take of it.</div>
           {data && <div className="mt-2">Starts again in <b>{until(data.resetsAt)}</b> (midnight, India time).</div>}

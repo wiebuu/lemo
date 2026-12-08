@@ -68,7 +68,7 @@ export const ARTICLES = [
 </ol>
 <h2>Practice tools</h2>
 <ul>
-<li>Change the key or slow the song down without changing its pitch.</li>
+<li>Slow the song down without changing its pitch.</li>
 <li>Loop a single phrase until it sits right.</li>
 <li>Synced lyrics in their own script, in Hindi or Urdu script, or written in English letters for any language (Hinglish, romaji, …).</li>
 <li>A live coach that tells you when the mic can’t hear you, the room is noisy, or you’re too loud.</li>
@@ -319,7 +319,7 @@ ${tryIt('Sing karaoke now')}
 <li><b>Synced lyrics.</b> Words light up as they’re sung, in Hindi or Urdu script, or in English letters for any language (Hinglish, romaji, …).</li>
 <li><b>An honest score.</b> Separate marks for melody, rhythm, stability and dynamics, not one random number.</li>
 <li><b>Any key.</b> Sing higher or lower than the original. Only the shape of the melody counts.</li>
-<li><b>Practice tools.</b> Slow the song down, change the key, loop one line.</li>
+<li><b>Practice tools.</b> Slow the song down, loop one line.</li>
 <li><b>Challenge friends.</b> Share your score with a link to the same song, and try for <a href="/top">today’s top</a>.</li>
 </ul>
 <h2>Songs to sing</h2>

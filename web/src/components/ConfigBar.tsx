@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
   Languages,
-  AudioLines, AudioWaveform, Clock, Wind, Crosshair, Gauge, Metronome, Minus, Piano, Plus, SignalHigh, SignalLow, SignalMedium, SlidersHorizontal, Spline, Target, Waves,
+  AudioLines, AudioWaveform, Clock, Wind, Crosshair, Gauge, Metronome, Minus, Plus, SignalHigh, SignalLow, SignalMedium, SlidersHorizontal, Spline, Target, Waves,
 } from 'lucide-react'
 import type { LyricsScript } from '../state/persist'
 import { studio } from '../state/studio'
@@ -14,7 +14,6 @@ const SPEED_MIN = 0.5
 const SPEED_MAX = 1.25
 const SPEED_STEP = 0.05
 const speedLabel = (v: number) => `${+v.toFixed(2)}×`
-const KEY_RANGE = 12
 
 const DETAILS = [
   { id: 'smooth' as const, icon: Spline, tip: 'Calm lines, easiest to follow.' },
@@ -30,7 +29,7 @@ export const LEVELS = [
 ]
 
 /**
- * Monkeytype-style pill: only the everyday controls (speed, key, loop, click).
+ * Monkeytype-style pill: only the everyday controls (speed, loop, click).
  * Difficulty, scoring mode and graph layers live in one menu.
  */
 export function ConfigBar() {
@@ -44,7 +43,6 @@ export function ConfigBar() {
   // Why a control is unavailable right now — shown on hover instead of a dead button.
   const audioWhy = s.replay ? 'Locked while you listen back.' : s.busy ? `Wait — ${s.busy}…` : undefined
   const speedWhy = audioWhy ?? (caps?.canSpeed ? undefined : 'Speed change needs a song analysed by Lemody (not a plain audio file).')
-  const keyWhy = audioWhy ?? (caps?.canTranspose ? undefined : 'Key change needs a song analysed by Lemody (not a plain audio file).')
 
   return (
     <div className="flex justify-center">
@@ -57,18 +55,6 @@ export function ConfigBar() {
           button={<span className="flex items-center gap-1.5"><Gauge size={15} /><span className="tabular-nums text-xs">{speedLabel(s.speed)}</span></span>}
         >
           {(close) => <SpeedPicker value={s.speed} onPick={(v) => { close(); if (v !== s.speed) studio.setVariant(v, s.transpose) }} />}
-        </Menu>
-        <Divider />
-        <Menu
-          tip={keyWhy ?? 'Key — move the music up or down to fit your voice. One step = one piano key.'}
-          disabled={!!keyWhy}
-          active={s.transpose !== 0}
-          buttonClassName={cx('px-1.5', keyWhy && 'opacity-40')}
-          button={<span className="flex items-center gap-1.5"><Piano size={15} /><span className="tabular-nums text-xs">{s.transpose > 0 ? '+' : ''}{s.transpose}</span></span>}
-        >
-          {(close) => (
-            <KeyPicker value={s.transpose} onPick={(k) => { close(); if (k !== s.transpose) studio.setVariant(s.speed, k) }} />
-          )}
         </Menu>
         {/* bigger screens: metronome, breath marks and the lyrics script */}
         <span className="hidden sm:contents">
@@ -209,31 +195,6 @@ function SpeedPicker({ value, onPick }: { value: number; onPick: (v: number) => 
             {speedLabel(v)}
           </button>
         ))}
-      </div>
-    </div>
-  )
-}
-
-/** Every key from −12 to +12 in one grid — jump straight to the one that fits your voice. */
-function KeyPicker({ value, onPick }: { value: number; onPick: (k: number) => void }) {
-  const keys = Array.from({ length: 2 * KEY_RANGE + 1 }, (_, i) => i - KEY_RANGE)
-  return (
-    <div>
-      <MenuLabel>key · piano keys up or down</MenuLabel>
-      <div className="grid grid-cols-5 gap-1 px-1">
-        {keys.map((k) => (
-          <button key={k} type="button" onClick={() => onPick(k)}
-            className={cx('h-8 rounded-md text-xs tabular-nums transition-colors',
-              k === value ? 'bg-main text-bg' : k === 0 ? 'bg-bg/60 text-text hover:bg-bg' : 'text-sub hover:text-text hover:bg-bg/40',
-              Math.abs(k) === 12 && k !== value && 'text-text')}>
-            {k > 0 ? '+' : ''}{k}
-          </button>
-        ))}
-      </div>
-      <div className="flex gap-1 px-1 mt-2">
-        <button type="button" onClick={() => onPick(-12)} className="flex-1 h-7 rounded-md text-[11px] whitespace-nowrap text-sub hover:text-text hover:bg-bg/40">octave ↓</button>
-        <button type="button" onClick={() => onPick(0)} className="flex-1 h-7 rounded-md text-[11px] whitespace-nowrap text-sub hover:text-text hover:bg-bg/40">original</button>
-        <button type="button" onClick={() => onPick(12)} className="flex-1 h-7 rounded-md text-[11px] whitespace-nowrap text-sub hover:text-text hover:bg-bg/40">octave ↑</button>
       </div>
     </div>
   )

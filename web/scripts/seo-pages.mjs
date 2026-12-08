@@ -346,7 +346,7 @@ const LISTS = [
     path: '/songs/high-voice', h1: 'Songs for high voices',
     title: 'Songs for high voices: karaoke songs that sit high | Lemody',
     pick: (f) => f.median >= 65, order: (f) => f.level * 10 - f.median,
-    lead: (n) => `${n} songs whose melody sits high, for lighter, higher voices: soprano, mezzo and tenor. Deeper voices can still sing them in Lemody by lowering the key.`,
+    lead: (n) => `${n} songs whose melody sits high, for lighter, higher voices: soprano, mezzo and tenor. Deeper voices can still sing them in Lemody an octave lower.`,
     how: 'A song is on this list when the middle of its melody sits at F4 or above.',
   },
 ]

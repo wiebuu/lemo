@@ -304,7 +304,7 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
       {(r.harmony.keyClash || r.harmony.clashes > 0) && (
         <Tip wide tip={
           r.harmony.keyClash
-            ? 'You sang in a different key from the music, so your notes don’t fit its chords and sound out of tune against it — even when your melody shape is right. Use the key picker in the top bar to move the music to your key.'
+            ? 'You sang in a different key from the music, so your notes don’t fit its chords and sound out of tune against it — even when your melody shape is right. Sing it where the original does, or an octave lower or higher.'
             : 'Some notes didn’t fit the chord the music was playing at that moment, so they sound off against the backing. Often it means you drifted slightly out of the song’s key.'
         }>
           <span className="text-error underline decoration-dotted underline-offset-4 cursor-help">
@@ -388,7 +388,7 @@ function plainDetails(k: MetricKey, m: MetricResult): string[] {
     case 'harmony': {
       const k = n(d.keyOffset) ?? 0
       const away = Math.abs(k - 12 * Math.round(k / 12))
-      const lines = [away < 0.3 ? 'Your key matches the music.' : `Your key is ${Math.round(away) || 'a fraction of'} ${Math.round(away) === 1 ? 'key' : 'keys'} away from the music — use the key picker to move the music to you.`]
+      const lines = [away < 0.3 ? 'Your key matches the music.' : `Your key is ${Math.round(away) || 'a fraction of'} ${Math.round(away) === 1 ? 'key' : 'keys'} away from the music — sing it where the original does, or an octave lower or higher.`]
       if (n(d.clashes)) lines.push(`${d.clashes} of ${d.checked} notes didn\u2019t fit the chords.`)
       return lines
     }

@@ -86,7 +86,7 @@ ${tryIt('Warm up, then sing')}`,
 <h2>Reason 1: running out of air (usually flat)</h2>
 <p>The most common cause of flat singing is breath. As the air runs out, the note sags. On the graph, your line starts on the note and drifts down towards the end of each phrase. <b>Fix:</b> breathe earlier and lower, and spend the air slowly. See <a href="/guides/breathing-for-singing">breathing for singing</a>.</p>
 <h2>Reason 2: the song is in the wrong key (flat on high notes)</h2>
-<p>If you’re fine in the verse and flat only in the chorus, the high notes are simply out of comfortable reach. Your voice reaches for them and falls short. <b>Fix:</b> lower the key a few semitones. It’s not cheating; professional singers do it all the time. Read <a href="/guides/choose-the-right-key">how to choose the right key</a>.</p>
+<p>If you’re fine in the verse and flat only in the chorus, the high notes are simply out of comfortable reach. Your voice reaches for them and falls short. <b>Fix:</b> sing it an octave lower, or pick a song that sits lower. It’s not cheating; professional singers change keys all the time. Read <a href="/guides/choose-the-right-key">how to choose the right key</a>.</p>
 <h2>Reason 3: pushing (often sharp)</h2>
 <p>Singing too loud, or squeezing the throat to sound powerful, pulls notes sharp. It’s common in excited choruses and on emotional peaks. <b>Fix:</b> sing the line at half volume first. Get it on pitch quietly, then add volume without changing anything else.</p>
 <h2>Reason 4: not hearing the note before singing it</h2>
@@ -181,7 +181,7 @@ ${tryIt('Start the singing course', '/practice')}`,
 <h2>Match the singer’s style, then find yours</h2>
 <p>An Arijit Singh ballad sits low and soft; a Sunidhi Chauhan dance number is bright and loud; Kishore Kumar’s songs are playful and full of character. First copy the original closely, including where the singer breathes and softens. Once it sits right, let your own voice come through.</p>
 <h2>Choose songs that fit your range</h2>
-<p>Many duets have a male line that sits low and a female line that sits high. Each song’s page on Lemody shows its vocal range and level, so you can pick ones that suit you. For a first song, try one rated easy or fairly easy, and lower the key if the chorus strains.</p>
+<p>Many duets have a male line that sits low and a female line that sits high. Each song’s page on Lemody shows its vocal range and level, so you can pick ones that suit you. For a first song, try one rated easy or fairly easy, and sing it an octave lower if the chorus strains.</p>
 <h2>Practise in sections</h2>
 <ol>
 <li>Learn the mukhda (the opening and refrain) first. It returns several times.</li>
@@ -223,7 +223,7 @@ ${tryIt('Sing a Hindi song')}`,
 <li><b>Timed holds.</b> Hold a comfortable note on “aa” and time it. Stop as soon as it wavers. Aim for 15 seconds, then 20.</li>
 <li><b>Swell.</b> Hold a note soft, grow to medium, back to soft, without the pitch moving.</li>
 <li><b>Song note only.</b> Loop just the line with the long note. Watch the graph: is your line flat and level?</li>
-<li><b>Lower first.</b> If the long note is high, practise it a few semitones lower until it’s steady, then raise the key back.</li>
+<li><b>Lower first.</b> If the long note is high, practise it lower first (an octave down if you need) until it’s steady, then go back up.</li>
 </ol>
 <p>Lemody’s stability score measures exactly this: how steadily you hold your notes.</p>
 ${tryIt('Practise a long note')}`,
@@ -248,7 +248,7 @@ ${tryIt('Practise a long note')}`,
 <li><b>The song’s range is wider than yours:</b> pick the key that keeps the high notes comfortable; low notes are easier to fake than high ones.</li>
 </ul>
 <h2>Step 3: try it and listen</h2>
-<p>In Lemody, the key control moves the music and the target melody together, one semitone at a time. Try two semitones down, sing the chorus, then try three. The right key is the one where the highest line feels easy and the song still has energy. Too low and it sounds dull; too high and it sounds strained.</p>
+<p>Hum the chorus a couple of semitones lower than you hear it, then three. With an instrument or a karaoke player that can change key, set it there. The right key is the one where the highest line feels easy and the song still has energy. Too low and it sounds dull; too high and it sounds strained. Lemody plays songs in their original key, so there an octave lower or higher is the shift that stays in tune with the music.</p>
 <h2>Men singing female songs, and the other way round</h2>
 <p>Men and women usually sing about five to seven semitones apart, and often a full octave. A man singing a song recorded by a woman can sing it an octave lower (the same notes, just lower), or move the key down about five semitones so it sits in the middle of his voice. The same works the other way round. In Lemody’s default melody-shape scoring, singing an octave lower counts as correct.</p>
 <h2>Common mistakes</h2>

@@ -55,7 +55,7 @@ export function LiveStats({ big, center }: { big?: boolean; /** phones: the song
           <span ref={reg('down')} style={hidden}><Tip tip="Go a little lower"><ArrowDown className="text-sharp" size={phone ? 22 : 26} /></Tip></span>
           <span ref={reg('more')} style={hidden}><Tip tip="Sing with more energy here"><Volume2 className="text-text" size={phone ? 18 : 22} /></Tip></span>
           <span ref={reg('softer')} style={hidden}><Tip tip="Sing softer here"><Volume1 className="text-text" size={phone ? 18 : 22} /></Tip></span>
-          <span ref={reg('clash')} style={hidden}><Tip tip="This note clashes with the music — try changing the key"><TriangleAlert className="text-error" size={phone ? 18 : 22} /></Tip></span>
+          <span ref={reg('clash')} style={hidden}><Tip tip="This note clashes with the music — get back to the song’s key"><TriangleAlert className="text-error" size={phone ? 18 : 22} /></Tip></span>
         </span>
       </div>
       {/* the song's name: centred on the screen; the results' switch: centred in the space

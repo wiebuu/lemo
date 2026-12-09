@@ -236,6 +236,18 @@ class TopTests(unittest.TestCase):
         self.assertEqual((pub["bio"], len(pub["links"])), ("I sing in the shower", 2))
         self.assertEqual(self.c.put("/api/me/about", json={"bio": "hi"}).status_code, 401)  # guests can't
 
+    def test_the_voice_test_result_is_kept_and_shown(self):
+        put = lambda v: self.c.put("/api/me/voice", headers={"Authorization": "Bearer a"}, json={"voice": v})
+        self.assertEqual(put({"low": 45.2, "high": 64, "mid": 53.44}).json()["voice"], {"low": 45, "high": 64, "mid": 53.4})
+        self.assertEqual(put({"low": 60, "high": 50, "mid": 55}).status_code, 400)
+        self.assertEqual(put({"low": 5, "high": 50, "mid": 30}).status_code, 400)
+        self.assertEqual(put("nope").status_code, 400)
+        mine = self.c.get("/api/me/profile", headers={"Authorization": "Bearer a"}).json()
+        self.assertEqual(mine["voice"]["high"], 64)
+        self.assertEqual(self.get(f"/api/users/{mine['username']}").json()["voice"]["low"], 45)
+        self.assertIsNone(put(None).json()["voice"])
+        self.assertEqual(self.c.put("/api/me/voice", json={"voice": None}).status_code, 401)  # guests keep it in the browser
+
     def test_less_than_45_seconds_does_not_count(self):
         self.assertEqual(self.submit(0.9, seconds=44).status_code, 422)
         self.assertEqual(self.get("/api/top").json()["entries"], [])

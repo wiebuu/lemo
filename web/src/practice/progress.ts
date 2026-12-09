@@ -3,6 +3,7 @@
 // so it follows you to any device. Small on purpose: this file is shared with the main app.
 
 import { defaultNotation, type Notation } from './course'
+import type { VoiceRange } from '../lib/voice'
 
 export interface Progress {
   notation: Notation
@@ -10,6 +11,8 @@ export interface Progress {
   home: number
   /** done the "find your voice" step */
   voiceSet: boolean
+  /** the voice test's result (the same test everywhere: course, songs for your voice, profile) */
+  voice?: VoiceRange
   /** best test result per lesson */
   best: Record<string, { acc: number; stars: number }>
   free: { line: string; hold: number; autoplay: boolean }
@@ -39,7 +42,8 @@ export function storedProgress(): Partial<Progress> | null {
 
 export function loadProgress(): Progress {
   const base: Progress = { notation: defaultNotation(), home: 48, voiceSet: false, best: {}, free: { line: '', hold: 1, autoplay: true } }
-  return { ...base, ...storedProgress() }
+  const p = { ...base, ...storedProgress() }
+  return p.voice ? { ...p, voiceSet: true } : p
 }
 
 export const dayKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`
@@ -109,6 +113,7 @@ export function mergeProgress(a: Partial<Progress> | null, b: Partial<Progress> 
     ...(older.log || newer.log ? { log } : {}),
     ...(older.game || newer.game ? { game: { best: scores, plays: Math.max(older.game?.plays ?? 0, newer.game?.plays ?? 0) } } : {}),
     voiceSet: !!(older.voiceSet || newer.voiceSet),
+    ...(newer.voice || older.voice ? { voice: newer.voice ?? older.voice } : {}),
     updatedAt: Math.max(older.updatedAt ?? 0, newer.updatedAt ?? 0),
   }
 }

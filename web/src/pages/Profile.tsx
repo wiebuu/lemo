@@ -9,6 +9,7 @@ import { cx, InfoTip, Pager, Tip, usePaged } from '../components/ui'
 import type { MetricKey } from '../lib/types'
 import { go, navigate } from './router'
 import { About, AboutEditor } from '../components/ProfileAbout'
+import { ProfileVoice } from './Voice'
 import { CourseStats } from '../practice/CourseStats'
 
 const pct = (v: number | null | undefined) => (v == null ? '–' : `${(v * 100).toFixed(2)}%`)
@@ -431,8 +432,8 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
   return (
     <div className="not-prose">
       <Header who={{ username: data.username, photo: data.photo }} joined={data.joined}
-        about={<AboutEditor username={data.username} bio={data.bio ?? ''} links={data.links ?? []} editing={editing}
-          onClose={() => setEditing(false)} onSaved={(v) => onChange({ ...data, ...v })} />}
+        about={<><ProfileVoice voice={data.voice} mine /><AboutEditor username={data.username} bio={data.bio ?? ''} links={data.links ?? []} editing={editing}
+          onClose={() => setEditing(false)} onSaved={(v) => onChange({ ...data, ...v })} /></>}
         footer={<Totals t={data} days={data.days} />}>
         <NameEdit name={data.username} editing={editing} onEdit={() => setEditing(true)} />
       </Header>
@@ -443,7 +444,7 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
       <History history={data.history} />
       <div className="mt-5 flex items-center gap-1 text-[11px] sm:text-xs text-sub">
         <a href={`/u/${data.username}`} onClick={go} className="text-main">your public profile</a>
-        <InfoTip>Others see your name, picture, numbers and activity: never which songs you sang, nor your voice.</InfoTip>
+        <InfoTip>Others see your name, picture, numbers and activity: your voice type too, but never which songs you sang, nor recordings of your voice.</InfoTip>
       </div>
     </div>
   )
@@ -465,7 +466,7 @@ export function UserPage({ username }: { username: string }) {
   if (!data) return <Loading error={error} />
   return (
     <div className="not-prose">
-      <Header who={data} joined={data.joined} about={<About bio={data.bio ?? ''} links={data.links ?? []} />}
+      <Header who={data} joined={data.joined} about={<><ProfileVoice voice={data.voice} /><About bio={data.bio ?? ''} links={data.links ?? []} /></>}
         footer={<Totals t={data} days={data.days} />} />
       <Leaderboard t={data} />
       <ActivityCalendar days={data.days} />

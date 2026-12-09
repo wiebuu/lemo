@@ -39,6 +39,27 @@ def _save(cat: dict) -> None:
     tmp.replace(_file())
 
 
+def voice_range(ref: dict) -> list[float] | None:
+    """[low, high, middle] of the original singer's notes (MIDI): the 3rd and 97th percentile
+    and the median, weighted by how long each note is held, so a stray note doesn't count.
+    What "songs for your voice" compares a singer's range with."""
+    pw = sorted((float(n["midiPitch"]), n["endTime"] - n["startTime"]) for n in ref.get("notes") or []
+                if n.get("sung", True) and n.get("midiPitch") and n["endTime"] - n["startTime"] >= 0.06)
+    total = sum(w for _, w in pw)
+    if total < 10:  # under 10 s of singing: not enough to say
+        return None
+
+    def pct(q: float) -> float:
+        acc = 0.0
+        for v, w in pw:
+            acc += w
+            if acc >= q * total:
+                return v
+        return pw[-1][0]
+
+    return [round(pct(0.03)), round(pct(0.97)), round(pct(0.5), 1)]
+
+
 def entry(song_dir: Path) -> dict | None:
     """Catalog entry from a song's analysis (featured songs use their clean names)."""
     try:
@@ -56,6 +77,7 @@ def entry(song_dir: Path) -> dict | None:
         "featured": feat is not None and not feat.get("hidden"),
         "addedAt": ref.get("createdAt") or int(time.time()),
         "preview": (song_dir / PREVIEW).exists(),
+        "range": voice_range(ref),
     }
 
 
@@ -201,6 +223,32 @@ def backfill() -> None:
         add(d)
         if made and (d / remote.PUSHED).exists():
             remote.push(d)  # rsync sends only the new preview
+    fill_ranges()
+
+
+def fill_ranges() -> None:
+    """Songs listed before ranges were kept get theirs, from a reference.json on this machine
+    (the songs folder, or the VPS store when this is the VPS). Nothing is fetched for it."""
+    store = CONFIG.remote_store.rstrip("/")
+    dirs = [storage.songs_root()] + ([Path(store)] if store and ":" not in store else [])
+    found: dict[str, list[float] | None] = {}
+    for sid, e in load().items():
+        if "range" in e:
+            continue
+        for root in dirs:
+            try:
+                found[sid] = voice_range(json.loads((root / sid / "reference.json").read_text()))
+                break
+            except (OSError, ValueError, KeyError, TypeError):
+                continue
+    if not found:
+        return
+    with _lock:
+        cat = load()
+        for sid, r in found.items():
+            if sid in cat:
+                cat[sid]["range"] = r
+        _save(cat)
 
 
 # ---- is this link a song we already have? -------------------------------------------------------

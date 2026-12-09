@@ -7,6 +7,7 @@ import { SiteFooter } from './Footer'
 import { StatsPage, TopPage } from './Board'
 import { ComingPage } from './Coming'
 import { ProfilePage, UserPage } from './Profile'
+import { VoicePage } from './Voice'
 import { back, go, navigate } from './router'
 import { ARTICLES, SITE, UPDATED, type Article } from './content.js'
 
@@ -14,6 +15,7 @@ export const PAGES: Record<string, { title: string; seoTitle?: string; descripti
   '/top': { title: 'Leaderboard', seoTitle: 'Leaderboard: today’s best singers · Lemody', body: TopPage, compact: true, fit: true, wide: true },
   '/stats': { title: 'Stats', body: StatsPage, compact: true },
   '/coming': { title: 'Song requests', body: ComingPage, compact: true },
+  '/voice': { title: 'Your voice', seoTitle: 'Find your voice type and the songs that fit it · Lemody', description: 'A one-minute singing test: your vocal range, your voice type (bass to soprano) and the karaoke songs that fit your voice best.', body: VoicePage, compact: true, bare: true },
   '/profile': { title: 'Profile', body: ProfilePage, compact: true, bare: true, wide: true },
 }
 

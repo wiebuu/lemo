@@ -1,5 +1,5 @@
 import { ChallengeBadge } from './Challenge'
-import { AudioLines, ChartColumn, ArrowRight, CircleHelp, Crown, Info, ListMusic, LogOut, Music2, PencilLine, Settings, Shield, UserRound } from 'lucide-react'
+import { AudioLines, ChartColumn, MicVocal, ArrowRight, CircleHelp, Crown, Info, ListMusic, LogOut, Music2, PencilLine, Settings, Shield, UserRound } from 'lucide-react'
 import { signInWithGoogle, signOut, useAuth } from '../auth/firebase'
 import { useCloud } from '../state/cloud'
 import { useSong } from '../state/library'
@@ -153,6 +153,7 @@ function Account() {
           </div>
           <MenuItem icon={<UserRound size={14} />} label="profile" tip="Your activity, time singing and every test." onClick={() => { close(); navigate('/profile') }} />
           <MenuItem icon={<AudioLines size={14} />} label="singing course" tip="Learn to hit a note and hold it in tune." onClick={() => { close(); navigate('/practice') }} />
+          <MenuItem icon={<MicVocal size={14} />} label="your voice" tip="Your voice type and the songs that fit it." onClick={() => { close(); navigate('/voice') }} />
           <MenuItem icon={<ListMusic size={14} />} label="song requests" tip="Songs people asked for — help add one." onClick={() => { close(); navigate('/coming') }} />
           <MenuItem icon={<CircleHelp size={14} />} label="help & questions" tip="Answers to common questions." onClick={() => { close(); navigate('/help') }} />
           <MenuItem icon={<Shield size={14} />} label="privacy" tip="What Lemody keeps, and what it never does." onClick={() => { close(); navigate('/privacy') }} />

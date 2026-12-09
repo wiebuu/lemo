@@ -98,6 +98,8 @@ ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS username text;
 -- a few words about yourself and up to two links, shown on your public profile
 ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS bio text;
 ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS links jsonb;
+-- the singer's voice from the voice test: {low, high, mid} as MIDI notes (their voice type on the profile)
+ALTER TABLE lemo_users ADD COLUMN IF NOT EXISTS voice jsonb;
 CREATE UNIQUE INDEX IF NOT EXISTS lemo_users_username ON lemo_users (lower(username));
 -- every test a signed-in singer starts and finishes (their profile: activity, time sung, history)
 CREATE TABLE IF NOT EXISTS lemo_tests (
@@ -751,14 +753,30 @@ def _totals(uid: str) -> dict:
             "last10": float(last["avg"]) if last["avg"] is not None else None}
 
 
+def set_voice(uid: str, voice) -> dict | None:
+    """The voice test's result (None clears it). Raises ValueError when it isn't a usable range."""
+    if voice is None:
+        _q("UPDATE lemo_users SET voice = NULL WHERE uid = %s", (uid,))
+        return None
+    try:
+        low, high, mid = (float(voice[k]) for k in ("low", "high", "mid"))
+    except (TypeError, KeyError, ValueError) as e:
+        raise ValueError("a voice needs low, high and mid notes") from e
+    if not (28 <= low < mid < high <= 96) or high - low < 3:
+        raise ValueError("that range doesn't look like a voice")
+    clean = {"low": round(low), "high": round(high), "mid": round(mid, 1)}
+    _q("UPDATE lemo_users SET voice = %s WHERE uid = %s", (_json(clean), uid))
+    return clean
+
+
 def profile(uid: str) -> dict:
     """Your own profile: name, totals, activity and every finished test (newest first)."""
-    u = _q("SELECT username, name, photo, created_at, bio, links FROM lemo_users WHERE uid = %s", (uid,), one=True) or {}
+    u = _q("SELECT username, name, photo, created_at, bio, links, voice FROM lemo_users WHERE uid = %s", (uid,), one=True) or {}
     hist = _q("""SELECT id, day, at, song_id, title, artist, seconds, score, scores FROM lemo_tests
                  WHERE uid = %s AND finished ORDER BY at DESC LIMIT 1000""", (uid,))
     return {
         "username": u.get("username"), "photo": u.get("photo"), "joined": u.get("created_at"),
-        "bio": u.get("bio") or "", "links": u.get("links") or [],
+        "bio": u.get("bio") or "", "links": u.get("links") or [], "voice": u.get("voice"),
         **_totals(uid),
         "days": _days(uid),
         "history": [{"id": r["id"], "day": r["day"], "at": r["at"], "songId": r["song_id"], "title": r["title"], "artist": r["artist"],
@@ -768,12 +786,12 @@ def profile(uid: str) -> dict:
 
 def public_profile(username: str) -> dict | None:
     """What anyone can see of a singer: their name, picture, when they joined, their totals and the days they sang
-    (not which songs, nor their voice)."""
-    u = _q("SELECT uid, username, photo, created_at, bio, links FROM lemo_users WHERE lower(username) = lower(%s)", (username,), one=True)
+    (not which songs, nor recordings of them; their voice type, from the voice test, yes)."""
+    u = _q("SELECT uid, username, photo, created_at, bio, links, voice FROM lemo_users WHERE lower(username) = lower(%s)", (username,), one=True)
     if not u:
         return None
     return {"username": u["username"], "photo": u["photo"], "joined": u["created_at"], "bio": u["bio"] or "", "links": u["links"] or [],
-            **_totals(u["uid"]), "days": _days(u["uid"])}
+            "voice": u["voice"], **_totals(u["uid"]), "days": _days(u["uid"])}
 
 
 def find_users(q: str, limit: int = 10) -> list[dict]:

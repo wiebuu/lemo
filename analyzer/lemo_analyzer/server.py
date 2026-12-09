@@ -460,7 +460,7 @@ def song_catalog() -> list[dict]:
         if not catalog.is_public(e["id"]):
             continue
         plays = int(e.get("plays") or 0)
-        out.append({**{k: e.get(k) for k in ("id", "title", "artist", "duration", "lang", "featured", "preview", "addedAt")},
+        out.append({**{k: e.get(k) for k in ("id", "title", "artist", "duration", "lang", "featured", "preview", "addedAt", "range")},
                     # a result is always on a started test (plays from before tests were counted per song)
                     "plays": plays, "sung": max(plays, started.get(e["id"], 0)), "views": popularity.views(e["id"])})
     return out
@@ -1427,6 +1427,19 @@ def my_about(request: Request, body: dict = Body(...)) -> dict:
     """Your bio and up to two links (shown on your public profile)."""
     try:
         return _data(lambda: userdata.set_about(_uid(request), body.get("bio"), body.get("links")))
+    except ValueError as e:
+        raise HTTPException(400, str(e)) from e
+
+
+@app.put("/api/me/voice")
+def my_voice(request: Request, body: dict = Body(...)) -> dict:
+    """Your voice from the voice test (low, high, mid notes), or null to clear it."""
+    try:
+        def run():
+            userdata.touch_user(request.state.user)  # a first visit's test is kept too
+            return userdata.set_voice(_uid(request), body.get("voice"))
+
+        return {"voice": _data(run)}
     except ValueError as e:
         raise HTTPException(400, str(e)) from e
 

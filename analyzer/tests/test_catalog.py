@@ -15,6 +15,19 @@ def note(t0, t1, loud=-20.0):
     return {"startTime": t0, "endTime": t1, "midiPitch": 60, "sung": True, "loudness": loud}
 
 
+class VoiceRangeTest(unittest.TestCase):
+    def test_low_high_and_middle_of_the_sung_notes(self):
+        notes = [{**note(i, i + 0.9), "midiPitch": 50 + i % 13} for i in range(60)]
+        notes.append({**note(70, 70.2), "midiPitch": 90})  # one stray squeak doesn't set the top
+        notes.append({**note(71, 75), "midiPitch": 40, "sung": False})  # not the singer
+        low, high, mid = catalog.voice_range({"notes": notes})
+        self.assertEqual((low, high), (50, 62))
+        self.assertTrue(54 <= mid <= 57, mid)
+
+    def test_too_little_singing_says_nothing(self):
+        self.assertIsNone(catalog.voice_range({"notes": [note(0, 5)]}))
+
+
 class PreviewStartTest(unittest.TestCase):
     def test_picks_the_busiest_loudest_stretch(self):
         verse = [note(t, t + 0.5, -30) for t in range(10, 20, 2)]  # sparse, soft

@@ -10,7 +10,7 @@ import { back, navigate } from '../pages/router'
 import { SiteFooter } from '../pages/Footer'
 import { BackButton } from '../pages/Pages'
 import { studio } from '../state/studio'
-import { median, midiToNoteName } from '../lib/music'
+import { midiToNoteName } from '../lib/music'
 import {
   LESSONS, NOTATIONS, SCALE, STEPS, UNITS, homeName, introText, isOpen, label, lessonNotes, lessonSteps, lessonTitle, parseLine,
   starsFor, stepsFor, writeLine, type Notation, type StepKind,
@@ -20,6 +20,9 @@ import { COURSE_LOADED, addPractice, dayKey, practiceStreak } from './progress'
 import { openLevel } from './game'
 import NoteRun from './NoteRun'
 import { syncCourseNow } from '../state/cloud'
+import { VoiceTest } from '../components/VoiceTest'
+import { homeFor, rangeText, voiceType, type VoiceRange } from '../lib/voice'
+import { putVoice } from '../state/voice'
 
 type Screen = { k: 'home' } | { k: 'voice'; then?: number } | { k: 'lesson'; i: number } | { k: 'free' } | { k: 'game' }
 
@@ -115,6 +118,7 @@ export default function PracticeApp() {
         {screen.k === 'game' && <NoteRun voice={voice} p={p} update={update} back={() => setScreen({ k: 'home' })} />}
         {screen.k === 'voice' && (
           <VoiceSetup voice={voice} p={p} back={() => setScreen({ k: 'home' })}
+            keep={(v) => { update({ voice: v, home: homeFor(v), voiceSet: true }); putVoice(v) }}
             done={(home) => {
               update({ home, voiceSet: true })
               setScreen(screen.then !== undefined ? { k: 'lesson', i: screen.then } : { k: 'home' })
@@ -166,7 +170,7 @@ function CourseMap({ p, update, open, free, voice, game }: { p: Progress; update
 
       {/* up next */}
       {!p.voiceSet ? (
-        <UpNext kicker="Start here" title="Find your voice" text="Sing one easy note — the course sets itself to your range."
+        <UpNext kicker="Start here" title="Find your voice" text="A one-minute test: your range and voice type. The course sets itself to it."
           glyph={<span className="w-11 h-11 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0"><Mic size={17} /></span>} onClick={voice} />
       ) : (
         <UpNext kicker={done === LESSONS.length ? 'Course complete · aim for ★★★' : `Lesson ${next + 1} · ${done ? 'up next' : 'start here'}`}
@@ -404,91 +408,23 @@ function NoteText({ s, p }: { s: number; p: Pick<Progress, 'notation' | 'home'> 
 
 // =================================================================== find your voice
 
-function VoiceSetup({ voice, p, done, back }: { voice: VoiceIO; p: Progress; done: (home: number) => void; back: () => void }) {
-  const [mic, setMic] = useState<'starting' | 'on' | string>('starting')
+function VoiceSetup({ voice, p, done, keep, back }: { voice: VoiceIO; p: Progress; done: (home: number) => void; keep: (v: VoiceRange) => void; back: () => void }) {
+  // the voice test (the same one as on /voice and your profile), then the home note it gives
   const [found, setFound] = useState<number | null>(p.voiceSet ? p.home : null)
-  const [listening, setListening] = useState(!p.voiceSet)
-  const sung = useRef<{ midi: number | null; heard: number[]; held: number }>({ midi: null, heard: [], held: 0 })
-  const redraw = useFrames(listening && mic === 'on')
-
-  const listen = useCallback(async () => {
-    setMic('starting')
-    try {
-      await voice.start()
-      setMic('on')
-    } catch (e) {
-      setMic((e as Error).message)
-    }
-  }, [voice])
-
-  useEffect(() => {
-    void listen()
-  }, [listen])
-
-  useEffect(() => {
-    let last = 0
-    voice.onReading = (r, quiet) => {
-      const s = sung.current
-      const now = performance.now() / 1000
-      const dt = last ? Math.min(0.1, now - last) : 0
-      last = now
-      if (!listening || quiet) return
-      s.midi = r.midi
-      if (r.midi === null) {
-        s.held = Math.max(0, s.held - dt)
-        return
-      }
-      // a steady note: within a semitone of what's been heard so far
-      const mid = s.heard.length ? median(s.heard.slice(-40)) : r.midi
-      if (Math.abs(r.midi - mid) > 1) {
-        s.heard = [r.midi]
-        s.held = 0
-        return
-      }
-      s.heard.push(r.midi)
-      s.held += dt
-      if (s.held >= 2) {
-        // home sits a little under the easy note, so the scale above it stays comfortable
-        const home = Math.max(40, Math.min(64, Math.round(median(s.heard)) - 3))
-        setFound(home)
-        setListening(false)
-        voice.play(home)
-      }
-    }
-    return () => {
-      voice.onReading = null
-    }
-  }, [voice, listening])
-
-  const again = () => {
-    sung.current = { midi: null, heard: [], held: 0 }
-    setFound(null)
-    setListening(true)
-    redraw()
-  }
+  const [testing, setTesting] = useState(!p.voiceSet)
   const set = (h: number) => {
     setFound(h)
-    setListening(false)
+    setTesting(false)
     voice.play(h)
   }
 
-  const s = sung.current
   return (
     <div>
       <BackLink onClick={back}>Course</BackLink>
       <div className="mt-6 sm:mt-10 max-w-sm mx-auto text-center">
-        <Eyebrow accent>Find your voice</Eyebrow>
-        {listening ? (
+        {testing || found === null ? (
           <>
-            <h1 className="mt-1.5 text-[22px] sm:text-2xl font-semibold tracking-tight text-text">Sing an easy “aah”</h1>
-            <p className="mt-1.5 text-[13px] text-sub">The note you’d hum without thinking. Hold it for two seconds.</p>
-            <div className="mt-8 flex justify-center">
-              <Ring progress={Math.min(1, s.held / 2)} size={132}>
-                <span className="text-2xl font-semibold text-text font-mono">{s.midi !== null ? midiToNoteName(s.midi) : '—'}</span>
-                <span className="text-[11px] text-sub mt-0.5">{mic === 'on' ? (s.midi === null ? 'listening' : 'hold it') : mic === 'starting' ? 'starting mic' : ''}</span>
-              </Ring>
-            </div>
-            {mic !== 'on' && mic !== 'starting' && <MicProblem message={mic} retry={() => void listen()} />}
+            <VoiceTest io={voice} onDone={(v) => { keep(v); set(homeFor(v)) }} />
             <p className="mt-10 text-[12px] text-sub">
               Can’t sing right now? Pick a voice:{' '}
               <button type="button" onClick={() => set(48)} className="text-text underline underline-offset-4 decoration-line hover:decoration-main">lower</button>
@@ -496,8 +432,10 @@ function VoiceSetup({ voice, p, done, back }: { voice: VoiceIO; p: Progress; don
               <button type="button" onClick={() => set(57)} className="text-text underline underline-offset-4 decoration-line hover:decoration-main">higher</button>
             </p>
           </>
-        ) : found !== null && (
+        ) : (
           <>
+            <Eyebrow accent>Find your voice</Eyebrow>
+            {p.voice && <p className="mt-1 text-[13px] text-sub">{voiceType(p.voice).name} · <span className="font-mono">{rangeText(p.voice.low, p.voice.high)}</span></p>}
             <h1 className="mt-1.5 text-[22px] sm:text-2xl font-semibold tracking-tight text-text">Your home note</h1>
             <p className="mt-1.5 text-[13px] text-sub">Every lesson climbs from here. If the top of the scale strains, go lower.</p>
             <div className="mt-8 flex items-center justify-center gap-5">
@@ -515,9 +453,10 @@ function VoiceSetup({ voice, p, done, back }: { voice: VoiceIO; p: Progress; don
               <Volume2 size={12} /> hear the scale it makes
             </button>
             <div className="mt-8 flex justify-center gap-2">
-              <Btn onClick={again}><RotateCcw size={13} /> Sing again</Btn>
+              <Btn onClick={() => setTesting(true)}><RotateCcw size={13} /> Take the voice test again</Btn>
               <Btn primary onClick={() => done(found)}>Sounds right <ArrowRight size={14} /></Btn>
             </div>
+            <button type="button" onClick={() => navigate('/voice')} className="mt-6 text-[12px] text-sub hover:text-text">Songs that fit your voice</button>
           </>
         )}
       </div>

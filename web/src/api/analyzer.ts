@@ -88,6 +88,8 @@ export interface CatalogItem {
   views?: number | null
   /** when it was added (seconds) */
   addedAt?: number | null
+  /** the original singer's [low, high, middle] notes (MIDI), for songs for your voice */
+  range?: [number, number, number] | null
 }
 
 export type JobStage = 'queued' | 'fetching' | 'preprocessing' | 'separating' | 'melody' | 'finishing' | 'done' | 'failed' | 'cancelled'
@@ -235,7 +237,7 @@ export interface TestDetails { title?: string | null; artist?: string | null; sc
 export interface ActivityDay { day: string; tests: number; seconds: number }
 export interface ProfileTotals { testsStarted: number; testsFinished: number; seconds: number; average: number | null; last10: number | null; /** places on today's top 100, ever (one per song a day) */ topPlaces?: number; bestPlace?: number | null; /** days in the practice-today 100 */ practiceDays?: number; bestPracticePlace?: number | null; /** place on the all-time practice board, while in its 100 */ allTimePlace?: number | null }
 export interface ProfileLink { kind: 'instagram' | 'youtube' | 'x' | 'facebook' | 'tiktok' | 'spotify' | 'soundcloud' | 'threads' | 'snapchat' | 'linkedin' | 'website'; url: string }
-export interface PublicProfile extends ProfileTotals { username: string; photo: string | null; joined: number | null; days: ActivityDay[]; bio?: string; links?: ProfileLink[] }
+export interface PublicProfile extends ProfileTotals { username: string; photo: string | null; joined: number | null; days: ActivityDay[]; bio?: string; links?: ProfileLink[]; voice?: { low: number; high: number; mid: number } | null }
 export interface HistoryTest {
   id: number
   day: string
@@ -341,6 +343,9 @@ export const analyzer = {
   /** your bio and up to two links (on your public profile) */
   setAbout: (bio: string, links: ProfileLink[]) =>
     fetch('/api/me/about', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ bio, links }) }).then((r) => json<{ bio: string; links: ProfileLink[] }>(r)),
+  /** the voice test's result (shown as your voice type on your profile), or null to clear it */
+  setVoice: (voice: { low: number; high: number; mid: number } | null) =>
+    fetch('/api/me/voice', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ voice }) }).then((r) => json<{ voice: unknown }>(r)),
   setUsername: (username: string) =>
     fetch('/api/me/username', { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username }) }).then((r) => json<{ username: string }>(r)),
   /** anyone's profile: their name, picture, when they joined and the days they sang */

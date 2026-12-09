@@ -1,5 +1,5 @@
 import { useState, type ReactNode } from 'react'
-import { AtSign, Check, Cloud, Ghost, Link2, X } from 'lucide-react'
+import { AtSign, ChevronDown, Cloud, Ghost, Link2 } from 'lucide-react'
 import { analyzer, type ProfileLink } from '../api/analyzer'
 import { cx } from './ui'
 
@@ -56,8 +56,8 @@ function linkText(l: ProfileLink): string {
 export function About({ bio, links }: { bio: string; links: ProfileLink[] }) {
   if (!bio && !links.length) return null
   return (
-    <div className="mt-2 sm:mt-2.5 min-w-0">
-      {bio && <p className="text-[12.5px] sm:text-sm text-text/90 leading-snug whitespace-pre-line break-words">{bio}</p>}
+    <div className="mt-3 sm:mt-2.5 min-w-0">
+      {bio && <p className="text-[13px] sm:text-sm text-text/90 leading-snug whitespace-pre-line break-words" style={{ margin: 0 }}>{bio}</p>}
       {links.length > 0 && (
         <div className={cx('flex flex-wrap gap-1.5', bio && 'mt-2')}>
           {links.map((l) => {
@@ -65,8 +65,8 @@ export function About({ bio, links }: { bio: string; links: ProfileLink[] }) {
             return (
               <a key={l.url} href={l.url} target="_blank" rel="noopener noreferrer nofollow ugc" title={l.url}
                 style={{ textDecoration: 'none', color: 'var(--text)' }} /* the page's link style (underline, accent) isn't for these */
-                className="no-underline inline-flex items-center gap-1.5 max-w-full rounded-full bg-sub-alt/60 hover:bg-sub-alt px-2.5 py-1 text-[11.5px] sm:text-xs text-text transition-colors">
-                <span className="text-sub shrink-0 flex"><Icon size={13} /></span>
+                className="no-underline inline-flex items-center gap-1.5 max-w-full rounded-full bg-sub-alt/60 hover:bg-sub-alt h-7 px-2.5 text-[12px] sm:text-[12.5px] text-text transition-colors">
+                <span className="text-sub shrink-0 flex"><Icon size={12} /></span>
                 <span className="truncate">{linkText(l)}</span>
               </a>
             )
@@ -118,48 +118,63 @@ export function AboutEditor({ username, bio, links, editing, onClose, onSaved }:
     }
   }
   if (!editing) return <About bio={bio} links={links} />
-  const field = 'bg-sub-alt/60 rounded-lg outline-none focus:ring-1 focus:ring-main text-text placeholder:text-sub'
+  // inputs stay 16px on phones (smaller makes iPhones zoom in); everything around them is small
+  const field = 'w-full bg-sub-alt/50 rounded-lg outline-none focus:ring-1 focus:ring-main/70 text-text placeholder:text-sub/70 text-[16px] sm:text-[13.5px]'
+  const label = 'block mb-1 text-[10.5px] uppercase tracking-[0.12em] text-sub'
   return (
-    <form className="mt-3 flex flex-col gap-2 max-w-md" onSubmit={(e) => { e.preventDefault(); void save() }}>
-      <input value={name} maxLength={20} spellCheck={false} autoCapitalize="none" aria-label="username" placeholder="username"
-        onChange={(e) => { setName(e.target.value); setErr(null) }}
-        onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}
-        className={cx(field, 'h-9 px-2.5 text-[16px] sm:text-sm font-medium')} />
-      <div className="relative">
-        <textarea value={text} maxLength={BIO_MAX} rows={2} placeholder="A few words about you: what you sing, where you're from…"
-          onChange={(e) => { setText(e.target.value); setErr(null) }}
-          className={cx(field, 'w-full resize-none px-2.5 py-2 pr-12 text-[16px] sm:text-sm leading-snug')} aria-label="bio" />
-        <span className="absolute right-2 bottom-2 text-[10px] text-sub tabular-nums">{text.length}/{BIO_MAX}</span>
+    <form className="mt-3.5 sm:mt-3 max-w-lg flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void save() }}
+      onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}>
+      <div>
+        <label className={label} htmlFor="pe-name">Username</label>
+        <input id="pe-name" value={name} maxLength={20} spellCheck={false} autoCapitalize="none" placeholder="username"
+          onChange={(e) => { setName(e.target.value); setErr(null) }} className={cx(field, 'h-9 px-3')} />
       </div>
-      {rows.map((l, i) => {
-        const Icon = kindOf(l.kind).icon
-        return (
-          <div key={i} className="flex items-center gap-1.5">
-            <label className={cx(field, 'relative shrink-0 flex items-center gap-1 pl-2 pr-1 h-9')}>
-              <span className="text-sub flex"><Icon size={13} /></span>
-              <select value={l.kind} aria-label={`link ${i + 1}: which site`}
-                onChange={(e) => setRows((r) => r.map((x, j) => (j === i ? { ...x, kind: e.target.value as Kind } : x)))}
-                className="bg-transparent outline-none text-[13px] sm:text-xs text-text pr-1 max-w-[7.5rem] cursor-pointer">
-                {LINK_KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
-              </select>
-            </label>
-            <input value={l.url} inputMode="url" autoCapitalize="none" spellCheck={false} placeholder="paste the link" aria-label={`link ${i + 1}`}
-              onChange={(e) => {
-                const url = e.target.value
-                setErr(null)
-                // pasted a link from a known site: pick that site for them
-                setRows((r) => r.map((x, j) => (j === i ? { url, kind: url.includes('.') && guess(url) !== 'website' ? guess(url) : x.kind } : x)))
-              }}
-              className={cx(field, 'min-w-0 flex-1 h-9 px-2.5 text-[16px] sm:text-sm')} />
-          </div>
-        )
-      })}
-      <div className="flex items-center gap-2 mt-0.5">
-        <button type="submit" disabled={saving} className="inline-flex items-center gap-1 rounded-full bg-main text-bg text-xs font-medium px-3.5 py-1.5 disabled:opacity-60">
-          <Check size={13} /> save
+      <div>
+        <div className="flex items-baseline justify-between">
+          <label className={label} htmlFor="pe-bio">Bio</label>
+          <span className="text-[10.5px] text-sub tabular-nums">{text.length}/{BIO_MAX}</span>
+        </div>
+        <textarea id="pe-bio" value={text} maxLength={BIO_MAX} rows={2} placeholder="What you sing, where you're from…"
+          onChange={(e) => { setText(e.target.value); setErr(null) }}
+          className={cx(field, 'block resize-none px-3 py-2 leading-snug')} />
+      </div>
+      <div>
+        <span className={label}>Links</span>
+        <div className="flex flex-col gap-1.5">
+          {rows.map((l, i) => {
+            const Icon = kindOf(l.kind).icon
+            return (
+              <div key={i} className="flex items-center gap-1.5">
+                {/* the site: its mark, with the list under it */}
+                <label className="relative shrink-0 h-9 w-12 rounded-lg bg-sub-alt/50 flex items-center justify-center gap-0.5 text-sub focus-within:ring-1 focus-within:ring-main/70"
+                  title={kindOf(l.kind).label}>
+                  <Icon size={14} />
+                  <ChevronDown size={10} className="opacity-60" />
+                  <select value={l.kind} aria-label={`link ${i + 1}: which site`}
+                    onChange={(e) => setRows((r) => r.map((x, j) => (j === i ? { ...x, kind: e.target.value as Kind } : x)))}
+                    className="absolute inset-0 opacity-0 cursor-pointer">
+                    {LINK_KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
+                  </select>
+                </label>
+                <input value={l.url} inputMode="url" autoCapitalize="none" spellCheck={false} placeholder={i ? 'another link (optional)' : 'paste a link'} aria-label={`link ${i + 1}`}
+                  onChange={(e) => {
+                    const url = e.target.value
+                    setErr(null)
+                    // pasted a link from a known site: pick that site for them
+                    setRows((r) => r.map((x, j) => (j === i ? { url, kind: url.includes('.') && guess(url) !== 'website' ? guess(url) : x.kind } : x)))
+                  }}
+                  className={cx(field, 'min-w-0 h-9 px-3')} />
+              </div>
+            )
+          })}
+        </div>
+      </div>
+      <div className="flex items-center justify-end gap-1 pt-0.5">
+        {err && <span className="mr-auto text-[11.5px] text-error truncate">{err}</span>}
+        <button type="button" onClick={onClose} className="h-8 px-3 rounded-full text-[12.5px] text-sub hover:text-text">Cancel</button>
+        <button type="submit" disabled={saving} className="h-8 px-4 rounded-full bg-main text-bg text-[12.5px] font-medium disabled:opacity-60">
+          {saving ? 'Saving…' : 'Save'}
         </button>
-        <button type="button" onClick={onClose} className="inline-flex items-center gap-1 text-xs text-sub hover:text-text px-2 py-1.5"><X size={13} /> cancel</button>
-        {err && <span className="text-[11px] text-error truncate">{err}</span>}
       </div>
     </form>
   )

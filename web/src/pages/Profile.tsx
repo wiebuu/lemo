@@ -51,7 +51,7 @@ function Label({ children, note }: { children: string; note?: React.ReactNode })
 }
 
 function Avatar({ name, photo }: { name: string; photo: string | null }) {
-  const cls = 'w-12 h-12 sm:w-16 sm:h-16 text-lg sm:text-xl rounded-full shrink-0 object-cover'
+  const cls = 'w-12 h-12 sm:w-16 sm:h-16 text-base sm:text-xl rounded-full shrink-0 object-cover'
   return photo ? (
     <img src={photo} alt="" referrerPolicy="no-referrer" className={cls} />
   ) : (
@@ -59,11 +59,13 @@ function Avatar({ name, photo }: { name: string; photo: string | null }) {
   )
 }
 
-/** Who this is: the picture, name and when they joined, their bio and links, then their numbers. */
-function Header({ who, joined, children, about, footer }: {
+/** Who this is: the picture and name, their voice type and when they joined on one line, their bio and links, then their numbers. */
+function Header({ who, joined, children, voice, about, footer }: {
   who: { username: string; photo: string | null }
   joined: number | null
   children?: React.ReactNode
+  /** the voice type, on the line under the name */
+  voice?: React.ReactNode
   /** the bio and links (or your editor for them) */
   about?: React.ReactNode
   /** the numbers, under the name */
@@ -71,14 +73,19 @@ function Header({ who, joined, children, about, footer }: {
 }) {
   return (
     <div>
-      <div className="flex items-start gap-3 sm:gap-4">
+      <div className="flex items-center gap-3 sm:gap-4">
         <Avatar name={who.username} photo={who.photo} />
         <div className="min-w-0 flex-1">
-          {children ?? <div className="text-lg sm:text-2xl font-semibold text-text tracking-tight truncate">{who.username}</div>}
-          {joined && <div className="text-[11px] sm:text-xs text-sub">joined {longDate(new Date(joined * 1000))}</div>}
-          {about}
+          {children ?? <div className="text-[17px] sm:text-2xl font-semibold text-text tracking-tight truncate leading-tight">{who.username}</div>}
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11.5px] sm:text-[13px] text-sub leading-snug">
+            {voice}
+            {voice && joined ? <span aria-hidden className="opacity-50">·</span> : null}
+            {joined ? <span>joined {longDate(new Date(joined * 1000))}</span> : null}
+          </div>
         </div>
       </div>
+      {/* the bio and links: under the picture on phones, under the name on wider screens */}
+      {about && <div className="sm:pl-20 empty:hidden">{about}</div>}
       {footer && <div className="mt-4 sm:mt-5">{footer}</div>}
     </div>
   )
@@ -380,11 +387,11 @@ function History({ history }: { history: HistoryTest[] }) {
 function NameEdit({ name, editing, onEdit }: { name: string; editing: boolean; onEdit: () => void }) {
   return (
     <div className="flex items-center gap-1.5 min-w-0">
-      <span className="text-lg sm:text-2xl font-semibold text-text tracking-tight truncate">{name}</span>
+      <span className="text-[17px] sm:text-2xl font-semibold text-text tracking-tight truncate leading-tight">{name}</span>
       {!editing && (
         <Tip tip="Edit your profile: name, bio and links">
-          <button type="button" onClick={onEdit} aria-label="edit profile" className="text-sub hover:text-text p-1">
-            <Pencil size={13} />
+          <button type="button" onClick={onEdit} aria-label="edit profile" className="text-sub hover:text-text p-1 -m-0.5">
+            <Pencil size={12} />
           </button>
         </Tip>
       )}
@@ -432,8 +439,9 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
   return (
     <div className="not-prose">
       <Header who={{ username: data.username, photo: data.photo }} joined={data.joined}
-        about={<><ProfileVoice voice={data.voice} mine /><AboutEditor username={data.username} bio={data.bio ?? ''} links={data.links ?? []} editing={editing}
-          onClose={() => setEditing(false)} onSaved={(v) => onChange({ ...data, ...v })} /></>}
+        voice={<ProfileVoice voice={data.voice} mine />}
+        about={<AboutEditor username={data.username} bio={data.bio ?? ''} links={data.links ?? []} editing={editing}
+          onClose={() => setEditing(false)} onSaved={(v) => onChange({ ...data, ...v })} />}
         footer={<Totals t={data} days={data.days} />}>
         <NameEdit name={data.username} editing={editing} onEdit={() => setEditing(true)} />
       </Header>
@@ -466,7 +474,8 @@ export function UserPage({ username }: { username: string }) {
   if (!data) return <Loading error={error} />
   return (
     <div className="not-prose">
-      <Header who={data} joined={data.joined} about={<><ProfileVoice voice={data.voice} /><About bio={data.bio ?? ''} links={data.links ?? []} /></>}
+      <Header who={data} joined={data.joined} voice={data.voice ? <ProfileVoice voice={data.voice} /> : undefined}
+        about={<About bio={data.bio ?? ''} links={data.links ?? []} />}
         footer={<Totals t={data} days={data.days} />} />
       <Leaderboard t={data} />
       <ActivityCalendar days={data.days} />

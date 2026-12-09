@@ -160,7 +160,7 @@ export function VoicePage() {
   )
 }
 
-/** Under a singer's name on a profile: their voice type and range (yours opens /voice; none yet: a way to find it). */
+/** On a profile's line under the name: the voice type and range (yours opens /voice; none yet: a way to find it). */
 export function ProfileVoice({ voice, mine }: { voice?: { low: number; high: number; mid: number } | null; mine?: boolean }) {
   const local = useVoice()
   const v = (mine && local) || voice || null
@@ -169,12 +169,13 @@ export function ProfileVoice({ voice, mine }: { voice?: { low: number; high: num
     if (mine && local && !voice) putVoice(local)
   }, [mine, local, voice])
   if (!v && !mine) return null
-  const text = v ? <>{voiceType(v).name} <span className="text-sub font-mono">· {rangeText(v.low, v.high)}</span></> : 'Find your voice type'
+  const text = v ? <><span className="text-text">{voiceType(v).name}</span> <span className="font-mono text-[0.92em]">{rangeText(v.low, v.high).replace(' – ', '–')}</span></> : <span className="text-main">find your voice type</span>
   return mine ? (
-    <button type="button" onClick={() => navigate('/voice')} className="mt-1 inline-flex items-center gap-1 text-[12px] sm:text-[13px] text-text hover:text-main transition-colors">
-      <MicVocal size={13} className="text-main" /> {text} <ChevronRight size={12} className="text-sub" />
+    <button type="button" onClick={() => navigate('/voice')} title="Your voice: take the test again any time"
+      className="inline-flex items-center gap-1 hover:text-text transition-colors">
+      <MicVocal size={12} className="text-main shrink-0" /> {text}
     </button>
   ) : (
-    <div className="mt-1 inline-flex items-center gap-1 text-[12px] sm:text-[13px] text-text"><MicVocal size={13} className="text-main" /> {text}</div>
+    <span className="inline-flex items-center gap-1"><MicVocal size={12} className="text-main shrink-0" /> {text}</span>
   )
 }

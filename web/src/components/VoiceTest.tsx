@@ -39,6 +39,7 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
   const [mic, setMic] = useState<'off' | 'starting' | 'on' | string>('off')
   const [target, setTarget] = useState(0)
   const st = useRef({ midi: null as number | null, heard: [] as number[], held: 0, since: 0, easy: 0, matched: [] as number[] })
+  const trail = useRef<{ t: number; m: number | null }[]>([])
   useFrames(stage !== 'intro' && mic === 'on')
 
   const finish = useCallback(() => {
@@ -91,6 +92,8 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
       last = now
       if (quiet) return
       s.midi = r.midi
+      trail.current.push({ t: now, m: r.midi })
+      if (trail.current.length > 600) trail.current.splice(0, 200)
       if (stage === 'easy') {
         if (r.midi === null) return void (s.held = Math.max(0, s.held - dt))
         const mid = s.heard.length ? median(s.heard.slice(-40)) : r.midi
@@ -125,7 +128,7 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
         <h2 className="mt-4 text-[22px] sm:text-2xl font-semibold tracking-tight text-text">Find your voice</h2>
         <p className="mt-2 text-[13px] sm:text-sm text-sub leading-relaxed">
           Hum an easy note, then sing back each note you hear: a step lower each time, then a step higher. About a minute.
-          Somewhere quiet, with your headphones off, works best.
+          Only sing what feels comfortable: no pushing or straining. Your range is where your voice feels easy, not the most you can squeeze out.
         </p>
         <button type="button" onClick={() => void start()} disabled={mic === 'starting'}
           className="mt-6 h-11 px-6 rounded-full bg-main text-bg text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60">
@@ -139,8 +142,6 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
   const easy = stage === 'easy'
   const near = !easy && s.midi !== null && Math.abs(s.midi - target) <= 1
   const progress = Math.min(1, s.held / (easy ? 2 : HOLD))
-  const R = 58
-  const C = 2 * Math.PI * R
   return (
     <div className="text-center max-w-sm mx-auto">
       <p className="text-[11px] uppercase tracking-[0.14em] text-sub">
@@ -150,28 +151,23 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
         {easy ? 'Hum an easy “aah”' : 'Sing this note back'}
       </h2>
       <p className="mt-1 text-[13px] text-sub">
-        {easy ? 'The note you’d hum without thinking. Hold it for two seconds.' : 'Match it and hold it. If it’s out of reach, that’s your edge: tap below.'}
+        {easy ? 'The note you’d hum without thinking. Hold it for two seconds.' : 'Bring the line onto the band and hold it. Only as far as feels comfortable: if it strains, tap “Can’t reach it”.'}
       </p>
-      <div className="mt-6 flex justify-center">
-        <div className="relative w-[148px] h-[148px]">
-          <svg viewBox="0 0 148 148" className="absolute inset-0 -rotate-90">
-            <circle cx="74" cy="74" r={R} fill="none" stroke="var(--line)" strokeWidth="5" />
-            <circle cx="74" cy="74" r={R} fill="none" stroke="var(--main)" strokeWidth="5" strokeLinecap="round"
-              strokeDasharray={C} strokeDashoffset={C * (1 - progress)} style={{ transition: 'stroke-dashoffset 80ms linear' }} />
-          </svg>
-          <div className="absolute inset-0 flex flex-col items-center justify-center">
-            {easy ? (
-              <span className="text-2xl font-semibold text-text font-mono">{s.midi !== null ? midiToNoteName(s.midi) : '—'}</span>
-            ) : (
-              <>
-                <span className="text-[30px] leading-none font-semibold text-text font-mono">{midiToNoteName(target)}</span>
-                <span className={cx('mt-1.5 text-[12px] font-mono', near ? 'text-main' : 'text-sub')}>
-                  {s.midi === null ? 'listening' : `you: ${midiToNoteName(s.midi)}`}
-                </span>
-              </>
-            )}
-          </div>
-        </div>
+      <div className="mt-5 flex items-end justify-center gap-3">
+        {easy ? (
+          <span className="text-[28px] leading-none font-semibold text-text font-mono">{s.midi !== null ? midiToNoteName(s.midi) : '—'}</span>
+        ) : (
+          <>
+            <span className="text-[30px] leading-none font-semibold text-text font-mono">{midiToNoteName(target)}</span>
+            <span className={cx('text-[12px] font-mono pb-0.5', near ? 'text-main' : 'text-sub')}>
+              {s.midi === null ? 'listening' : near ? 'on it, hold' : s.midi < target ? 'go higher' : 'go lower'}
+            </span>
+          </>
+        )}
+      </div>
+      <PitchLine trail={trail} target={easy ? null : target} />
+      <div className="mt-3 mx-auto max-w-[220px] h-[4px] rounded-full bg-line overflow-hidden">
+        <div className="h-full bg-main rounded-full" style={{ width: `${progress * 100}%`, transition: 'width 80ms linear' }} />
       </div>
       {!easy && (
         <>
@@ -190,4 +186,90 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
       )}
     </div>
   )
+}
+
+const SPAN = 6 // seconds of singing shown
+const ROWS = 8 // semitones above and below the middle
+
+/**
+ * What you sing as a moving line, like a test's graph: the note to match is a band across it,
+ * your voice a line coming in from the right. Above the band: too high; below: too low.
+ */
+function PitchLine({ trail, target }: { trail: { current: { t: number; m: number | null }[] }; target: number | null }) {
+  const ref = useRef<HTMLCanvasElement>(null)
+  useEffect(() => {
+    const cv = ref.current
+    if (!cv) return
+    const ctx = cv.getContext('2d')!
+    const css = getComputedStyle(document.documentElement)
+    const colour = (n: string, d: string) => css.getPropertyValue(n).trim() || d
+    const [main, sub, line] = [colour('--main', '#5fd4c4'), colour('--sub', '#888'), colour('--line', '#333')]
+    let centre = target ?? 55
+    let raf = 0
+    const draw = () => {
+      const dpr = window.devicePixelRatio || 1
+      const W = cv.clientWidth
+      const H = cv.clientHeight
+      if (cv.width !== Math.round(W * dpr)) [cv.width, cv.height] = [Math.round(W * dpr), Math.round(H * dpr)]
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0)
+      ctx.clearRect(0, 0, W, H)
+      const now = performance.now() / 1000
+      const pts = trail.current.filter((p) => p.t > now - SPAN)
+      // the middle follows the note to match (or, humming, your voice), smoothly
+      const sung = pts.filter((p) => p.m !== null).slice(-20).map((p) => p.m as number)
+      const want = target ?? (sung.length ? sung.reduce((a, b) => a + b, 0) / sung.length : centre)
+      centre += (want - centre) * 0.08
+      const y = (m: number) => H / 2 - ((m - centre) / ROWS) * (H / 2)
+      const x = (t: number) => W - 14 - ((now - t) / SPAN) * (W - 14)
+      // a faint row per note, with the C's named
+      ctx.font = '10px ui-monospace, monospace'
+      for (let m = Math.floor(centre - ROWS); m <= Math.ceil(centre + ROWS); m++) {
+        ctx.fillStyle = line
+        ctx.globalAlpha = m % 12 === 0 ? 0.9 : 0.35
+        ctx.fillRect(0, Math.round(y(m)), W, 1)
+        if (m % 12 === 0) {
+          ctx.globalAlpha = 0.8
+          ctx.fillStyle = sub
+          ctx.fillText(midiToNoteName(m), 4, y(m) - 3)
+        }
+      }
+      ctx.globalAlpha = 1
+      if (target !== null) {
+        // the band: the note, a semitone either side counts
+        ctx.fillStyle = main
+        ctx.globalAlpha = 0.14
+        ctx.fillRect(0, y(target + 1), W, y(target - 1) - y(target + 1))
+        ctx.globalAlpha = 0.9
+        ctx.fillRect(0, y(target) - 1, W, 2)
+        ctx.globalAlpha = 1
+      }
+      // your voice
+      ctx.lineWidth = 2.5
+      ctx.lineCap = 'round'
+      ctx.lineJoin = 'round'
+      let last: { t: number; m: number | null } | null = null
+      for (const p of pts) {
+        if (p.m !== null && last?.m != null && p.t - last.t < 0.15) {
+          const on = target === null || Math.abs(p.m - target) <= 1
+          ctx.strokeStyle = on ? main : sub
+          ctx.beginPath()
+          ctx.moveTo(x(last.t), y(last.m))
+          ctx.lineTo(x(p.t), y(p.m))
+          ctx.stroke()
+        }
+        last = p
+      }
+      const tip = pts.at(-1)
+      if (tip?.m != null && now - tip.t < 0.2) {
+        ctx.fillStyle = target === null || Math.abs(tip.m - target) <= 1 ? main : sub
+        ctx.beginPath()
+        ctx.arc(x(tip.t), y(tip.m), 4.5, 0, Math.PI * 2)
+        ctx.fill()
+      }
+      raf = requestAnimationFrame(draw)
+    }
+    raf = requestAnimationFrame(draw)
+    return () => cancelAnimationFrame(raf)
+  }, [trail, target])
+  return <canvas ref={ref} className="mt-4 w-full h-[170px] sm:h-[200px] rounded-2xl bg-sub-alt/40" aria-hidden />
 }

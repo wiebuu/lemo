@@ -84,3 +84,11 @@ export function rangeFrom(easy: number, matched: number[]): VoiceRange {
   const mid = Math.round(((easy + (low + high) / 2) / 2) * 10) / 10
   return { low, high: Math.max(high, low + 3), mid: Math.min(Math.max(mid, low + 1), Math.max(high, low + 3) - 1), at: Date.now() }
 }
+
+/** Songs for your voice, for a list: the best fits first, a close fit in your own languages above a slightly closer one elsewhere. */
+export function songsForYou<T extends { range?: SongRange | null; views?: number | null; lang?: string | null }>(v: VoiceRange, songs: T[], own: string[]): (T & { fit: Fit })[] {
+  const rank = (s: T & { fit: Fit }) => s.fit.score + Math.log10((s.views ?? 0) + 1) * 2 + (s.lang && own.includes(s.lang) ? 8 : 0)
+  return bestSongs(v, songs).sort((a, b) => rank(b) - rank(a))
+}
+
+export const fitText = (f: Fit) => `${f.score}% fit${f.shift ? ` · octave ${f.shift < 0 ? 'lower' : 'higher'}` : ''}`

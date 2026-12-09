@@ -10,7 +10,7 @@ import { cx } from '../components/ui'
 import { languageName, languagesIn } from '../lib/library'
 import { midiToNoteName } from '../lib/music'
 import { shelfLanguages, visitorHome } from '../lib/region'
-import { bestSongs, rangeText, voiceType, type VoiceRange } from '../lib/voice'
+import { songsForYou, rangeText, voiceType, type VoiceRange } from '../lib/voice'
 import { putVoice, saveVoice, useVoice } from '../state/voice'
 import { studio } from '../state/studio'
 import { navigate } from './router'
@@ -57,11 +57,7 @@ function SongsForYou({ v }: { v: VoiceRange }) {
   const [opening, setOpening] = useState<string | null>(null)
   // your country's languages first: in the list (a close fit in them goes above a slightly closer one elsewhere) and in the filters
   const own = useMemo(() => shelfLanguages(visitorHome(), () => true), [])
-  const fits = useMemo(() => {
-    const all = songs ? bestSongs(v, songs) : []
-    const rank = (s: (typeof all)[number]) => s.fit.score + Math.log10((s.views ?? 0) + 1) * 2 + (s.lang && own.includes(s.lang) ? 8 : 0)
-    return all.sort((a, b) => rank(b) - rank(a))
-  }, [songs, v, own])
+  const fits = useMemo(() => (songs ? songsForYou(v, songs, own) : []), [songs, v, own])
   const langs = useMemo(() => {
     const found = languagesIn(fits).filter((l) => l.count >= 3)
     const at = (c: string) => (own.includes(c) ? own.indexOf(c) : 99)

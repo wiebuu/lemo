@@ -13,7 +13,9 @@ import { cloudSongs, refreshCloudSongs } from '../state/cloud'
 import { events } from '../state/events'
 import { useAccentStroke } from './Brand'
 import { formatTime } from '../lib/music'
-import { go } from '../pages/router'
+import { go, navigate } from '../pages/router'
+import { useVoice } from '../state/voice'
+import { fitText, rangeText, songsForYou, voiceType } from '../lib/voice'
 import { studio } from '../state/studio'
 import { forgetRequest, noteRequested, notifications } from '../state/notifications'
 import { sfx } from '../lib/sfx'
@@ -492,7 +494,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   const byId = useMemo(() => new Map(catalog.map((c) => [c.id, c])), [catalog])
   const preview = usePreview()
   useEffect(() => () => preview.stop(), [])
-  const [tab, setTab] = useState<'featured' | 'explore' | 'liked' | 'mine'>('featured')
+  const [tab, setTab] = useState<'featured' | 'foryou' | 'explore' | 'liked' | 'mine'>('featured')
   const [find, setFind] = useState('')
   // the list search: an icon at the end of the tabs, always there; its box takes the tabs' row
   const [searching, setSearching] = useState(false)
@@ -550,6 +552,10 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   const exploreAll = useMemo(() => inLanguage(exploreBase, shownLang), [exploreBase, shownLang])
   // every song, in the order picked (the most sung first by default), 15 to a page
   const exploreSorted = useMemo(() => sortSongs(exploreAll, sort), [exploreAll, sort])
+  // for you: the songs that fit your voice (from the voice test), best first
+  const voice = useVoice()
+  const forYou = useMemo(() => (voice ? songsForYou(voice, exploreAll, shelfLanguages(HOME, () => true)) : []), [voice, exploreAll])
+  const fitNotes = useMemo(() => new Map(forYou.map((s) => [s.id, fitText(s.fit)])), [forYou])
   const likedSongs = useMemo(
     () => sortSongs(inLanguage(likedIds.flatMap((id) => byId.get(id) ?? []), shownLang), sort),
     [likedIds, byId, shownLang, sort],
@@ -628,7 +634,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
             <div className="shelf flex-1 min-w-0 flex items-center gap-3.5 sm:gap-5 overflow-x-auto">
               {(featured.length > 0 || featuredLoading) && (
                 <>
-                  {([['featured', 'featured'], ['explore', 'explore'], ['liked', `liked${likedIds.length ? ` · ${likedIds.length}` : ''}`],
+                  {([['featured', 'featured'], ['foryou', 'for you'], ['explore', 'explore'], ['liked', `liked${likedIds.length ? ` · ${likedIds.length}` : ''}`],
                     ['mine', `your songs${own.length + requests.length ? ` · ${own.length + requests.length}` : ''}`]] as const).map(([v, label]) => (
                     <button key={v} type="button" onClick={() => setTab(v)}
                       className={cx('relative pt-1 pb-1.5 tracking-wide whitespace-nowrap', show === v ? 'text-text' : 'text-sub hover:text-text')}>
@@ -659,7 +665,26 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
       )}
       <div ref={scroller} onScroll={onListScroll} style={{ paddingTop: hasBar ? barH : 0, maxHeight: fill ? undefined : `calc(42vh + ${hasBar ? barH : 0}px)` }}
         className={cx('overflow-y-auto -mx-2 px-2', fill && 'flex-1 min-h-0')}>
-        {show === 'explore' || findEvery ? (
+        {show === 'foryou' && !findEvery ? (
+          voice ? (
+            <>
+              <button type="button" onClick={() => navigate('/voice')} className="mb-1 px-2 flex items-center gap-1.5 text-[11px] text-sub hover:text-text">
+                <MicVocal size={12} className="text-main" />
+                <span>for your voice: <span className="text-text">{voiceType(voice).name}</span> · {rangeText(voice.low, voice.high)} · take the test again</span>
+              </button>
+              <Explore songs={forYou} loading={!catalog.length} find="" lang={shownLang} sort="lemody" opening={opening} online={online} onOpen={onOpen} notes={fitNotes} />
+            </>
+          ) : (
+            <div className="px-2 py-3 flex flex-col items-start gap-2">
+              <div className="text-[14px] text-text font-medium">Songs that fit your voice</div>
+              <div className="text-[12px] text-sub leading-relaxed max-w-md">A one-minute test: sing back a few notes and Lemody finds your voice type and the songs that sit best in it.</div>
+              <button type="button" onClick={() => navigate('/voice')}
+                className="mt-1 h-9 px-4 rounded-full bg-main text-bg text-[13px] font-medium inline-flex items-center gap-1.5 hover:opacity-90">
+                <MicVocal size={14} /> Find your voice
+              </button>
+            </div>
+          )
+        ) : show === 'explore' || findEvery ? (
           <Explore songs={exploreSorted} loading={!catalog.length} find={find} lang={shownLang} sort={sort} opening={opening} online={online} onOpen={onOpen} />
         ) : show === 'liked' ? (
           likedSongs.length || find ? (
@@ -761,8 +786,10 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
 }
 
 /** Songs (already filtered and sorted), 20 to a page; a search ranks by how well they match. */
-function Explore({ songs: list, loading, find, lang, sort, opening, online, onOpen }: {
+function Explore({ songs: list, loading, find, lang, sort, opening, online, onOpen, notes }: {
   songs: CatalogItem[]
+  /** a word per song instead of its counts (for you: how well it fits your voice) */
+  notes?: Map<string, string>
   loading: boolean
   find: string
   /** the language chip that's on (for the messages) */
@@ -807,11 +834,11 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
                 {it.artist && <span className="text-[11px] text-sub ml-2">{it.artist}</span>}
                 {it.line && <span className="block text-[12px] text-sub italic truncate">“{it.line}”</span>}
               </button>
-              <span className="text-[11px] text-sub tabular-nums whitespace-nowrap">
+              {notes ? <span className="text-[11px] text-main tabular-nums whitespace-nowrap">{notes.get(it.id)}</span> : <span className="text-[11px] text-sub tabular-nums whitespace-nowrap">
                 <span className="hidden sm:inline">{countsLine(it)}</span>
                 {/* phones: only the number it's sorted by */}
                 <span className="sm:hidden">{sort === 'sung' ? (it.sung ? `${shortCount(it.sung)} sung` : '') : it.views ? shortCount(it.views) : ''}</span>
-              </span>
+              </span>}
               <LikeButton id={it.id} size={13} />
               <span className="text-[11px] text-sub tabular-nums w-9 text-right">
                 {opening === it.id ? <Loader2 size={11} className="animate-spin inline text-main" /> : it.duration ? formatTime(it.duration) : ''}

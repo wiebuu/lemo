@@ -44,7 +44,9 @@ def too_many(ip: str, now: float | None = None) -> bool:
 
 def _check(key: str, ua: str, ip: str) -> None:
     try:
-        verdict = bots.classify(ua, ip)["cls"]
+        # this already runs in the background, so the reverse-DNS check is done right here
+        # (bots.classify alone would answer "pending" until a later lookup finished)
+        verdict = bots.classify(ua, ip, dns=lambda a: (True, bots.fcrdns(a)))["cls"]
     except Exception:
         verdict = "unknown"
     with _lock:

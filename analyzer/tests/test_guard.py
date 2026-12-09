@@ -25,7 +25,7 @@ class GuardTests(unittest.TestCase):
 
     def test_a_fake_googlebot_is_refused_once_checked_a_real_one_never(self):
         verdicts = {"9.9.9.9": "spoofed_bot", "66.249.66.1": "verified_bot"}
-        with mock.patch.object(bots, "classify", side_effect=lambda ua, ip: {"cls": verdicts[ip]}):
+        with mock.patch.object(bots, "classify", side_effect=lambda ua, ip, **kw: {"cls": verdicts[ip]}):
             self.assertFalse(guard.impostor(GOOGLEBOT, "9.9.9.9"))  # not known yet: let through, checked in the background
             self.assertFalse(guard.impostor(GOOGLEBOT, "66.249.66.1"))
             for _ in range(50):

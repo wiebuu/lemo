@@ -153,7 +153,7 @@ function TopTakes() {
           <ul className="mt-1 list-disc pl-4 space-y-0.5">
             <li>Sing at least {data?.minSeconds ?? 45} seconds of a song from Lemody’s library.</li>
             <li>Sing along for at least half of the time the original singer sings in that part. Playing the song without singing doesn’t count.</li>
-            <li>Score 35 or more (50 or more on easy).</li>
+            <li>Score 10 or more.</li>
           </ul>
           <div className="mt-2">Your best take of each song counts, and the best 100 are listed. Tap a take to see its result and hear the singer if they shared their voice (🎤).</div>
           <div className="mt-2">Singers who aren’t signed in share one place per song: the best guest take of it.</div>

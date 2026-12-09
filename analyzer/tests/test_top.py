@@ -164,12 +164,12 @@ class TopTests(unittest.TestCase):
             self.assertAlmostEqual(int(h) * 3600 + int(m) * 60 + float(s), 90.0, delta=0.5)  # the whole song
             self.assertIsNotNone(top.cover_file(take, None))  # Lemody's admin
 
-    def test_easy_needs_at_least_50_and_the_level_is_shown(self):
-        meta = {"songId": SONG, "score": 0.49, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": 100}
+    def test_every_level_needs_at_least_10_and_the_level_is_shown(self):
+        meta = {"songId": SONG, "score": 0.09, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": 100}
         post = lambda: self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
                                    files={"frames": ("frames.json", FRAMES, "application/json")})
         self.assertEqual(post().status_code, 422)
-        meta["score"] = 0.5
+        meta["score"] = 0.1
         self.assertEqual(post().json()["rank"], 1)
         self.assertEqual(self.get("/api/top").json()["entries"][0]["toleranceCents"], 100)
         meta["score"], meta["toleranceCents"] = 0.9, 25
@@ -177,14 +177,14 @@ class TopTests(unittest.TestCase):
         self.assertEqual(r.json()["rank"], 1)
         self.assertEqual(self.get("/api/top").json()["entries"][0]["toleranceCents"], 25)
 
-    def test_normal_and_strict_need_at_least_35(self):
+    def test_normal_and_strict_need_at_least_10(self):
         for tol in (50, 25):
-            meta = {"songId": SONG, "score": 0.34, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": tol}
+            meta = {"songId": SONG, "score": 0.09, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": tol}
             r = self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
                             files={"frames": ("frames.json", FRAMES, "application/json")})
             self.assertEqual(r.status_code, 422)
-            self.assertIn("at least 35", r.json()["detail"])
-        self.assertEqual(self.submit(0.35).json()["rank"], 1)
+            self.assertIn("at least 10", r.json()["detail"])
+        self.assertEqual(self.submit(0.1).json()["rank"], 1)
 
     def test_you_must_sing_half_of_the_singers_lines(self):
         spans = [[10.0, 30.0], [40.0, 60.0]]  # the original sings 40 s of the 10-85 part

@@ -23,8 +23,7 @@ from .config import CONFIG, FFMPEG
 
 IST = timezone(timedelta(hours=5, minutes=30))
 MIN_SECONDS = 45  # at least 45 seconds of the song
-EASY_MIN_SCORE = 0.5  # on easy, a take needs at least 50
-MIN_SCORE = 0.35  # on normal and strict, at least 35
+MIN_SCORE = 0.10  # a take needs a score of at least 10 (every difficulty)
 # of the time the original singer sings in the part you sang, how much you must sing too
 # (the same on every difficulty; a chorus you mostly sat out doesn't count)
 SUNG_SHARE = {100: 0.5, 50: 0.5, 25: 0.5}
@@ -152,8 +151,6 @@ def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None, 
     tol = meta.get("toleranceCents", 50)
     if not isinstance(tol, (int, float)) or tol > 100 or tol <= 0:
         raise Rejected("invalid difficulty")
-    if tol >= 100 and score < EASY_MIN_SCORE:
-        raise Rejected(f"on easy, a take needs at least {round(EASY_MIN_SCORE * 100)} for today's top")
     if score < MIN_SCORE:
         raise Rejected(f"a take needs a score of at least {round(MIN_SCORE * 100)} for today's top")
     day = today()

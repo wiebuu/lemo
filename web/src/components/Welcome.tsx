@@ -257,7 +257,7 @@ const TOPICS: Topic[] = [
   {
     id: 'top', title: 'Leaderboard', blurb: 'today’s best singers', icon: Crown,
     cards: [
-      { title: 'Make today’s top 100', pic: <PodiumPic />, body: 'Sing at least 45 seconds of a song, really sing it, and score 35 or more: your take can land on today’s top. There are boards for the most practice today and of all time too.' },
+      { title: 'Make today’s top 100', pic: <PodiumPic />, body: 'Sing at least 45 seconds of a song, really sing it, and score 10 or more: your take can land on today’s top. There are boards for the most practice today and of all time too.' },
     ],
   },
   {

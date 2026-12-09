@@ -89,7 +89,7 @@ class TopTests(unittest.TestCase):
         board = self.get("/api/top", who="b").json()
         self.assertEqual(len(board["entries"]), 1)
         e = board["entries"][0]
-        self.assertEqual((e["name"], e["mine"], e["rank"]), ("Alice", False, 1))
+        self.assertEqual((e["name"], e["mine"], e["rank"]), ("alice", False, 1))
         self.assertEqual(e["username"], "alice")  # their name links to their profile
         self.assertTrue(self.get("/api/top", who="a").json()["entries"][0]["mine"])
         take = self.get(f"/api/top/{e['id']}", who="b").json()
@@ -266,7 +266,7 @@ class TopTests(unittest.TestCase):
         self.assertEqual(self.submit(0.45, song=OTHER).json()["rank"], 3)
         board = self.get("/api/top").json()["entries"]
         self.assertEqual([(e["name"], e["songId"], round(e["score"], 2)) for e in board],
-                         [("Alice", SONG, 0.6), ("Bob", SONG, 0.5), ("Alice", OTHER, 0.45)])
+                         [("alice", SONG, 0.6), ("bob", SONG, 0.5), ("alice", OTHER, 0.45)])
         self.assertEqual(len(list(self.root.iterdir())), 3)  # the replaced take's files are gone
         self.assertEqual(self.get("/api/stats").json()["singers"], 2)  # singers, not takes
 
@@ -329,7 +329,7 @@ class TopTests(unittest.TestCase):
         self.assertEqual(self.guest(0.7, "5.6.7.8", song="yt-zyxwvutsrqp").json()["rank"], 3)  # …another song does
         self.assertEqual(self.guest(0.95, "9.9.9.9", voice=True).status_code, 401)  # a voice needs a sign-in
         board = self.c.get("/api/top", headers={"x-real-ip": "1.2.3.4"}).json()["entries"]
-        self.assertEqual([(e["name"], e["mine"]) for e in board], [("a guest singer", True), ("Alice", False), ("a guest singer", False)])
+        self.assertEqual([(e["name"], e["mine"]) for e in board], [("a guest singer", True), ("alice", False), ("a guest singer", False)])
         self.assertEqual(self.get("/api/stats").json()["singers"], 1)  # guests aren't counted as singers
 
     def test_guests_share_one_place_per_song_the_best_one(self):
@@ -338,7 +338,7 @@ class TopTests(unittest.TestCase):
         r = self.guest(0.9, "5.6.7.8")  # a new address (or the same guest on another network), better: it takes the place
         self.assertEqual(r.json()["rank"], 1)
         board = self.get("/api/top").json()["entries"]
-        self.assertEqual([(e["name"], round(e["score"], 2)) for e in board], [("a guest singer", 0.9), ("Alice", 0.8)])
+        self.assertEqual([(e["name"], round(e["score"], 2)) for e in board], [("a guest singer", 0.9), ("alice", 0.8)])
 
     def test_a_guests_other_song_never_removes_their_first(self):
         other = "yt-zyxwvutsrqp"

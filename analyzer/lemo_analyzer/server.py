@@ -14,11 +14,11 @@ import time
 
 from fastapi import Body, FastAPI, Form, HTTPException, Query, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
+from fastapi.responses import PlainTextResponse, FileResponse, JSONResponse, RedirectResponse
 from starlette.requests import Request
 
 from starlette.concurrency import run_in_threadpool
-from . import analytics, audio, auth, catalog, device, jobs, lyrics, lyricsearch, mailer, popularity, remote, storage, top, userdata, worker, youtube
+from . import analytics, audio, auth, catalog, device, jobs, lyrics, lyricsearch, mailer, popularity, remote, storage, top, userdata, worker, youtube, guard
 from .config import CONFIG, FFMPEG, RUBBERBAND, device_name
 
 app = FastAPI(title="Lemody analyzer", version="0.1.0")
@@ -66,6 +66,30 @@ async def require_google_sign_in(request: Request, call_next):
                     return JSONResponse({"detail": str(e)}, status_code=401)
                 request.state.user = None  # something a guest may do anyway: carry on as a guest
     return await call_next(request)
+
+
+@app.middleware("http")
+async def guard_requests(request: Request, call_next):
+    """Impostor crawlers refused, floods slowed (guard.py); every answer carries a few
+    safety headers."""
+    path = request.url.path
+    if path.startswith("/api/"):
+        ip = _ip(request)
+        if guard.impostor(request.headers.get("user-agent") or "", ip):
+            return JSONResponse({"detail": "forbidden"}, status_code=403)
+        if guard.too_many(ip):
+            return JSONResponse({"detail": "too many requests, slow down"}, status_code=429, headers={"Retry-After": "60"})
+    res = await call_next(request)
+    res.headers.setdefault("X-Content-Type-Options", "nosniff")
+    res.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    res.headers.setdefault("X-Frame-Options", "DENY")
+    return res
+
+
+@app.get("/robots.txt", include_in_schema=False)
+def robots_txt():
+    """The API isn't for search engines: they index the site, not this."""
+    return PlainTextResponse("User-agent: *\nDisallow: /\n")
 
 
 # Added last, so it wraps everything above: every answer — a refused sign-in too — carries

@@ -380,15 +380,15 @@ def public_requests(uid: str, since: float) -> dict:
     added since `since`."""
     pending = _q(
         """SELECT r.song_id, MIN(r.url) AS url, MAX(r.title) AS title, MAX(r.artist) AS artist, COUNT(*) AS people,
-                  MIN(r.requested_at) AS first_at, array_agg(COALESCE(u.name, 'a singer') ORDER BY r.requested_at) AS names,
+                  MIN(r.requested_at) AS first_at, array_agg(COALESCE(NULLIF(split_part(u.name, ' ', 1), ''), 'a singer') ORDER BY r.requested_at) AS names,
                   array_agg(u.username ORDER BY r.requested_at) AS usernames, bool_or(r.uid = %s) AS mine
            FROM lemo_requests r JOIN lemo_users u ON u.uid = r.uid
            WHERE r.done_at IS NULL GROUP BY r.song_id ORDER BY COUNT(*) DESC, MIN(r.requested_at)""", (uid,))
     added = _q(
         """SELECT r.song_id, MAX(COALESCE(r.target_id, CASE WHEN r.song_id LIKE 'yt-%%' THEN r.song_id END)) AS target,
                   MAX(r.title) AS title, MAX(r.artist) AS artist, COUNT(*) AS people, MAX(r.done_at) AS done_at,
-                  array_agg(COALESCE(u.name, 'a singer') ORDER BY r.requested_at) AS names,
-                  array_agg(u.username ORDER BY r.requested_at) AS usernames, MAX(h.name) AS helper, MAX(h.username) AS helper_username
+                  array_agg(COALESCE(NULLIF(split_part(u.name, ' ', 1), ''), 'a singer') ORDER BY r.requested_at) AS names,
+                  array_agg(u.username ORDER BY r.requested_at) AS usernames, split_part(MAX(h.name), ' ', 1) AS helper, MAX(h.username) AS helper_username
            FROM lemo_requests r JOIN lemo_users u ON u.uid = r.uid LEFT JOIN lemo_users h ON h.uid = r.helper_uid
            WHERE r.done_at > %s GROUP BY r.song_id ORDER BY MAX(r.done_at) DESC""", (since,))
     return {
@@ -529,7 +529,7 @@ def top_list(day: str) -> list[dict]:
                          (t.meta->>'toleranceCents')::int AS tolerance, t.meta->>'scoringMode' AS mode, (t.meta ? 'adjusted') AS adjusted
                   FROM ({_RANKED}) r JOIN lemo_top t ON t.id = r.id JOIN lemo_users u ON u.uid = t.uid ORDER BY r.rank""", (day,))
     return [{"rank": int(r["rank"]), "id": r["id"], "uid": r["uid"], "songId": r["song_id"], "title": r["title"], "artist": r["artist"],
-             "score": r["score"], "seconds": r["seconds"], "at": r["created_at"], "name": r["name"] or "a singer", "photo": r["photo"],
+             "score": r["score"], "seconds": r["seconds"], "at": r["created_at"], "name": r["username"] or r["name"] or "a singer", "photo": r["photo"],
              "username": r["username"], "toleranceCents": r["tolerance"], "scoringMode": r["mode"], "adjusted": bool(r["adjusted"])} for r in rows]
 
 
@@ -540,7 +540,7 @@ def top_get(take_id: str) -> dict | None:
         return None
     return {"id": row["id"], "rank": int(row["rank"]) if row["rank"] else None, "day": row["day"], "songId": row["song_id"],
             "title": row["title"], "artist": row["artist"], "score": row["score"], "seconds": row["seconds"],
-            "name": row["name"] or "a singer", "photo": row["photo"], "username": row["username"], "meta": row["meta"]}
+            "name": row["username"] or row["name"] or "a singer", "photo": row["photo"], "username": row["username"], "meta": row["meta"]}
 
 
 def top_set_score(take_id: str, score: float, meta: dict) -> None:

@@ -1,0 +1,26 @@
+# Lemody
+
+> Lemody (lemodysounds.online) is a free online karaoke and singing practice app. Pick a song, sing along with synced lyrics, and see your pitch live on the original singer's melody. Every take is scored for pitch, key, rhythm and steadiness. It runs in the browser on phones and computers, with nothing to install and no account needed to sing.
+
+## What it does
+- Live pitch graph: your voice drawn on top of the original singer's melody as you sing.
+- Scores for every take: melody shape (pitch), in key, rhythm, steadiness, tone and dynamics, on easy, normal or strict.
+- Thousands of songs in many languages (Hindi, Punjabi, English, Spanish, Indonesian, Japanese and more), each split into the music and the original vocal.
+- Synced lyrics in the song's own script, or in English letters (Hinglish, romaji).
+- A free singing course: short lessons that teach you to find and hold a note in tune.
+- A daily leaderboard (today's top 100 takes) and practice-time boards.
+- Slow a song down without changing its pitch, loop a line, hear your take next to the original.
+
+## Useful pages
+- [Sing a song](https://www.lemodysounds.online/): the app.
+- [All songs](https://www.lemodysounds.online/songs): every song, by language and level.
+- [Singing guides](https://www.lemodysounds.online/guides): how to sing in tune, find your vocal range, choose the right key, warm up.
+- [Singing course](https://www.lemodysounds.online/practice): learn to sing in tune, free.
+- [Leaderboard](https://www.lemodysounds.online/top): today's best singers.
+- [Help](https://www.lemodysounds.online/help): questions and answers.
+- [Privacy](https://www.lemodysounds.online/privacy): your voice is processed in your browser and not uploaded unless a take makes today's top.
+
+## Facts
+- Price: free.
+- Works on: Android, iPhone, Windows, Mac, in the browser.
+- Made by Wiecodes (https://wiecodes.com).

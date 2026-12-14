@@ -63,11 +63,22 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
       ref={box}
       aria-hidden
       className={phone
-        ? `pointer-events-none relative w-full shrink-0 overflow-hidden transition-[max-height,opacity] duration-500 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
+        ? `pointer-events-none relative w-full shrink-0 transition-[max-height,opacity] duration-500 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
         : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
     >
-      <div ref={host} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0 }} />
-      <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0, background: phone ? SHADE_PHONE : SHADE_SCREEN }} />
+      {phone ? (
+        // a rounded picture that melts into the page at the bottom, with a faint glow of the theme colour
+        <div className="absolute inset-0 rounded-2xl overflow-hidden transition-opacity duration-700"
+          style={{ opacity: on ? 1 : 0, boxShadow: '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)',
+            maskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)' }}>
+          <div ref={host} className="absolute inset-0" />
+        </div>
+      ) : (
+        <>
+          <div ref={host} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0 }} />
+          <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0, background: SHADE_SCREEN }} />
+        </>
+      )}
     </div>
   )
 }
@@ -79,10 +90,4 @@ const SHADE_SCREEN = [
   `linear-gradient(to bottom, ${mix(82)} 0%, transparent 14%, transparent 62%, ${mix(70)} 82%, ${mix(92)} 100%)`,
   `radial-gradient(circle at 100% 100%, ${mix(60)} 0%, transparent 20%)`,
   `radial-gradient(ellipse 80% 70% at 50% 42%, ${mix(54)} 0%, ${mix(38)} 100%)`,
-].join(',')
-/** Phone: a soft edge at each side and a fade into the page at the bottom, where the graph begins. */
-const SHADE_PHONE = [
-  `linear-gradient(to top, ${BG} 0%, ${mix(70)} 14%, transparent 46%)`,
-  `linear-gradient(to right, ${mix(80)} 0%, transparent 10%, transparent 90%, ${mix(80)} 100%)`,
-  `linear-gradient(${mix(22)}, ${mix(22)})`,
 ].join(',')

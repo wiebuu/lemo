@@ -10,8 +10,8 @@ export interface PreviewState {
   /** the video's id and where in it to start (s) */
   video: string | null
   at: number
-  /** the button that was pressed: the window goes to a corner it does not cover */
-  anchor: { x: number; y: number; w: number; h: number } | null
+  /** the button that was pressed: the window opens beside it, never over it */
+  anchor: HTMLElement | null
   loading: boolean
   playing: boolean
   progress: number
@@ -38,10 +38,9 @@ export const canPreview = (id: string) => id.startsWith('yt-')
 export function playPreview(id: string) {
   if (!canPreview(id)) return
   const el = document.activeElement as HTMLElement | null
-  const r = el && el !== document.body ? el.getBoundingClientRect() : null
   set({
     ...idle, id, video: id.slice(3), at: Math.max(0, Math.floor(times.get(id) ?? 45)),
-    anchor: r ? { x: r.x, y: r.y, w: r.width, h: r.height } : null, loading: true,
+    anchor: el && el !== document.body ? el : null, loading: true,
   })
 }
 

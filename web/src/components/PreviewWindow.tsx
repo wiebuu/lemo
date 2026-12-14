@@ -1,46 +1,57 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Pause, Play, X } from 'lucide-react'
 import { loadApi, type YTPlayer } from '../audio/embed'
 import { PREVIEW_SECONDS, previewStatus, stopPreview, usePreviewState } from '../lib/previewVideo'
-import { usePhone } from './ui'
 
 /**
- * The preview of a song: its own video from the best part, in a small window in a corner of the
- * screen that the pressed button does not cover. Pause and close are always on it; it ends by
- * itself after ten seconds.
+ * The preview of a song: its own video from the best part, in a small window that opens right
+ * beside the button that was pressed (above it, or below when there's no room), like a picker
+ * on a message. The video is shown whole, with its own marks, at a size YouTube allows for an
+ * embedded player (at least 200 x 200); our pause and close sit in a strip under it, never over it.
+ * It ends by itself after ten seconds.
  */
 export function PreviewWindow() {
   const st = usePreviewState()
-  const phone = usePhone()
   if (!st.id || !st.video) return null
-  return <Window key={st.id} video={st.video} at={st.at} anchor={st.anchor} phone={phone} />
+  return <Window key={st.id} video={st.video} at={st.at} anchor={st.anchor} />
 }
 
-const MARGIN = 12
+const GAP = 12
+const EDGE = 8
+const BAR = 38
+const VIDEO_H = 200
 
-function Window({ video, at, anchor, phone }: { video: string; at: number; anchor: { x: number; y: number; w: number; h: number } | null; phone: boolean }) {
+function Window({ video, at, anchor }: { video: string; at: number; anchor: HTMLElement | null }) {
   const host = useRef<HTMLDivElement>(null)
   const player = useRef<YTPlayer | null>(null)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
-  const W = phone ? 168 : 224
-  const H = Math.round((W * 9) / 16)
+  const [pos, setPos] = useState<{ left: number; top: number; arrow: number; above: boolean; w: number } | null>(null)
 
-  // a corner the pressed button is not in (bottom right if it is free)
-  const corner = (() => {
-    const vw = window.innerWidth
-    const vh = window.innerHeight
-    const spots = [
-      { right: MARGIN, bottom: MARGIN, x: vw - W - MARGIN, y: vh - H - MARGIN },
-      { left: MARGIN, bottom: MARGIN, x: MARGIN, y: vh - H - MARGIN },
-      { right: MARGIN, top: MARGIN + 52, x: vw - W - MARGIN, y: MARGIN + 52 },
-      { left: MARGIN, top: MARGIN + 52, x: MARGIN, y: MARGIN + 52 },
-    ]
-    const free = (s: { x: number; y: number }) =>
-      !anchor || s.x + W < anchor.x - 8 || s.x > anchor.x + anchor.w + 8 || s.y + H < anchor.y - 8 || s.y > anchor.y + anchor.h + 8
-    const { x: _x, y: _y, ...pos } = spots.find(free) ?? spots[0]
-    return pos
-  })()
+  // beside the pressed button, kept there while the page scrolls
+  useLayoutEffect(() => {
+    const place = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const w = Math.min(356, vw - EDGE * 2)
+      const h = VIDEO_H + BAR
+      const r = anchor?.getBoundingClientRect()
+      if (!r) return setPos({ left: vw - w - EDGE, top: vh - h - EDGE, arrow: -1, above: true, w })
+      const cx = r.left + r.width / 2
+      const left = Math.max(EDGE, Math.min(cx - w / 2, vw - w - EDGE))
+      const roomAbove = r.top - GAP - EDGE
+      const above = roomAbove >= h || r.top > vh - r.bottom
+      const top = above ? Math.max(EDGE, r.top - GAP - h) : Math.min(vh - h - EDGE, r.bottom + GAP)
+      setPos({ left, top, arrow: Math.max(18, Math.min(w - 18, cx - left)), above, w })
+    }
+    place()
+    window.addEventListener('scroll', place, true)
+    window.addEventListener('resize', place)
+    return () => {
+      window.removeEventListener('scroll', place, true)
+      window.removeEventListener('resize', place)
+    }
+  }, [anchor])
 
   useEffect(() => {
     let dead = false
@@ -52,26 +63,20 @@ function Window({ video, at, anchor, phone }: { video: string; at: number; ancho
         if (dead) return
         const p = new YT.Player(div, {
           videoId: video,
-          playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, iv_load_policy: 3, playsinline: 1, start: at, end: at + PREVIEW_SECONDS + 1, origin: location.origin },
+          width: '100%',
+          height: '100%',
+          playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, start: at, end: at + PREVIEW_SECONDS + 1, origin: location.origin },
           events: {
             onReady: () => {
               player.current = p
-              const f = host.current?.querySelector('iframe')
-              if (f) {
-                f.style.position = 'absolute'
-                f.style.pointerEvents = 'none'
-                f.style.width = '100%'
-                f.style.height = '100%'
-              }
               p.playVideo()
             },
             onStateChange: (e: { data: number }) => {
               if (e.data === 1) {
                 setPlaying(true)
                 previewStatus({ loading: false, playing: true })
-              } else if (e.data === 2) {
-                setPlaying(false)
-              } else if (e.data === 0) stopPreview()
+              } else if (e.data === 2) setPlaying(false)
+              else if (e.data === 0) stopPreview()
             },
             onError: () => {
               previewStatus({ error: 'This video can’t be played here.', loading: false, playing: false })
@@ -109,23 +114,32 @@ function Window({ video, at, anchor, phone }: { video: string; at: number; ancho
     else p.playVideo()
   }
 
+  // (drawn at once, off screen, so the player has its place while the position is worked out)
+  const at0 = pos ?? { left: -9999, top: 0, arrow: -1, above: true, w: 320 }
   return (
-    <div className="preview-in fixed z-50 rounded-xl overflow-hidden shadow-2xl bg-bg ring-1 ring-line" style={{ width: W, height: H, ...corner }}>
-      <div ref={host} className="absolute inset-0 pointer-events-none" />
-      {/* a soft shade at the bottom (where the controls are) and round the corners */}
-      <div aria-hidden className="absolute inset-0 pointer-events-none"
-        style={{ background: 'linear-gradient(to top, color-mix(in srgb, var(--bg) 85%, transparent) 0%, transparent 45%), radial-gradient(circle at 100% 100%, color-mix(in srgb, var(--bg) 55%, transparent) 0%, transparent 28%)' }} />
-      <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
-        className="absolute left-1.5 bottom-2 w-7 h-7 rounded-full bg-bg/70 text-text flex items-center justify-center hover:bg-main hover:text-bg transition-colors">
-        {playing ? <Pause size={13} /> : <Play size={13} className="ml-0.5" />}
-      </button>
-      <button type="button" onClick={stopPreview} aria-label="close the preview"
-        className="absolute right-1 top-1 w-6 h-6 rounded-full bg-bg/60 text-sub flex items-center justify-center hover:text-text">
-        <X size={13} />
-      </button>
-      <div aria-hidden className="absolute left-0 right-0 bottom-0 h-[3px] bg-text/10">
-        <div className="h-full bg-main" style={{ width: `${progress * 100}%` }} />
+    <div className="preview-in fixed z-50" style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: at0.above ? 'bottom' : 'top' }}>
+      <div className="rounded-2xl overflow-hidden bg-bg ring-1 ring-line shadow-2xl"
+        style={{ boxShadow: '0 18px 50px -12px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in srgb, var(--main) 14%, transparent)' }}>
+        <div ref={host} className="relative w-full bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" style={{ height: VIDEO_H }} />
+        {/* our controls: under the video, never over it */}
+        <div className="flex items-center gap-2 px-2" style={{ height: BAR }}>
+          <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
+            className="shrink-0 w-7 h-7 rounded-full bg-main text-bg flex items-center justify-center hover:opacity-90 transition-opacity">
+            {playing ? <Pause size={13} /> : <Play size={13} className="ml-0.5" />}
+          </button>
+          <div aria-hidden className="flex-1 h-1 rounded-full bg-sub-alt overflow-hidden">
+            <div className="h-full bg-main rounded-full" style={{ width: `${progress * 100}%` }} />
+          </div>
+          <button type="button" onClick={stopPreview} aria-label="close the preview"
+            className="shrink-0 w-7 h-7 rounded-full text-sub flex items-center justify-center hover:text-text hover:bg-sub-alt transition-colors">
+            <X size={14} />
+          </button>
+        </div>
       </div>
+      {at0.arrow >= 0 && (
+        <span aria-hidden className="absolute w-3 h-3 rotate-45 bg-bg ring-1 ring-line"
+          style={{ left: at0.arrow - 6, [at0.above ? 'bottom' : 'top']: -5, clipPath: at0.above ? 'polygon(100% 0, 100% 100%, 0 100%)' : 'polygon(0 0, 100% 0, 0 100%)' }} />
+      )}
     </div>
   )
 }

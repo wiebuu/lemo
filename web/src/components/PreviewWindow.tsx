@@ -18,10 +18,10 @@ export function PreviewWindow() {
 
 const GAP = 10
 const EDGE = 8
-const BAR = 34
+const BAR = 32
 // as small as YouTube allows for an embedded player: at least 200 x 200 (the video is shown whole inside it)
 const VIDEO_H = 200
-const WIDTH = 236
+const WIDTH = 200
 
 /** The card the button is on (so the window clears the whole card, not just the button). */
 function cardRect(el: HTMLElement): DOMRect {

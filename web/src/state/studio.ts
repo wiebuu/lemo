@@ -127,6 +127,8 @@ export interface Snapshot {
     changed?: { original: number; reason?: string } | null; admin?: boolean } | null
   /** Your cover is being made for download. */
   coverMaking: boolean
+  /** Asking, before the first take goes on today's top, for the age box and consent. */
+  topConsentAsk: boolean
 }
 
 /** The last take's voice, in memory (uploaded only when it makes today's top, and only if you share). */
@@ -247,7 +249,7 @@ export class Studio {
     phrases: [], phrase: -1, breaths: [], lyrics: [], lyricPos: { line: -1, word: -1 }, mic: 'off', micError: null,
     muted: false, voiceIssue: null, delayHint: null, delayDone: null, settings: persist.settings(), attempts: [], lastResult: null, autoSync: null, challenge: null, offsetMs: 0, error: null,
     canReplay: false, replay: false, listenSource: 'me', voiceFx: NO_FX, voiceFxBusy: false, session: false, lyricsShown: [], lyricsStatus: null, lyricsNote: null, toast: null, reviewAspect: 'pitch', resultsView: 'results', focus: null, resultMode: null,
-    topRank: null, viewing: null, coverMaking: false,
+    topRank: null, viewing: null, coverMaking: false, topConsentAsk: false,
   }
 
   // ---- subscription ---------------------------------------------------------
@@ -475,7 +477,7 @@ export class Studio {
   /** Lemody's own copy of a song's sound (stems, streamed from the server). */
   private stemsFor(id: string, duration: number): AudioSource {
     const fetchStem = async (ctx: BaseAudioContext, stem: 'backing' | 'vocals', signal: AbortSignal) => {
-      const url = analyzer.stemUrl(id, stem, 1, 0)
+      const url = analyzer.stemUrl(id, stem, 1, 0, await analyzer.audioKey(id))
       const res = await this.fromAnalyzer(id, () => fetch(url, { signal }))
       // The song opens once its first part has arrived; the rest loads while you sing.
       const head = Math.min(duration, Math.max(OPEN_MIN_SEC, duration * OPEN_SHARE))
@@ -1221,6 +1223,25 @@ export class Studio {
    * exact score on the singer's result; if that makes the 100, its result and pitch line
    * are sent so others can open it; the voice only if the singer then shares it.
    */
+  private consentWait: ((ok: boolean) => void) | null = null
+
+  /** Once: 13 or older, and the take (and its voice) may be stored for today's top. */
+  private askTopConsent(): Promise<boolean> {
+    if (this.snap.settings.topConsent) return Promise.resolve(true)
+    this.consentWait?.(false)
+    this.set({ topConsentAsk: true })
+    return new Promise((res) => { this.consentWait = res })
+  }
+
+  answerTopConsent(ok: boolean) {
+    if (ok) this.updateSettings({ topConsent: true })
+    else this.updateSettings({ shareTop: false })
+    const w = this.consentWait
+    this.consentWait = null
+    this.set({ topConsentAsk: false })
+    w?.(ok)
+  }
+
   private async offerToTop(songId: string, ev: Evaluation, mode: { toleranceCents: number; scoringMode: 'shape' | 'exact' }) {
     const take = this.lastTake
     const track = this.snap.track
@@ -1234,6 +1255,7 @@ export class Studio {
     try {
       const { rank } = await analyzer.topCheck(score, songId)
       if (!rank || this.lastTake !== take) return
+      if (!(await this.askTopConsent()) || this.lastTake !== take) return
       // a guest goes on it too, as "a guest singer" (their voice stays with them)
       const guest = !signedIn()
       this.set({ topRank: { rank, id: null, saving: true, voice: guest ? 'no' : 'ask', guest } })

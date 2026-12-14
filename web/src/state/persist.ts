@@ -73,6 +73,8 @@ export interface Settings {
   disco: boolean
   /** A take good enough for today's top is shared there (your name, photo, result and voice). */
   shareTop: boolean
+  /** The singer said (once, with the age box ticked) that a take on today's top may be stored. */
+  topConsent: boolean
   /** Little sounds on taps, toggles, results and notifications (never while a test records). */
   sfx: boolean
   sfxPack: SfxPack
@@ -115,6 +117,7 @@ export const DEFAULT_SETTINGS: Settings = {
   layersVersion: 5,
   disco: false,
   shareTop: true,
+  topConsent: false,
   sfx: true,
   sfxPack: 'studio',
   sfxVolume: 0.6,

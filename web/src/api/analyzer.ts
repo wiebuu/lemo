@@ -394,8 +394,10 @@ export const analyzer = {
   matchLink: (url: string) =>
     fetch(`/api/songs/match?${new URLSearchParams({ url })}`).then((r) => json<LinkMatch>(r)),
   cancelRequest: (id: string) => fetch(`/api/requests/${id}`, { method: 'DELETE' }).then((r) => json<{ ok: boolean }>(r)),
-  stemUrl: (id: string, stem: 'backing' | 'vocals', speed: number, semis: number) =>
-    `/api/songs/${id}/audio/${stem}?speed=${speed}&semitones=${semis}&f=m4a`, // f: new address after the WAV → AAC change (old cache entries)
+  /** The short-lived key a song's sound is handed out with (about an hour; the same address all that time). */
+  audioKey: (id: string) => fetch(`/api/songs/${id}/audio-key`, { cache: 'no-store' }).then((r) => json<{ k: string }>(r)).then((o) => o.k).catch(() => ''), // (a server without keys: none needed)
+  stemUrl: (id: string, stem: 'backing' | 'vocals', speed: number, semis: number, k: string) =>
+    `/api/songs/${id}/audio/${stem}?speed=${speed}&semitones=${semis}&f=m4a&k=${k}`, // f: new address after the WAV → AAC change (old cache entries)
   align: (id: string, lines: { start: number; end: number; text: string }[]) =>
     fetch(`/api/songs/${id}/align`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lines }) }).then((r) =>
       json<{ status: 'running' | 'done' | 'failed' | 'unavailable'; lines?: ({ start: number; end: number; text: string }[] | null)[]; message?: string; error?: string }>(r),

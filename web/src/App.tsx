@@ -20,6 +20,7 @@ import { studio } from './state/studio'
 import { TopCelebration } from './components/TopCelebration'
 import { LikeAsk } from './components/Like'
 import { SignInAsk } from './components/SignInAsk'
+import { TopConsent } from './components/TopConsent'
 import { askToSaveResultsOnce } from './state/signInAsk'
 import { signedIn, useAuth } from './auth/firebase'
 import { firstVisitWelcome, freshAccount } from './state/welcome'
@@ -256,6 +257,7 @@ export default function App() {
 
       <LikeAsk />
       <SignInAsk />
+      <TopConsent />
       {!s.session && <NotificationPopup />}
       {s.toast && (
         <div key={s.toast.id} className="toast-in fixed bottom-28 left-1/2 -translate-x-1/2 z-40 bg-sub-alt text-text text-xs rounded-full px-4 py-2 shadow-lg pointer-events-none">

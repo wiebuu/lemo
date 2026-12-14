@@ -3,6 +3,9 @@
 from __future__ import annotations
 
 import hashlib
+import os
+import hmac
+import secrets
 import json
 import re
 import shutil
@@ -39,7 +42,7 @@ def _to_store(request: Request, url: str):
 OPEN_PATHS = {"/api/health", "/api/stats", "/api/a/hit", "/api/a/edge"}
 GUEST_READS = re.compile(
     r"/api/(catalog|featured|search/lyrics|songs/match|lyrics|top(/[\w-]+(/voice)?)?|leaderboard/\w+|requests|requests/all"
-    r"|songs/[\w-]+/(preview|status|reference|render-status|audio/\w+)|users(/[\w.-]+)?|me/notices)"
+    r"|songs/[\w-]+/(preview|status|reference|render-status|audio-key|audio/\w+)|users(/[\w.-]+)?|me/notices)"
 )
 # counted; a guest's take can go on today's top (as "a guest singer"; its voice kept private);
 # and a guest can read the lyrics in Hinglish, Hindi or Urdu script
@@ -484,9 +487,40 @@ def song_played(song_id: str, request: Request) -> dict:
     return {"counted": n is not None, "plays": n}
 
 
+_audio_secret: bytes | None = None
+
+
+def _audio_key(song_id: str, bucket: int) -> str:
+    """A key for one song's sound that works for about an hour (the address is the same all that time,
+    so the browser can keep what it fetched). Without one a stem or a preview isn't handed out, so
+    a link pasted somewhere stops working by itself."""
+    global _audio_secret
+    if _audio_secret is None:
+        f = CONFIG.data_dir / ".audio_secret"
+        if not f.exists():
+            f.write_bytes(secrets.token_bytes(32))
+        _audio_secret = f.read_bytes()
+    return hmac.new(_audio_secret, f"{song_id}|{bucket}".encode(), hashlib.sha256).hexdigest()[:32]
+
+
+def _check_audio_key(song_id: str, k: str | None) -> None:
+    now = int(time.time() // 3600)
+    if not k or not any(hmac.compare_digest(k, _audio_key(song_id, b)) for b in (now, now - 1)):
+        raise HTTPException(403, "this link has expired: open the song again")
+
+
+@app.get("/api/songs/{song_id}/audio-key")
+def audio_key(request: Request, song_id: str):
+    if request.headers.get("sec-fetch-site") == "cross-site":
+        raise HTTPException(403, "not from here")
+    _song(song_id)
+    return JSONResponse({"k": _audio_key(song_id, int(time.time() // 3600))}, headers={"Cache-Control": "no-store"})
+
+
 @app.get("/api/songs/{song_id}/preview")
-def preview(request: Request, song_id: str):
+def preview(request: Request, song_id: str, k: str | None = None):
     """10 seconds of the song (the most-sung part), to check it's the right one."""
+    _check_audio_key(song_id, k)
     d = _song(song_id)
     f = d / catalog.PREVIEW
     if not f.exists() and (d / "reference.json").exists():
@@ -547,7 +581,9 @@ def stem_audio(
     stem: str,
     speed: float = Query(1.0, ge=0.5, le=1.25),
     semitones: int = Query(0, ge=-12, le=12),
+    k: str | None = None,
 ):
+    _check_audio_key(song_id, k)
     if stem not in {"backing", "vocals"}:
         raise HTTPException(400, "stem must be backing or vocals")
     d = _song(song_id)

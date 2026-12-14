@@ -472,17 +472,18 @@ export class GraphRenderer {
   /** A picture is behind the graph (computer): the lines are a little thicker, with a soft dark halo so they stand out. */
   private bareNow = false
   private thick(w: number) {
-    return this.bareNow ? w * 1.3 : w
+    return this.bareNow ? w * 1.12 : w
   }
   private darkHalo(path: Path2D, w: number) {
     if (!this.bareNow) return
     const { ctx } = this
+    // a soft shadow under the line (blurred, no hard edge); the line itself is painted over it
     ctx.save()
-    ctx.strokeStyle = 'rgba(0,0,0,0.26)'
-    ctx.lineWidth = w + 9
-    ctx.stroke(path)
-    ctx.strokeStyle = 'rgba(0,0,0,0.18)'
-    ctx.lineWidth = w + 16
+    ctx.shadowColor = 'rgba(0,0,0,0.5)'
+    ctx.shadowBlur = 9
+    ctx.shadowOffsetY = 1
+    ctx.strokeStyle = 'rgba(0,0,0,0.55)'
+    ctx.lineWidth = w
     ctx.stroke(path)
     ctx.restore()
   }

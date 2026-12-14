@@ -42,7 +42,7 @@ export function LiveStats({ big, center }: { big?: boolean; /** phones: the song
   const hidden = { display: 'none' }
 
   return (
-    <div className={cx('relative flex items-center justify-between px-1 transition-all duration-500', center ? 'gap-2' : 'gap-4', big ? (phone ? 'min-h-[3.25rem]' : 'min-h-[4.5rem]') : (phone ? 'min-h-[1.75rem]' : 'min-h-[2.75rem]'))}>
+    <div className={cx('relative flex items-center justify-between px-1 transition-all duration-500', center ? 'gap-2' : 'gap-4', big ? (phone ? 'min-h-[3.25rem]' : 'min-h-[4.5rem]') : (phone ? 'min-h-[1.25rem]' : 'min-h-[2.75rem]'))}>
       {/* phones: a little smaller, the hints right beside it — clear of the centred switch */}
       {/* phones: a fixed width (fits "C#4" and two hints), so what's centred beside it never moves */}
       <div className={cx('flex items-center shrink-0', phone ? 'gap-1 w-[8.25rem] overflow-hidden' : 'gap-3')}>

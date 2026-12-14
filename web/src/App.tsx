@@ -203,7 +203,7 @@ export default function App() {
           {/* phones: the video above the graph */}
           {phone && studio.embed && <VideoBackground embed={studio.embed} visible={!!s.caps?.embed} phone />}
           {/* phones: a little air between the song's name and the graph */}
-          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-2')}>
+          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4')}>
             <ErrorBoundary label="graph">
               <Graph onImport={() => setPanel('load')} hidden={lyricsOnly} overlay={lyricsOnly && (
                 <PinchLyrics className={cx('fade-in absolute inset-0 flex items-center justify-center', !results && 'pb-[10vh]')} /* a little above the middle reads better — not on the results, whose panel already sits below */>

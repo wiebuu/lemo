@@ -78,11 +78,11 @@ function LineRows({ mode }: { mode: 'normal' | 'big' | 'focus' }) {
   return (
     <div className="w-full flex flex-col items-center text-center" style={{ gap: `${z.gap}rem` }}>
       {/* phones: the line being sung and the next one (lyrics only: the last one too) */}
-      {(!onPhone || mode === 'focus') && <SideLine text={prev?.text} z={z} lines={mode === 'focus' ? 2 : 1} align="end" />}
+      {mode === 'focus' && <SideLine text={prev?.text} z={z} lines={2} align="end" />}
       <div className="w-full flex items-center justify-center px-2" style={{ height: `${z.midRow}rem` }}>
         {cur >= 0 && <CurrentLine line={lines[cur]} word={s.lyricPos.word} size={z.mid} />}
       </div>
-      <SideLine text={next?.text} z={z} lines={2} align="start" next />
+      {mode === 'focus' && <SideLine text={next?.text} z={z} lines={2} align="start" next />}
     </div>
   )
 }

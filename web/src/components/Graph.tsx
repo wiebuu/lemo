@@ -3,7 +3,6 @@ import { GraphRenderer } from '../render/graph'
 import { studio } from '../state/studio'
 import { BusyCard, cx, useStudio } from './ui'
 import { DelayPill } from './DelayPill'
-import { VideoBackground } from './VideoBackground'
 import { VoiceCoach } from './VoiceCoach'
 import { attachPinch } from './ViewControls'
 
@@ -113,6 +112,7 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
   return (
     <div
       ref={wrap}
+      data-stage-graph
       onClick={onClick}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
@@ -122,7 +122,6 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
       className={cx('relative w-full flex-1 min-h-[160px] select-none', !hidden && 'cursor-crosshair')}
       aria-label="pitch graph: click to jump, scroll to zoom"
     >
-      {s.track && s.caps?.embed && studio.embed && <VideoBackground key={studio.embed.videoId} embed={studio.embed} visible={s.settings.videoBg} />}
       <canvas ref={canvas} className={cx('absolute inset-0 w-full h-full transition-opacity duration-500', hidden && 'opacity-0')} />
       {overlay}
       {s.track && !noMelody && !hidden && (

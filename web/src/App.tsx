@@ -27,6 +27,7 @@ import { Tour } from './components/Tour'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
+import { VideoBackground } from './components/VideoBackground'
 
 // Opened now and then: each loads the first time it's needed, not with the app.
 const HeadphoneNote = lazy(early(() => import('./components/HeadphoneNote').then((m) => ({ default: m.HeadphoneNote }))))
@@ -168,6 +169,8 @@ export default function App() {
     // The studio fits exactly one screen (no page scrolling): the graph takes the
     // space that's left. The start screen can scroll (long library lists).
     <div className={cx('relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10', s.track ? 'h-dvh min-h-[420px] [@media(pointer:fine)]:min-h-[540px] overflow-hidden' /* phones: never taller than the screen, or the player hangs off the bottom */ : 'h-dvh min-h-[480px] overflow-hidden')}>
+      {/* the song's own video: the whole screen behind everything on a computer, fitted to the width on a phone */}
+      {s.track && s.caps?.embed && studio.embed && <VideoBackground embed={studio.embed} visible={s.settings.videoBg} phone={phone} />}
       <Header open={setPanel} />
 
       {s.track ? (
@@ -208,7 +211,7 @@ export default function App() {
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
-            results ? (phone ? 'h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[5rem] py-1' : 'min-h-[6rem] py-3')}>
+            results ? (phone ? 'h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[3.5rem] py-1' : 'min-h-[4.5rem] py-3')}>
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player

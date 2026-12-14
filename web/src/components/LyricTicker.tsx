@@ -15,7 +15,6 @@ import { cx, Eq, Tip, usePhone, useStudio } from './ui'
 export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics only: the lines large in the middle of the screen */ focus?: boolean; /** shows "wrong lyrics?" */ onFix?: () => void }) {
   const s = useStudio()
   const onPhone = usePhone()
-  const phone = onPhone && !focus // phones: the line being sung and the next one (no room for the last one)
   const z = lyricSizes(focus ? 'focus' : big ? 'big' : 'normal', onPhone, s.settings.lyricsScale)
   const rows = useMemo(() => lyricRows(s.lyricsShown), [s.lyricsShown])
   const [cur, setCur] = useState(() => rowAt(rows, studio.heardTime()))
@@ -140,7 +139,8 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
       <div className="relative">
       <div aria-hidden={outro} data-shown={!outro} className="stage-swap">
       <div key={cur} className="lyric-rows flex flex-col items-center" style={{ gap: `${z.gap}rem` }}>
-        {!phone && <SideLine text={prev?.text} z={z} lines={focus ? 2 : 1} align="end" />}
+        {/* under the graph: just the line being sung; the lines around it only in lyrics-only view */}
+        {focus && <SideLine text={prev?.text} z={z} lines={2} align="end" />}
         <div ref={wrap} className="lyric-ticker w-full overflow-hidden transition-[height] duration-300" style={{ height: `${z.midRow}rem` }}>
           <div ref={track} dir={rtl ? 'rtl' : 'ltr'} className="flex items-center h-full w-max whitespace-pre will-change-transform font-medium tracking-tight transition-[font-size] duration-300"
             style={{ fontSize: `${z.mid}rem` }}>
@@ -162,7 +162,7 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
             )}
           </div>
         </div>
-        <SideLine text={next?.text} z={z} lines={2} align="start" next />
+        {focus && <SideLine text={next?.text} z={z} lines={2} align="start" next />}
       </div>
       </div>
       <div aria-hidden={!outro} data-shown={outro} className="stage-swap absolute inset-0 flex flex-col items-center justify-center text-center px-6"

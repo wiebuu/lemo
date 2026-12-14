@@ -39,7 +39,6 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
   const root = useRef<HTMLDivElement>(null)
   const player = useRef<YTPlayer | null>(null)
   const [playing, setPlaying] = useState(false)
-  const [progress, setProgress] = useState(0)
   const [pos, setPos] = useState<{ left: number; top: number; arrow: number; above: boolean; w: number } | null>(null)
 
   // beside the pressed button, kept there while the page scrolls
@@ -122,7 +121,6 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
           const pl = player.current
           if (!pl || typeof pl.getCurrentTime !== 'function') return
           const f = Math.max(0, Math.min(1, (pl.getCurrentTime() - at) / PREVIEW_SECONDS))
-          setProgress(f)
           previewStatus({ progress: f })
           if (f >= 1) stopPreview()
         }, 200)
@@ -162,12 +160,9 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
           {/* the edge where the video meets the strip fades away instead of cutting */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-3" style={{ background: 'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 55%, black))' }} />
         </div>
-        {/* our controls: under the video, never over it. No line: the strip itself fills with a
-            soft gradient of the theme colour as the ten seconds pass */}
+        {/* our controls: under the video, never over it */}
         <div className="relative flex items-center justify-between px-2.5 overflow-hidden"
           style={{ height: BAR, background: 'color-mix(in srgb, var(--bg) 55%, black)' }}>
-          <div aria-hidden className="absolute inset-y-0 left-0 transition-[width] duration-200 ease-linear"
-            style={{ width: `${progress * 100}%`, background: 'linear-gradient(90deg, rgb(255 255 255 / .02), rgb(255 255 255 / .12))' }} />
           <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
             style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--main) 78%, white) 0%, var(--main) 48%, color-mix(in srgb, var(--main) 62%, black) 100%)', boxShadow: '0 2px 8px -2px color-mix(in srgb, var(--main) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / .28)' }}
             className="relative shrink-0 w-6 h-6 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">

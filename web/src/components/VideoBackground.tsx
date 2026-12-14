@@ -8,8 +8,8 @@ import { studio } from '../state/studio'
  *
  * Computer: the video fills the whole screen behind everything (the settings, the graph, the
  * lyrics and the player sit over it), shaded so they stand out.
- * Phone: the video sits above the graph, as wide as the screen (nothing cut off), fading into
- * the page at its bottom edge.
+ * Phone: the video sits above the graph, as wide as the screen (nothing cut off), rounded, shown
+ * (paused) from the moment the song opens.
  */
 export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; visible: boolean; phone: boolean }) {
   const box = useRef<HTMLDivElement>(null)
@@ -57,7 +57,8 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
     }
   }, [embed, phone])
 
-  const on = shown && visible
+  // phones: the picture is there from the start (paused, before the song plays); the computer's backdrop waits for the first frame
+  const on = (shown || phone) && visible
   return (
     <div
       ref={box}
@@ -67,10 +68,9 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
         : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
     >
       {phone ? (
-        // a rounded picture that melts into the page at the bottom, with a faint glow of the theme colour
+        // a rounded picture with a faint glow of the theme colour
         <div className="absolute inset-0 rounded-2xl overflow-hidden transition-opacity duration-700"
-          style={{ opacity: on ? 1 : 0, boxShadow: '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)',
-            maskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)', WebkitMaskImage: 'linear-gradient(to bottom, #000 55%, transparent 100%)' }}>
+          style={{ opacity: on ? 1 : 0, boxShadow: '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)' }}>
           <div ref={host} className="absolute inset-0" />
         </div>
       ) : (

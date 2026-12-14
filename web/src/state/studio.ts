@@ -460,6 +460,7 @@ export class Studio {
         emb.onFail = (why) => this.embedFailed(id, why)
         emb.onNote = (text) => this.toast(text, 3000)
         this.embed = emb
+        emb.volume(this.snap.settings.backingVolume) // (the volume you set, from the start)
         this.ensureEngine().setLink(emb)
         this.applyVolumes()
       }

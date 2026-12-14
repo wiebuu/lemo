@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { LoaderCircle, Pause, Play, X } from 'lucide-react'
-import { loadApi, type YTPlayer } from '../audio/embed'
+import { LoaderCircle, Pause, Play, VolumeX, X } from 'lucide-react'
 import { useSong } from '../state/library'
-import { PREVIEW_SECONDS, previewStatus, stopPreview, usePreviewState } from '../lib/previewVideo'
+import { useStudio } from './ui'
+import { firstPreview, previewPlayer, setPreviewVolume, stopPreview, usePreviewState, type PreviewState } from '../lib/previewVideo'
 
 /**
  * The preview of a song: its own video from the best part, in a small window that opens right
@@ -13,8 +13,20 @@ import { PREVIEW_SECONDS, previewStatus, stopPreview, usePreviewState } from '..
  */
 export function PreviewWindow() {
   const st = usePreviewState()
-  if (!st.id || !st.video) return null
-  return <Window key={st.id} id={st.id} loading={st.loading} video={st.video} at={st.at} anchor={st.anchor} />
+  const volume = useStudio().settings.backingVolume
+  setPreviewVolume(volume)
+  // the player is made at the first sign of someone using the page (before any ▶ is pressed) and kept
+  const [warm, setWarm] = useState(false)
+  useEffect(() => {
+    if (warm) return
+    if (st.id) return setWarm(true) // (pressed first thing: keep the player from now on)
+    const signs = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'] as const
+    const wake = () => firstPreview() && setWarm(true)
+    signs.forEach((s) => window.addEventListener(s, wake, { capture: true, passive: true }))
+    return () => signs.forEach((s) => window.removeEventListener(s, wake, { capture: true }))
+  }, [warm, st.id])
+  if (!warm && !st.id) return null
+  return <Window st={st} />
 }
 
 const GAP = 12
@@ -37,17 +49,19 @@ function cardRect(el: HTMLElement): DOMRect {
   return b
 }
 
-function Window({ id, loading, video, at, anchor }: { id: string; loading: boolean; video: string; at: number; anchor: HTMLElement | null }) {
-  const song = useSong(id)
+function Window({ st }: { st: PreviewState }) {
+  const { id, loading, playing, silent, anchor } = st
+  const open = !!id
+  const song = useSong(id ?? '')
   const host = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
-  const player = useRef<YTPlayer | null>(null)
-  const [playing, setPlaying] = useState(false)
   const [pos, setPos] = useState<{ left: number; top: number; arrow: number; above: boolean; w: number } | null>(null)
 
   // beside the pressed button, kept there while the page scrolls
   useLayoutEffect(() => {
+    if (!open) return setPos(null)
     const place = () => {
+      if (anchor && !anchor.isConnected) return // (the list was redrawn: stay where it is)
       const vw = window.innerWidth
       const vh = window.innerHeight
       const w = Math.min(WIDTH, vw - EDGE * 2)
@@ -67,10 +81,11 @@ function Window({ id, loading, video, at, anchor }: { id: string; loading: boole
       window.removeEventListener('scroll', place, true)
       window.removeEventListener('resize', place)
     }
-  }, [anchor])
+  }, [anchor, open])
 
   // like a picker: a tap anywhere else (or Esc) closes it; another card's ▶ moves it there
   useEffect(() => {
+    if (!open) return
     const away = (e: Event) => {
       const t = e.target as HTMLElement | null
       if (root.current?.contains(t) || t?.closest('[aria-label$="preview"]')) return
@@ -83,80 +98,23 @@ function Window({ id, loading, video, at, anchor }: { id: string; loading: boole
       document.removeEventListener('pointerdown', away, true)
       document.removeEventListener('keydown', esc)
     }
-  }, [])
+  }, [open])
 
-  useEffect(() => {
-    let dead = false
-    let timer: ReturnType<typeof setInterval> | undefined
-    const div = document.createElement('div')
-    host.current!.appendChild(div)
-    void loadApi()
-      .then((YT) => {
-        if (dead) return
-        const p = new YT.Player(div, {
-          videoId: video,
-          width: '100%',
-          height: '100%',
-          playerVars: { autoplay: 1, controls: 0, disablekb: 1, fs: 0, rel: 0, iv_load_policy: 3, playsinline: 1, start: at, end: at + PREVIEW_SECONDS + 1, origin: location.origin },
-          events: {
-            onReady: () => {
-              player.current = p
-              p.playVideo()
-            },
-            onStateChange: (e: { data: number }) => {
-              if (e.data === 1) {
-                if (!want.current) return void p.pauseVideo() // paused by you a moment ago: stay paused
-                setPlaying(true)
-                previewStatus({ loading: false, playing: true })
-              } else if (e.data === 2) {
-                if (want.current) return void p.playVideo() // (a hiccup, not you): carry on
-                setPlaying(false)
-              }
-              else if (e.data === 0) stopPreview()
-            },
-            onError: () => {
-              previewStatus({ error: 'This video can’t be played here.', loading: false, playing: false })
-              stopPreview()
-            },
-            onAutoplayBlocked: () => previewStatus({ loading: false }),
-          },
-        })
-        timer = setInterval(() => {
-          const pl = player.current
-          if (!pl || typeof pl.getCurrentTime !== 'function') return
-          const f = Math.max(0, Math.min(1, (pl.getCurrentTime() - at) / PREVIEW_SECONDS))
-          previewStatus({ progress: f })
-          if (f >= 1) stopPreview()
-        }, 200)
-      })
-      .catch(() => stopPreview())
-    return () => {
-      dead = true
-      clearInterval(timer)
-      try {
-        player.current?.destroy()
-      } catch {
-        /* already gone */
-      }
-      player.current = null
-    }
-  }, [video, at])
+  useEffect(() => previewPlayer.attach(host.current!, st.video ?? firstPreview() ?? ''), [open]) // eslint-disable-line react-hooks/exhaustive-deps
 
-  // one press, one change: it goes by what you asked for, not by the player's last (slow) report
-  const want = useRef(true)
-  const toggle = () => {
-    const p = player.current
-    if (!p) return
-    want.current = !want.current
-    setPlaying(want.current)
-    if (want.current) p.playVideo()
-    else p.pauseVideo()
-  }
+  // it pops up at each card it opens beside
+  useLayoutEffect(() => {
+    if (!id || matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    root.current!.animate([{ opacity: 0, transform: 'translateY(8px) scale(.96)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' })
+  }, [id])
 
-  // (drawn at once, off screen, so the player has its place while the position is worked out)
+  // the button does what it shows: pause while it plays, otherwise play (again, if it didn't start)
+  const toggle = () => (playing ? previewPlayer.pause() : previewPlayer.play())
+
+  // (kept off screen while there is nothing to show, so the player is ready for the next press)
   const at0 = pos ?? { left: -9999, top: 0, arrow: -1, above: true, w: WIDTH }
   return (
-    <div ref={root} className="preview-in fixed z-[95]"
+    <div ref={root} inert={!open} aria-hidden={!open} className="fixed z-[95]"
       style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: `${Math.max(0, at0.arrow)}px ${at0.above ? '100%' : '0'}`, filter: 'drop-shadow(0 14px 28px rgb(0 0 0 / .45)) drop-shadow(0 2px 6px rgb(0 0 0 / .3))' }}>
       <div className="relative rounded-[14px] overflow-hidden" style={{ background: INK }}>
         <div className="relative" style={{ height: VIDEO_H }}>
@@ -176,6 +134,10 @@ function Window({ id, loading, video, at, anchor }: { id: string; loading: boole
             <div className="truncate text-[11.5px] font-medium text-white/95">{song?.title ?? 'Preview'}</div>
             {song?.artist && <div className="truncate text-[10px] text-white/50 mt-px">{song.artist}</div>}
           </div>
+          {silent && playing && (
+            <button type="button" onClick={() => previewPlayer.sound()} aria-label="turn on the sound of the preview"
+              className="shrink-0 w-7 h-7 rounded-full text-white flex items-center justify-center bg-white/15 active:scale-95 transition"><VolumeX size={14} /></button>
+          )}
           <button type="button" onClick={stopPreview} aria-label="close the preview"
             className="shrink-0 w-7 h-7 rounded-full text-white/45 flex items-center justify-center hover:text-white hover:bg-white/10 active:scale-95 transition">
             <X size={14} />

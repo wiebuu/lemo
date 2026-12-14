@@ -290,12 +290,12 @@ export function PreviewButton({ id, has, preview }: { id: string; has: boolean; 
   const playing = preview.playing === id
   const loading = preview.loading === id
   return (
-    <Tip tip={has ? (playing ? 'stop' : 'watch 10 seconds') : 'no preview for this song'}>
+    <Tip tip={has ? (playing && !loading ? 'stop' : 'watch 10 seconds') : 'no preview for this song'}>
       <button
         type="button"
         disabled={!has}
-        onClick={(e) => (playing ? preview.stop() : preview.play(id, e.currentTarget))}
-        aria-label={playing ? 'stop preview' : 'watch a 10-second preview'}
+        onClick={(e) => (playing && !loading ? preview.stop() : preview.play(id, e.currentTarget))}
+        aria-label={playing && !loading ? 'stop preview' : 'watch a 10-second preview'}
         className={cx('relative w-7 h-7 rounded-full flex items-center justify-center transition-colors disabled:opacity-30',
           playing ? 'bg-main text-bg' : 'bg-sub-alt text-text hover:bg-main hover:text-bg')}
       >
@@ -318,7 +318,7 @@ export function usePreview() {
   return {
     play: playPreview,
     stop: stopPreview,
-    playing: st.playing || st.loading ? st.id : null,
+    playing: st.id,
     loading: st.loading ? st.id : null,
     progress: st.progress,
     error: st.error,

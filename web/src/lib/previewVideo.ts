@@ -2,6 +2,7 @@
 // window that pops up in a corner. One at a time. (The same on every list: search, shelves, explore.)
 
 import { useSyncExternalStore } from 'react'
+import { PreviewPlayer } from './previewPlayer'
 
 export const PREVIEW_SECONDS = 10
 
@@ -16,9 +17,11 @@ export interface PreviewState {
   playing: boolean
   progress: number
   error: string | null
+  /** playing without sound: the browser wants one more tap for it */
+  silent: boolean
 }
 
-const idle: PreviewState = { id: null, video: null, at: 0, anchor: null, loading: false, playing: false, progress: 0, error: null }
+const idle: PreviewState = { id: null, video: null, at: 0, anchor: null, loading: false, playing: false, progress: 0, error: null, silent: false }
 let state = idle
 const subs = new Set<() => void>()
 const set = (p: Partial<PreviewState>) => {
@@ -32,6 +35,14 @@ export function rememberPreviewTimes(items: { id: string; previewAt?: number | n
   for (const it of items) if (typeof it.previewAt === 'number') times.set(it.id, it.previewAt)
 }
 
+/** A video to have in the player before anything is pressed. */
+export const firstPreview = () => [...times.keys()].find(canPreview)?.slice(3) ?? null
+
+let volume = 0.8
+/** The volume set for songs: previews play at it too. */
+export const setPreviewVolume = (v: number) => void (volume = v)
+export const previewPlayer = new PreviewPlayer(() => volume)
+
 /** A song from YouTube can be previewed with its video. */
 export const canPreview = (id: string) => id.startsWith('yt-')
 
@@ -39,18 +50,18 @@ export const canPreview = (id: string) => id.startsWith('yt-')
 export function playPreview(id: string, from?: HTMLElement | null) {
   if (!canPreview(id)) return
   const el = from ?? (document.activeElement as HTMLElement | null)
-  set({
-    ...idle, id, video: id.slice(3), at: Math.max(0, Math.floor(times.get(id) ?? 45)),
-    anchor: el && el !== document.body ? el : null, loading: true,
-  })
+  const video = id.slice(3)
+  const at = Math.max(0, Math.floor(times.get(id) ?? 45))
+  // at once, inside the press: the browser allows the sound only then
+  previewPlayer.open(video, at, PREVIEW_SECONDS, { report: set, ended: stopPreview, failed: stopPreview })
+  set({ ...idle, id, video, at, anchor: el && el !== document.body ? el : null, loading: true })
 }
 
 export function stopPreview() {
-  if (state.id) set(idle)
+  if (!state.id) return
+  previewPlayer.close()
+  set(idle)
 }
-
-/** The window reports how it is doing. */
-export const previewStatus = (p: Partial<Pick<PreviewState, 'loading' | 'playing' | 'progress' | 'error'>>) => set(p)
 
 export function usePreviewState(): PreviewState {
   return useSyncExternalStore((f) => (subs.add(f), () => void subs.delete(f)), () => state)

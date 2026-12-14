@@ -27,9 +27,9 @@ export function ViewControls({ round }: { /** results row: round icon buttons li
       </button>
     </Tip>
   )
-  const hasVideo = !!s.track && studio.videoId !== null
+  const hasVideo = !!s.track && !!s.caps?.embed
   const video = hasVideo && (
-    <Tip tip={s.settings.videoBg ? 'Turn the video backdrop off' : 'Play the song’s video behind the graph'}>
+    <Tip tip={s.settings.videoBg ? 'Hide the video (the song keeps playing)' : 'Show the video behind the graph'}>
       <button type="button" aria-pressed={s.settings.videoBg} aria-label="video backdrop"
         onClick={() => studio.updateSettings({ videoBg: !s.settings.videoBg })}
         className={cx(round

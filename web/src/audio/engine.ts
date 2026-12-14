@@ -37,6 +37,25 @@ export interface AudioSource {
   load(ctx: BaseAudioContext, speed: number, semitones: number, signal: AbortSignal): Promise<StemSet>
 }
 
+/**
+ * The song's sound from somewhere else (the song's own YouTube player, see embed.ts). The
+ * engine then plays no music of its own: it runs a silent clock that follows the player.
+ */
+export interface MediaLink {
+  kick(t: number, rate: number, play?: boolean): void
+  started(): Promise<number | null>
+  pause(): void
+  seek(t: number): void
+  rate(r: number): void
+  volume(v: number): void
+  drift(engineTime: number): number | null
+  settled(): void
+  stalled: boolean
+  failed: boolean
+  onStall: (() => void) | null
+  onResume: (() => void) | null
+}
+
 type Listener = () => void
 
 export class PlaybackEngine {
@@ -93,6 +112,10 @@ export class PlaybackEngine {
   /** The song can't go on: its download broke and couldn't be picked up again. */
   onFailed: ((message: string) => void) | null = null
   private failed = false
+  /** the song's sound comes from this player (the engine's own clock is silent) */
+  link: MediaLink | null = null
+  private startToken = 0
+  private stallHold = false
   /** A play() is waiting for the audio to wake up: a second tap must not start a second copy. */
   private starting = false
 
@@ -361,6 +384,9 @@ export class PlaybackEngine {
   }
 
   async setSource(source: AudioSource | null) {
+    this.link?.pause()
+    this.startToken++
+    this.starting = false
     this.stop()
     this.buffering = false
     this.failed = false
@@ -437,6 +463,12 @@ export class PlaybackEngine {
   async play() {
     if (!this.stems || this.playing || this.starting || this.failed) return
     this.buffering = false
+    this.stallHold = false
+    if (this.pausedAt >= this.duration - 0.05) this.pausedAt = this.loop?.start ?? 0
+    if (this.window && (this.pausedAt >= this.window.end - 0.05 || this.pausedAt < this.window.start)) this.pausedAt = this.window.start
+    // the player is started right here, inside the tap: a browser only lets a video make sound then
+    const link = this.link
+    link?.kick(this.pausedAt, this.speed)
     if (this.ctx.state !== 'running') {
       // waiting for the audio to wake up: other play() calls (a second tap, a seek, the
       // download catching up) must not start a second copy of the song on top of this one
@@ -449,8 +481,22 @@ export class PlaybackEngine {
       if (this.playing || !this.stems) return
     }
     this.syncGains()
-    if (this.pausedAt >= this.duration - 0.05) this.pausedAt = this.loop?.start ?? 0
-    if (this.window && (this.pausedAt >= this.window.end - 0.05 || this.pausedAt < this.window.start)) this.pausedAt = this.window.start
+    if (link) {
+      // wait for the player to be really playing, then run the clock from where it is
+      const token = ++this.startToken
+      this.starting = true
+      this.buffering = true
+      this.emit()
+      const at = await link.started()
+      if (token !== this.startToken) return // paused or moved on meanwhile
+      this.starting = false
+      this.buffering = false
+      if (at === null) {
+        this.emit()
+        return // it could not start: embed.ts has told the page
+      }
+      this.pausedAt = clampSeek(at, this.duration)
+    }
     const bufferOffset = this.pausedAt / this.speed
     // that part of the song hasn't arrived yet: wait for it (the spinner shows)
     if (!this.allLoaded && bufferOffset > this.loadedSec() - 0.25) {
@@ -559,6 +605,10 @@ export class PlaybackEngine {
 
   /** Stop exactly at what the listener heard last — resuming continues from there. */
   pause() {
+    this.startToken++
+    this.starting = false
+    this.stallHold = false
+    this.link?.pause()
     if (this.buffering) {
       this.buffering = false
       this.emit()
@@ -602,6 +652,13 @@ export class PlaybackEngine {
     this.stop()
     if (this.window) t = Math.max(this.window.start, Math.min(t, this.window.end - 0.05))
     this.pausedAt = clampSeek(t, this.duration)
+    this.startToken++
+    this.starting = false
+    if (this.link) {
+      if (wasPlaying || this.stallHold) this.link.kick(this.pausedAt, this.speed) // seek + keep playing
+      else this.link.seek(this.pausedAt)
+    }
+    this.stallHold = false
     if (wasPlaying) void this.play()
     this.emit()
   }
@@ -618,18 +675,21 @@ export class PlaybackEngine {
     }
     if (this.window && this.heardTime() >= this.window.end) {
       this.pausedAt = this.window.end
+      this.link?.pause()
       this.stop()
       this.emit()
       return
     }
     if (t >= this.duration) {
       this.pausedAt = this.duration
+      this.link?.pause()
       this.stop()
       this.onDiscontinuity?.()
       this.onEnded?.()
       this.emit()
       return
     }
+    if (this.link) this.followLink(t)
     if (this.armedUntil !== Infinity) {
       const pos = t / this.speed
       const loaded = this.allLoaded ? Infinity : this.loadedSec()
@@ -644,6 +704,47 @@ export class PlaybackEngine {
       }
     }
     if (this.metronome && this.tempo) this.scheduleClicks(t)
+  }
+
+  /** The silent clock keeps in step with the player: a small gap is closed gently, a big one by moving the player. */
+  private followLink(t: number) {
+    const link = this.link!
+    const d = link.drift(t)
+    if (d === null || !this.anchor) return
+    if (Math.abs(d) < 0.1) return
+    if (this.voice) {
+      // listening back: your recording follows the clock, so it is the player that moves
+      if (Math.abs(d) > 0.4) link.seek(t)
+    } else if (Math.abs(d) > 1.5) link.seek(t)
+    else this.anchor.songStart += d * 0.5
+    link.settled()
+  }
+
+  /** The player ran out of video to play (slow connection): the clock waits for it. */
+  private linkStalled = () => {
+    if (!this.anchor) return
+    this.pausedAt = clampSeek(this.time(), this.duration)
+    this.stop()
+    this.buffering = true
+    this.stallHold = true
+    this.emit()
+  }
+
+  private linkResumed = () => {
+    if (!this.stallHold) return
+    this.stallHold = false
+    this.buffering = false
+    void this.play()
+  }
+
+  /** Use (or stop using, with null) a player for the sound. */
+  setLink(link: MediaLink | null) {
+    this.link?.pause()
+    this.link = link
+    if (link) {
+      link.onStall = this.linkStalled
+      link.onResume = this.linkResumed
+    }
   }
 
   private scheduleClicks(t: number) {
@@ -783,6 +884,24 @@ export function analyzerSource(
       const music = await stretchStem(ctx, backing.buffer, speed, false, signal, part(0))
       const voice = await stretchStem(ctx, guide.buffer, speed, true, signal, part(1))
       return { backing: music, guide: voice }
+    },
+  }
+}
+
+
+/**
+ * The song's sound comes from its own player (see embed.ts): this source is only silence
+ * of the right length, so the engine can keep time for the graph, the lyrics and the recording.
+ */
+export function embedSource(duration: number): AudioSource {
+  return {
+    duration,
+    hasGuide: false,
+    canSpeed: true,
+    canTranspose: false,
+    load: async (ctx, speed) => {
+      const rate = 8000
+      return { backing: ctx.createBuffer(1, Math.max(1, Math.ceil((duration / speed) * rate)) + rate, rate) }
     },
   }
 }

@@ -7,7 +7,7 @@ import { withScoreChange } from '../lib/scoreChange'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { levelTake } from '../lib/level'
 import { demoSource, demoTrack } from '../audio/demo'
-import { analyzerSource, fileSource, PlaybackEngine, type AudioSource } from '../audio/engine'
+import { analyzerSource, embedSource, fileSource, PlaybackEngine, type AudioSource } from '../audio/engine'
 import { streamStem } from '../audio/stream'
 
 /** A song opens once this share of it has arrived (at least OPEN_MIN_SEC); the rest streams in. */
@@ -15,6 +15,7 @@ const OPEN_SHARE = 0.07
 const OPEN_MIN_SEC = 6
 import { isBluetoothMic, MicError, MicInput, type MicReading } from '../audio/mic'
 import { midiToNoteName } from '../lib/music'
+import { EmbedAudio, nearestRate } from '../audio/embed'
 import { tidyTitle } from '../lib/titles'
 import { parseLrc } from '../lib/parsers/lrc'
 import { parseMidi } from '../lib/parsers/midi'
@@ -44,7 +45,7 @@ export type MicState = 'off' | 'starting' | 'on' | 'error'
 
 export interface Snapshot {
   track: ReferenceTrack | null
-  caps: { canSpeed: boolean; canTranspose: boolean; hasGuide: boolean } | null
+  caps: { canSpeed: boolean; canTranspose: boolean; hasGuide: boolean; /** the sound comes from the song's own video */ embed: boolean } | null
   busy: string | null
   /** 0..1 while audio downloads / converts / decodes (null: no measurable progress) */
   busyProgress: number | null
@@ -173,6 +174,10 @@ const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)
 
 export class Studio {
   private engine: PlaybackEngine | null = null
+  /** The open song's own video, which gives the sound (and the picture behind the graph); null: the sound is Lemody's own copy. */
+  embed: EmbedAudio | null = null
+  /** Songs whose video wouldn't play here: they play from Lemody's own copy instead. */
+  private embedBlocked = new Set<string>()
   private mic = new MicInput()
   private listeners = new Set<Listener>()
   private liveListeners = new Set<(l: LiveInfo) => void>()
@@ -351,7 +356,7 @@ export class Studio {
   get latencySec(): number {
     const s = this.snap.settings
     if (s.latencyMs !== null) return s.latencyMs / 1000
-    return (this.engine?.outputLatency ?? 0.02) + 0.015
+    return (this.engine?.outputLatency ?? 0.02) + 0.015 + (this.embed ? 0.1 : 0) // a video's sound arrives a little after its clock
   }
 
   /** A picture is playing behind the graph (set by the video backdrop): the graph then draws only its lines. */
@@ -360,12 +365,6 @@ export class Studio {
     if (this.videoActive === on) return
     this.videoActive = on
     this.viewDirty = true
-  }
-
-  /** The YouTube video of the open song, when it came from YouTube. */
-  get videoId(): string | null {
-    const id = this.analyzerId
-    return id && id.startsWith('yt-') ? id.slice(3) : null
   }
 
   /** The song time the singer is hearing now (playhead). */
@@ -403,6 +402,7 @@ export class Studio {
       this.set({ session: false })
     }
     this.endTake()
+    this.dropEmbed()
     this.sessionTake = false
     this.recChunks = []
     if (e) {
@@ -472,7 +472,18 @@ export class Studio {
       const stretching = (f: number) => {
         if (this.snap.busy) this.set({ busyProgress: f, busyDetail: null })
       }
-      await this.loadTrack(ref, analyzerSource(ref.duration, fetchStem, stretching), 'loading audio', seq)
+      // Songs from YouTube take their sound from the song's own video: nothing of the recording
+      // is downloaded from Lemody. If that video can't play here, the song plays from Lemody's copy.
+      const viaVideo = id.startsWith('yt-') && !this.embedBlocked.has(id)
+      if (viaVideo) {
+        const emb = new EmbedAudio(id.slice(3))
+        emb.onFail = (why) => this.embedFailed(id, why)
+        emb.onNote = (text) => this.toast(text, 3000)
+        this.embed = emb
+        this.ensureEngine().setLink(emb)
+        this.applyVolumes()
+      }
+      await this.loadTrack(ref, viaVideo ? embedSource(ref.duration) : analyzerSource(ref.duration, fetchStem, stretching), viaVideo ? 'opening song' : 'loading audio', seq)
       if (seq !== this.loadSeq) return
       // on your song list (in your account), so it's one tap away on any device
       if (!ref.featured && this.analyzerId === id) {
@@ -481,6 +492,22 @@ export class Studio {
     } catch (e) {
       this.set({ busy: null, error: (e as Error).message })
     }
+  }
+
+  private dropEmbed() {
+    if (!this.embed) return
+    this.engine?.setLink(null)
+    this.embed.destroy()
+    this.embed = null
+    this.videoActive = false
+  }
+
+  /** The video would not play (blocked for embedding, or no connection to it): the song plays from Lemody's copy. */
+  private embedFailed(id: string, why: string) {
+    if (this.analyzerId !== id || !this.embed) return
+    this.embedBlocked.add(id)
+    this.toast(`${why} Playing the song from Lemody instead.`, 4500)
+    void this.loadAnalyzed(id)
   }
 
   private stemFrac = { backing: 0, vocals: 0 }
@@ -557,7 +584,7 @@ export class Studio {
       engine.window = null
       engine.metronome = false
       this.set({
-        caps: { canSpeed: source.canSpeed, canTranspose: source.canTranspose, hasGuide: source.hasGuide },
+        caps: { canSpeed: source.canSpeed, canTranspose: source.canTranspose, hasGuide: source.hasGuide, embed: !!this.embed },
         busy: null,
         speed: 1,
         transpose: 0,
@@ -995,6 +1022,7 @@ export class Studio {
   async startTest(at?: number) {
     const e = this.engine
     if (!e || !this.snap.track || this.snap.session) return
+    this.embed?.prime() // inside the tap, before the microphone question
     const restartAt = at ?? (this.snap.lastResult && this.lastTake ? Math.max(0, this.lastTake.from - 0.5) : null)
     this.leaveReview()
     if (!this.mic.active) {
@@ -1398,6 +1426,7 @@ export class Studio {
   }
 
   async setVariant(speed: number, transpose: number) {
+    if (this.embed) speed = nearestRate(speed) // the video plays at 0.5, 0.75, 1 or 1.25
     const e = this.engine
     if (!e || !this.snap.caps || this.snap.session) return
     this.endTake()
@@ -1512,6 +1541,8 @@ export class Studio {
     this.engine?.setVolume('backing', s.backingVolume)
     const listen = this.snap.replay
     const me = this.snap.listenSource === 'me'
+    // the song's own video is the music: a little under your recording when you listen back
+    this.embed?.volume(listen && me ? s.backingVolume * 0.6 : s.backingVolume)
     // Both vocals keep running in sync; switching only crossfades their volumes.
     this.engine?.setVolume('guide', listen ? (me ? 0 : s.guideVolume || 0.8) : s.guideVolume)
     this.engine?.setVolume('voice', listen && me ? s.voiceVolume * this.snap.voiceFx.volume : 0)

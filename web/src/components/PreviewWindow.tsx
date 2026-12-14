@@ -36,6 +36,7 @@ function cardRect(el: HTMLElement): DOMRect {
 
 function Window({ video, at, anchor }: { video: string; at: number; anchor: HTMLElement | null }) {
   const host = useRef<HTMLDivElement>(null)
+  const root = useRef<HTMLDivElement>(null)
   const player = useRef<YTPlayer | null>(null)
   const [playing, setPlaying] = useState(false)
   const [progress, setProgress] = useState(0)
@@ -64,6 +65,22 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
       window.removeEventListener('resize', place)
     }
   }, [anchor])
+
+  // like a picker: a tap anywhere else (or Esc) closes it; another card's ▶ moves it there
+  useEffect(() => {
+    const away = (e: Event) => {
+      const t = e.target as HTMLElement | null
+      if (root.current?.contains(t) || t?.closest('[aria-label$="preview"]')) return
+      stopPreview()
+    }
+    const esc = (e: KeyboardEvent) => e.key === 'Escape' && stopPreview()
+    document.addEventListener('pointerdown', away, true)
+    document.addEventListener('keydown', esc)
+    return () => {
+      document.removeEventListener('pointerdown', away, true)
+      document.removeEventListener('keydown', esc)
+    }
+  }, [])
 
   useEffect(() => {
     let dead = false
@@ -129,7 +146,7 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
   // (drawn at once, off screen, so the player has its place while the position is worked out)
   const at0 = pos ?? { left: -9999, top: 0, arrow: -1, above: true, w: 320 }
   return (
-    <div className="preview-in fixed z-50" style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: at0.above ? 'bottom' : 'top' }}>
+    <div ref={root} className="preview-in fixed z-50" style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: at0.above ? 'bottom' : 'top' }}>
       <div className="rounded-2xl overflow-hidden bg-bg ring-1 ring-line shadow-2xl"
         style={{ boxShadow: '0 18px 50px -12px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in srgb, var(--main) 14%, transparent)' }}>
         <div ref={host} className="relative w-full bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" style={{ height: VIDEO_H }} />

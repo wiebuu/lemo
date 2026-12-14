@@ -294,7 +294,7 @@ export function PreviewButton({ id, has, preview }: { id: string; has: boolean; 
       <button
         type="button"
         disabled={!has}
-        onClick={() => (playing ? preview.stop() : preview.play(id))}
+        onClick={(e) => (playing ? preview.stop() : preview.play(id, e.currentTarget))}
         aria-label={playing ? 'stop preview' : 'watch a 10-second preview'}
         className={cx('relative w-7 h-7 rounded-full flex items-center justify-center transition-colors disabled:opacity-30',
           playing ? 'bg-main text-bg' : 'bg-sub-alt text-text hover:bg-main hover:text-bg')}

@@ -35,9 +35,10 @@ export function rememberPreviewTimes(items: { id: string; previewAt?: number | n
 /** A song from YouTube can be previewed with its video. */
 export const canPreview = (id: string) => id.startsWith('yt-')
 
-export function playPreview(id: string) {
+/** `from`: the button that was pressed (the window opens beside its card). */
+export function playPreview(id: string, from?: HTMLElement | null) {
   if (!canPreview(id)) return
-  const el = document.activeElement as HTMLElement | null
+  const el = from ?? (document.activeElement as HTMLElement | null)
   set({
     ...idle, id, video: id.slice(3), at: Math.max(0, Math.floor(times.get(id) ?? 45)),
     anchor: el && el !== document.body ? el : null, loading: true,

@@ -158,19 +158,20 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
       <div className="rounded-2xl overflow-hidden bg-bg ring-1 ring-line shadow-2xl"
         style={{ boxShadow: '0 18px 50px -12px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in srgb, var(--main) 14%, transparent)' }}>
         <div ref={host} className="relative w-full bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" style={{ height: VIDEO_H }} />
-        {/* our controls: under the video, never over it */}
-        <div className="flex items-center gap-2 px-2.5" style={{ height: BAR, background: 'linear-gradient(180deg, color-mix(in srgb, var(--main) 16%, var(--bg)) 0%, color-mix(in srgb, var(--main) 5%, var(--bg)) 100%)' }}>
+        {/* our controls: under the video, never over it. No line: the strip itself fills with a
+            soft gradient of the theme colour as the ten seconds pass */}
+        <div className="relative flex items-center justify-between px-2.5 overflow-hidden"
+          style={{ height: BAR, background: 'linear-gradient(180deg, color-mix(in srgb, var(--main) 10%, var(--bg)), color-mix(in srgb, var(--main) 4%, var(--bg)))' }}>
+          <div aria-hidden className="absolute inset-y-0 left-0 transition-[width] duration-200 ease-linear"
+            style={{ width: `${progress * 100}%`, background: 'linear-gradient(90deg, color-mix(in srgb, var(--main) 6%, transparent), color-mix(in srgb, var(--main) 34%, transparent))' }} />
           <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
             style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--main) 78%, white) 0%, var(--main) 48%, color-mix(in srgb, var(--main) 62%, black) 100%)', boxShadow: '0 2px 8px -2px color-mix(in srgb, var(--main) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / .28)' }}
-            className="shrink-0 w-6 h-6 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">
+            className="relative shrink-0 w-6 h-6 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">
             {playing ? <Pause size={11} /> : <Play size={11} className="ml-0.5" />}
           </button>
-          <div aria-hidden className="flex-1 h-1 rounded-full bg-sub-alt overflow-hidden">
-            <div className="h-full bg-main rounded-full" style={{ width: `${progress * 100}%` }} />
-          </div>
           <button type="button" onClick={stopPreview} aria-label="close the preview"
-            style={{ background: 'color-mix(in srgb, var(--text) 9%, transparent)' }}
-            className="shrink-0 w-6 h-6 rounded-full text-sub flex items-center justify-center hover:text-text active:scale-95 transition-all">
+            style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--text) 16%, transparent), color-mix(in srgb, var(--text) 7%, transparent))' }}
+            className="relative shrink-0 w-6 h-6 rounded-full text-sub flex items-center justify-center hover:text-text active:scale-95 transition-all">
             <X size={12} />
           </button>
         </div>

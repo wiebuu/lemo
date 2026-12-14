@@ -1,5 +1,5 @@
 import { useEffect, type CSSProperties, type RefObject } from 'react'
-import { ALargeSmall, Captions, ChartSpline, Clapperboard } from 'lucide-react'
+import { ALargeSmall, Captions, ChartSpline } from 'lucide-react'
 import { LYRICS_SCALE } from '../state/persist'
 import { studio } from '../state/studio'
 import { cx, Divider, Menu, MenuLabel, Tip, useStudio } from './ui'
@@ -27,18 +27,6 @@ export function ViewControls({ round }: { /** results row: round icon buttons li
       </button>
     </Tip>
   )
-  const hasVideo = !!s.track && !!s.caps?.embed
-  const video = hasVideo && (
-    <Tip tip={s.settings.videoBg ? 'Hide the video (the song keeps playing)' : 'Show the video behind the graph'}>
-      <button type="button" aria-pressed={s.settings.videoBg} aria-label="video backdrop"
-        onClick={() => studio.updateSettings({ videoBg: !s.settings.videoBg })}
-        className={cx(round
-          ? 'w-9 h-9 rounded-full flex items-center justify-center hover:bg-sub-alt transition-colors'
-          : 'flex items-center p-1.5 rounded-md transition-colors', s.settings.videoBg ? 'text-main' : 'text-sub hover:text-text')}>
-        <Clapperboard size={round ? 17 : 16} />
-      </button>
-    </Tip>
-  )
   const size = (
     <Menu tip={`Lyrics size · ${pct(s.settings.lyricsScale)} — or pinch the lyrics (⌘ / ctrl + scroll on a computer)`}
       buttonClassName={round ? 'w-10 h-10 rounded-full flex items-center justify-center hover:bg-sub-alt' : 'px-1.5'}
@@ -47,12 +35,12 @@ export function ViewControls({ round }: { /** results row: round icon buttons li
     </Menu>
   )
   // results row: just the graph / lyrics toggle, beside ✕ (the size is a pinch away, and in the pill before singing)
-  if (round) return <>{video}{toggle}</>
+  if (round) return <>{toggle}</>
   return (
     <div className="px-1 py-0.5 text-xs flex items-center gap-0.5 sm:gap-1.5 shrink-0">
       {size}
       <Divider />
-      {video}
+      
       {toggle}
     </div>
   )

@@ -5,8 +5,8 @@
 
 export const SITE = 'https://www.lemodysounds.online'
 export const EMAIL = 'wiecodes@gmail.com'
-export const UPDATED = '1 December 2026'
-export const UPDATED_ISO = '2026-12-01'
+export const UPDATED = '15 December 2026'
+export const UPDATED_ISO = '2026-12-15'
 
 import { MORE_GUIDES } from './guides-more.js'
 
@@ -120,7 +120,7 @@ ${faqHtml(HELP_FAQ)}
 <p>Lemody (lemodysounds.online) is run by Wiecodes. Contact: ${mail}.</p>
 
 <h2>Your voice</h2>
-<p>Your microphone is processed in your browser to draw your pitch and work out your scores. Your last take stays in your device’s memory so you can listen back. It’s gone when you close the page. Your voice is uploaded only if a take makes today’s top 100. It’s kept private unless you choose to share it (see below): if you’re signed in, you can play it back and download it; if you sang as a guest, no one else can hear it but Lemody’s administrator reviewing today’s top.</p>
+<p>Your microphone is processed in your browser to draw your pitch and work out your scores. Your last take stays in your device’s memory so you can listen back. It’s gone when you close the page. Your voice is personal data, so we treat it with care: it is uploaded only if a take makes today’s top 100 and you haven’t turned sharing off. It’s kept private unless you choose to share it (see below): if you’re signed in, you can play it back and download it; if you sang as a guest, no one else can hear it but Lemody’s administrator reviewing today’s top.</p>
 
 <h2>Your account</h2>
 <p>You can use Lemody without an account. If you sign in with Google (through Firebase Authentication, a Google service), we receive your name, email address, profile picture and a Google account ID. We use them to sign you in and show who’s signed in.</p>
@@ -142,6 +142,7 @@ ${faqHtml(HELP_FAQ)}
 <p>When you ask Lemody to add a song, it’s listed on <a href="/coming">song requests</a> for signed-in singers: the song, its link, when it was asked for, and the first name of everyone who asked. If someone adds it by analysing it on their own device, their first name is shown with it. Cancel a request and your name comes off the list.</p>
 
 <h2>Today’s top</h2>
+<p><b>Your consent.</b> Sharing a take is your choice: by leaving “today’s top” on (it is on by default) you agree that, if your take scores among the day’s best, your recording is uploaded and stored for that day as described below. You can switch it off any time in Settings → scoring → today’s top → don’t share, and withdraw consent by deleting a take or by writing to ${mail}.</p>
 <p>If a take scores among the best 100 of the day, it is shown on <a href="/top">today’s top</a> with your Lemody username and photo (as “a guest singer” if you’re not signed in), the song, your result and your pitch line. Your recording of that take is stored too, so you can play it back and download your cover; it stays private (only you, and Lemody’s administrator reviewing today’s top, can hear it) unless you choose to let others hear it. Takes are deleted when they drop out of the 100, and all takes are deleted at the end of the day (midnight, India time). To stay off the board, choose Settings → scoring → today’s top → don’t share.</p>
 
 <h2>Songs</h2>
@@ -165,7 +166,7 @@ ${faqHtml(HELP_FAQ)}
 <h2>Other services</h2>
 <ul>
 <li><b>Google / Firebase</b> — sign-in and the database.</li>
-<li><b>YouTube</b> — the audio of songs added by link.</li>
+<li><b>YouTube</b> — songs added by link are played through YouTube’s embedded player, so YouTube serves the video and sound. Lemody uses YouTube API Services, and by using Lemody you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. YouTube (Google) may set cookies and collect data such as your IP address and what you watch when a video or preview plays: see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can manage or revoke what YouTube holds through the <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Songs analysed from YouTube links are also processed to draw their melody.</li>
 <li><b>Lyrics sources</b> (LRCLIB, NetEase, lyrics.ovh, YouTube captions) — receive a song’s title, singer and length when lyrics are looked up. Nothing about you.</li>
 </ul>
 <p>We don’t sell your personal data.</p>
@@ -174,7 +175,7 @@ ${faqHtml(HELP_FAQ)}
 <p>You can ask to see the data we hold about you, correct it, get a copy, or have it deleted. Write to ${mail} and we’ll reply within 30 days. You can also complain to your local data protection authority.</p>
 
 <h2>Children</h2>
-<p>Lemody is not directed at children under 13, and we don’t knowingly collect their data. If you think a child has given us data, contact us and we’ll delete it.</p>
+<p>Lemody is for people aged 13 and over. It is not directed at children under 13, and we don’t knowingly collect their data. A voice recording, a username or a profile is never created for someone we know is under 13. If you are under 13 (or under the age of digital consent where you live, which can be up to 16), don’t sign in and don’t let a take be shared on today’s top; ask a parent or guardian first. If you think a child has given us data, write to ${mail} and we’ll delete it, and the recording, straight away.</p>
 
 <h2>Changes</h2>
 <p>If this policy changes, the date at the top changes with it.</p>`,
@@ -193,7 +194,11 @@ ${faqHtml(HELP_FAQ)}
 <h2>Songs and lyrics</h2>
 <p>Songs and lyrics belong to their artists and rights holders. Lemody analyses songs so you can practise along to them; it gives you no rights to the music. Only add songs you’re allowed to use, and only upload files you have the right to upload. We may remove any song, for example when a rights holder asks: see <a href="/rights">rights holders</a>.</p>
 <h2>What you share</h2>
-<p>If you share a take on today’s top, other signed-in singers can see it (and hear it, if you allow). Don’t share anything offensive or that isn’t yours.</p>
+<p>If you share a take on today’s top, other signed-in singers can see it (and hear it, if you allow). Don’t share anything offensive or that isn’t yours. Your voice recording is your own: you allow Lemody to store and play it as described in the <a href="/privacy">privacy policy</a>, and you can have it deleted at any time.</p>
+<h2>Who can use Lemody</h2>
+<p>You must be 13 or older (or older if the law where you live requires it) to use Lemody. If you’re younger, ask a parent or guardian to use it with you and don’t sign in or share recordings.</p>
+<h2>YouTube</h2>
+<p>Songs added from YouTube are played with YouTube’s embedded player and YouTube API Services. By using them you agree to the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>, and Google’s <a href="https://policies.google.com/privacy">Privacy Policy</a> applies to what YouTube collects. Please don’t hide, cover, record or download the video or its sound.</p>
 <h2>Free to use</h2>
 <p>Lemody is free, with no ads. If paid features are ever added, they’ll be clearly marked, optional, and never take away what is free today.</p>
 <h2>Scores</h2>

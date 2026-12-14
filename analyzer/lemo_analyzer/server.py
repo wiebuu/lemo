@@ -622,11 +622,11 @@ def render_status(
 
 
 @app.post("/api/songs/{song_id}/restore")
-async def restore(song_id: str, reference: UploadFile, backing: UploadFile, vocals: UploadFile) -> dict:
+async def restore(song_id: str, reference: UploadFile, backing: UploadFile, vocals: UploadFile | None = None) -> dict:
     """A browser hands over its old copy of a song (songs used to be kept on phones; they now
     live on the server and the VPS)."""
     d = _song(song_id)
-    if remote.has(song_id) or ((d / "reference.json").exists() and all(audio.stem_file(d, s) for s in audio.STEMS)):
+    if remote.has(song_id) or ((d / "reference.json").exists() and audio.stem_file(d, "backing")):
         storage.touch(d)
         return {"ok": True, "restored": False}
     limit = CONFIG.max_upload_mb * 1024 * 1024
@@ -638,7 +638,7 @@ async def restore(song_id: str, reference: UploadFile, backing: UploadFile, voca
         raise HTTPException(400, "reference does not match this song")
     d.mkdir(parents=True, exist_ok=True)
     try:
-        for stem, up in (("backing", backing), ("vocals", vocals)):
+        for stem, up in (("backing", backing),):  # (the singer's voice is not kept)
             data = await up.read(limit + 1)
             if len(data) > limit:
                 raise HTTPException(413, f"{stem} is larger than {CONFIG.max_upload_mb} MB")

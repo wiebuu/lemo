@@ -186,7 +186,7 @@ def make_preview(song_dir: Path) -> bool:
     out = song_dir / PREVIEW
     if out.exists():
         return True
-    if not FFMPEG:
+    if not FFMPEG or not audio.stem_file(song_dir, "vocals"):  # (the singer's voice is not kept: no mixed preview)
         return False
     try:
         ref = json.loads((song_dir / "reference.json").read_text())

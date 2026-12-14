@@ -84,6 +84,16 @@ def compress_stems(song_dir: Path) -> None:
         old.unlink()
 
 
+def drop_vocals(song_dir: Path) -> bool:
+    """The original singer's voice is not kept: what stays is the music, the melody (graph)
+    and the lyrics. Called once nothing needs the voice any more (its lyrics are timed)."""
+    gone = False
+    for p in [*song_dir.glob("vocals.*"), *(song_dir / "variants").glob("vocals_*")]:
+        p.unlink(missing_ok=True)
+        gone = True
+    return gone
+
+
 @contextmanager
 def wav_stems(song_dir: Path, stems: tuple[str, ...] = STEMS) -> Iterator[Path]:
     """A folder holding vocals.wav / backing.wav for the analysis code: the song's own

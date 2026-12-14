@@ -196,6 +196,19 @@ def remove(song_id: str) -> None:
         print(f"could not delete {song_id} on the VPS: {e}", flush=True)
 
 
+def drop_vocals(song_id: str) -> None:
+    """The original singer's voice is not kept on the VPS either (see audio.drop_vocals)."""
+    if not enabled():
+        return
+    _, path = _host_path()
+    d = shlex.quote(path + "/" + song_id)
+    try:
+        _ssh(f"rm -f {d}/vocals.* {d}/variants/vocals_* {d}/preview.m4a; rm -rf {d}/.decode-*")
+        _usage["at"] = 0
+    except Exception as e:
+        print(f"could not remove the voice of {song_id} on the VPS: {e}", flush=True)
+
+
 # ---- the analysis models (for browsers analysing on their own device) ------------------------
 
 _models: dict = {"at": 0.0, "sizes": {}}

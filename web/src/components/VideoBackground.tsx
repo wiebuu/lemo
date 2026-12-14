@@ -43,10 +43,9 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
       f.style.position = 'absolute'
       f.style.pointerEvents = 'none'
       f.style.width = `${16 * k}px`
-      // taller than the picture: YouTube's title bar, buttons and logo sit in the black above and below it, out of sight
-      f.style.height = `${9 * k + 2 * CHROME}px`
+      f.style.height = `${9 * k}px`
       f.style.left = `${(w - 16 * k) / 2}px`
-      f.style.top = `${(h - 9 * k) / 2 - CHROME}px`
+      f.style.top = `${(h - 9 * k) / 2}px`
       f.setAttribute('tabindex', '-1')
     }
     const ro = new ResizeObserver(fit)
@@ -99,8 +98,6 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
   )
 }
 
-/** Room above and below the picture for the player's own controls to sit out of view. */
-const CHROME = 72
 const BG = 'var(--bg)'
 const mix = (pct: number) => `color-mix(in srgb, ${BG} ${pct}%, transparent)`
 /** Computer: an even dim, a little deeper where the graph is, darker under the lyrics and player, and a light corner. */

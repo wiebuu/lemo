@@ -55,12 +55,6 @@ function Window({ st }: { st: PreviewState }) {
   const song = useSong(id ?? '')
   const host = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
-  // the picture shows from the moment it plays (not before: that is when the player's own big button shows)
-  const [seen, setSeen] = useState(false)
-  useEffect(() => {
-    if (!id) setSeen(false)
-    else if (playing) setSeen(true)
-  }, [id, playing])
   const [pos, setPos] = useState<{ left: number; top: number; arrow: number; above: boolean; w: number } | null>(null)
 
   // beside the pressed button, kept there while the page scrolls
@@ -123,11 +117,8 @@ function Window({ st }: { st: PreviewState }) {
     <div ref={root} inert={!open} aria-hidden={!open} className="fixed z-[95]"
       style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: `${Math.max(0, at0.arrow)}px ${at0.above ? '100%' : '0'}`, filter: 'drop-shadow(0 14px 28px rgb(0 0 0 / .45)) drop-shadow(0 2px 6px rgb(0 0 0 / .3))' }}>
       <div className="relative rounded-[14px] overflow-hidden" style={{ background: INK }}>
-        <div className="relative overflow-hidden" style={{ height: VIDEO_H }}>
-          {/* the player is taller than the card shows: its title bar, buttons and logo sit in the black above and
-              below the picture, out of sight, and nothing of it shows until the video really plays */}
-          <div ref={host} className="absolute inset-0 bg-black [&_iframe]:pointer-events-none [&_iframe]:absolute [&_iframe]:left-0 [&_iframe]:w-full [&_iframe]:top-[-72px] [&_iframe]:h-[calc(100%+144px)]"
-            style={{ opacity: seen ? 1 : 0 }} />
+        <div className="relative" style={{ height: VIDEO_H }}>
+          <div ref={host} className="absolute inset-0 bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" />
           {/* the video eases into the strip instead of ending on a hard line */}
           <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px h-4"
             style={{ background: `linear-gradient(to top, ${INK}, color-mix(in srgb, ${INK} 55%, transparent) 40%, transparent)` }} />

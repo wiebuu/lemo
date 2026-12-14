@@ -15,7 +15,7 @@ import threading
 import time
 from pathlib import Path
 
-from . import catalog, jobs, remote, transcribe, worker
+from . import audio, catalog, jobs, remote, transcribe, worker
 from .config import CONFIG
 
 FILE = "lyrics.json"
@@ -181,6 +181,19 @@ def for_song(song_id: str, title: str | None, artist: str | None) -> None:
         worker.log(f"lyrics {song_id}: {msg}")
     except Exception as e:  # never fails the song
         worker.log(f"lyrics {song_id}: failed: {e}")
+    finally:
+        _drop_voice(song_id)
+
+
+def _drop_voice(song_id: str) -> None:
+    """Lyrics are done with the singer's voice: it is not kept (only the music, melody and lyrics are)."""
+    try:
+        d = jobs.song_dir(song_id)
+        if audio.drop_vocals(d):
+            worker.log(f"voice of {song_id} removed")
+        remote.drop_vocals(song_id)  # (a copy on the VPS too)
+    except Exception as e:
+        worker.log(f"voice of {song_id}: {e}")
 
 
 # when each song without lyrics was last tried: tried again a week later (lyrics sites grow)

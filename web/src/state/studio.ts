@@ -538,8 +538,14 @@ export class Studio {
       this.set({ caps: caps && { ...caps, hasGuide: true, embed: false } })
       this.stemFrac = { backing: 0, vocals: 0 }
       try {
-        await e.setSource(this.stemsFor(id, track.duration), e.time())
+        const source = this.stemsFor(id, track.duration)
+        await e.setSource(source, e.time())
         if (speed !== 1) await e.setVariant(speed, 0)
+        if (!source.hasGuide && this.analyzerId === id) {
+          // no recording of the original singer is kept for this song: only your take and the music
+          const c = this.snap.caps
+          this.set({ caps: c && { ...c, hasGuide: false }, listenSource: 'me' })
+        }
       } catch (err) {
         if ((err as Error).name !== 'AbortError') this.toast('The song could not be loaded for listening back.', 3500)
       }

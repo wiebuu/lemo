@@ -868,17 +868,30 @@ export function analyzerSource(
 ): AudioSource {
   // the download is the source's own: picking a speed while it's still arriving mustn't stop it
   const own = new AbortController()
-  let original: Promise<[StemTrack, StemTrack]> | null = null
-  return {
+  let original: Promise<[StemTrack, StemTrack | null]> | null = null
+  const source: AudioSource = {
     duration,
     hasGuide: true,
     canSpeed: true,
     canTranspose: false,
     dispose: () => own.abort(),
     load: async (ctx, speed, _semis, signal) => {
-      original ??= Promise.all([fetchStem(ctx, 'backing', own.signal), fetchStem(ctx, 'vocals', own.signal)])
+      // (the singer's own voice isn't kept for every song: without it there is only the music)
+      original ??= Promise.all([
+        fetchStem(ctx, 'backing', own.signal),
+        fetchStem(ctx, 'vocals', own.signal).catch((e: Error) => {
+          if (e.name === 'AbortError') throw e
+          return null
+        }),
+      ])
       original.catch(() => (original = null)) // failed: try again next time
       const [backing, guide] = await original
+      source.hasGuide = !!guide
+      if (!guide) {
+        if (speed === 1) return { backing }
+        await allOf(backing, signal)
+        return { backing: await stretchStem(ctx, backing.buffer, speed, false, signal, onStretch) }
+      }
       if (speed === 1) return { backing, guide }
       await Promise.all([allOf(backing, signal), allOf(guide, signal)])
       const done = [0, 0]
@@ -892,6 +905,7 @@ export function analyzerSource(
       return { backing: music, guide: voice }
     },
   }
+  return source
 }
 
 

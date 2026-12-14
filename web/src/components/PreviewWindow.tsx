@@ -16,10 +16,23 @@ export function PreviewWindow() {
   return <Window key={st.id} video={st.video} at={st.at} anchor={st.anchor} />
 }
 
-const GAP = 12
+const GAP = 10
 const EDGE = 8
-const BAR = 38
+const BAR = 34
+// as small as YouTube allows for an embedded player: at least 200 x 200 (the video is shown whole inside it)
 const VIDEO_H = 200
+const WIDTH = 236
+
+/** The card the button is on (so the window clears the whole card, not just the button). */
+function cardRect(el: HTMLElement): DOMRect {
+  const b = el.getBoundingClientRect()
+  let n: HTMLElement | null = el.parentElement
+  for (let i = 0; i < 4 && n; i++, n = n.parentElement) {
+    const r = n.getBoundingClientRect()
+    if (r.width > b.width * 2.5 && r.height > b.height * 1.6) return r
+  }
+  return b
+}
 
 function Window({ video, at, anchor }: { video: string; at: number; anchor: HTMLElement | null }) {
   const host = useRef<HTMLDivElement>(null)
@@ -33,14 +46,13 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
     const place = () => {
       const vw = window.innerWidth
       const vh = window.innerHeight
-      const w = Math.min(356, vw - EDGE * 2)
+      const w = Math.min(WIDTH, vw - EDGE * 2)
       const h = VIDEO_H + BAR
-      const r = anchor?.getBoundingClientRect()
+      const r = anchor ? cardRect(anchor) : null
       if (!r) return setPos({ left: vw - w - EDGE, top: vh - h - EDGE, arrow: -1, above: true, w })
       const cx = r.left + r.width / 2
       const left = Math.max(EDGE, Math.min(cx - w / 2, vw - w - EDGE))
-      const roomAbove = r.top - GAP - EDGE
-      const above = roomAbove >= h || r.top > vh - r.bottom
+      const above = r.top - GAP - EDGE >= h || (r.bottom + GAP + h > vh - EDGE && r.top > vh - r.bottom)
       const top = above ? Math.max(EDGE, r.top - GAP - h) : Math.min(vh - h - EDGE, r.bottom + GAP)
       setPos({ left, top, arrow: Math.max(18, Math.min(w - 18, cx - left)), above, w })
     }

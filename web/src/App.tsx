@@ -24,7 +24,7 @@ import { TopConsent } from './components/TopConsent'
 import { askToSaveResultsOnce } from './state/signInAsk'
 import { signedIn, useAuth } from './auth/firebase'
 import { firstVisitWelcome, freshAccount } from './state/welcome'
-import { apologyDue, hideApology } from './state/apology'
+import { apologyDue } from './state/apology'
 import { Tour } from './components/Tour'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
@@ -75,15 +75,15 @@ export default function App() {
     setWelcome(null)
     studio.updateSettings({ welcomeDone: true, tutorialDone: true }) // the song tutorial would only repeat it
   }, [])
-  // the note about the new look (three days): not for someone new, who never saw the old one
+  // the note about the new look (three days): every visit, guests too, after the welcome guide
   const [apology, setApology] = useState(false)
+  const welcomePending = firstVisitWelcome(s.settings) && !s.track
+  const [apologyOn] = useState(() => apologyDue() && location.pathname === '/')
   useEffect(() => {
-    if (!apologyDue()) return
-    if (firstVisitWelcome(studio.snap.settings)) return hideApology()
-    if (location.pathname !== '/') return
-    const t = setTimeout(() => !studio.snap.session && setApology(true), 600)
+    if (!apologyOn || welcome || welcomePending || !apologyDue()) return
+    const t = setTimeout(() => !studio.snap.session && setApology(true), 500)
     return () => clearTimeout(t)
-  }, [])
+  }, [apologyOn, welcome, welcomePending])
   // ocean until a signed-in singer picks a theme: signing in brings theirs, signing out ocean back
   const authStatus = useAuth().status
   useEffect(() => {

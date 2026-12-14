@@ -2,6 +2,7 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { GraphRenderer } from '../render/graph'
 import { studio } from '../state/studio'
 import { BusyCard, cx, useStudio } from './ui'
+import { DelayPill } from './DelayPill'
 import { VoiceCoach } from './VoiceCoach'
 import { attachPinch } from './ViewControls'
 
@@ -146,7 +147,8 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
           </button>
         </div>
       )}
-      {s.session && <VoiceCoach issue={s.voiceIssue} />}
+      {!s.replay && <VoiceCoach issue={s.voiceIssue} />}
+      <DelayPill />
       {s.busy && (
         <div className="absolute inset-0 flex items-center justify-center bg-bg/60">
           <BusyCard label={s.busy} progress={s.busyProgress} detail={s.busyDetail} />

@@ -26,6 +26,7 @@ import { CoachState, voiceIssue, type VoiceIssue } from '../lib/voiceCoach'
 import { reviewNotes, type NoteReview, type ReviewAspect } from '../lib/review'
 import { chordAt, clashesWith, DEFAULT_EVAL, evaluate, liveGuidance, type EvalSettings, type Evaluation, type LiveGuidance } from '../lib/evaluation'
 import { formatTime, median } from '../lib/music'
+import { steadyDelay } from '../lib/delay'
 import { noteAt, type LiveState } from '../lib/scoring'
 import { phraseLoop, type LoopRegion } from '../lib/timeline'
 import type { Attempt, BreathMark, LyricLine, NoteResult, Phrase, ReferenceNote, ReferenceTrack, UserFrame } from '../lib/types'
@@ -71,6 +72,10 @@ export interface Snapshot {
   settings: Settings
   attempts: Attempt[]
   lastResult: Evaluation | null
+  /** While singing: a steady delay found between your voice and the music (ms, + = you're behind), offered as a one-tap fix. */
+  delayHint: { ms: number } | null
+  /** A delay just fixed while singing (ms moved), for a few seconds: shown with an undo. */
+  delayDone: { ms: number; auto: boolean; id: number } | null
   /** The delay between your voice and the music, fixed by itself after the last test (ms, + = you were late), and the headphone delay setting before it (to undo). */
   autoSync: { ms: number; before: number | null } | null
   offsetMs: number
@@ -159,6 +164,12 @@ type Listener = () => void
 
 /** A steady delay at least this big (ms) between your voice and the music is fixed by itself after a test. */
 const AUTO_SYNC_MS = 60
+// While singing: a big delay, the same in three checks 2.5 s apart (lib/delay.ts), after at least
+// 14 s of singing, is offered as a one-tap fix. Smaller ones wait for the end of the test.
+/** The offer stands this long (s) before it is taken up by itself, with an undo. */
+const DELAY_AUTO_AFTER = 18
+/** Phones: live scoring is lighter (a shorter stretch, less often) so the graph stays smooth. */
+const COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches
 
 export class Studio {
   private engine: PlaybackEngine | null = null
@@ -195,6 +206,12 @@ export class Studio {
   private refLoudMedian = 0
   private clashFrames = 0
   private lastLiveEval = 0
+  private lagSeen: number[] = []
+  private lastLagAt = 0
+  private lastLag = 0
+  private hintSince = 0
+  /** What was moved by fixing the delay while singing (to undo, and shown with the results). */
+  private liveFix: { ms: number; before: number | null } | null = null
   // Recording of the current take (raw mic samples) and the last finished one.
   private recChunks: Float32Array[] = []
   private recStart: number | null = null
@@ -223,7 +240,7 @@ export class Studio {
   snap: Snapshot = {
     track: null, caps: null, busy: null, busyProgress: null, busyDetail: null, playing: false, buffering: false, loadedTime: 0, speed: 1, transpose: 0, loop: null, metronome: false,
     phrases: [], phrase: -1, breaths: [], lyrics: [], lyricPos: { line: -1, word: -1 }, mic: 'off', micError: null,
-    muted: false, voiceIssue: null, settings: persist.settings(), attempts: [], lastResult: null, autoSync: null, challenge: null, offsetMs: 0, error: null,
+    muted: false, voiceIssue: null, delayHint: null, delayDone: null, settings: persist.settings(), attempts: [], lastResult: null, autoSync: null, challenge: null, offsetMs: 0, error: null,
     canReplay: false, replay: false, listenSource: 'me', voiceFx: NO_FX, voiceFxBusy: false, session: false, lyricsShown: [], lyricsStatus: null, lyricsNote: null, toast: null, reviewAspect: 'pitch', resultsView: 'results', focus: null, resultMode: null,
     topRank: null, viewing: null, coverMaking: false,
   }
@@ -274,6 +291,7 @@ export class Studio {
           this.set({ playing: e.playing, buffering: e.buffering, loadedTime })
         }
       })
+      e.onFailed = (m) => this.toast(m)
       this.engine = e
       this.applyVolumes()
     }
@@ -419,12 +437,13 @@ export class Studio {
       const ref = { ...raw, ...tidyTitle(raw.title, raw.artist) }
       this.analyzerId = id
       const fetchStem = async (ctx: BaseAudioContext, stem: 'backing' | 'vocals', signal: AbortSignal) => {
-        const res = await this.fromAnalyzer(id, () => fetch(analyzer.stemUrl(id, stem, 1, 0), { signal }))
+        const url = analyzer.stemUrl(id, stem, 1, 0)
+        const res = await this.fromAnalyzer(id, () => fetch(url, { signal }))
         // The song opens once its first part has arrived; the rest loads while you sing.
         const head = Math.min(ref.duration, Math.max(OPEN_MIN_SEC, ref.duration * OPEN_SHARE))
         const track = await streamStem(ctx, res, signal, (got, total) => {
           if (total) this.stemProgress(stem, Math.min(1, got / total / OPEN_SHARE) * 0.5, '')
-        })
+        }, () => this.fromAnalyzer(id, () => fetch(url, { signal, cache: 'no-store' }))) // again, never from a cached cut-short copy
         await new Promise<void>((resolve, reject) => {
           const check = () => {
             this.stemProgress(stem, Math.min(1, track.loaded / head), '')
@@ -973,7 +992,8 @@ export class Studio {
     this.sessionTake = false // a new test: nothing of an earlier one is spliced into it
     if (restartAt !== null) e.seek(restartAt)
     this.sessionEval = null
-    this.set({ session: true, lastResult: null, autoSync: null, resultsView: 'results', topRank: null, viewing: null })
+    this.liveFix = null
+    this.set({ session: true, lastResult: null, autoSync: null, delayHint: null, delayDone: null, resultsView: 'results', topRank: null, viewing: null })
     void analyzer.countTest(false, 0, this.analyzerId, { title: this.snap.track?.title, artist: this.snap.track?.artist }) // most sung on Lemody; your profile
     await e.play()
   }
@@ -1009,7 +1029,9 @@ export class Studio {
     let ev = this.sessionEval
     this.sessionEval = null
     const st = this.snap.settings
-    this.set({ session: false, lastResult: ev, autoSync: null, resultsView: 'results', resultMode: { toleranceCents: st.toleranceCents, scoringMode: st.scoringMode } })
+    const live = this.liveFix // a delay already fixed while singing: shown with the results too
+    this.liveFix = null
+    this.set({ session: false, lastResult: ev, autoSync: live, delayHint: null, delayDone: null, resultsView: 'results', resultMode: { toleranceCents: st.toleranceCents, scoringMode: st.scoringMode } })
     // your whole line sits behind (or ahead of) the music — almost always headphone delay, not
     // your timing: line it up by itself (the take is scored again, and the next test starts in
     // sync), and say so in the results, with an undo
@@ -1019,8 +1041,8 @@ export class Studio {
       const fixed = this.applySyncFix(ev.timeOffsetMs, true)
       if (fixed) {
         // what was really moved: the headphone delay stops at 0 and 500 ms, and undo must
-        // put back exactly that much
-        this.set({ autoSync: { ms: Math.round((this.latencySec - was) * 1000), before } })
+        // put back exactly that much (with what was fixed while singing, if anything)
+        this.set({ autoSync: { ms: Math.round((this.latencySec - was) * 1000) + (live?.ms ?? 0), before: live ? live.before : before } })
         ev = fixed
       }
     }
@@ -1871,7 +1893,7 @@ export class Studio {
     const t = performance.now()
     if (t - this.lastCoach < 500) return
     this.lastCoach = t
-    const testing = this.snap.session && !!this.engine?.playing && this.mic.active && !this.snap.replay
+    const testing = !!this.engine?.playing && this.mic.active && !this.snap.replay // in practice too: the sound is as much the trouble there
     let shown: VoiceIssue | null = null
     if (testing && this.snap.track) {
       const issue = this.snap.muted
@@ -1880,6 +1902,7 @@ export class Studio {
       shown = this.coach.update(issue, t / 1000)
     } else this.coach.reset()
     if (shown !== this.snap.voiceIssue) this.set({ voiceIssue: shown })
+    if (!testing && this.snap.delayHint) this.set({ delayHint: null })
   }
 
   private glideKeyOffset() {
@@ -1973,7 +1996,7 @@ export class Studio {
         this.nextScore++
         finished = true
       }
-      if (finished && performance.now() - this.lastLiveEval > 120) {
+      if (finished && performance.now() - this.lastLiveEval > (COARSE ? 260 : 120)) {
         this.lastLiveEval = performance.now()
         this.liveEvaluate(track, now, exact)
       }
@@ -2021,9 +2044,121 @@ export class Studio {
     }
   }
 
+  // ---- delay: found while singing, fixed with one tap ---------------------------------------
+
+  /** One lag check (every ~2.5 s) while singing: is there a steady, big delay between you and the music? */
+  private watchDelay(ev: Evaluation, now: number) {
+    if (this.snap.replay || !this.mic.active) return
+    const ms = ev.timeOffsetMs
+    const enough = this.takeFrom !== null && now - this.takeFrom >= 14 && ev.notesSung >= 10
+    if (!enough || ms === 0) {
+      this.lagSeen = []
+      return this.dropHint()
+    }
+    this.lagSeen.push(ms)
+    if (this.lagSeen.length > 8) this.lagSeen.shift()
+    const med = steadyDelay(this.lagSeen)
+    if (med === null) return this.dropHint()
+    if (!this.snap.delayHint) this.hintSince = performance.now()
+    if (this.snap.delayHint?.ms !== med) this.set({ delayHint: { ms: med } })
+    // offered for a good while and still not taken: do it (the singer can undo it)
+    if ((performance.now() - this.hintSince) / 1000 >= DELAY_AUTO_AFTER && now - (this.takeFrom ?? now) >= 36) this.fixDelayNow(true)
+  }
+
+  private dropHint() {
+    if (this.snap.delayHint) this.set({ delayHint: null })
+  }
+
+  /**
+   * Move the headphone delay by `wallMs` while the song plays: everything recorded so far moves
+   * with it, so the line and the recording carry on as if it had been right from the start.
+   * Returns what was really moved (the setting stops at 0 and 500 ms).
+   */
+  private shiftDelay(wallMs: number): number {
+    const e = this.engine
+    if (!e) return 0
+    const was = this.latencySec
+    this.setHeadphoneDelay(was * 1000 + wallMs)
+    const moved = this.latencySec - was
+    if (!moved) return 0
+    const dt = moved * e.speed // song time, like the frames
+    for (const f of this.frames) f.t -= dt
+    if (this.takeFrom !== null) this.takeFrom -= dt
+    if (this.segFrom !== null) this.segFrom -= dt
+    if (this.recStart !== null) this.recStart -= dt
+    this.lagSeen = []
+    this.lastLag = 0
+    this.lastLagAt = performance.now()
+    this.reviewCache = null
+    this.viewDirty = true
+    return Math.round(moved * 1000)
+  }
+
+  /** The offered fix: line your voice up with the music, without stopping the song. */
+  fixDelayNow(auto = false) {
+    const hint = this.snap.delayHint
+    const e = this.engine
+    if (!hint || !e) return
+    const before = this.snap.settings.latencyMs
+    const moved = this.shiftDelay(hint.ms / e.speed)
+    if (!moved) {
+      this.set({ delayHint: null })
+      return
+    }
+    if (this.snap.session) this.liveFix = { ms: moved + (this.liveFix?.ms ?? 0), before: this.liveFix ? this.liveFix.before : before }
+    this.set({ delayHint: null, delayDone: { ms: moved, auto, id: Date.now() } })
+    if (this.snap.session) this.set({ autoSync: this.liveFix })
+    // the notes just heard are scored again with the new alignment
+    const track = this.snap.track
+    if (track && this.takeFrom !== null) {
+      this.lastLiveEval = 0
+      this.liveEvaluate(track, this.heardTime(), this.snap.settings.scoringMode === 'exact')
+    }
+    const id = this.snap.delayDone?.id
+    setTimeout(() => this.snap.delayDone?.id === id && this.set({ delayDone: null }), 7000)
+  }
+
+  /** Take back a delay fix made while singing. */
+  undoDelayFix() {
+    const d = this.snap.delayDone
+    if (!d) return
+    this.shiftDelay(-d.ms)
+    if (this.liveFix) {
+      const ms = this.liveFix.ms - d.ms
+      this.liveFix = ms === 0 ? null : { ms, before: this.liveFix.before }
+      this.set({ autoSync: this.liveFix })
+    }
+    this.set({ delayDone: null })
+  }
+
+  /**
+   * On the results: move your voice earlier (−) or later (+) against the music by `ms`, in sync
+   * with what the take sounds like; the score follows. Fixing the delay found in the take is
+   * one call of this with that delay.
+   */
+  nudgeResultDelay(ms: number) {
+    const a = this.snap.autoSync
+    const before = a ? a.before : this.snap.settings.latencyMs
+    const was = this.latencySec
+    this.applySyncFix(ms, true)
+    const moved = Math.round((this.latencySec - was) * 1000)
+    if (!moved) return
+    const total = (a?.ms ?? 0) + moved
+    this.set({ autoSync: total === 0 ? null : { ms: total, before } })
+  }
+
   private liveEvaluate(track: ReferenceTrack, now: number, exact: boolean) {
-    const from = Math.max(this.takeFrom!, now - 30)
-    const ev = evaluate(track.notes, this.frames, from, now, this.evalSettings(), track.harmony, track.contour)
+    const from = Math.max(this.takeFrom!, now - (COARSE ? 16 : 30))
+    // the lag between your line and the music is searched for every few seconds, not at every
+    // note: that search is most of the work, and it hardly changes from one note to the next
+    const t = performance.now()
+    const search = t - this.lastLagAt >= 2500
+    const ev = evaluate(track.notes, this.frames, from, now, this.evalSettings(), track.harmony, track.contour, search ? undefined : this.lastLag)
+    if (search) {
+      this.lastLagAt = t
+      this.lastLag = ev.timeOffsetMs / 1000
+      this.watchDelay(ev, now)
+    }
     if (ev.keyOffset !== null) this.live.keyOffset = ev.keyOffset
     const tol = this.snap.settings.toleranceCents
     for (const n of ev.notes) {
@@ -2098,7 +2233,7 @@ export class Studio {
 }
 
 export const studio = new Studio()
-if (import.meta.env.DEV) (window as unknown as { lemo: Studio }).lemo = studio
+if (import.meta.env.DEV && typeof window !== "undefined") (window as unknown as { lemo: Studio }).lemo = studio
 
 /** Did anything the graph draws change? (fields compared by identity) */
 function viewChanged(a: GraphView | null, b: GraphView): boolean {

@@ -256,13 +256,15 @@ export function evaluate(
    * boxes alone, which even the original singer only half matches.
    */
   contour?: PitchContour,
+  /** The lag to use (s) instead of searching for it: live scoring re-checks it every few seconds, not every note. */
+  lagOverride?: number,
 ): Evaluation {
   const idx: number[] = []
   notesAll.forEach((n, i) => {
     if (n.startTime >= from && n.endTime <= to && isScorable(n, { ...s, minCoverage: 0.25 })) idx.push(i)
   })
   const notes = idx.map((i) => notesAll[i])
-  const lag = estimateLag(notes, frames)
+  const lag = lagOverride ?? estimateLag(notes, frames)
   const target = (n: ReferenceNote) => n.midiPitch + s.transpose
 
   // Per-note measurements

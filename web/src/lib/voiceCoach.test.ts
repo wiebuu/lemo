@@ -20,6 +20,9 @@ describe('voiceIssue', () => {
     expect(at(frames(() => ({})), -35)).toBe('noise-behind'))
   it('voice barely above a quiet room → quiet', () => expect(at(frames(() => ({ midi: null, level: -62 })), -70)).toBe('quiet'))
   it('loud enough but not pitched → unclear', () => expect(at(frames(() => ({ midi: null, level: -30 })), -70)).toBe('unclear'))
+  it('a faint voice the pitch line still follows → quiet (a quiet phone mic)', () =>
+    expect(at(frames(() => ({ level: -46 })), -70)).toBe('quiet'))
+  it('a clear, healthy voice is never called quiet', () => expect(at(frames(() => ({ level: -24 })), -60)).toBeNull())
   it('no complaints in an instrumental part', () => {
     const gap: ReferenceNote[] = [{ startTime: 20, endTime: 21, midiPitch: 60, confidence: 1, sung: true }]
     expect(voiceIssue({ frames: frames(() => ({ midi: null, level: -68 })), notes: gap, now: 3, floorDb: -70 })).toBeNull()

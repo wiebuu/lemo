@@ -44,6 +44,9 @@ export function voiceIssue({ frames, notes, now, floorDb, window = 2 }: CoachInp
   if (loudFrames >= 5) return 'clipping'
   // the room itself is loud: say so even when the voice still comes through
   if (floor > -40) return voiced >= 0.5 ? 'noise-behind' : 'noisy'
+  // heard, but faint: the pitch line may still follow it (a quiet mic is lifted for the detector),
+  // yet the take itself is thin and scores lower — say so
+  if (median < -40 || median - floor < 10) return voiced >= 0.5 ? 'quiet' : voiced < 0.15 && median < floor + 6 ? 'silent' : 'quiet'
   if (voiced >= 0.5) return null // heard well enough
   if (voiced < 0.15 && median < floor + 6) return 'silent'
   if (floor > -45) return 'noisy'

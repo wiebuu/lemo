@@ -16,8 +16,13 @@ export interface StemTrack {
   /** Seconds of `buffer` (from its start) that hold decoded audio. */
   loaded: number
   done: boolean
+  /** The download failed for good (a dropped connection that couldn't be picked up again). */
+  error?: Error | null
   subscribe(fn: Listener): () => void
 }
+
+/** A stream that gives no bytes for this long is dead (a phone that lost its signal), not slow. */
+const STALL_MS = 20_000
 
 /** Audio that's already all there. */
 export function wholeTrack(buffer: AudioBuffer): StemTrack {
@@ -52,6 +57,8 @@ export async function streamStem(
   res: Response,
   signal: AbortSignal,
   onBytes: (got: number, total: number) => void,
+  /** Fetches the file again, whole (a download that was cut short or stalled is redone, not left silent). */
+  refetch?: () => Promise<Response>,
 ): Promise<StemTrack> {
   const total = Number(res.headers.get('content-length')) || 0
   const reader = res.body?.getReader()
@@ -71,9 +78,15 @@ export async function streamStem(
   }
   const readMore = async () => {
     if (signal.aborted) throw new DOMException('aborted', 'AbortError')
-    const { done, value } = await reader.read()
-    if (value) append(value)
-    return !done
+    let timer: ReturnType<typeof setTimeout> | undefined
+    const stalled = new Promise<never>((_, no) => (timer = setTimeout(() => no(new Error('The download stalled.')), STALL_MS)))
+    try {
+      const { done, value } = await Promise.race([reader.read(), stalled])
+      if (value) append(value)
+      return !done
+    } finally {
+      clearTimeout(timer)
+    }
   }
   const readAll = async () => {
     while (await readMore()) {
@@ -185,22 +198,48 @@ export async function streamStem(
     track.emit(true)
   }
 
+  /** The whole file again, in one go: what a cut-short or stalled download falls back to. */
+  const redo = async (): Promise<boolean> => {
+    if (!refetch) return false
+    for (let attempt = 0; attempt < 2 && !signal.aborted; attempt++) {
+      try {
+        const buf = await ctx.decodeAudioData(await (await refetch()).arrayBuffer())
+        track.buffer = buf
+        track.loaded = buf.duration
+        track.done = true
+        track.error = null
+        track.emit(true)
+        return true
+      } catch {
+        await new Promise((r) => setTimeout(r, 900 * (attempt + 1)))
+      }
+    }
+    return false
+  }
+
   const pump = async () => {
     try {
       feed()
       while (await readMore()) feed()
       feed()
+      // a connection that closed early looks like the end of the file: the rest would be silence
+      if (total && got < total) throw new Error('The download was cut short.')
       await finish()
     } catch (e) {
       if (decoder.state !== 'closed') decoder.close()
+      reader.cancel().catch(() => undefined)
+      if (!signal.aborted && (await redo())) return
       track.error = e as Error
+      firstOut?.() // nothing was ever decoded: let the opening wait end (with the error)
       track.emit(true)
     }
   }
   void pump()
   await ready
-  if (failed && !track.buffer) {
+  if (!track.buffer) {
+    // nothing decoded yet (the decoder gave up, or the download never got going): wait for the outcome
     await new Promise<void>((r) => {
+      if (track.done || track.error) return r()
       const off = track.subscribe(() => (track.done || track.error) && (off(), r()))
     })
     if (track.error) throw track.error

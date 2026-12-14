@@ -45,6 +45,10 @@ export class PlaybackEngine {
   private guideGain: GainNode
   private metroGain: GainNode
   private voiceGain: GainNode
+  /** Everything is summed here and rounded off softly before the speakers (see softClip). */
+  private master: GainNode
+  /** What each bus should be set to (re-applied whenever playing starts). */
+  private vol = { backing: 1, guide: 1, metronome: 0.35, voice: 1 }
   /** Listens to the music (for the disco lights' beat): never routed to the speakers. */
   private musicTap: AnalyserNode
   private tapData: Uint8Array<ArrayBuffer> | null = null
@@ -86,6 +90,11 @@ export class PlaybackEngine {
   onEnded: (() => void) | null = null
   /** The sound stopped and only a tap can bring it back (shown as a note). */
   onSilenced: (() => void) | null = null
+  /** The song can't go on: its download broke and couldn't be picked up again. */
+  onFailed: ((message: string) => void) | null = null
+  private failed = false
+  /** A play() is waiting for the audio to wake up: a second tap must not start a second copy. */
+  private starting = false
 
   constructor() {
     setAudioSession('playback') // music: full quality, and it plays even with an iPhone on silent
@@ -95,7 +104,14 @@ export class PlaybackEngine {
     this.metroGain = this.ctx.createGain()
     this.metroGain.gain.value = 0.35
     this.voiceGain = this.ctx.createGain()
-    for (const g of [this.backingGain, this.guideGain, this.metroGain, this.voiceGain]) g.connect(this.ctx.destination)
+    // the stems and your voice add up: where that goes past full scale it would crackle, so
+    // the sum goes through a soft limiter (clean below ~80%: nothing changes there)
+    this.master = this.ctx.createGain()
+    this.master.gain.value = 0.5
+    const limiter = this.ctx.createWaveShaper()
+    limiter.curve = softClip()
+    for (const g of [this.backingGain, this.guideGain, this.metroGain, this.voiceGain]) g.connect(this.master)
+    this.master.connect(limiter).connect(this.ctx.destination)
     this.voiceChain = new VoiceChain(this.ctx, this.voiceGain)
     this.musicTap = this.ctx.createAnalyser()
     this.musicTap.fftSize = 2048
@@ -114,6 +130,7 @@ export class PlaybackEngine {
   private keepSoundOn() {
     const wanted = () => this.playing && this.ctx.state !== 'running' && this.ctx.state !== 'closed'
     this.ctx.addEventListener('statechange', () => {
+      if (this.ctx.state === 'running') this.syncGains()
       if (!wanted()) return
       void this.resumeSoon().then((ok) => {
         if (!ok && wanted()) this.onSilenced?.()
@@ -123,6 +140,53 @@ export class PlaybackEngine {
       if (this.ctx.state !== 'running' && this.ctx.state !== 'closed') void this.ctx.resume().catch(() => undefined)
     }
     for (const ev of ['pointerdown', 'touchend', 'keydown']) window.addEventListener(ev, onTouch, { capture: true, passive: true })
+    // back to the page (a call, the lock screen, another app): wake the sound if it went to sleep
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && wanted()) void this.resumeSoon()
+    })
+  }
+
+  /**
+   * Put every bus at the volume it should have, straight away. Volume moves are gradual
+   * (a glide to the new value); if one was lost while the sound was interrupted, a bus could
+   * stay at the wrong level until the next time the slider was touched. Starting to play
+   * always makes it right.
+   */
+  private syncGains() {
+    const now = this.ctx.currentTime
+    const buses = { backing: this.backingGain, guide: this.guideGain, metronome: this.metroGain, voice: this.voiceGain }
+    for (const [k, g] of Object.entries(buses) as [keyof typeof buses, GainNode][]) {
+      g.gain.cancelScheduledValues(now)
+      g.gain.setValueAtTime(this.vol[k], now)
+    }
+  }
+
+  // The audio clock stopped moving while it says "running" (an iPhone's output that went
+  // dead after the mic was switched or earphones changed): the sound is silent and nothing
+  // else shows it. Seen from the frame loop; waking the context up again brings it back.
+  private clockSeen = { ctx: 0, at: 0 }
+  private recovering = false
+  private watchClock() {
+    const c = this.ctx.currentTime
+    const now = performance.now()
+    if (c !== this.clockSeen.ctx || this.ctx.state !== 'running' || document.hidden) {
+      this.clockSeen = { ctx: c, at: now }
+      return
+    }
+    if (now - this.clockSeen.at < 1200 || this.recovering) return
+    this.recovering = true
+    void (async () => {
+      try {
+        await this.ctx.suspend()
+        await new Promise((r) => setTimeout(r, 60))
+        if (!(await this.resumeSoon(900)) && this.playing) this.onSilenced?.()
+      } catch {
+        /* closed meanwhile */
+      } finally {
+        this.clockSeen = { ctx: this.ctx.currentTime, at: performance.now() + 2500 } // give it time before looking again
+        this.recovering = false
+      }
+    })()
   }
 
   /** Resume, but never wait forever: an interrupted iPhone audio can hold this promise until it's touched. */
@@ -270,6 +334,17 @@ export class PlaybackEngine {
     if (!st) return
     const on = () => {
       if (this.stems !== st) return
+      const broke = st.backing.error ?? st.guide?.error
+      if (broke && broke.name !== 'AbortError' && !this.failed) {
+        // the rest of the song can't be had: say so, instead of waiting for it for ever
+        this.failed = true
+        if (this.anchor) this.pausedAt = clampSeek(this.heardTime(), this.duration)
+        this.stop()
+        this.buffering = false
+        this.emit()
+        this.onFailed?.('The song stopped loading. Check your connection, then open it again.')
+        return
+      }
       if (this.buffering && (this.allLoaded || this.loadedSec() >= this.pausedAt / this.speed + RESUME_AHEAD)) {
         this.buffering = false
         void this.play()
@@ -288,6 +363,7 @@ export class PlaybackEngine {
   async setSource(source: AudioSource | null) {
     this.stop()
     this.buffering = false
+    this.failed = false
     this.unwatch?.()
     this.loadAbort?.abort()
     this.source?.dispose?.()
@@ -353,17 +429,26 @@ export class PlaybackEngine {
   }
 
   setVolume(stem: 'backing' | 'guide' | 'metronome' | 'voice', v: number) {
+    this.vol[stem] = v
     const g = stem === 'backing' ? this.backingGain : stem === 'guide' ? this.guideGain : stem === 'voice' ? this.voiceGain : this.metroGain
     g.gain.setTargetAtTime(v, this.ctx.currentTime, 0.02)
   }
 
   async play() {
-    if (!this.stems || this.playing) return
+    if (!this.stems || this.playing || this.starting || this.failed) return
     this.buffering = false
-    if (this.ctx.state !== 'running' && !(await this.resumeSoon())) {
-      // (play is always a tap, so this rarely happens; the next tap resumes it)
-      this.onSilenced?.()
+    if (this.ctx.state !== 'running') {
+      // waiting for the audio to wake up: other play() calls (a second tap, a seek, the
+      // download catching up) must not start a second copy of the song on top of this one
+      this.starting = true
+      try {
+        if (!(await this.resumeSoon())) this.onSilenced?.() // (play is a tap, so this rarely happens; the next tap resumes it)
+      } finally {
+        this.starting = false
+      }
+      if (this.playing || !this.stems) return
     }
+    this.syncGains()
     if (this.pausedAt >= this.duration - 0.05) this.pausedAt = this.loop?.start ?? 0
     if (this.window && (this.pausedAt >= this.window.end - 0.05 || this.pausedAt < this.window.start)) this.pausedAt = this.window.start
     const bufferOffset = this.pausedAt / this.speed
@@ -524,6 +609,7 @@ export class PlaybackEngine {
   /** Call every animation frame: handles looping, song end and metronome scheduling. */
   tick() {
     if (!this.anchor) return
+    this.watchClock()
     const t = this.time()
     const jump = loopJump(t, this.loop)
     if (jump !== null) {
@@ -620,6 +706,21 @@ export class PlaybackEngine {
     this.listeners.clear()
     void this.ctx.close()
   }
+}
+
+/**
+ * The master limiter's curve. The mix goes in at half level, so the curve sees −2…+2 of the
+ * mix: straight up to 0.8 (nothing changes), then a smooth knee that levels off at 1.
+ */
+function softClip(): Float32Array<ArrayBuffer> {
+  const n = 4097
+  const c = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const x = (i / (n - 1) - 0.5) * 4
+    const a = Math.abs(x)
+    c[i] = a <= 0.8 ? x : Math.sign(x) * (0.8 + 0.2 * Math.tanh((a - 0.8) / 0.2))
+  }
+  return c
 }
 
 function click(ctx: BaseAudioContext, out: AudioNode, when: number, accent: boolean) {

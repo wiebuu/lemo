@@ -26,11 +26,11 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { on: 'home', target: '[data-tour="featured"]', title: 'Songs people know', body: 'The best-known songs in your language, in a new order each visit. Swipe sideways for more, or tap ▷ to hear 10 seconds.' },
+  { on: 'home', target: '[data-tour="featured"]', title: 'Songs people know', body: 'The best-known songs in your language, in a new order each visit. Swipe sideways for more, or tap ▷ to watch 10 seconds.' },
   { on: 'home', target: 'button[aria-label="search songs, upload one or paste a link"]', title: 'Find any song', body: 'Search by title, artist or a line of the lyrics. You can also paste a YouTube link to add a song that isn’t here yet.' },
   { on: 'home', target: '[data-tour="featured"] button[aria-label^="sing "]', title: 'Open a song', body: 'Let’s try one. Tap this song to open it.', press: true, hint: 'Tap the song' },
   { on: 'song', target: '[aria-label^="pitch graph"]', title: 'The pitch graph', body: 'Time moves right to left past the line in the middle. The grey line is how the original singer sings; higher on the graph means a higher note.' },
-  { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song to hear how it goes, with the melody moving across the graph. Press it again to pause.', press: true, hint: 'Tap play' },
+  { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song: its video starts, and the melody moves across the graph. Press it again to pause.', press: true, hint: 'Tap play' },
   { on: 'song', target: 'button[aria-label="microphone"]', title: 'Turn on your mic', body: 'Sing and your voice draws a coloured line on the graph, right on top of the singer’s. Your browser asks for permission once. Earphones work best.', press: true, hint: 'Tap the mic' },
   { on: 'song', target: 'button[aria-label="start test"]', title: 'Get a score', body: 'When you’re ready, start a test and sing along. Stop whenever you like: you get a score for pitch, key, rhythm and more. 45 seconds or more can land you on the leaderboard.' },
   { on: 'song', target: '[data-tour="settings-bar"]', title: 'Practice tools', body: 'Slow the song down, change the difficulty and scoring, choose what the graph shows, and pick the lyrics’ script.' },

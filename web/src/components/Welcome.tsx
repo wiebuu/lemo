@@ -88,6 +88,29 @@ function SongsPic() {
   )
 }
 
+/** a phone and a computer: the video above the graph, and behind it */
+function VideoPic() {
+  return (
+    <Pic label="on a phone the song's video sits above the graph; on a computer it is behind it">
+      <g className="wl-pop">
+        <rect x="46" y="14" width="66" height="132" rx="11" fill="var(--bg)" stroke="var(--text)" strokeOpacity=".22" strokeWidth="1.5" />
+        <rect x="52" y="24" width="54" height="32" rx="5" fill="var(--main)" fillOpacity=".28" />
+        <path d="M75 34 L85 40 L75 46Z" fill="var(--main)" />
+        <path d="M56 94 C62 94 63 82 70 82 S79 90 86 88 S95 76 102 78" pathLength={1} className="wl-draw" fill="none" stroke="var(--text)" strokeOpacity=".75" strokeWidth="2.5" strokeLinecap="round" />
+        <rect x="60" y="116" width="38" height="4" rx="2" fill="var(--main)" />
+        <circle cx="79" cy="133" r="5" fill="var(--text)" fillOpacity=".25" />
+      </g>
+      <g className="wl-pop" style={{ animationDelay: '120ms' }}>
+        <rect x="136" y="30" width="146" height="92" rx="9" fill="var(--main)" fillOpacity=".2" stroke="var(--text)" strokeOpacity=".22" strokeWidth="1.5" />
+        <path d="M203 43 L217 51 L203 59Z" fill="var(--main)" fillOpacity=".55" />
+        <path d="M152 88 C166 88 169 76 186 76 S209 84 226 82 S249 70 266 72" pathLength={1} className="wl-draw wl-late" fill="none" stroke="var(--text)" strokeWidth="3" strokeLinecap="round" />
+        <rect x="182" y="106" width="54" height="4" rx="2" fill="var(--main)" />
+        <path d="M120 130 H298" stroke="var(--text)" strokeOpacity=".22" strokeWidth="3" strokeLinecap="round" />
+      </g>
+    </Pic>
+  )
+}
+
 function MicPic() {
   return (
     <Pic label="a microphone hearing you sing, the lyrics lighting up word by word">
@@ -235,9 +258,10 @@ const TOPICS: Topic[] = [
   {
     id: 'how', title: 'How it works', blurb: 'pick a song, sing, get a score', icon: Play,
     cards: [
-      { title: 'Pick a song you love', pic: <SongsPic />, body: 'Thousands of songs in many languages, each one split into the music and the original singer’s voice. Tap a song and it plays with its lyrics.' },
-      { title: 'Sing along', pic: <MicPic />, body: 'Turn on the mic and sing with the music. Lemody listens in your browser: nothing to install, and your voice isn’t uploaded.' },
-      { title: 'See how you did', pic: <ScorePic />, body: 'Every take gets a score, split into pitch, key, rhythm and steadiness, so you know exactly what to work on next.' },
+      { title: 'Pick a song you love', pic: <SongsPic />, body: 'Over a thousand songs in many languages. Tap ▷ on a song to watch 10 seconds of it, or tap its name to open it with its lyrics.' },
+      { title: 'The song plays from its video', pic: <VideoPic />, body: 'The music comes from the song’s own YouTube video. On a phone it sits above the graph, on a computer it fills the screen behind it. The lyrics run underneath.' },
+      { title: 'Sing along', pic: <MicPic />, body: 'Turn on the mic and sing with the music. Lemody listens in your browser, with nothing to install. A take is only uploaded if it makes today’s top and you agreed to that.' },
+      { title: 'See how you did', pic: <ScorePic />, body: 'Every take gets a score, split into pitch, key, rhythm and steadiness, so you know what to work on next. Press play on the results to hear yourself with the music.' },
     ],
   },
   {

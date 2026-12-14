@@ -1,0 +1,92 @@
+import { useEffect, useRef, useState } from 'react'
+import { createPortal } from 'react-dom'
+import { X } from 'lucide-react'
+import { apologyShown, hideApology } from '../state/apology'
+
+/** The video's own background, so it has no edges on the panel it stands on. */
+const STAGE = '#15191c'
+
+const CHANGES = [
+  'Songs now play from their own YouTube video, and you see it while you sing.',
+  'The 10-second previews are short videos too.',
+  'While you practise, the speed has four steps, and the singer’s voice can’t be turned down by itself.',
+]
+
+/** A note from Vishwas about the new look: sorry, why, and what changed. */
+export function Apology({ onClose }: { onClose: () => void }) {
+  const [never, setNever] = useState(false)
+  const video = useRef<HTMLVideoElement>(null)
+  const close = () => {
+    if (never) hideApology()
+    onClose()
+  }
+  const closing = useRef(close)
+  closing.current = close
+
+  useEffect(() => {
+    apologyShown()
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.stopPropagation()
+        closing.current()
+      }
+    }
+    window.addEventListener('keydown', onKey, true)
+    return () => window.removeEventListener('keydown', onKey, true)
+  }, [])
+
+  // it plays once and stays on its last picture; where it may not play by itself (less motion
+  // asked for, a phone saving battery) it rests on the bow
+  useEffect(() => {
+    const v = video.current!
+    const rest = () => void (v.currentTime = 5)
+    v.muted = true
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) rest()
+    else v.play().catch((e: Error) => e.name === 'NotAllowedError' && rest())
+  }, [])
+
+  return createPortal(
+    <div data-page-dialog className="overlay-in fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-6"
+      onMouseDown={(e) => e.target === e.currentTarget && close()}>
+      <div role="dialog" aria-modal aria-labelledby="apology-title"
+        className="sheet-in modal-card relative w-full sm:max-w-[25rem] rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94dvh] overflow-y-auto overscroll-contain">
+        <div className="h-40 sm:h-44 flex justify-center overflow-hidden" style={{ background: STAGE }}>
+          <video ref={video} src="/apology.mp4" poster="/apology.jpg" muted playsInline preload="auto" disablePictureInPicture
+            aria-label="a man kneels down and bows low to say sorry" className="h-full w-auto aspect-[4/3] pointer-events-none"
+            style={{ maskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)', WebkitMaskImage: 'linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent)' }} />
+        </div>
+        <button type="button" onClick={close} aria-label="close"
+          className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10"><X size={16} /></button>
+
+        <div className="px-5 sm:px-6 pt-4 sm:pt-5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-5">
+          <h2 id="apology-title" className="text-[17px] sm:text-lg font-semibold tracking-tight text-text">I’m sorry for changing Lemody</h2>
+          <p className="mt-1.5 text-[13px] leading-relaxed text-text/75">
+            Many of you loved how simple and quiet it looked, and so did I. We had to change it because of copyright: the songs belong to the people who made them.
+          </p>
+          <div className="mt-3 text-[12.5px] font-medium text-text">What’s different</div>
+          <ul className="mt-1.5 space-y-1 text-[12.5px] leading-snug text-text/75">
+            {CHANGES.map((c) => (
+              <li key={c} className="flex gap-2"><span aria-hidden className="mt-[7px] w-1 h-1 shrink-0 rounded-full bg-main" />{c}</li>
+            ))}
+          </ul>
+          <p className="mt-3 text-[13px] leading-relaxed text-text/75">
+            The lyrics, the graph, your scores and hearing yourself back are all still here. A few smaller changes will come in the next days, but the biggest ones are done. Thank you for staying.
+          </p>
+          <div className="mt-3.5">
+            <div className="text-[14px] font-semibold text-text leading-tight">Vishwas Singh</div>
+            <div className="text-[11.5px] text-sub mt-0.5">Founder, Lemody</div>
+          </div>
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <label className="flex items-center gap-2 py-2 text-[12.5px] text-sub hover:text-text cursor-pointer select-none">
+              <input type="checkbox" checked={never} onChange={(e) => setNever(e.target.checked)} className="w-4 h-4 accent-[var(--main)] shrink-0" />
+              Don’t show again
+            </label>
+            <button type="button" onClick={close}
+              className="h-10 px-5 rounded-full bg-text text-bg text-[13px] font-medium hover:opacity-90 active:scale-[.98] transition-all">Back to singing</button>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body,
+  )
+}

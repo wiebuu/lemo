@@ -24,6 +24,7 @@ import { TopConsent } from './components/TopConsent'
 import { askToSaveResultsOnce } from './state/signInAsk'
 import { signedIn, useAuth } from './auth/firebase'
 import { firstVisitWelcome, freshAccount } from './state/welcome'
+import { apologyDue, hideApology } from './state/apology'
 import { Tour } from './components/Tour'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
@@ -38,6 +39,7 @@ const LyricsEditor = lazy(early(() => import('./components/LyricsEditor').then((
 const FixLyrics = lazy(early(() => import('./components/FixLyrics').then((m) => ({ default: m.FixLyrics }))))
 const SettingsPanel = lazy(early(() => import('./components/SettingsPanel').then((m) => ({ default: m.SettingsPanel }))))
 const Disco = lazy(early(() => import('./components/Disco').then((m) => ({ default: m.Disco }))))
+const Apology = lazy(() => import('./components/Apology').then((m) => ({ default: m.Apology })))
 const Welcome = lazy(early(() => import('./components/Welcome').then((m) => ({ default: m.Welcome }))))
 
 export default function App() {
@@ -72,6 +74,15 @@ export default function App() {
   const closeWelcome = useCallback(() => {
     setWelcome(null)
     studio.updateSettings({ welcomeDone: true, tutorialDone: true }) // the song tutorial would only repeat it
+  }, [])
+  // the note about the new look (three days): not for someone new, who never saw the old one
+  const [apology, setApology] = useState(false)
+  useEffect(() => {
+    if (!apologyDue()) return
+    if (firstVisitWelcome(studio.snap.settings)) return hideApology()
+    if (location.pathname !== '/') return
+    const t = setTimeout(() => !studio.snap.session && setApology(true), 600)
+    return () => clearTimeout(t)
   }, [])
   // ocean until a signed-in singer picks a theme: signing in brings theirs, signing out ocean back
   const authStatus = useAuth().status
@@ -271,6 +282,7 @@ export default function App() {
       )}
       <Suspense fallback={null}>
         {headphones.show && <HeadphoneNote onClose={headphones.close} />}
+        {apology && !welcome && <Apology onClose={() => setApology(false)} />}
         {welcome && <Welcome fresh={welcome.fresh} name={welcome.name} onClose={closeWelcome} />}
         <Tour />
         {s.settings.disco && s.track && !phone && <Disco />}

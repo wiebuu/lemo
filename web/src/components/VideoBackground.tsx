@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import type { EmbedAudio } from '../audio/embed'
 import { studio } from '../state/studio'
+import { backdropBrightness, isLight, bgLight } from '../lib/backdropLight'
+import { useStudio } from './ui'
 
 /**
  * The song's own video: it is where the music comes from (audio/embed.ts), and it is the
@@ -15,6 +17,19 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
   const box = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
+  const track = useStudio().track?.id
+
+  // computer: how light the picture is under the graph, so its lines can turn dark over it
+  useEffect(() => {
+    if (phone || !track?.startsWith('yt-')) return void studio.setBackdropLight(false)
+    let live = true
+    studio.setBackdropLight(false)
+    void backdropBrightness(track.slice(3)).then((b) => live && studio.setBackdropLight(isLight(b, bgLight())))
+    return () => {
+      live = false
+      studio.setBackdropLight(false)
+    }
+  }, [track, phone])
 
   useEffect(() => {
     const el = box.current!

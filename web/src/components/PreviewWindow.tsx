@@ -156,7 +156,7 @@ function Window({ id, loading, video, at, anchor }: { id: string; loading: boole
   // (drawn at once, off screen, so the player has its place while the position is worked out)
   const at0 = pos ?? { left: -9999, top: 0, arrow: -1, above: true, w: WIDTH }
   return (
-    <div ref={root} className="preview-in fixed z-50"
+    <div ref={root} className="preview-in fixed z-[95]"
       style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: `${Math.max(0, at0.arrow)}px ${at0.above ? '100%' : '0'}`, filter: 'drop-shadow(0 14px 28px rgb(0 0 0 / .45)) drop-shadow(0 2px 6px rgb(0 0 0 / .3))' }}>
       <div className="relative rounded-[14px] overflow-hidden" style={{ background: INK }}>
         <div className="relative" style={{ height: VIDEO_H }}>

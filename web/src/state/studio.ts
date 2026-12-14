@@ -366,6 +366,13 @@ export class Studio {
 
   /** A picture is playing behind the graph (set by the video backdrop): the graph then draws only its lines. */
   videoActive = false
+  /** The picture behind the graph is light: the graph draws dark lines (see lib/backdropLight). */
+  backdropLight = false
+  setBackdropLight(on: boolean) {
+    if (this.backdropLight === on) return
+    this.backdropLight = on
+    this.viewDirty = true
+  }
   setVideoOn(on: boolean) {
     if (this.videoActive === on) return
     this.videoActive = on
@@ -2361,6 +2368,7 @@ export class Studio {
       semitoneSpan: s.semitoneSpan,
       showGrid: s.showGrid,
       bare: this.videoActive,
+      light: this.backdropLight,
       showNoteNames: s.showNoteNames,
       melodyView: s.melodyView,
       lineDetail: s.lineDetail,

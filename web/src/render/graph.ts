@@ -38,6 +38,8 @@ export interface GraphView {
   showGrid: boolean
   /** a picture plays behind the graph: no grid, just the lines */
   bare?: boolean
+  /** the picture behind is light: dark lines */
+  light?: boolean
   showNoteNames: boolean
   melodyView: MelodyView
   lineDetail: LineDetail
@@ -68,6 +70,8 @@ export class GraphRenderer {
   private dpr = 1
   private center = 64
   private p: Palette = readPalette()
+  private pBase = this.p
+  private pLight = lightPalette(this.p)
   private font = '"Roboto Mono", ui-monospace, monospace'
   private canvas: HTMLCanvasElement
   /** lit melody, the dot's spring, sparks, pops and the streak (see juice.ts) */
@@ -108,7 +112,9 @@ export class GraphRenderer {
   stale = true
 
   refreshTheme() {
-    this.p = readPalette()
+    this.pBase = readPalette()
+    this.pLight = lightPalette(this.pBase)
+    this.p = this.pBase
     this.stale = true
   }
 
@@ -127,6 +133,7 @@ export class GraphRenderer {
   }
 
   draw(view: GraphView) {
+    this.p = view.bare && view.light ? this.pLight : this.pBase
     const { ctx, w, h, p } = this
     const now = performance.now() / 1000
     const step = this.drawnAt && now - this.drawnAt < 0.5 ? Math.min(0.05, now - this.drawnAt) : 1 / 60
@@ -202,6 +209,7 @@ export class GraphRenderer {
     const mLo = Math.floor(this.center - span / 2) - 1
     const mHi = Math.ceil(this.center + span / 2) + 1
     this.bareNow = !!v.bare
+    this.lightNow = !!v.bare && !!v.light
     if (v.showGrid && !v.bare) {
       for (let m = mLo; m <= mHi; m++) {
         const y = Math.round(Y(m)) + 0.5
@@ -471,6 +479,7 @@ export class GraphRenderer {
 
   /** A picture is behind the graph (computer): the lines are a little thicker, with a soft dark halo so they stand out. */
   private bareNow = false
+  private lightNow = false
   private thick(w: number) {
     return this.bareNow ? w * 1.12 : w
   }
@@ -479,12 +488,20 @@ export class GraphRenderer {
     const { ctx } = this
     // a soft shadow under the line (blurred, no hard edge); the line itself is painted over it
     ctx.save()
-    ctx.shadowColor = 'rgba(0,0,0,0.5)'
+    const halo = this.lightNow ? '255,255,255' : '0,0,0'
+    ctx.shadowColor = `rgba(${halo},0.55)`
     ctx.shadowBlur = 9
     ctx.shadowOffsetY = 1
-    ctx.strokeStyle = 'rgba(0,0,0,0.55)'
+    ctx.strokeStyle = `rgba(${halo},0.55)`
     ctx.lineWidth = w
     ctx.stroke(path)
+    if (this.lightNow) {
+      // dark lines over a picture that is light in places and dark in others: a light edge keeps them clear on both
+      ctx.shadowBlur = 0
+      ctx.strokeStyle = 'rgba(255,255,255,0.85)'
+      ctx.lineWidth = w + 3.2
+      ctx.stroke(path)
+    }
     ctx.restore()
   }
 
@@ -1186,6 +1203,18 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   r = Math.min(r, w / 2, h / 2)
   ctx.beginPath()
   ctx.roundRect(x, y, w, h, r)
+}
+
+/** The same palette turned dark, for lines over a light picture. */
+function lightPalette(p: Palette): Palette {
+  const dark = (c: string, k: number) => {
+    if (!c.startsWith('#')) return '#1b2024'
+    const h = c.slice(1)
+    const n = parseInt((h.length === 3 ? h.split('').map((x) => x + x).join('') : h).slice(0, 6), 16)
+    const f = (v: number) => Math.round(v * k).toString(16).padStart(2, '0')
+    return `#${f((n >> 16) & 255)}${f((n >> 8) & 255)}${f(n & 255)}`
+  }
+  return { ...p, bg: '#ffffff', text: '#0e1215', sub: '#2b3238', main: dark(p.main, 0.5), main2: dark(p.main2, 0.5), voice: dark(p.voice, 0.55) }
 }
 
 function readPalette(): Palette {

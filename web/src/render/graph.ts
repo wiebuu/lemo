@@ -36,6 +36,8 @@ export interface GraphView {
   pxPerSec: number
   semitoneSpan: number
   showGrid: boolean
+  /** a picture plays behind the graph: no grid, just the lines */
+  bare?: boolean
   showNoteNames: boolean
   melodyView: MelodyView
   lineDetail: LineDetail
@@ -199,7 +201,7 @@ export class GraphRenderer {
     // Pitch grid
     const mLo = Math.floor(this.center - span / 2) - 1
     const mHi = Math.ceil(this.center + span / 2) + 1
-    if (v.showGrid) {
+    if (v.showGrid && !v.bare) {
       for (let m = mLo; m <= mHi; m++) {
         const y = Math.round(Y(m)) + 0.5
         const isC = ((m % 12) + 12) % 12 === 0
@@ -214,10 +216,12 @@ export class GraphRenderer {
       }
     }
 
-    // Time grid
+    // Time grid (not over a picture)
     ctx.font = `10px ${this.font}`
     ctx.textBaseline = 'alphabetic'
-    if (v.tempo) {
+    if (v.bare) {
+      /* nothing */
+    } else if (v.tempo) {
       const beat = 60 / v.tempo
       const first = Math.ceil((t0 - (v.firstBeat ?? 0)) / beat)
       for (let b = first; (v.firstBeat ?? 0) + b * beat < t1; b++) {

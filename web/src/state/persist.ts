@@ -39,6 +39,8 @@ export interface Settings {
   /** Manual latency compensation in ms; null = use the browser's estimate. */
   latencyMs: number | null
   showGrid: boolean
+  /** the song's video plays, muted, behind the graph (songs from YouTube) */
+  videoBg: boolean
   showNoteNames: boolean
   melodyView: MelodyView
   lineDetail: LineDetail
@@ -90,6 +92,7 @@ export const DEFAULT_SETTINGS: Settings = {
   toleranceCents: 50,
   latencyMs: null,
   showGrid: true,
+  videoBg: true,
   showNoteNames: true,
   melodyView: 'line',
   lineDetail: 'natural',

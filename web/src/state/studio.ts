@@ -354,6 +354,20 @@ export class Studio {
     return (this.engine?.outputLatency ?? 0.02) + 0.015
   }
 
+  /** A picture is playing behind the graph (set by the video backdrop): the graph then draws only its lines. */
+  videoActive = false
+  setVideoOn(on: boolean) {
+    if (this.videoActive === on) return
+    this.videoActive = on
+    this.viewDirty = true
+  }
+
+  /** The YouTube video of the open song, when it came from YouTube. */
+  get videoId(): string | null {
+    const id = this.analyzerId
+    return id && id.startsWith('yt-') ? id.slice(3) : null
+  }
+
   /** The song time the singer is hearing now (playhead). */
   heardTime(): number {
     const e = this.engine
@@ -2202,6 +2216,7 @@ export class Studio {
       pxPerSec: s.pxPerSec,
       semitoneSpan: s.semitoneSpan,
       showGrid: s.showGrid,
+      bare: this.videoActive,
       showNoteNames: s.showNoteNames,
       melodyView: s.melodyView,
       lineDetail: s.lineDetail,

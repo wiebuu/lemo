@@ -456,11 +456,13 @@ def song_catalog() -> list[dict]:
     except userdata.Unavailable:
         started = {}
     out = []
+    licences = catalog._licences()
     for e in catalog.all_songs():
         if not catalog.is_public(e["id"]):
             continue
         plays = int(e.get("plays") or 0)
         out.append({**{k: e.get(k) for k in ("id", "title", "artist", "duration", "lang", "featured", "preview", "addedAt", "range")},
+                    "licence": catalog.licence_of(e["id"], licences),
                     # a result is always on a started test (plays from before tests were counted per song)
                     "plays": plays, "sung": max(plays, started.get(e["id"], 0)), "views": popularity.views(e["id"])})
     return out

@@ -90,6 +90,8 @@ export interface CatalogItem {
   addedAt?: number | null
   /** the original singer's [low, high, middle] notes (MIDI), for songs for your voice */
   range?: [number, number, number] | null
+  /** unlicensed | user-upload | public-domain | cc0 | cc-by | cc-by-sa | original | licensed */
+  licence?: string
 }
 
 export type JobStage = 'queued' | 'fetching' | 'preprocessing' | 'separating' | 'melody' | 'finishing' | 'done' | 'failed' | 'cancelled'

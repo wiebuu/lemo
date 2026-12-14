@@ -39,6 +39,29 @@ def _save(cat: dict) -> None:
     tmp.replace(_file())
 
 
+# What Lemody may do with a song's audio and lyrics. Nothing is hidden because of it yet: it is
+# how the catalog is sorted into what is safe to keep public and what is not.
+#   unlicensed   a recording from YouTube: someone else's copyright (the default for "yt-" songs)
+#   user-upload  a singer's own upload: they say it is theirs, which Lemody has not checked
+#   public-domain, cc0, cc-by, cc-by-sa, original, licensed   safe to host (see licences.json)
+SAFE = {"public-domain", "cc0", "cc-by", "cc-by-sa", "original", "licensed"}
+
+
+def _licences() -> dict[str, dict]:
+    """licences.json (in the data folder): {song id: {"licence": ..., "source": url, "by": name}}."""
+    try:
+        return json.loads((CONFIG.data_dir / "licences.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return {}
+
+
+def licence_of(song_id: str, table: dict[str, dict] | None = None) -> str:
+    given = (table if table is not None else _licences()).get(song_id, {}).get("licence")
+    if given:
+        return given
+    return "user-upload" if song_id.startswith("up-") else "unlicensed"
+
+
 def voice_range(ref: dict) -> list[float] | None:
     """[low, high, middle] of the original singer's notes (MIDI): the 3rd and 97th percentile
     and the median, weighted by how long each note is held, so a stray note doesn't count.
@@ -78,6 +101,7 @@ def entry(song_dir: Path) -> dict | None:
         "addedAt": ref.get("createdAt") or int(time.time()),
         "preview": (song_dir / PREVIEW).exists(),
         "range": voice_range(ref),
+        "licence": licence_of(sid),
     }
 
 

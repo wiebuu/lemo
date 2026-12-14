@@ -157,13 +157,17 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
     <div ref={root} className="preview-in fixed z-50" style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: at0.above ? 'bottom' : 'top' }}>
       <div className="rounded-2xl overflow-hidden bg-bg ring-1 ring-line shadow-2xl"
         style={{ boxShadow: '0 18px 50px -12px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in srgb, var(--main) 14%, transparent)' }}>
-        <div ref={host} className="relative w-full bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" style={{ height: VIDEO_H }} />
+        <div className="relative" style={{ height: VIDEO_H }}>
+          <div ref={host} className="absolute inset-0 bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" />
+          {/* the edge where the video meets the strip fades away instead of cutting */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-3" style={{ background: 'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 55%, black))' }} />
+        </div>
         {/* our controls: under the video, never over it. No line: the strip itself fills with a
             soft gradient of the theme colour as the ten seconds pass */}
         <div className="relative flex items-center justify-between px-2.5 overflow-hidden"
-          style={{ height: BAR, background: 'linear-gradient(180deg, color-mix(in srgb, var(--main) 10%, var(--bg)), color-mix(in srgb, var(--main) 4%, var(--bg)))' }}>
+          style={{ height: BAR, background: 'color-mix(in srgb, var(--bg) 55%, black)' }}>
           <div aria-hidden className="absolute inset-y-0 left-0 transition-[width] duration-200 ease-linear"
-            style={{ width: `${progress * 100}%`, background: 'linear-gradient(90deg, color-mix(in srgb, var(--main) 6%, transparent), color-mix(in srgb, var(--main) 34%, transparent))' }} />
+            style={{ width: `${progress * 100}%`, background: 'linear-gradient(90deg, rgb(255 255 255 / .02), rgb(255 255 255 / .12))' }} />
           <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
             style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--main) 78%, white) 0%, var(--main) 48%, color-mix(in srgb, var(--main) 62%, black) 100%)', boxShadow: '0 2px 8px -2px color-mix(in srgb, var(--main) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / .28)' }}
             className="relative shrink-0 w-6 h-6 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">

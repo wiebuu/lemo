@@ -179,7 +179,7 @@ export default function App() {
       {s.track ? (
         <main className={cx('flex-1 min-h-0 flex flex-col py-1', phone ? 'gap-1.5' : 'gap-3')}>
           {/* Options only in practice: they fold away during a test and on the results. */}
-          <div className="fold" data-closed={s.session || !!s.lastResult}>
+          <div className="fold relative z-10" data-closed={s.session || !!s.lastResult}>
             <div>
               {/* the settings bar and, right beside it, the view (lyrics size, graph / lyrics only)
                   in its own pill: centred together */}

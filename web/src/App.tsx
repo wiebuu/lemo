@@ -183,7 +183,7 @@ export default function App() {
             <div>
               {/* the settings bar and, right beside it, the view (lyrics size, graph / lyrics only)
                   in its own pill: centred together */}
-              <div className="pt-2.5 sm:pt-4 pb-1 flex justify-center">
+              <div className="pt-1.5 sm:pt-4 pb-0.5 sm:pb-1 flex justify-center">
                 {/* one soft pill behind the whole bar: a faint fill, no border */}
                 <div data-tour="settings-bar" className="max-w-full min-w-0 flex items-center gap-1 rounded-full bg-sub-alt/60 px-2 sm:px-3">
                   <div className="min-w-0"><ErrorBoundary label="settings bar"><ConfigBar /></ErrorBoundary></div>
@@ -216,7 +216,7 @@ export default function App() {
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
-            results ? (phone ? 'h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[3.5rem] py-1' : 'min-h-[4.5rem] py-3')}>
+            results ? (phone ? 'h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player

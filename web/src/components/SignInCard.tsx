@@ -14,16 +14,16 @@ export function SignInCard({ icon, title, body, onSignIn, onClose }: {
     <div data-page-dialog className="overlay-in fixed inset-0 z-[85] bg-black/55 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-4"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal aria-label={title}
-        className="modal-in modal-card relative w-full sm:max-w-[20rem] rounded-t-3xl sm:rounded-3xl shadow-2xl px-6 pt-7 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-4 text-center">
+        className="modal-in modal-card relative w-full sm:max-w-[20rem] rounded-t-3xl sm:rounded-3xl shadow-2xl px-4 sm:px-6 pt-5 sm:pt-7 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:pb-4 text-center">
         <button type="button" onClick={onClose} aria-label="close" className="absolute top-3 right-3 w-7 h-7 rounded-full flex items-center justify-center text-sub hover:text-text hover:bg-sub-alt"><X size={15} /></button>
-        <span className="mx-auto w-11 h-11 rounded-2xl bg-main/12 text-main flex items-center justify-center">{icon}</span>
-        <div className="mt-3.5 text-[16px] font-semibold tracking-tight text-text">{title}</div>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-sub text-balance">{body}</p>
+        <span className="mx-auto w-9 h-9 sm:w-11 sm:h-11 rounded-2xl bg-main/12 text-main flex items-center justify-center">{icon}</span>
+        <div className="mt-2.5 sm:mt-3.5 text-[14px] sm:text-[16px] font-semibold tracking-tight text-text">{title}</div>
+        <p className="mt-1 sm:mt-1.5 text-[12px] sm:text-[13px] leading-snug sm:leading-relaxed text-sub text-balance">{body}</p>
         <button type="button" onClick={onSignIn}
-          className="mt-5 w-full h-11 rounded-full bg-text text-bg text-[13.5px] font-medium flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[.98] transition-all">
+          className="mt-3.5 sm:mt-5 w-full h-10 sm:h-11 rounded-full bg-text text-bg text-[13.5px] font-medium flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[.98] transition-all">
           <Google /> Continue with Google
         </button>
-        <button type="button" onClick={onClose} className="mt-1 w-full h-9 text-[12.5px] text-sub hover:text-text">Not now</button>
+        <button type="button" onClick={onClose} className="mt-0.5 sm:mt-1 w-full h-8 sm:h-9 text-[12px] sm:text-[12.5px] text-sub hover:text-text">Not now</button>
       </div>
     </div>,
     document.body,

@@ -42,14 +42,14 @@ export function LiveStats({ big, center }: { big?: boolean; /** phones: the song
   const hidden = { display: 'none' }
 
   return (
-    <div className={cx('relative flex items-center justify-between px-1 transition-all duration-500', center ? 'gap-2' : 'gap-4', big ? 'min-h-[4.5rem]' : 'min-h-[2.75rem]')}>
+    <div className={cx('relative flex items-center justify-between px-1 transition-all duration-500', center ? 'gap-2' : 'gap-4', big ? (phone ? 'min-h-[3.25rem]' : 'min-h-[4.5rem]') : (phone ? 'min-h-[1.75rem]' : 'min-h-[2.75rem]'))}>
       {/* phones: a little smaller, the hints right beside it — clear of the centred switch */}
       {/* phones: a fixed width (fits "C#4" and two hints), so what's centred beside it never moves */}
       <div className={cx('flex items-center shrink-0', phone ? 'gap-1 w-[8.25rem] overflow-hidden' : 'gap-3')}>
         <Tip tip="The note you're singing right now.">
-          <span ref={note} className={cx('font-medium tabular-nums w-[3.5ch] transition-all duration-500', big ? 'text-6xl' : phone ? 'text-3xl' : 'text-4xl')} />
+          <span ref={note} className={cx('font-medium tabular-nums w-[3.5ch] transition-all duration-500', big ? (phone ? 'text-4xl' : 'text-6xl') : phone ? 'text-2xl' : 'text-4xl')} />
         </Tip>
-        <span className={cx('flex items-center transition-transform duration-500 origin-left', phone ? 'gap-1' : 'gap-2', big && 'scale-[1.35]')}>
+        <span className={cx('flex items-center transition-transform duration-500 origin-left', phone ? 'gap-1' : 'gap-2', big && (phone ? 'scale-[1.1]' : 'scale-[1.35]'))}>
           <span ref={reg('on')} style={hidden}><Tip tip="On the line"><Check className="text-main" size={phone ? 22 : 26} /></Tip></span>
           <span ref={reg('up')} style={hidden}><Tip tip="Go a little higher"><ArrowUp className="text-flat" size={phone ? 22 : 26} /></Tip></span>
           <span ref={reg('down')} style={hidden}><Tip tip="Go a little lower"><ArrowDown className="text-sharp" size={phone ? 22 : 26} /></Tip></span>

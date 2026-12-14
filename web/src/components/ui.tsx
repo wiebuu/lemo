@@ -463,19 +463,19 @@ export function Eq() {
 export function BusyCard({ label, progress, detail }: { label: string; progress: number | null; detail: string | null }) {
   const pct = progress === null ? null : Math.round(Math.min(1, Math.max(0, progress)) * 100)
   return (
-    <div className="fade-in w-72 max-w-[85vw] rounded-xl modal-card px-5 py-4 shadow-2xl" role="status" aria-live="polite">
+    <div className="fade-in w-60 sm:w-72 max-w-[85vw] rounded-xl modal-card px-4 sm:px-5 py-3 sm:py-4 shadow-2xl" role="status" aria-live="polite">
       <div className="flex items-baseline justify-between gap-3 text-sm">
         <span className="text-text font-medium truncate">{label}</span>
         {pct !== null && <span className="text-xs text-sub tabular-nums font-mono">{pct}%</span>}
       </div>
-      <div className="mt-3 h-1 rounded-full bg-sub-alt overflow-hidden">
+      <div className="mt-2 sm:mt-3 h-1 rounded-full bg-sub-alt overflow-hidden">
         {pct === null ? (
           <div className="busy-indeterminate h-full w-1/3 rounded-full bg-main" />
         ) : (
           <div className="h-full rounded-full bg-main transition-[width] duration-200 ease-out" style={{ width: `${pct}%` }} />
         )}
       </div>
-      <div className="mt-2 text-[11px] text-sub truncate h-4">{detail ?? ''}</div>
+      <div className="mt-1.5 sm:mt-2 text-[11px] text-sub truncate h-4">{detail ?? ''}</div>
     </div>
   )
 }

@@ -14,15 +14,10 @@ export function SongCounts({ song }: { song: CatalogItem | undefined }) {
 }
 
 /** Phones: the open song's name above the graph, with ♥ (the header has no room). */
-export function PhoneSongName({ track }: { track: ReferenceTrack }) {
+export function PhoneSongName(_: { track: ReferenceTrack }) {
   // a friend's score to beat goes on its own line: the name keeps its room
   return (
     <div className="flex flex-col items-center gap-0.5 min-w-0">
-      <div className="flex items-center justify-center gap-2 min-w-0 max-w-full">
-        <div className="truncate leading-tight text-[12px]">
-          <span className="text-text font-medium">{track.title}</span>
-        </div>
-      </div>
       <ChallengeBadge />
     </div>
   )

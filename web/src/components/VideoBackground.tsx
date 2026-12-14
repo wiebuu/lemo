@@ -64,7 +64,7 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
       ref={box}
       aria-hidden
       className={phone
-        ? `pointer-events-none relative w-full shrink-0 transition-[max-height,opacity] duration-500 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
+        ? `pointer-events-none relative w-full shrink-0 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
         : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
     >
       {phone ? (

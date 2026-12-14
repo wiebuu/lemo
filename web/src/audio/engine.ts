@@ -383,7 +383,8 @@ export class PlaybackEngine {
     this.unwatch = () => offs.forEach((o) => o?.())
   }
 
-  async setSource(source: AudioSource | null) {
+  /** `at`: where in the song to be with it (the same song from another source keeps its place). */
+  async setSource(source: AudioSource | null, at = 0) {
     this.link?.pause()
     this.startToken++
     this.starting = false
@@ -396,12 +397,17 @@ export class PlaybackEngine {
     this.source = source
     this.variants.clear()
     this.stems = null
-    this.pausedAt = 0
     this.duration = source?.duration ?? 0
+    this.pausedAt = at ? clampSeek(at, this.duration) : 0
     this.speed = 1
     this.semitones = 0
     if (source) await this.loadVariant(1, 0)
     this.emit()
+  }
+
+  /** Stop waiting for a source that is still loading (its setSource ends with an AbortError). */
+  cancelLoad() {
+    this.loadAbort?.abort()
   }
 
   /** Change speed/transpose. Resumes at the same song position. */

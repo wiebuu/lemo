@@ -19,7 +19,10 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
   useEffect(() => {
     const r = new GraphRenderer(canvas.current!)
     renderer.current = r
-    const ro = new ResizeObserver(([e]) => r.resize(e.contentRect.width, e.contentRect.height))
+    const ro = new ResizeObserver(([e]) => {
+      r.resize(e.contentRect.width, e.contentRect.height)
+      studio.redraw() // a new size wipes the canvas: painted again before the browser shows it, or the graph blinks
+    })
     ro.observe(wrap.current!)
     studio.attachRenderer(r)
     return () => {

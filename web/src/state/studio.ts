@@ -127,6 +127,9 @@ export interface Snapshot {
     changed?: { original: number; reason?: string } | null; admin?: boolean } | null
   /** Your cover is being made for download. */
   coverMaking: boolean
+  /** The results are up while the music to hear your take with still loads; ▶ pressed meanwhile starts it when it's there. */
+  preparing: boolean
+  playSoon: boolean
   /** Asking, before the first take goes on today's top, for the age box and consent. */
   topConsentAsk: boolean
 }
@@ -249,7 +252,7 @@ export class Studio {
     phrases: [], phrase: -1, breaths: [], lyrics: [], lyricPos: { line: -1, word: -1 }, mic: 'off', micError: null,
     muted: false, voiceIssue: null, delayHint: null, delayDone: null, settings: persist.settings(), attempts: [], lastResult: null, autoSync: null, challenge: null, offsetMs: 0, error: null,
     canReplay: false, replay: false, listenSource: 'me', voiceFx: NO_FX, voiceFxBusy: false, session: false, lyricsShown: [], lyricsStatus: null, lyricsNote: null, toast: null, reviewAspect: 'pitch', resultsView: 'results', focus: null, resultMode: null,
-    topRank: null, viewing: null, coverMaking: false, topConsentAsk: false,
+    topRank: null, viewing: null, coverMaking: false, preparing: false, playSoon: false, topConsentAsk: false,
   }
 
   // ---- subscription ---------------------------------------------------------
@@ -397,6 +400,7 @@ export class Studio {
    */
   private beginLoad(): number {
     const seq = ++this.loadSeq
+    this.reviewSeq++
     const e = this.engine
     if (e?.playing) e.pause()
     if (this.snap.session) {
@@ -421,7 +425,7 @@ export class Studio {
     this.lyricsJob++
     this.statusTasks.clear() // the last song's lyric work: its messages go with it
     this.set({
-      lastResult: null, autoSync: null, focus: null, replay: false, canReplay: false, resultsView: 'results', resultMode: null, topRank: null, viewing: null, challenge: null,
+      lastResult: null, autoSync: null, focus: null, replay: false, canReplay: false, preparing: false, playSoon: false, resultsView: 'results', resultMode: null, topRank: null, viewing: null, challenge: null,
       voiceFxBusy: false, lyricsStatus: null, lyricPos: { line: -1, word: -1 }, loop: null,
     })
     return seq
@@ -521,17 +525,18 @@ export class Studio {
       if (!this.embedding || !id || !track || !e) return
       const speed = this.snap.speed
       e.setLink(null)
-      this.set({ busy: 'loading the song', busyProgress: null, busyDetail: null })
+      // the results are on screen already: they change over once, now, and the music arrives
+      // behind them with nothing covering the graph and the song staying where it is
+      const caps = this.snap.caps
+      this.set({ caps: caps && { ...caps, hasGuide: true, embed: false } })
       this.stemFrac = { backing: 0, vocals: 0 }
       try {
-        await e.setSource(this.stemsFor(id, track.duration))
+        await e.setSource(this.stemsFor(id, track.duration), e.time())
         if (speed !== 1) await e.setVariant(speed, 0)
       } catch (err) {
         if ((err as Error).name !== 'AbortError') this.toast('The song could not be loaded for listening back.', 3500)
       }
-      const caps = this.snap.caps
-      this.set({ busy: null, caps: caps && { ...caps, hasGuide: true, embed: false } })
-      this.applyVolumes()
+      if (this.analyzerId === id) this.applyVolumes()
     }))
   }
 
@@ -542,7 +547,7 @@ export class Studio {
       if (!this.embed || this.embedding || !track || !e) return
       const speed = this.snap.speed
       e.setLink(this.embed)
-      await e.setSource(embedSource(track.duration))
+      await e.setSource(embedSource(track.duration), e.time())
       if (speed !== 1) await e.setVariant(speed, 0)
       const caps = this.snap.caps
       this.set({ caps: caps && { ...caps, hasGuide: false, embed: true } })
@@ -1062,6 +1067,7 @@ export class Studio {
     const e = this.engine
     if (!e || !this.snap.track) return
     this.scrollResume = false // your own press decides
+    if (this.snap.preparing) return this.set({ playSoon: !this.snap.playSoon })
     if (e.buffering) return e.pause() // waiting for the song: stop waiting
     if (e.playing) {
       e.pause()
@@ -1181,26 +1187,36 @@ export class Studio {
       this.set({ mic: 'off', micError: null, muted: false })
     }
     this.mic.muted = false
+    // Results only cover the part you sang: playback, seeking and the graph stay there. All of
+    // it is set at once, before the music loads, so the screen changes a single time.
+    const seq = ++this.reviewSeq
+    const focus = { start: Math.max(0, take.from - 0.6), end: Math.min(e.duration, take.to + 0.6) }
+    if (this.embedding) e.setLink(null)
+    e.window = focus
+    e.seek(focus.start)
+    this.set({ replay: true, listenSource: 'me', focus, preparing: true, playSoon: false })
     await this.useStems() // your take is heard with the music: Lemody's own copy, not the video
+    if (seq !== this.reviewSeq) return // left the results meanwhile
     const buf = e.ctx.createBuffer(1, take.samples.length, take.sampleRate)
     buf.copyToChannel(this.playable(take) as Float32Array<ArrayBuffer>, 0)
     e.setVoice({ buffer: buf, start: take.start })
     this.fxWorker().postMessage({ type: 'take', samples: this.playable(take).slice(), sampleRate: take.sampleRate } satisfies FxIn)
     e.voiceChain.set(this.snap.voiceFx)
     this.renderVoiceFx() // effects chosen on an earlier take carry over
-    // Results only cover the part you sang: playback, seeking and the graph stay there.
-    const focus = { start: Math.max(0, take.from - 0.6), end: Math.min(e.duration, take.to + 0.6) }
-    e.window = focus
-    this.set({ replay: true, listenSource: 'me', focus })
     this.applyVolumes()
-    e.seek(focus.start)
+    const play = this.snap.playSoon
+    this.set({ preparing: false, playSoon: false })
+    if (play) await e.play()
   }
+  private reviewSeq = 0
 
   /** ✕ on the results: back to practice (lyrics, options). */
   leaveReview() {
     if (this.engine?.playing) this.engine.pause()
     if (this.engine) this.engine.window = null
-    this.set({ focus: null })
+    this.reviewSeq++
+    if (this.snap.preparing) this.engine?.cancelLoad() // its music is still on the way: not needed any more
+    this.set({ focus: null, preparing: false, playSoon: false })
     this.exitReplay()
     void this.useVideoAgain()
     // back to a clean practice view
@@ -1369,6 +1385,7 @@ export class Studio {
     if (!e || !this.snap.replay) return
     if (e.playing && this.snap.listenSource === 'me') return this.togglePlay()
     this.setListenSource('me')
+    if (this.snap.preparing) return this.set({ playSoon: true })
     if (!e.playing) {
       this.goToBeginning()
       await e.play()
@@ -2006,6 +2023,11 @@ export class Studio {
     this.engine?.setVoice(null)
     this.set({ replay: false })
     this.applyVolumes()
+  }
+
+  /** Paint the graph right now (its canvas was just resized, which empties it). */
+  redraw() {
+    this.renderer?.draw(this.view())
   }
 
   private renderOnce() {

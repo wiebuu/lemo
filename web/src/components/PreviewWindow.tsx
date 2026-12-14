@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Pause, Play, X } from 'lucide-react'
+import { LoaderCircle, Pause, Play, X } from 'lucide-react'
 import { loadApi, type YTPlayer } from '../audio/embed'
+import { useSong } from '../state/library'
 import { PREVIEW_SECONDS, previewStatus, stopPreview, usePreviewState } from '../lib/previewVideo'
 
 /**
@@ -13,15 +14,17 @@ import { PREVIEW_SECONDS, previewStatus, stopPreview, usePreviewState } from '..
 export function PreviewWindow() {
   const st = usePreviewState()
   if (!st.id || !st.video) return null
-  return <Window key={st.id} video={st.video} at={st.at} anchor={st.anchor} />
+  return <Window key={st.id} id={st.id} loading={st.loading} video={st.video} at={st.at} anchor={st.anchor} />
 }
 
-const GAP = 10
+const GAP = 12
 const EDGE = 8
-const BAR = 32
+const BAR = 44
 // as small as YouTube allows for an embedded player: at least 200 x 200 (the video is shown whole inside it)
 const VIDEO_H = 200
 const WIDTH = 200
+// always dark, in light themes too: it is a small screen, and the video belongs on black
+const INK = '#0f1113'
 
 /** The card the button is on (so the window clears the whole card, not just the button). */
 function cardRect(el: HTMLElement): DOMRect {
@@ -34,7 +37,8 @@ function cardRect(el: HTMLElement): DOMRect {
   return b
 }
 
-function Window({ video, at, anchor }: { video: string; at: number; anchor: HTMLElement | null }) {
+function Window({ id, loading, video, at, anchor }: { id: string; loading: boolean; video: string; at: number; anchor: HTMLElement | null }) {
+  const song = useSong(id)
   const host = useRef<HTMLDivElement>(null)
   const root = useRef<HTMLDivElement>(null)
   const player = useRef<YTPlayer | null>(null)
@@ -150,34 +154,41 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
   }
 
   // (drawn at once, off screen, so the player has its place while the position is worked out)
-  const at0 = pos ?? { left: -9999, top: 0, arrow: -1, above: true, w: 320 }
+  const at0 = pos ?? { left: -9999, top: 0, arrow: -1, above: true, w: WIDTH }
   return (
-    <div ref={root} className="preview-in fixed z-50" style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: at0.above ? 'bottom' : 'top' }}>
-      <div className="rounded-2xl overflow-hidden bg-bg ring-1 ring-line shadow-2xl"
-        style={{ boxShadow: '0 18px 50px -12px rgb(0 0 0 / .55), 0 0 0 1px color-mix(in srgb, var(--main) 14%, transparent)' }}>
+    <div ref={root} className="preview-in fixed z-50"
+      style={{ left: at0.left, top: at0.top, width: at0.w, transformOrigin: `${Math.max(0, at0.arrow)}px ${at0.above ? '100%' : '0'}`, filter: 'drop-shadow(0 14px 28px rgb(0 0 0 / .45)) drop-shadow(0 2px 6px rgb(0 0 0 / .3))' }}>
+      <div className="relative rounded-[14px] overflow-hidden" style={{ background: INK }}>
         <div className="relative" style={{ height: VIDEO_H }}>
           <div ref={host} className="absolute inset-0 bg-black [&_iframe]:absolute [&_iframe]:inset-0 [&_iframe]:w-full [&_iframe]:h-full" />
-          {/* the edge where the video meets the strip fades away instead of cutting */}
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-3" style={{ background: 'linear-gradient(to bottom, transparent, color-mix(in srgb, var(--bg) 55%, black))' }} />
+          {/* the video eases into the strip instead of ending on a hard line */}
+          <div aria-hidden className="pointer-events-none absolute inset-x-0 -bottom-px h-4"
+            style={{ background: `linear-gradient(to top, ${INK}, color-mix(in srgb, ${INK} 55%, transparent) 40%, transparent)` }} />
         </div>
         {/* our controls: under the video, never over it */}
-        <div className="relative flex items-center justify-between px-2.5 overflow-hidden"
-          style={{ height: BAR, background: 'color-mix(in srgb, var(--bg) 55%, black)' }}>
+        <div className="flex items-center gap-2 pl-2.5 pr-1.5" style={{ height: BAR }}>
           <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
-            style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--main) 78%, white) 0%, var(--main) 48%, color-mix(in srgb, var(--main) 62%, black) 100%)', boxShadow: '0 2px 8px -2px color-mix(in srgb, var(--main) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / .28)' }}
-            className="relative shrink-0 w-6 h-6 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">
-            {playing ? <Pause size={11} /> : <Play size={11} className="ml-0.5" />}
+            className="bg-grad shrink-0 w-7 h-7 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition">
+            {loading && !playing ? <LoaderCircle size={13} className="animate-spin" />
+              : playing ? <Pause size={12} fill="currentColor" strokeWidth={0} /> : <Play size={12} fill="currentColor" strokeWidth={0} className="ml-px" />}
           </button>
+          <div className="flex-1 min-w-0 leading-tight">
+            <div className="truncate text-[11.5px] font-medium text-white/95">{song?.title ?? 'Preview'}</div>
+            {song?.artist && <div className="truncate text-[10px] text-white/50 mt-px">{song.artist}</div>}
+          </div>
           <button type="button" onClick={stopPreview} aria-label="close the preview"
-            style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--text) 16%, transparent), color-mix(in srgb, var(--text) 7%, transparent))' }}
-            className="relative shrink-0 w-6 h-6 rounded-full text-sub flex items-center justify-center hover:text-text active:scale-95 transition-all">
-            <X size={12} />
+            className="shrink-0 w-7 h-7 rounded-full text-white/45 flex items-center justify-center hover:text-white hover:bg-white/10 active:scale-95 transition">
+            <X size={14} />
           </button>
         </div>
+        {/* one hairline all round, over the video's edge too, so the card reads as one piece on any page */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 rounded-[14px]" style={{ boxShadow: 'inset 0 0 0 1px rgb(255 255 255 / .09)' }} />
       </div>
       {at0.arrow >= 0 && (
-        <span aria-hidden className="absolute w-3 h-3 rotate-45 bg-bg ring-1 ring-line"
-          style={{ left: at0.arrow - 6, [at0.above ? 'bottom' : 'top']: -5, clipPath: at0.above ? 'polygon(100% 0, 100% 100%, 0 100%)' : 'polygon(0 0, 100% 0, 0 100%)' }} />
+        <svg aria-hidden width="16" height="7" viewBox="0 0 16 7" className="absolute"
+          style={{ left: at0.arrow - 8, [at0.above ? 'bottom' : 'top']: -6.5, transform: at0.above ? undefined : 'rotate(180deg)' }}>
+          <path d="M0 0h16c-3 0-4.6 1.6-6.1 4.2C9 5.900 8.600 6.500 8 6.500s-1-.6-1.900-2.300C4.600 1.600 3 0 0 0z" fill={at0.above ? INK : '#000'} />
+        </svg>
       )}
     </div>
   )

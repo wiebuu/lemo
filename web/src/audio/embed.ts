@@ -15,6 +15,7 @@ export interface YTPlayer {
   getAvailablePlaybackRates(): number[]
   setVolume(v: number): void
   unMute(): void
+  mute(): void
   destroy(): void
 }
 export interface YTApi {
@@ -242,7 +243,13 @@ export class EmbedAudio implements MediaLink {
 
   volume(v: number) {
     this.vol = Math.max(0, Math.min(1, v))
-    if (this.ready) this.p!.setVolume(Math.round(this.vol * 100))
+    if (!this.ready) return
+    // (phones' own players ignore a volume level but do obey mute: all the way down is mute)
+    if (this.vol <= 0.01) this.p!.mute()
+    else {
+      this.p!.unMute()
+      this.p!.setVolume(Math.round(this.vol * 100))
+    }
   }
 
   /**

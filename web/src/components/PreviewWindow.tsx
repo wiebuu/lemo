@@ -102,9 +102,13 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
             },
             onStateChange: (e: { data: number }) => {
               if (e.data === 1) {
+                if (!want.current) return void p.pauseVideo() // paused by you a moment ago: stay paused
                 setPlaying(true)
                 previewStatus({ loading: false, playing: true })
-              } else if (e.data === 2) setPlaying(false)
+              } else if (e.data === 2) {
+                if (want.current) return void p.playVideo() // (a hiccup, not you): carry on
+                setPlaying(false)
+              }
               else if (e.data === 0) stopPreview()
             },
             onError: () => {
@@ -136,11 +140,15 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
     }
   }, [video, at])
 
+  // one press, one change: it goes by what you asked for, not by the player's last (slow) report
+  const want = useRef(true)
   const toggle = () => {
     const p = player.current
     if (!p) return
-    if (p.getPlayerState() === 1) p.pauseVideo()
-    else p.playVideo()
+    want.current = !want.current
+    setPlaying(want.current)
+    if (want.current) p.playVideo()
+    else p.pauseVideo()
   }
 
   // (drawn at once, off screen, so the player has its place while the position is worked out)
@@ -153,14 +161,16 @@ function Window({ video, at, anchor }: { video: string; at: number; anchor: HTML
         {/* our controls: under the video, never over it */}
         <div className="flex items-center gap-2 px-2" style={{ height: BAR }}>
           <button type="button" onClick={toggle} aria-label={playing ? 'pause the preview' : 'play the preview'}
-            className="shrink-0 w-7 h-7 rounded-full bg-main text-bg flex items-center justify-center hover:opacity-90 transition-opacity">
+            style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--main) 78%, white) 0%, var(--main) 48%, color-mix(in srgb, var(--main) 62%, black) 100%)', boxShadow: '0 2px 8px -2px color-mix(in srgb, var(--main) 70%, transparent), inset 0 1px 0 rgb(255 255 255 / .28)' }}
+            className="shrink-0 w-7 h-7 rounded-full text-bg flex items-center justify-center hover:brightness-110 active:scale-95 transition-all">
             {playing ? <Pause size={13} /> : <Play size={13} className="ml-0.5" />}
           </button>
           <div aria-hidden className="flex-1 h-1 rounded-full bg-sub-alt overflow-hidden">
             <div className="h-full bg-main rounded-full" style={{ width: `${progress * 100}%` }} />
           </div>
           <button type="button" onClick={stopPreview} aria-label="close the preview"
-            className="shrink-0 w-7 h-7 rounded-full text-sub flex items-center justify-center hover:text-text hover:bg-sub-alt transition-colors">
+            style={{ background: 'linear-gradient(145deg, color-mix(in srgb, var(--sub-alt) 100%, white 8%), var(--sub-alt))' }}
+            className="shrink-0 w-7 h-7 rounded-full text-sub flex items-center justify-center hover:text-text active:scale-95 transition-all">
             <X size={14} />
           </button>
         </div>

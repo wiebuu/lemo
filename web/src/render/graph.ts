@@ -201,6 +201,7 @@ export class GraphRenderer {
     // Pitch grid
     const mLo = Math.floor(this.center - span / 2) - 1
     const mHi = Math.ceil(this.center + span / 2) + 1
+    this.bareNow = !!v.bare
     if (v.showGrid && !v.bare) {
       for (let m = mLo; m <= mHi; m++) {
         const y = Math.round(Y(m)) + 0.5
@@ -468,6 +469,24 @@ export class GraphRenderer {
     ctx.restore()
   }
 
+  /** A picture is behind the graph (computer): the lines are a little thicker, with a soft dark halo so they stand out. */
+  private bareNow = false
+  private thick(w: number) {
+    return this.bareNow ? w * 1.3 : w
+  }
+  private darkHalo(path: Path2D, w: number) {
+    if (!this.bareNow) return
+    const { ctx } = this
+    ctx.save()
+    ctx.strokeStyle = 'rgba(0,0,0,0.26)'
+    ctx.lineWidth = w + 9
+    ctx.stroke(path)
+    ctx.strokeStyle = 'rgba(0,0,0,0.18)'
+    ctx.lineWidth = w + 16
+    ctx.stroke(path)
+    ctx.restore()
+  }
+
   /**
    * Results review: repaint each note's stretch of the melody line in red — the
    * more wrong, the darker/stronger the red (scale set by the difficulty).
@@ -657,15 +676,16 @@ export class GraphRenderer {
     }
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    ctx.lineWidth = 3.5
+    this.darkHalo(path, this.thick(3.5))
+    ctx.lineWidth = this.thick(3.5)
     this.strokeSinger(path, 0.5)
 
     // The sung part lights up just behind the playhead and fades out —
     // it glides forward with the music instead of jumping note to note.
-    if (v.review) this.paintReview(path, v, X, t0, t1, plotH, 4)
+    if (v.review) this.paintReview(path, v, X, t0, t1, plotH, this.thick(4))
     else {
-      this.paintTrail(path, X(v.time), v.pxPerSec, plotH, 4)
-      if (this.live.on) this.paintLit(path, X, t0, plotH, 4)
+      this.paintTrail(path, X(v.time), v.pxPerSec, plotH, this.thick(4))
+      if (this.live.on) this.paintLit(path, X, t0, plotH, this.thick(4))
     }
     ctx.restore()
 
@@ -737,11 +757,12 @@ export class GraphRenderer {
     }
     ctx.lineJoin = 'round'
     ctx.lineCap = 'round'
-    ctx.lineWidth = 3
+    this.darkHalo(path, this.thick(3))
+    ctx.lineWidth = this.thick(3)
     this.strokeSinger(path, 0.5)
     const ni = noteAt(v.notes, v.time)
-    if (v.review) this.paintReview(path, v, X, t0, t1, plotH, 3.5)
-    else if (ni >= 0 || v.notes.length) this.paintTrail(path, X(v.time), v.pxPerSec, plotH, 3.5)
+    if (v.review) this.paintReview(path, v, X, t0, t1, plotH, this.thick(3.5))
+    else if (ni >= 0 || v.notes.length) this.paintTrail(path, X(v.time), v.pxPerSec, plotH, this.thick(3.5))
     ctx.restore()
   }
 
@@ -811,7 +832,7 @@ export class GraphRenderer {
     const { ctx, p } = this
     // 'faded' (your exact pitch under the shape line) is a faint thin guide: two strong
     // lines nearly on top of each other read as one messy line
-    const width = style === 'main' ? 3 : style === 'faded' ? 1.5 : 2.5
+    const width = this.thick(style === 'main' ? 3 : style === 'faded' ? 1.5 : 2.5)
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
     let last: { t: number; y: number } | null = null
@@ -924,6 +945,7 @@ export class GraphRenderer {
       const end = tip as Pt | null
       if (!end) continue
       if (style === 'main') {
+        this.darkHalo(path, width)
         // a soft glow of your colour around it, then a thin dark edge so your line stands
         // apart from whatever is under it (the lit melody especially: white on white in mono)
         ctx.save()

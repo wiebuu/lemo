@@ -1061,6 +1061,7 @@ export class Studio {
   async togglePlay() {
     const e = this.engine
     if (!e || !this.snap.track) return
+    this.scrollResume = false // your own press decides
     if (e.buffering) return e.pause() // waiting for the song: stop waiting
     if (e.playing) {
       e.pause()
@@ -1459,10 +1460,21 @@ export class Studio {
       this.heardTime() // refresh the ear-lag before pausing
       e.pause()
       this.endTake()
+      this.scrollResume = !this.snap.session // it carries on from where you let go (unless you paused it yourself)
     }
     e.seek(e.time() + dt)
     this.renderOnce()
+    if (this.scrollResume) {
+      clearTimeout(this.scrollTimer)
+      this.scrollTimer = setTimeout(() => {
+        if (!this.scrollResume) return
+        this.scrollResume = false
+        void this.engine?.play()
+      }, 350)
+    }
   }
+  private scrollResume = false
+  private scrollTimer: ReturnType<typeof setTimeout> | undefined
 
   /** The phrase you're at, for next / previous: the looped one, or where the playhead is (its lead-in counts). */
   private navPhrase(): number {

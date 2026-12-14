@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { ChevronFirst, LoaderCircle, Circle, Mic, MicOff, MicVocal, Music, Pause, Play, RefreshCcwDot, Repeat, SkipBack, SkipForward, Square, UserRound, Volume2 } from 'lucide-react'
+import { ChevronFirst, LoaderCircle, Circle, Mic, MicOff, MicVocal, Music, Pause, Play, RefreshCcwDot, Repeat, SkipBack, SkipForward, Square, UserRound, Volume2, VolumeX } from 'lucide-react'
 import { formatTime } from '../lib/music'
 import { studio } from '../state/studio'
 import { PREVIEW } from './previews'
@@ -218,10 +218,23 @@ function VolumeMenu() {
       <input type="range" min={0} max={max} step={0.01} value={value} onChange={(e) => set(Number(e.target.value))} className="flex-1 min-w-0 w-full" />
     </label>
   )
+  // an iPhone's video player takes no volume level from a page, only mute: one switch there
+  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  const switchOnly = iphone && !!s.caps?.embed && !s.replay
+  const on = s.settings.backingVolume > 0.01
   return (
-    <Menu tip="Volume" button={<Volume2 size={18} />} buttonClassName="w-10 h-10 flex items-center justify-center">
+    <Menu tip="Volume" button={on || !switchOnly ? <Volume2 size={18} /> : <VolumeX size={18} />} buttonClassName="w-10 h-10 flex items-center justify-center">
       <MenuLabel>volume</MenuLabel>
-      {row(<Music size={14} />, 'music', 1, s.settings.backingVolume, (v) => studio.updateSettings({ backingVolume: v }))}
+      {switchOnly ? (
+        <div className="px-1 py-2 text-xs text-sub">
+          <button type="button" onClick={() => studio.updateSettings({ backingVolume: on ? 0 : 1 })}
+            className="w-full flex items-center justify-between gap-3 rounded-lg px-2 py-2 hover:bg-sub-alt">
+            <span className="flex items-center gap-2"><Music size={14} />music</span>
+            <span className={on ? 'text-main' : ''}>{on ? 'on' : 'off'}</span>
+          </button>
+          <p className="px-2 pt-1 text-[11px] leading-snug">For louder or softer, use your phone’s volume buttons.</p>
+        </div>
+      ) : row(<Music size={14} />, 'music', 1, s.settings.backingVolume, (v) => studio.updateSettings({ backingVolume: v }))}
       {second && row(second.icon, second.label, second.max, second.value, second.set)}
     </Menu>
   )

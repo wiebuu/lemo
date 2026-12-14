@@ -101,6 +101,7 @@ def entry(song_dir: Path) -> dict | None:
         "addedAt": ref.get("createdAt") or int(time.time()),
         "preview": (song_dir / PREVIEW).exists(),
         "range": voice_range(ref),
+        "previewAt": round(preview_start(ref), 1),
         "licence": licence_of(sid),
     }
 
@@ -255,13 +256,14 @@ def fill_ranges() -> None:
     (the songs folder, or the VPS store when this is the VPS). Nothing is fetched for it."""
     store = CONFIG.remote_store.rstrip("/")
     dirs = [storage.songs_root()] + ([Path(store)] if store and ":" not in store else [])
-    found: dict[str, list[float] | None] = {}
+    found: dict[str, tuple[list[float] | None, float]] = {}
     for sid, e in load().items():
-        if "range" in e:
+        if "range" in e and "previewAt" in e:
             continue
         for root in dirs:
             try:
-                found[sid] = voice_range(json.loads((root / sid / "reference.json").read_text()))
+                ref = json.loads((root / sid / "reference.json").read_text())
+                found[sid] = (voice_range(ref), round(preview_start(ref), 1))
                 break
             except (OSError, ValueError, KeyError, TypeError):
                 continue
@@ -269,9 +271,10 @@ def fill_ranges() -> None:
         return
     with _lock:
         cat = load()
-        for sid, r in found.items():
+        for sid, (r, at) in found.items():
             if sid in cat:
                 cat[sid]["range"] = r
+                cat[sid]["previewAt"] = at
         _save(cat)
 
 

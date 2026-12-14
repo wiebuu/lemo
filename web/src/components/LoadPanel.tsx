@@ -1,4 +1,5 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { canPreview } from '../lib/previewVideo'
 import { early } from '../lib/staleBuild'
 import { ArrowDownWideNarrow, AudioLines, Check, MicVocal, HardDrive, Loader2, Play, Search, Trash2, Upload, X } from 'lucide-react'
 import { ApiError, analyzer, type AnalyzerHealth, type CatalogItem, type FeaturedItem, type JobStage, type JobStatus, type SongRequest } from '../api/analyzer'
@@ -828,7 +829,7 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
             {it.line && !songs[i - 1]?.line && <FromLyrics />}
             <li className="track group grid grid-cols-[1.75rem_2rem_1fr_auto_auto_auto] items-center gap-2 px-2 py-1 rounded-lg">
               <span className={cx('text-[11px] tabular-nums', n < 3 && !q && sort !== 'lemody' && (it.views || it.sung) ? 'text-main font-medium' : 'text-sub')}>{String(n + 1).padStart(2, '0')}</span>
-              <PreviewButton id={it.id} has={it.preview !== false} preview={preview} />
+              <PreviewButton id={it.id} has={canPreview(it.id)} preview={preview} />
               <button type="button" disabled={!online || !!opening} onClick={() => { preview.stop(); onOpen(it.id) }} className="min-w-0 text-left truncate">
                 <span className="text-[14px] font-medium text-text group-hover:text-main">{it.title}</span>
                 {it.artist && <span className="text-[11px] text-sub ml-2">{it.artist}</span>}

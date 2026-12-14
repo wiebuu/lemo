@@ -2,6 +2,7 @@
 
 import type { ReferenceTrack } from '../lib/types'
 import { adminQuery } from '../lib/adminView'
+import { rememberPreviewTimes } from '../lib/previewVideo'
 
 /** A pasted link: exactly this song in Lemody (song), and songs with the same name (similar). */
 export interface LinkSong { id: string; title: string; artist?: string | null }
@@ -90,6 +91,8 @@ export interface CatalogItem {
   addedAt?: number | null
   /** the original singer's [low, high, middle] notes (MIDI), for songs for your voice */
   range?: [number, number, number] | null
+  /** where the song's best 10 seconds start (the chorus), for the preview */
+  previewAt?: number | null
   /** unlicensed | user-upload | public-domain | cc0 | cc-by | cc-by-sa | original | licensed */
   licence?: string
 }
@@ -354,7 +357,7 @@ export const analyzer = {
   user: (username: string) => fetch(`/api/users/${encodeURIComponent(username)}`).then((r) => json<PublicProfile>(r)),
   findUsers: (q: string) => fetch(`/api/users?${new URLSearchParams({ q })}`).then((r) => json<{ username: string; photo: string | null }[]>(r)),
   /** every stored song, for search */
-  catalog: () => fetch('/api/catalog').then((r) => json<CatalogItem[]>(r)),
+  catalog: () => fetch('/api/catalog').then((r) => json<CatalogItem[]>(r)).then((c) => (rememberPreviewTimes(c), c)),
   /** songs by a bit of their lyrics, typed any way: the line each one is on */
   searchLyrics: (q: string) =>
     fetch(`/api/search/lyrics?${new URLSearchParams({ q })}`).then((r) => json<{ id: string; line: string }[]>(r)),

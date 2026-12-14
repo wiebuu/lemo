@@ -1,4 +1,5 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { canPreview, playPreview, stopPreview, usePreviewState } from '../lib/previewVideo'
 import { ArrowRight, Link2, Loader2, Pause, Play, Search, X } from 'lucide-react'
 import { analyzer, type CatalogItem, type LinkSong } from '../api/analyzer'
 import { formatTime } from '../lib/music'
@@ -228,7 +229,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
                 // the highlighted row (for the keyboard / mouse) — not on touch screens, where it read as a stuck hover
                 className={cx('group grid grid-cols-[2rem_1fr_auto] items-center gap-2 px-1.5 py-1.5 rounded-lg', i === sel && '[@media(pointer:fine)]:bg-sub-alt/60')}
               >
-                <PreviewButton id={s.id} has={s.preview !== false} preview={preview} />
+                <PreviewButton id={s.id} has={canPreview(s.id)} preview={preview} />
                 <button type="button" disabled={!!opening} onClick={() => { preview.stop(); onOpen(s.id) }} className="min-w-0 text-left truncate">
                   <span className="text-[14px] font-medium text-text group-hover:text-main">{s.shownTitle}</span>
                   {s.shownArtist && <span className="text-[11px] text-sub ml-2">{s.shownArtist}</span>}
@@ -289,12 +290,12 @@ export function PreviewButton({ id, has, preview }: { id: string; has: boolean; 
   const playing = preview.playing === id
   const loading = preview.loading === id
   return (
-    <Tip tip={has ? (playing ? 'stop' : 'hear 10 seconds') : 'no preview for this song'}>
+    <Tip tip={has ? (playing ? 'stop' : 'watch 10 seconds') : 'no preview for this song'}>
       <button
         type="button"
         disabled={!has}
         onClick={() => (playing ? preview.stop() : preview.play(id))}
-        aria-label={playing ? 'stop preview' : 'play a 10-second preview'}
+        aria-label={playing ? 'stop preview' : 'watch a 10-second preview'}
         className={cx('relative w-7 h-7 rounded-full flex items-center justify-center transition-colors disabled:opacity-30',
           playing ? 'bg-main text-bg' : 'bg-sub-alt text-text hover:bg-main hover:text-bg')}
       >
@@ -311,60 +312,15 @@ export function PreviewButton({ id, has, preview }: { id: string; has: boolean; 
   )
 }
 
-/** One preview at a time; clips are kept for the visit so a second ▶ is instant. */
+/** One preview at a time: the song's own video in a small window (see PreviewWindow). */
 export function usePreview() {
-  const audio = useRef<HTMLAudioElement | null>(null)
-  const urls = useRef(new Map<string, string>())
-  const want = useRef<string | null>(null)
-  const [playing, setPlaying] = useState<string | null>(null)
-  const [loading, setLoading] = useState<string | null>(null)
-  const [progress, setProgress] = useState(0)
-  const [error, setError] = useState<string | null>(null)
-
-  const stop = () => {
-    want.current = null
-    audio.current?.pause()
-    setPlaying(null)
-    setLoading(null)
-    setProgress(0)
+  const st = usePreviewState()
+  return {
+    play: playPreview,
+    stop: stopPreview,
+    playing: st.playing || st.loading ? st.id : null,
+    loading: st.loading ? st.id : null,
+    progress: st.progress,
+    error: st.error,
   }
-
-  const play = async (id: string) => {
-    stop()
-    setError(null)
-    want.current = id
-    let url = urls.current.get(id)
-    if (!url) {
-      setLoading(id)
-      try {
-        url = URL.createObjectURL(await analyzer.preview(id))
-        urls.current.set(id, url)
-      } catch (e) {
-        if (want.current === id) {
-          setLoading(null)
-          setError((e as Error).message)
-        }
-        return
-      }
-    }
-    if (want.current !== id) return // another ▶ was pressed meanwhile
-    setLoading(null)
-    const a = audio.current ?? (audio.current = new Audio())
-    a.src = url
-    a.ontimeupdate = () => setProgress(a.duration ? a.currentTime / a.duration : 0)
-    a.onended = () => stop()
-    try {
-      await a.play()
-      setPlaying(id)
-    } catch {
-      setError('Your browser blocked the preview. Tap ▶ again.')
-    }
-  }
-
-  useEffect(() => {
-    const map = urls.current
-    return () => map.forEach((u) => URL.revokeObjectURL(u))
-  }, [])
-
-  return { play, stop, playing, loading, progress, error }
 }

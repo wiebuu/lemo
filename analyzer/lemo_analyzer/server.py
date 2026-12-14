@@ -461,7 +461,7 @@ def song_catalog() -> list[dict]:
         if not catalog.is_public(e["id"]):
             continue
         plays = int(e.get("plays") or 0)
-        out.append({**{k: e.get(k) for k in ("id", "title", "artist", "duration", "lang", "featured", "preview", "addedAt", "range")},
+        out.append({**{k: e.get(k) for k in ("id", "title", "artist", "duration", "lang", "featured", "preview", "addedAt", "range", "previewAt")},
                     "licence": catalog.licence_of(e["id"], licences),
                     # a result is always on a started test (plays from before tests were counted per song)
                     "plays": plays, "sung": max(plays, started.get(e["id"], 0)), "views": popularity.views(e["id"])})

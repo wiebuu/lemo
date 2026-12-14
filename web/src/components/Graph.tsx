@@ -112,7 +112,6 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
   return (
     <div
       ref={wrap}
-      data-stage-graph
       onClick={onClick}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

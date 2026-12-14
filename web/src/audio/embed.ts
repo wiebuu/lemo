@@ -5,7 +5,7 @@
 
 import type { MediaLink } from './engine'
 
-interface YTPlayer {
+export interface YTPlayer {
   playVideo(): void
   pauseVideo(): void
   seekTo(s: number, ahead: boolean): void
@@ -17,7 +17,7 @@ interface YTPlayer {
   unMute(): void
   destroy(): void
 }
-interface YTApi {
+export interface YTApi {
   Player: new (el: HTMLElement, opts: unknown) => YTPlayer
 }
 declare global {
@@ -28,7 +28,7 @@ declare global {
 }
 
 let apiLoad: Promise<YTApi> | null = null
-function loadApi(): Promise<YTApi> {
+export function loadApi(): Promise<YTApi> {
   if (window.YT?.Player) return Promise.resolve(window.YT)
   apiLoad ??= new Promise((ok, no) => {
     const prev = window.onYouTubeIframeAPIReady
@@ -89,15 +89,25 @@ export class EmbedAudio implements MediaLink {
   }
 
   /** Make the player inside `host` (once; the player keeps its place when the page redraws). */
-  private attached = false
+  private host: HTMLElement | null = null
   attach(host: HTMLElement) {
-    if (this.attached || this.dead) return
-    this.attached = true
+    if (this.dead || this.host === host) return
+    if (this.p) {
+      // the page moved the picture to another place (a phone turned round): a new player there
+      try {
+        this.p.destroy()
+      } catch {
+        /* already gone */
+      }
+      this.p = null
+      this.ready = false
+    }
+    this.host = host
     const div = document.createElement('div')
     host.appendChild(div)
     void loadApi()
       .then((YT) => {
-        if (this.dead) return
+        if (this.dead || this.host !== host) return
         this.p = new YT.Player(div, {
           videoId: this.videoId,
           playerVars: { controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, iv_load_policy: 3, playsinline: 1, cc_load_policy: 0, origin: location.origin },

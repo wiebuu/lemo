@@ -3,13 +3,13 @@ import type { EmbedAudio } from '../audio/embed'
 import { studio } from '../state/studio'
 
 /**
- * The song's own video: it is where the music comes from (audio/embed.ts), and it plays as the
+ * The song's own video: it is where the music comes from (audio/embed.ts), and it is the
  * backdrop. It has none of YouTube's controls on show: Lemody's play, pause and seek drive it.
  *
  * Computer: the video fills the whole screen behind everything (the settings, the graph, the
  * lyrics and the player sit over it), shaded so they stand out.
- * Phone: the video is fitted to the screen's width (nothing cut off at the sides), centred
- * behind the graph, with a soft shade at its left and right edges only.
+ * Phone: the video sits above the graph, as wide as the screen (nothing cut off), fading into
+ * the page at its bottom edge.
  */
 export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; visible: boolean; phone: boolean }) {
   const box = useRef<HTMLDivElement>(null)
@@ -21,23 +21,10 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
     const fit = () => {
       const f = host.current?.querySelector('iframe')
       if (!f) return
-      const w = window.innerWidth
-      let h = window.innerHeight
-      let k: number
-      if (phone) {
-        // the graph's own box: the video sits in the middle of it, as wide as the screen
-        const g = document.querySelector('[data-stage-graph]')?.getBoundingClientRect()
-        if (g) {
-          h = g.height
-          el.style.top = `${g.top}px`
-          el.style.height = `${g.height}px`
-        }
-        k = w / 16
-      } else {
-        k = Math.max(w / 16, h / 9)
-        el.style.top = '0px'
-        el.style.height = '100%'
-      }
+      const w = el.clientWidth
+      const h = el.clientHeight
+      if (!w || !h) return
+      const k = Math.max(w / 16, h / 9)
       f.style.position = 'absolute'
       f.style.pointerEvents = 'none'
       f.style.width = `${16 * k}px`
@@ -47,18 +34,14 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
       f.setAttribute('tabindex', '-1')
     }
     const ro = new ResizeObserver(fit)
-    ro.observe(document.documentElement)
-    const g = document.querySelector('[data-stage-graph]')
-    if (g) ro.observe(g)
+    ro.observe(el)
     // the player swaps its element for an iframe a moment after it is made
     const mo = new MutationObserver(fit)
     mo.observe(host.current!, { childList: true })
-    const poll = setInterval(fit, 800) // the graph's place moves as the options fold away
     fit()
     return () => {
       ro.disconnect()
       mo.disconnect()
-      clearInterval(poll)
     }
   }, [embed, phone])
 
@@ -66,17 +49,23 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
     embed.attach(host.current!)
     embed.onPicture = (on) => {
       setShown(on)
-      studio.setVideoOn(on)
+      studio.setVideoOn(on && !phone) // behind the graph (computer): the graph draws only its lines
     }
     return () => {
       embed.onPicture = null
       studio.setVideoOn(false)
     }
-  }, [embed])
+  }, [embed, phone])
 
   const on = shown && visible
   return (
-    <div ref={box} aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-10 overflow-hidden">
+    <div
+      ref={box}
+      aria-hidden
+      className={phone
+        ? `pointer-events-none relative w-full shrink-0 overflow-hidden transition-[max-height,opacity] duration-500 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
+        : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
+    >
       <div ref={host} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0 }} />
       <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0, background: phone ? SHADE_PHONE : SHADE_SCREEN }} />
     </div>
@@ -91,8 +80,9 @@ const SHADE_SCREEN = [
   `radial-gradient(circle at 100% 100%, ${mix(60)} 0%, transparent 20%)`,
   `radial-gradient(ellipse 80% 70% at 50% 42%, ${mix(54)} 0%, ${mix(38)} 100%)`,
 ].join(',')
-/** Phone: only the left and right edges are softened; nothing at the top or bottom. */
+/** Phone: a soft edge at each side and a fade into the page at the bottom, where the graph begins. */
 const SHADE_PHONE = [
-  `linear-gradient(to right, ${BG} 0%, transparent 12%, transparent 88%, ${BG} 100%)`,
-  `linear-gradient(${mix(46)}, ${mix(46)})`,
+  `linear-gradient(to top, ${BG} 0%, ${mix(70)} 14%, transparent 46%)`,
+  `linear-gradient(to right, ${mix(80)} 0%, transparent 10%, transparent 90%, ${mix(80)} 100%)`,
+  `linear-gradient(${mix(22)}, ${mix(22)})`,
 ].join(',')

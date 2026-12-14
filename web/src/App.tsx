@@ -28,6 +28,7 @@ import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
 import { VideoBackground } from './components/VideoBackground'
+import { PreviewWindow } from './components/PreviewWindow'
 
 // Opened now and then: each loads the first time it's needed, not with the app.
 const HeadphoneNote = lazy(early(() => import('./components/HeadphoneNote').then((m) => ({ default: m.HeadphoneNote }))))
@@ -170,7 +171,8 @@ export default function App() {
     // space that's left. The start screen can scroll (long library lists).
     <div className={cx('relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10', s.track ? 'h-dvh min-h-[420px] [@media(pointer:fine)]:min-h-[540px] overflow-hidden' /* phones: never taller than the screen, or the player hangs off the bottom */ : 'h-dvh min-h-[480px] overflow-hidden')}>
       {/* the song's own video: the whole screen behind everything on a computer, fitted to the width on a phone */}
-      {s.track && s.caps?.embed && studio.embed && <VideoBackground embed={studio.embed} visible={s.settings.videoBg} phone={phone} />}
+      {/* computer: the video is the whole screen's backdrop (in the results it is off: you hear your take with Lemody's own copy of the music) */}
+      {s.track && !phone && studio.embed && <VideoBackground embed={studio.embed} visible={s.settings.videoBg && !!s.caps?.embed} phone={false} />}
       <Header open={setPanel} />
 
       {s.track ? (
@@ -197,6 +199,8 @@ export default function App() {
               <PhoneSongName track={s.track} />
             )) : undefined} />
           </ErrorBoundary>
+          {/* phones: the video above the graph */}
+          {phone && studio.embed && <VideoBackground embed={studio.embed} visible={s.settings.videoBg && !!s.caps?.embed} phone />}
           {/* phones: a little air between the song's name and the graph */}
           <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-2')}>
             <ErrorBoundary label="graph">
@@ -248,6 +252,7 @@ export default function App() {
       </footer>
 
       <TopCelebration />
+      <PreviewWindow />
 
       <LikeAsk />
       <SignInAsk />

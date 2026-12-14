@@ -1,4 +1,5 @@
 import { useRef } from 'react'
+import { canPreview } from '../lib/previewVideo'
 import { ChevronLeft, ChevronRight, Loader2 } from 'lucide-react'
 import type { CatalogItem, FeaturedItem } from '../api/analyzer'
 import { countsLine } from '../lib/library'
@@ -57,7 +58,7 @@ export function FeaturedShelf({ label, items, counts, opening, preview, onOpen }
               </button>
               {f.ready && f.id && (
                 <span className="absolute top-2 right-2 scale-90">
-                  <PreviewButton id={f.id} has preview={preview} />
+                  <PreviewButton id={f.id} has={canPreview(f.id)} preview={preview} />
                 </span>
               )}
               {f.id && (

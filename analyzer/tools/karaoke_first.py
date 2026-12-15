@@ -368,6 +368,7 @@ def main() -> None:
     ap.add_argument("--per", type=int, default=100, help="the first N songs of each language's list")
     ap.add_argument("--chunk", type=int, default=5, help="songs analysed and matched at a time")
     ap.add_argument("--report", action="store_true")
+    ap.add_argument("--until", default="", help="HH:MM: no new songs are started after this time")
     ap.add_argument("--prepare-only", action="store_true", help="only resolve songs and look for karaoke videos")
     a = ap.parse_args()
     state = load_state()
@@ -376,38 +377,52 @@ def main() -> None:
         return
     langs = [x for x in a.langs.split(",") if x]
     rows = read_list(langs, a.per)
-    prepare(state, rows)
     if a.prepare_only:
+        prepare(state, rows)
         report(state)
         return
-    keys = {f"{l}|{t}|{ar}" for l, t, ar in rows}
-    # songs that were matched earlier but not yet put live (an interrupted run) go first
-    todo = [r for k, r in state.items() if k in keys and r["status"] in ("searched", "queued", "matched")]
-    # interleave the languages so every one gets songs early
-    todo.sort(key=lambda r: (rows.index((r["lang"], r["title"], r["artist"])) if (r["lang"], r["title"], r["artist"]) in rows else 0))
-    # the languages that rank easiest on Google go first (Filipino before all), then the rest alternate
+    # the languages that rank easiest on Google (Filipino first) get two songs per round, the others one
     first = ("tl", "gw", "hr", "pa", "id", "ja")
-    order = [r for L in first for r in todo if r["lang"] == L and r["status"] != "never"]
-    rest: dict[str, list] = {}
-    for r in todo:
-        if r["lang"] not in first:
-            rest.setdefault(r["lang"], []).append(r)
-    from itertools import zip_longest
-    order += [x for grp in zip_longest(*[rest[k] for k in sorted(rest)]) for x in grp if x]
-    for i in range(0, len(order), a.chunk):
-        batch = order[i:i + a.chunk]
-        # a matched song of an earlier, interrupted run is published again below
-        process(state, [r for r in batch if r["status"] != "matched"])
-        ready = [r for r in batch if r["status"] == "matched"]
-        if ready:
-            try:
-                retrying(publish, ready)
-                for r in ready:
-                    r["status"] = "live"
-                print(time.strftime("%H:%M"), f"{len(ready)} live:", "; ".join(r["title"] for r in ready), flush=True)
-            except Exception as e:
-                print("publish failed (matched songs stay for the next run):", e, flush=True)
-        save(state)
+    queues: dict[str, list] = {}
+    for row in rows:
+        queues.setdefault(row[0], []).append(row)
+    order_rows = []
+    while any(queues.values()):
+        for lang in [*first, *sorted(k for k in queues if k not in first)]:
+            for _ in range(2 if lang in first else 1):
+                if queues.get(lang):
+                    order_rows.append(queues[lang].pop(0))
+    stop_at = None
+    if a.until:
+        h, m = map(int, a.until.split(":"))
+        now = time.localtime()
+        t = time.mktime((now.tm_year, now.tm_mon, now.tm_mday, h, m, 0, 0, 0, -1))
+        stop_at = t if t > time.time() else t + 86400
+    step = a.chunk * 3
+    for g in range(0, len(order_rows), step):
+        if stop_at and time.time() > stop_at:
+            print("deadline reached", flush=True)
+            break
+        group = order_rows[g:g + step]
+        prepare(state, group)  # resolved and looked up only when its turn comes
+        todo = [state[f"{l}|{t}|{ar}"] for l, t, ar in group
+                if state.get(f"{l}|{t}|{ar}", {}).get("status") in ("searched", "queued", "matched")]
+        for i in range(0, len(todo), a.chunk):
+            if stop_at and time.time() > stop_at:
+                break
+            batch = todo[i:i + a.chunk]
+            # a matched song of an earlier, interrupted run is published again below
+            process(state, [r for r in batch if r["status"] != "matched"])
+            ready = [r for r in batch if r["status"] == "matched"]
+            if ready:
+                try:
+                    retrying(publish, ready)
+                    for r in ready:
+                        r["status"] = "live"
+                    print(time.strftime("%H:%M"), f"{len(ready)} live:", "; ".join(r["title"] for r in ready), flush=True)
+                except Exception as e:
+                    print("publish failed (matched songs stay for the next run):", e, flush=True)
+            save(state)
         report(state)
     print("finished", flush=True)
 

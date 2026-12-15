@@ -274,3 +274,2822 @@ en|Hold On|Justin Bieber
 en|God's Plan|Drake
 en|One Dance|Drake
 en|Hotline Bling|Drake
+# ---- round 2: most viewed and most sung-at-karaoke songs (earlier lines of a language come first) ----
+tl|Ikaw Lang ang Mamahalin|Gary Valenciano
+tl|Kailan|Smokey Mountain
+tl|Kahit Maputi Na Ang Buhok Ko|Rey Valera
+tl|Bakit Ngayon Ka Lang|Ogie Alcasid
+tl|Pangako|Cueshe
+tl|Back to Me|Cueshe
+tl|Narda|Kamikazee
+tl|Ang Huling El Bimbo|Eraserheads
+tl|Overdrive|Eraserheads
+tl|Tadhana|Up Dharma Down
+tl|Oo|Up Dharma Down
+tl|Sana|I Belong to the Zoo
+tl|Nosi Balasi|Sampaguita
+tl|Dahil Sa Iyo|Sam Mangubat
+tl|Salamat|Yeng Constantino
+tl|Cool Off|Yeng Constantino
+tl|Bakit Ba Ikaw|Michael Pangilinan
+tl|Mundo|IV Of Spades
+tl|Come Inside of My Heart|IV Of Spades
+tl|Mabagal|Daniel Padilla, Moira Dela Torre
+tl|Kapag Ako Ay Nagmahal|Jed Madela
+tl|Hanggang|Wency Cornejo
+tl|Bituin Escamilla|Rivermaya
+tl|214|Rivermaya
+tl|Kisapmata|Rivermaya
+tl|Hinahanap-Hanap Kita|Rico Blanco
+tl|Your Universe|Rico Blanco
+tl|Ulan|Cueshe
+tl|Ako Na Lang Sana|Aiza Seguerra
+tl|Pagdating ng Panahon|Aiza Seguerra
+tl|Ang Pag-ibig Kong Ito|Kyla
+tl|Hanggang Ngayon|Ogie Alcasid, Regine Velasquez
+tl|Bakit Pa Ba|Jay R
+tl|Beautiful Girl|Jose Mari Chan
+tl|Christmas In Our Hearts|Jose Mari Chan
+tl|Pasko Na Sinta Ko|Gary Valenciano
+tl|Umaasa Ang Puso|Janella Salvador
+tl|Pag-ibig na Kaya|Rivermaya
+tl|Kung Ako Na Lang Sana|Bituin Escalante
+tl|Imahe|Magnus Haven
+tl|Sa Susunod Na Habang Buhay|Ben&Ben
+tl|Pagtingin|Ben&Ben
+tl|Araw-Araw|Ben&Ben
+tl|Mula Noon Hanggang Ngayon|Ben&Ben
+tl|Nandito Ako|Ogie Alcasid
+tl|Mamahalin Ka|Vice Ganda
+tl|Palagi|TJ Monterde
+tl|Kung Okay Lang Sana|TJ Monterde
+tl|Mahal Ko o Mahal Ako|Sarah Geronimo
+tl|Forevermore|Side A
+tl|Kung Tayo'y Magkakalayo|Rey Valera
+tl|Hindi Kita Iiwan|Gloc-9
+tl|Sirena|Gloc-9
+tl|Rolly Pop|Parokya ni Edgar
+tl|Gitara|Parokya ni Edgar
+tl|Halaga|Parokya ni Edgar
+tl|Pers Lab|Parokya ni Edgar
+tl|Buloy|Parokya ni Edgar
+tl|Dalaga|Maymay Entrata
+tl|Sinta|Aegis
+tl|Halik|Aegis
+tl|Basang-basa sa Ulan|Aegis
+tl|Luha|Aegis
+tl|Mahal Kita Walang Iba|Ariel Rivera
+tl|Hawak Kamay|Yeng Constantino
+tl|Pusong Bato|Alyssa Cruz
+tl|Isa Pang Araw|Silent Sanctuary
+tl|Hands to Heaven|Breathe
+tl|Cause I'm Your Lady|Morissette
+tl|Akin Ka Na Lang|Morissette
+tl|Wag Ka Nang Umiyak|Angeline Quinto
+tl|Kung Siya Man|Bukas Palad
+tl|Pasko Na|Gary Valenciano
+tl|Bawat Piyesa|Nik Makino
+hi|Tum Mile|Neeraj Shridhar
+hi|Aashiqui Aa Gayi|Arijit Singh
+hi|Tere Bina|A. R. Rahman
+hi|Jag Ghoomeya|Rahat Fateh Ali Khan
+hi|Kar Gayi Chull|Badshah
+hi|Badtameez Dil|Benny Dayal
+hi|Balam Pichkari|Vishal Dadlani
+hi|Dilbar|Neha Kakkar
+hi|Kala Chashma|Badshah
+hi|Tera Ghata|Gajendra Verma
+hi|Dil Ibadat|KK
+hi|Tadap Tadap|KK
+hi|Yaaron Dosti|KK
+hi|Piya Aye Na|KK
+hi|Alvida|KK
+hi|Khuda Jaane|KK
+hi|Tu Hi Meri Shab Hai|KK
+hi|Zindagi Kuch Toh Bata|KK
+hi|Sajde|Kailash Kher
+hi|Teri Deewani|Kailash Kher
+hi|Saiyaara|Tanishk Bagchi
+hi|Aaj Ki Raat|Sunidhi Chauhan
+hi|Sheila Ki Jawani|Sunidhi Chauhan
+hi|Munni Badnaam Hui|Mamta Sharma
+hi|Chikni Chameli|Shreya Ghoshal
+hi|Deewani Mastani|Shreya Ghoshal
+hi|Ghoomar|Shreya Ghoshal
+hi|Nagada Sang Dhol|Shreya Ghoshal
+hi|Bol Do Na Zara|Armaan Malik
+hi|Main Rahoon Ya Na Rahoon|Armaan Malik
+hi|Pehli Nazar Mein|Atif Aslam
+hi|Tere Liye|Atif Aslam
+hi|Woh Lamhe|Atif Aslam
+hi|Doorie|Atif Aslam
+hi|Be Intehaan|Atif Aslam
+hi|Tu Jaane Na|Atif Aslam
+hi|Dil Kyun Yeh Mera|KK
+hi|Sach Keh Raha Hai Deewana|KK
+hi|Mere Mehboob Qayamat Hogi|Kishore Kumar
+hi|Roop Tera Mastana|Kishore Kumar
+hi|Yeh Shaam Mastani|Kishore Kumar
+hi|Chura Liya Hai Tumne|Asha Bhosle
+hi|Dum Maro Dum|Asha Bhosle
+hi|Piya Tu Ab To Aaja|Asha Bhosle
+hi|Lag Ja Gale Se|Lata Mangeshkar
+hi|Ae Mere Watan Ke Logon|Lata Mangeshkar
+hi|Tujhe Dekha To|Lata Mangeshkar
+hi|Pyar Hua Ikrar Hua|Lata Mangeshkar
+hi|Chalte Chalte|Mohammed Rafi
+hi|Baharon Phool Barsao|Mohammed Rafi
+hi|Din Dhal Jaaye|Mohammed Rafi
+hi|Ye Dosti|Kishore Kumar
+hi|Dosti|Kishore Kumar
+hi|Kuch Na Kaho|Kumar Sanu
+hi|Aankhon Ki Gustakhiyan|Kumar Sanu
+hi|Dheere Dheere|Yo Yo Honey Singh
+hi|Blue Eyes|Yo Yo Honey Singh
+hi|Lungi Dance|Yo Yo Honey Singh
+hi|Brown Rang|Yo Yo Honey Singh
+hi|Millionaire|Yo Yo Honey Singh
+hi|Desi Kalakaar|Yo Yo Honey Singh
+hi|Chhaiya Chhaiya|Sukhwinder Singh
+hi|Jai Ho|A. R. Rahman
+hi|Ae Watan|Arijit Singh
+hi|Mera Mann Kehne Laga|Nitin Mukesh
+hi|Kya Mujhe Pyar Hai|KK
+hi|Tum Jo Aaye|Rahat Fateh Ali Khan
+hi|Zaalima|Arijit Singh
+hi|Ve Kamleya|Arijit Singh
+hi|Dhokha|Arijit Singh
+hi|Humnava Mere|Jubin Nautiyal
+hi|Lut Gaye|Jubin Nautiyal
+hi|Tum Hi Aana|Jubin Nautiyal
+hi|Pachtaoge|Arijit Singh
+hi|Tum Bin|Jagjit Singh
+hi|Hosh Walon Ko Khabar Kya|Jagjit Singh
+hi|Chitthi Aayi Hai|Pankaj Udhas
+hi|Chandi Jaisa Rang Hai Tera|Pankaj Udhas
+hi|Maine Pyar Kiya|Lata Mangeshkar
+hi|Kabhi Kabhi Aditi|Rashid Ali
+hi|Iktara|Kavita Seth
+hi|Nashe Si Chadh Gayi|Arijit Singh
+hi|Ghungroo|Arijit Singh, Shilpa Rao
+hi|Manike|Yohani
+hi|Naatu Naatu|Rahul Sipligunj
+hi|Srivalli|Javed Ali
+hi|Oo Antava|Indravathi Chauhan
+hi|Pasoori|Ali Sethi
+hi|Jhoome Jo Pathaan|Arijit Singh
+hi|Besharam Rang|Shilpa Rao
+hi|Chaleya|Arijit Singh
+hi|Zinda Banda|Anirudh
+hi|Tum Kya Mile|Arijit Singh
+hi|Tere Hawaale|Arijit Singh
+hi|Husn|Anuv Jain
+hi|Jo Tum Mere Ho|Anuv Jain
+hi|Gul|Anuv Jain
+hi|Maahi Ve|A. R. Rahman
+hi|Kun Faya Kun|A. R. Rahman
+hi|Khwaja Mere Khwaja|A. R. Rahman
+hi|Tum Tak|A. R. Rahman
+hi|Dil Se Re|A. R. Rahman
+hi|Roja Janeman|A. R. Rahman
+hi|Ek Tu Hi Bharosa|Pritam
+hi|Tum Ho Toh|Mohit Chauhan
+hi|Matargashti|Mohit Chauhan
+hi|Pee Loon|Mohit Chauhan
+hi|Tujhe Bhula Diya|Mohit Chauhan
+hi|Kyun|Papon
+hi|Moh Moh Ke Dhaage|Papon
+hi|Jiya Jale|Lata Mangeshkar
+hi|Saathiya|Sonu Nigam
+hi|Abhi Mujh Mein Kahin|Sonu Nigam
+hi|Suraj Hua Maddham|Sonu Nigam
+hi|Main Agar Kahoon|Sonu Nigam
+hi|Mujhe Ek Pal Chain|Sonu Nigam
+hi|Yeh Dil Deewana|Sonu Nigam
+hi|Kehna Hi Kya|Chitra
+hi|Bahon Ke Darmiyan|Hariharan
+hi|Tu Hi Re|Hariharan
+hi|Dil Hai Chhota Sa|Rahul Sipligunj
+en|Bad Guy|Billie Eilish
+en|Ocean Eyes|Billie Eilish
+en|Lovely|Billie Eilish, Khalid
+en|Happier Than Ever|Billie Eilish
+en|Watermelon Sugar|Harry Styles
+en|Sunflower|Post Malone, Swae Lee
+en|Circles|Post Malone
+en|Congratulations|Post Malone
+en|Starboy|The Weeknd
+en|Save Your Tears|The Weeknd
+en|Can't Feel My Face|The Weeknd
+en|Uptown Funk|Mark Ronson, Bruno Mars
+en|Just the Way You Are|Bruno Mars
+en|When I Was Your Man|Bruno Mars
+en|Locked Out of Heaven|Bruno Mars
+en|Grenade|Bruno Mars
+en|Treasure|Bruno Mars
+en|Die With A Smile|Lady Gaga, Bruno Mars
+en|Bad Romance|Lady Gaga
+en|Poker Face|Lady Gaga
+en|Just Dance|Lady Gaga
+en|Born This Way|Lady Gaga
+en|Firework|Katy Perry
+en|Roar|Katy Perry
+en|Dark Horse|Katy Perry
+en|Teenage Dream|Katy Perry
+en|Shake It Off|Taylor Swift
+en|Love Story|Taylor Swift
+en|Blank Space|Taylor Swift
+en|You Belong With Me|Taylor Swift
+en|Anti-Hero|Taylor Swift
+en|Cruel Summer|Taylor Swift
+en|Look What You Made Me Do|Taylor Swift
+en|Bad Blood|Taylor Swift
+en|Umbrella|Rihanna
+en|We Found Love|Rihanna
+en|Diamonds|Rihanna
+en|Only Girl In The World|Rihanna
+en|Stay|Rihanna
+en|Halo|Beyonce
+en|Single Ladies|Beyonce
+en|Crazy In Love|Beyonce
+en|Love On Top|Beyonce
+en|Titanium|David Guetta, Sia
+en|Chandelier|Sia
+en|Cheap Thrills|Sia
+en|Unstoppable|Sia
+en|Wrecking Ball|Miley Cyrus
+en|Flowers|Miley Cyrus
+en|Party in the USA|Miley Cyrus
+en|Sorry|Justin Bieber
+en|Baby|Justin Bieber
+en|Peaches|Justin Bieber
+en|Ghost|Justin Bieber
+en|Cold Water|Major Lazer, Justin Bieber
+en|What Do You Mean|Justin Bieber
+en|Let Me Love You|DJ Snake, Justin Bieber
+en|Lean On|Major Lazer, DJ Snake
+en|Don't Let Me Down|The Chainsmokers
+en|Something Just Like This|The Chainsmokers, Coldplay
+en|Paradise|Coldplay
+en|The Scientist|Coldplay
+en|Clocks|Coldplay
+en|A Sky Full of Stars|Coldplay
+en|Hymn for the Weekend|Coldplay
+en|Speed of Sound|Coldplay
+en|Fix You|Coldplay
+en|Radioactive|Imagine Dragons
+en|Demons|Imagine Dragons
+en|Thunder|Imagine Dragons
+en|It's Time|Imagine Dragons
+en|Whatever It Takes|Imagine Dragons
+en|On Top of the World|Imagine Dragons
+en|Bad Liar|Imagine Dragons
+en|Sugar|Maroon 5
+en|Moves Like Jagger|Maroon 5
+en|Payphone|Maroon 5
+en|Maps|Maroon 5
+en|One More Night|Maroon 5
+en|She Will Be Loved|Maroon 5
+en|Memories|Maroon 5
+en|Animals|Maroon 5
+en|This Love|Maroon 5
+en|Sunday Morning|Maroon 5
+en|Ride|Twenty One Pilots
+en|Stressed Out|Twenty One Pilots
+en|Heathens|Twenty One Pilots
+en|Let It Go|Idina Menzel
+en|A Whole New World|Peabo Bryson
+en|Beauty and the Beast|Celine Dion
+en|My Heart Will Go On|Celine Dion
+en|I Will Always Love You|Whitney Houston
+en|I Wanna Dance with Somebody|Whitney Houston
+en|Greatest Love of All|Whitney Houston
+en|Total Eclipse of the Heart|Bonnie Tyler
+en|Titanium|Sia
+en|Girls Just Want to Have Fun|Cyndi Lauper
+en|Time After Time|Cyndi Lauper
+en|Take On Me|a-ha
+en|Africa|Toto
+en|Every Breath You Take|The Police
+en|Roxanne|The Police
+en|Sweet Caroline|Neil Diamond
+en|Piano Man|Billy Joel
+en|We Didn't Start the Fire|Billy Joel
+en|Uptown Girl|Billy Joel
+en|Bohemian Rhapsody|Queen
+en|Don't Stop Me Now|Queen
+en|We Will Rock You|Queen
+en|We Are the Champions|Queen
+en|Somebody to Love|Queen
+en|Another One Bites the Dust|Queen
+en|Under Pressure|Queen, David Bowie
+en|Killer Queen|Queen
+en|I Want to Break Free|Queen
+en|Crazy Little Thing Called Love|Queen
+en|Thriller|Michael Jackson
+en|Beat It|Michael Jackson
+en|Smooth Criminal|Michael Jackson
+en|Man in the Mirror|Michael Jackson
+en|Black or White|Michael Jackson
+en|Heal the World|Michael Jackson
+en|Earth Song|Michael Jackson
+en|You Are Not Alone|Michael Jackson
+en|Rock With You|Michael Jackson
+en|Don't Stop 'Til You Get Enough|Michael Jackson
+en|Dirty Diana|Michael Jackson
+en|Come Together|The Beatles
+en|Hey Jude|The Beatles
+en|Yesterday|The Beatles
+en|Here Comes the Sun|The Beatles
+en|Twist and Shout|The Beatles
+en|Let It Be|The Beatles
+en|Can't Help Falling in Love|Elvis Presley
+en|Suspicious Minds|Elvis Presley
+en|Love Me Tender|Elvis Presley
+en|Jailhouse Rock|Elvis Presley
+en|My Way|Frank Sinatra
+en|Fly Me to the Moon|Frank Sinatra
+en|New York, New York|Frank Sinatra
+en|Country Roads|John Denver
+en|Stand By Me|Ben E. King
+en|Wonderful Tonight|Eric Clapton
+en|Tears in Heaven|Eric Clapton
+en|Layla|Eric Clapton
+en|Stairway to Heaven|Led Zeppelin
+en|Smoke on the Water|Deep Purple
+en|Highway to Hell|AC/DC
+en|Back in Black|AC/DC
+en|Thunderstruck|AC/DC
+en|November Rain|Guns N' Roses
+en|Welcome to the Jungle|Guns N' Roses
+en|Paradise City|Guns N' Roses
+en|Nothing Else Matters|Metallica
+en|Enter Sandman|Metallica
+en|Master of Puppets|Metallica
+en|Numb|Linkin Park
+en|In the End|Linkin Park
+en|Crawling|Linkin Park
+en|What I've Done|Linkin Park
+en|Faint|Linkin Park
+en|Somewhere I Belong|Linkin Park
+en|Bring Me to Life|Evanescence
+en|My Immortal|Evanescence
+en|Smells Like Teen Spirit|Nirvana
+en|Come as You Are|Nirvana
+en|Zombie|The Cranberries
+en|Basket Case|Green Day
+en|Boulevard of Broken Dreams|Green Day
+en|Wake Me Up When September Ends|Green Day
+en|Good Riddance|Green Day
+en|American Idiot|Green Day
+en|Mr. Brightside|The Killers
+en|Somebody Told Me|The Killers
+en|Human|The Killers
+en|Seven Nation Army|The White Stripes
+en|Do I Wanna Know|Arctic Monkeys
+en|Last Nite|The Strokes
+en|Creep|Radiohead
+en|Karma Police|Radiohead
+en|Torn|Natalie Imbruglia
+en|Iris|Goo Goo Dolls
+en|Complicated|Avril Lavigne
+en|Sk8er Boi|Avril Lavigne
+en|Girlfriend|Avril Lavigne
+en|Since U Been Gone|Kelly Clarkson
+en|Stronger|Kelly Clarkson
+en|Because of You|Kelly Clarkson
+en|Toxic|Britney Spears
+en|Oops!... I Did It Again|Britney Spears
+en|...Baby One More Time|Britney Spears
+en|Stronger|Britney Spears
+en|Genie in a Bottle|Christina Aguilera
+en|Beautiful|Christina Aguilera
+en|Fighter|Christina Aguilera
+en|Hips Don't Lie|Shakira
+en|Waka Waka|Shakira
+en|Whenever, Wherever|Shakira
+en|Complicated|Avril Lavigne
+en|I Gotta Feeling|Black Eyed Peas
+en|Where Is the Love|Black Eyed Peas
+en|Boom Boom Pow|Black Eyed Peas
+en|Lose Yourself|Eminem
+en|Love The Way You Lie|Eminem, Rihanna
+en|Stan|Eminem
+en|The Real Slim Shady|Eminem
+en|Without Me|Eminem
+en|Not Afraid|Eminem
+en|Sing for the Moment|Eminem
+en|Empire State of Mind|Jay-Z, Alicia Keys
+en|Fallin'|Alicia Keys
+en|No One|Alicia Keys
+en|If I Ain't Got You|Alicia Keys
+en|Girl on Fire|Alicia Keys
+en|Superstition|Stevie Wonder
+en|Isn't She Lovely|Stevie Wonder
+en|I Just Called to Say I Love You|Stevie Wonder
+en|Don't Know Why|Norah Jones
+en|Valerie|Amy Winehouse
+en|Back to Black|Amy Winehouse
+en|Rehab|Amy Winehouse
+en|Skyfall|Adele
+en|Set Fire to the Rain|Adele
+en|Easy On Me|Adele
+en|Send My Love|Adele
+en|Chasing Pavements|Adele
+en|Make You Feel My Love|Adele
+en|Turning Tables|Adele
+en|Someone You Loved|Lewis Capaldi
+en|Before You Go|Lewis Capaldi
+en|Bruises|Lewis Capaldi
+en|Falling|Harry Styles
+en|Adore You|Harry Styles
+en|Golden|Harry Styles
+en|Sign of the Times|Harry Styles
+en|Kiss Me|Ed Sheeran
+en|Castle on the Hill|Ed Sheeran
+en|The A Team|Ed Sheeran
+en|Lego House|Ed Sheeran
+en|Sing|Ed Sheeran
+en|Bad Habits|Ed Sheeran
+en|Shivers|Ed Sheeran
+en|Don't|Ed Sheeran
+en|Supermarket Flowers|Ed Sheeran
+en|Drag Me Down|One Direction
+en|What Makes You Beautiful|One Direction
+en|Story of My Life|One Direction
+en|Night Changes|One Direction
+en|Best Song Ever|One Direction
+en|Beautiful Girls|Sean Kingston
+en|Rude|MAGIC!
+en|Home|Phillip Phillips
+en|Counting Stars|OneRepublic
+en|Apologize|OneRepublic
+en|Stay With Me|Sam Smith
+en|I'm Not the Only One|Sam Smith
+en|Too Good at Goodbyes|Sam Smith
+en|Unholy|Sam Smith, Kim Petras
+en|All of Me|John Legend
+en|Ordinary People|John Legend
+en|Marvin Gaye|Charlie Puth
+en|We Don't Talk Anymore|Charlie Puth
+en|Attention|Charlie Puth
+en|One Call Away|Charlie Puth
+en|Light Switch|Charlie Puth
+en|See You Again|Wiz Khalifa, Charlie Puth
+en|Love Me Like You Do|Ellie Goulding
+en|Burn|Ellie Goulding
+en|Lights|Ellie Goulding
+en|Cheerleader|OMI
+en|Can't Stop the Feeling!|Justin Timberlake
+en|Cry Me a River|Justin Timberlake
+en|SexyBack|Justin Timberlake
+en|Mirrors|Justin Timberlake
+en|Happy|Pharrell Williams
+en|Get Lucky|Daft Punk
+en|Levitating|Dua Lipa
+en|Don't Start Now|Dua Lipa
+en|New Rules|Dua Lipa
+en|Physical|Dua Lipa
+en|One Kiss|Calvin Harris, Dua Lipa
+en|Houdini|Dua Lipa
+en|Sweet but Psycho|Ava Max
+en|Girls Like You|Cardi B
+en|Industry Baby|Lil Nas X
+en|Old Town Road|Lil Nas X
+en|Montero|Lil Nas X
+en|Rockstar|DaBaby
+en|Sicko Mode|Travis Scott
+en|Goosebumps|Travis Scott
+en|Hotline Bling|Drake
+en|One Dance|Drake
+en|In My Feelings|Drake
+en|Passionfruit|Drake
+en|Nice for What|Drake
+en|Toosie Slide|Drake
+en|Best I Ever Had|Drake
+en|Hold On We're Going Home|Drake
+en|Started From the Bottom|Drake
+en|Take Care|Drake, Rihanna
+en|Too Good|Drake, Rihanna
+en|Work|Rihanna, Drake
+en|Rich Flex|Drake, 21 Savage
+en|Laugh Now Cry Later|Drake
+en|Money Trees|Kendrick Lamar
+en|HUMBLE.|Kendrick Lamar
+en|DNA.|Kendrick Lamar
+en|Not Like Us|Kendrick Lamar
+en|Swimming Pools|Kendrick Lamar
+en|Alright|Kendrick Lamar
+en|Gold Digger|Kanye West
+en|Stronger|Kanye West
+en|Love Lockdown|Kanye West
+en|Heartless|Kanye West
+en|Flashing Lights|Kanye West
+en|Good Life|Kanye West
+en|Power|Kanye West
+en|Hey Ya!|OutKast
+en|Ms. Jackson|OutKast
+en|Yeah!|Usher
+en|Burn|Usher
+en|U Remind Me|Usher
+en|Confessions Part II|Usher
+en|Dilemma|Nelly, Kelly Rowland
+en|Ride Wit Me|Nelly
+en|Hot in Herre|Nelly
+en|In Da Club|50 Cent
+en|Candy Shop|50 Cent
+en|P.I.M.P.|50 Cent
+en|Hard in da Paint|Waka Flocka Flame
+en|Gangsta's Paradise|Coolio
+en|California Love|2Pac
+en|Changes|2Pac
+en|Dear Mama|2Pac
+en|Juicy|The Notorious B.I.G.
+en|Hypnotize|The Notorious B.I.G.
+en|Big Poppa|The Notorious B.I.G.
+en|It Was a Good Day|Ice Cube
+en|Still D.R.E.|Dr. Dre, Snoop Dogg
+en|Drop It Like It's Hot|Snoop Dogg, Pharrell Williams
+en|Lollipop|Lil Wayne
+en|A Milli|Lil Wayne
+en|How to Love|Lil Wayne
+en|Mr. Brightside|The Killers
+en|Mercy|Shawn Mendes
+en|Stitches|Shawn Mendes
+en|Treat You Better|Shawn Mendes
+en|In My Blood|Shawn Mendes
+en|There's Nothing Holdin' Me Back|Shawn Mendes
+en|Senorita|Shawn Mendes, Camila Cabello
+en|Havana|Camila Cabello
+en|Never Be the Same|Camila Cabello
+en|Bam Bam|Camila Cabello
+en|Dusk Till Dawn|ZAYN, Sia
+en|Pillowtalk|ZAYN
+en|Don't Let Me Down|The Chainsmokers
+en|Sucker|Jonas Brothers
+en|Burnin' Up|Jonas Brothers
+en|Cake By The Ocean|DNCE
+en|Despacito|Luis Fonsi
+en|Cheap Thrills|Sia
+en|Mamma Mia|ABBA
+en|Waterloo|ABBA
+en|Super Trouper|ABBA
+en|Gimme! Gimme! Gimme!|ABBA
+en|Voulez-Vous|ABBA
+en|Take a Chance on Me|ABBA
+en|SOS|ABBA
+en|Money, Money, Money|ABBA
+en|The Winner Takes It All|ABBA
+en|Fernando|ABBA
+en|Knowing Me, Knowing You|ABBA
+en|I Have a Dream|ABBA
+en|Hotel California|Eagles
+en|Take It Easy|Eagles
+en|Tequila Sunrise|Eagles
+en|Rhiannon|Fleetwood Mac
+en|Dreams|Fleetwood Mac
+en|Go Your Own Way|Fleetwood Mac
+en|Landslide|Fleetwood Mac
+en|Livin' on a Prayer|Bon Jovi
+en|It's My Life|Bon Jovi
+en|Always|Bon Jovi
+en|Bed of Roses|Bon Jovi
+en|Wanted Dead or Alive|Bon Jovi
+en|I'll Be There for You|Bon Jovi
+en|Born to Run|Bruce Springsteen
+en|Dancing in the Dark|Bruce Springsteen
+en|Sweet Home Alabama|Lynyrd Skynyrd
+en|Free Bird|Lynyrd Skynyrd
+en|Hallelujah|Leonard Cohen
+en|Hallelujah|Jeff Buckley
+en|Sound of Silence|Simon & Garfunkel
+en|Mrs. Robinson|Simon & Garfunkel
+en|Bridge over Troubled Water|Simon & Garfunkel
+en|Knockin' on Heaven's Door|Bob Dylan
+en|Blowin' in the Wind|Bob Dylan
+en|Like a Rolling Stone|Bob Dylan
+en|Imagine|John Lennon
+en|Girl|The Beatles
+en|Angie|The Rolling Stones
+en|Satisfaction|The Rolling Stones
+en|Paint It Black|The Rolling Stones
+en|Sympathy for the Devil|The Rolling Stones
+en|Wild Horses|The Rolling Stones
+en|Gimme Shelter|The Rolling Stones
+en|Start Me Up|The Rolling Stones
+en|Brown Eyed Girl|Van Morrison
+en|Moondance|Van Morrison
+en|Riptide|Vance Joy
+en|Budapest|George Ezra
+en|Shotgun|George Ezra
+en|Dancing On My Own|Calum Scott
+en|Say Something|A Great Big World
+en|A Thousand Years|Christina Perri
+en|Jar of Hearts|Christina Perri
+en|Demons|Imagine Dragons
+en|Skyscraper|Demi Lovato
+en|Heart Attack|Demi Lovato
+en|Sorry Not Sorry|Demi Lovato
+en|Confident|Demi Lovato
+en|Cool for the Summer|Demi Lovato
+en|Stay|Zedd, Alessia Cara
+en|Here|Alessia Cara
+en|Scars to Your Beautiful|Alessia Cara
+en|Mad World|Gary Jules
+en|Beautiful Day|U2
+en|With or Without You|U2
+en|One|U2
+en|Sunday Bloody Sunday|U2
+en|I Still Haven't Found What I'm Looking For|U2
+en|Everybody|Backstreet Boys
+en|I Want It That Way|Backstreet Boys
+en|Shape of My Heart|Backstreet Boys
+en|Larger than Life|Backstreet Boys
+en|Quit Playing Games|Backstreet Boys
+en|Bye Bye Bye|NSYNC
+en|It's Gonna Be Me|NSYNC
+en|Tearin' Up My Heart|NSYNC
+en|No Scrubs|TLC
+en|Waterfalls|TLC
+en|Creep|TLC
+en|Wannabe|Spice Girls
+en|Say You'll Be There|Spice Girls
+en|Stop|Spice Girls
+en|Dont Speak|No Doubt
+en|Just a Girl|No Doubt
+en|Bitter Sweet Symphony|The Verve
+en|Wonderwall|Oasis
+en|Don't Look Back in Anger|Oasis
+en|Champagne Supernova|Oasis
+en|Supersonic|Oasis
+en|Live Forever|Oasis
+en|Fast Car|Tracy Chapman
+en|Fast Car|Luke Combs
+en|Tennessee Whiskey|Chris Stapleton
+en|Body Like a Back Road|Sam Hunt
+en|Wagon Wheel|Darius Rucker
+en|Friends in Low Places|Garth Brooks
+en|Take Me Home Country Roads|John Denver
+pa|Excuses|AP Dhillon
+pa|With You|AP Dhillon
+pa|Summer High|AP Dhillon
+pa|Insane|AP Dhillon
+pa|Dil Nu|AP Dhillon
+pa|Majhe Di Jatti|AP Dhillon
+pa|Tauba Tauba|Karan Aujla
+pa|Don't Look|Karan Aujla
+pa|Chitta Kurta|Karan Aujla
+pa|Jee Ni Lagda|Karan Aujla
+pa|Winning Speech|Karan Aujla
+pa|52 Bars|Karan Aujla
+pa|Mexico|Karan Aujla
+pa|Players|Karan Aujla
+pa|Sohne Lagde|Sidhu Moose Wala
+pa|Legend|Sidhu Moose Wala
+pa|So High|Sidhu Moose Wala
+pa|Same Beef|Sidhu Moose Wala
+pa|Just Listen|Sidhu Moose Wala
+pa|The Last Ride|Sidhu Moose Wala
+pa|Bambiha Bole|Sidhu Moose Wala
+pa|Jatt Da Muqabala|Sidhu Moose Wala
+pa|Dollar|Sidhu Moose Wala
+pa|Levels|Sidhu Moose Wala
+pa|Old Skool|Sidhu Moose Wala
+pa|Vaar|Sidhu Moose Wala
+pa|Mera Naa|Sidhu Moose Wala
+pa|Gadari Jatti|Sidhu Moose Wala
+pa|Tochan|Sidhu Moose Wala
+pa|Chorni|Sidhu Moose Wala
+pa|G Wagon|Sidhu Moose Wala
+pa|Beat Beat|Diljit Dosanjh
+pa|Born to Shine|Diljit Dosanjh
+pa|GOAT|Diljit Dosanjh
+pa|Clash|Diljit Dosanjh
+pa|Do You Know|Diljit Dosanjh
+pa|Lover|Diljit Dosanjh
+pa|Dil Illuminati|Diljit Dosanjh
+pa|Naina|Diljit Dosanjh
+pa|Kinni Kinni Vaar|Diljit Dosanjh
+pa|Patiala Peg|Diljit Dosanjh
+pa|Do Gallan|Garry Sandhu
+pa|Illegal Weapon|Jasmine Sandlas
+pa|Yaar Mod Do|Guri
+pa|Tere Layi|Jaz Dhami
+pa|Dil Diyan Gallan|Sukhwinder Singh
+pa|Bolliyan|Gippy Grewal
+pa|Phulkari|Gippy Grewal
+pa|Akh Lad Jaave|Badshah
+pa|Naah|Harrdy Sandhu
+pa|Backbone|Harrdy Sandhu
+pa|Kya Baat Ay|Harrdy Sandhu
+pa|Tera Ghata|Gajendra Verma
+pa|Dhokha|Harrdy Sandhu
+pa|Dil Mera|Ammy Virk
+pa|Soch|Hardy Sandhu
+pa|Khaab|Akhil
+pa|Sakhiyaan|Maninder Buttar
+pa|Kadi Te Hans Bol Ve|Kuldeep Manak
+pa|Chan Kithan|Hans Raj Hans
+pa|Daru Badnaam|Kamal Kahlon, Param Singh
+pa|Dhoom Dhaam|Gurnam Bhullar
+pa|Lahore|Guru Randhawa
+pa|High Rated Gabru|Guru Randhawa
+pa|Suit Suit|Guru Randhawa
+pa|Patola|Guru Randhawa
+pa|Made in India|Guru Randhawa
+pa|Slowly Slowly|Guru Randhawa
+pa|Ban Ja Rani|Guru Randhawa
+pa|Mehndi Wale Haath|Master Saleem
+pa|Ni Main Sass Kuttni|Dilbagh Singh
+pa|Tu Hai Ya Tera Pyar|Satinder Sartaaj
+pa|Sajna|Satinder Sartaaj
+pa|Saaiyan|Satinder Sartaaj
+pa|Ranjha|Jasleen Royal, B Praak
+pa|Mann Bharryaa|B Praak
+pa|Filhall|B Praak
+pa|Teri Mitti|B Praak
+pa|Qismat|Ammy Virk
+pa|Mere Wala Sardar|Jugraj Sandhu
+pa|Sardar Ji|Diljit Dosanjh
+pa|Chandigarh Wali|Gurdas Maan
+pa|Pind Di Kudi|Gurdas Maan
+pa|Apna Punjab|Gurdas Maan
+pa|Dil Da Mamla|Gurdas Maan
+pa|Jaan|Surjit Bindrakhia
+pa|Mundian To Bach Ke|Panjabi MC
+pa|Gabru|Yo Yo Honey Singh
+pa|Gur Nalo Ishq Mitha|Hans Raj Hans
+pa|Ve Mahiya|Sukshinder Shinda
+pa|Challa|Ammy Virk
+pa|Tu Meri Rani|Guru Randhawa
+hr|Sapna Choudhary Teri Aakhya Ka Yo Kajal|Sapna Choudhary
+hr|Chetak|Sapna Choudhary
+hr|Gori Nache|Sapna Choudhary
+hr|Haye Mera Dil|Sapna Choudhary
+hr|Bhabhi|Sapna Choudhary
+hr|Sunny Sunny|Sapna Choudhary
+hr|Tu Jyada Sauhni|Sapna Choudhary
+hr|Dhoom Dhaam|Renuka Panwar
+hr|Gajban Pani Ne Chali|Sapna Choudhary
+hr|Choti Ho Gi|Renuka Panwar
+hr|Dhaakad|Renuka Panwar
+hr|Chhori Haryane Ki|Masoom Sharma
+hr|Khatola|Masoom Sharma
+hr|Rafal|Masoom Sharma
+hr|Ghunghat|Pranjal Dahiya
+hr|Ghughat Ki Aad Mein|Pranjal Dahiya
+hr|Dil Tut Gya|Ruchika Jangid
+hr|Teri Ankhya Ka|Sapna
+hr|Bandook|Raju Punjabi
+hr|Chhori Tu Haan Kar De|Vijay Varma
+hr|Pani Chhalke|Sapna Choudhary
+hr|Kamar Teri Lachke|Ajay Hooda
+hr|Tu Chali Ja|Ajay Hooda
+hr|Kya Re Chhori Teri Aakhya|Renuka Panwar
+hr|Jaat Ke Thath|Diler Kharkiya
+hr|Gaadi Gaadi|Sandeep Surila
+hr|Sirra|Sandeep Surila
+hr|Mohini|Sumit Goswami
+hr|Tere Bina|Sumit Goswami
+hr|Gabru|Sapna Choudhary
+hr|Nashe Ki Pudiya|Sapna
+gw|Nauchami Narayana|Narendra Singh Negi
+gw|Chhoti Jaina|Narendra Singh Negi
+gw|Teri Pau Chhi|Narendra Singh Negi
+gw|Dhana Ho|Narendra Singh Negi
+gw|Pandavaas|Pandavaas
+gw|Phyoli|Pritam Bhartwan
+gw|Rama Ho Rama|Pritam Bhartwan
+gw|Bhana Chhana|Pritam Bhartwan
+gw|Jhumkha|Gajender Rana
+gw|Fyonladiya|Meena Rana
+gw|Phul Chadhaye|Gajendra Rana
+gw|Chaita Ki Chaitwali|Gajendra Rana
+gw|Fauji Bhai|Gajendra Rana
+gw|Saali Nandi|Garhwali Folk
+gw|Bedu Pako|Mohan Upreti
+gw|Bedu Pako Baro Masa|Naiyyara Khan
+gw|Ghughuti Ghurongi|Kishan Mahipal
+gw|Ghughuti|Kishan Mahipal
+gw|Manju Pahadi|Kishan Mahipal
+gw|Kya Hola Hola|Kishan Mahipal
+gw|Hai Ra Mero Sanjay|Kishan Mahipal
+gw|Jhumka|Kishan Mahipal
+gw|Sundari|Kishan Mahipal
+gw|Dil Ki Dhadkan|Garhwali Song
+gw|Rangili Pichholi|Rakesh Panwar
+gw|Mere Bagwan|Anuradha Nirala
+gw|Bina Boli|Anuradha Nirala
+gw|Bhana Ke Mero|Kalpana Chauhan
+gw|Ruka Ho|Kalpana Chauhan
+gw|Lali Chhori|Amit Sagar
+gw|Pahadi Pahadi|Amit Sagar
+gw|Sapna Ki Rani|Rajesh Thapa
+gw|Haye Haye|Chandra Surya
+gw|Lal Pari|Pritam Bhartwan
+gw|Neelu|Yash Pahadi
+id|Cinta Dalam Hati|Ungu
+id|Cinta Sejati|Bunga Citra Lestari
+id|Aku Milikmu Malam Ini|Dewa 19
+id|Roman Picisan|Dewa 19
+id|Risalah Hati|Dewa 19
+id|Separuh Nafas|Dewa 19
+id|Cemburu|Dewa 19
+id|Cintaku|Dewa 19
+id|Hanya Rindu|Andmesh
+id|Bawa Dia Kembali|Andmesh
+id|Aku Tak Biasa|Vierra
+id|Dealova|Once Mekel
+id|Sempurna|Gita Gutawa
+id|Jika Surga dan Neraka Tak Pernah Ada|Peterpan
+id|Bintang di Surga|Peterpan
+id|Tak Bisakah|Peterpan
+id|Ada Apa Denganmu|Peterpan
+id|Yang Terdalam|Peterpan
+id|Sahabat Sejati|Sheila on 7
+id|Dan|Sheila on 7
+id|Anugrah Terindah Yang Pernah Kumiliki|Sheila on 7
+id|Kisah Klasik Untuk Masa Depan|Sheila on 7
+id|Melompat Lebih Tinggi|Sheila on 7
+id|Itu Aku|Sheila on 7
+id|Pejantan Tangguh|Sheila on 7
+id|Berhenti Berharap|Sheila on 7
+id|Lapang Dada|Sheila on 7
+id|Kamu Yang Kutunggu|Kangen Band
+id|Selingkuh Sekali Saja|Kangen Band
+id|Bukan Cinta Biasa|Siti Nurhaliza
+id|Terlalu Cinta|Ari Lasso
+id|Aku dan Dirimu|Ari Lasso
+id|Bukan Pilihan|Agnez Mo
+id|Tak Ada Logika|Agnez Mo
+id|Coba Dengar|Marcell
+id|Kemarin|Seventeen
+id|Jika Kau Percaya|Raisa
+id|Terjebak Nostalgia|Raisa
+id|Kali Kedua|Raisa
+id|Usai di Sini|Raisa
+id|Apalah Arti Menunggu|Raisa
+id|Mantan Terindah|Kahitna
+id|Cerita Cinta|Kahitna
+id|Tak Sanggup|Kahitna
+id|Takkan Terganti|Marcell
+id|Tentang Seseorang|Tulus
+id|Gajah|Tulus
+id|Monokrom|Tulus
+id|Sewindu|Tulus
+id|Adaptasi|Tulus
+id|Teman Hidup|Tulus
+id|Ruang Sendiri|Tulus
+id|Diri|Tulus
+id|Pamit|Tulus
+id|Manusia Kuat|Tulus
+id|Rindu|Chrisye
+id|Gita Cinta Dari SMA|Chrisye
+id|Kidung Cinta|Chrisye
+id|Ketika Cinta|Chrisye
+id|Sendiri|Gigi
+id|Nirwana|Gigi
+id|Janji Suci|Yovie & Nuno
+id|Tak Mungkin Bersama|Judika
+id|Aku Yang Tersakiti|Judika
+id|Bukan Rayuan Gombal|Judika
+id|Sebelum Cahaya|Letto
+id|Sandaran Hati|Letto
+id|Ruang Rindu|Letto
+id|Dia|Anji
+id|Menunggu Kamu|Anji
+id|Bukan Cinta Biasa|Afgan
+id|Sadis|Afgan
+id|Dia Dia Dia|Afgan
+id|Pencuri Hati|Afgan
+id|Jodoh Pasti Bertemu|Afgan
+id|Cinta Terakhir|Andra
+id|Kasih Putih|Glenn Fredly
+id|Terserah|Glenn Fredly
+id|Sekali Ini Saja|Glenn Fredly
+id|Januari|Glenn Fredly
+id|Akhir Cerita Cinta|Glenn Fredly
+id|Rumah Kita|God Bless
+id|Panggung Sandiwara|God Bless
+id|Kehidupan|God Bless
+id|Bento|Iwan Fals
+id|Ibu|Iwan Fals
+id|Oemar Bakri|Iwan Fals
+id|Sore Tugu Pancoran|Iwan Fals
+id|Yang Terlupakan|Iwan Fals
+id|Sarjana Muda|Iwan Fals
+id|Berita Kepada Kawan|Ebiet G. Ade
+id|Camelia|Ebiet G. Ade
+id|Hoo Hoo|Boomerang
+id|Lagi Syantik|Siti Badriah
+id|Kopi Dangdut|Fahmi Shahab
+id|Bagai Ranting Yang Kering|Jaz
+id|Dear God|Jaz
+id|Lihat Kebunku|Anak-anak
+id|Balonku Ada Lima|Anak-anak
+id|Bendera|Cokelat
+id|Karma|Cokelat
+id|Kata Pujangga|Cokelat
+id|Pergilah Kasih|Chrisye
+id|Salah|Potret
+id|Juwita Malam|Hydro
+id|Cinta Pertama dan Terakhir|Rossa
+id|Tegar|Rossa
+id|Ayat-Ayat Cinta|Rossa
+id|Hati Yang Kau Sakiti|Rossa
+id|Pudar|Rossa
+id|Ku Menunggu|Rossa
+id|Sakitnya Tuh Disini|Cita Citata
+id|Goyang Dumang|Cita Citata
+id|Tum Hi Ho|Arijit
+id|Perfect|Ed Sheeran
+id|Pelangi di Matamu|Jamrud
+id|Berakhirlah Sudah|Jamrud
+id|Selamat Ulang Tahun|Jamrud
+id|Mungkin Hari Ini Esok atau Nanti|Ungu
+id|Demi Waktu|Ungu
+id|Andai Ku Tahu|Ungu
+id|Kekasih Gelapku|Ungu
+id|Tercipta Untukku|Ungu
+id|Kamu Harus Pulang|Ada Band
+id|Haruskah Kuakhiri|Ada Band
+id|Manusia Bodoh|Ada Band
+id|Bunga Terakhir|Padi
+id|Sobat|Padi
+id|Kasih Tak Sampai|Padi
+id|Begitu Indah|Padi
+id|Mahadewi|Padi
+id|Sang Penghibur|Padi
+id|Seperti Yang Kau Minta|Chrisye
+id|Hampa|Ari Lasso
+id|Dunia Maya|Vierra
+id|Kala Cinta Menggoda|Chrisye
+id|Cinta Ini Membunuhku|D'Masiv
+id|Jangan Menyerah|D'Masiv
+id|Diam Tanpa Kata|D'Masiv
+id|Rindu Setengah Mati|D'Masiv
+id|Merpati Putih|Ungu
+id|Surat Cinta Untuk Starla|Virgoun
+id|Bukti|Virgoun
+id|Kangen|Dewa 19
+id|Selalu Ada|Hijau Daun
+id|Cinta Sampai Disini|Ratih Purwasih
+id|Lagu Rindu|Kerispatih
+id|Tapi Bukan Aku|Kerispatih
+id|Kuingin Setia|Kerispatih
+id|Mengapa Kau Ada Lagi|Kerispatih
+id|Aku Cinta Kau Dan Dia|Ahmad Dhani
+id|Bila Nanti|Nino
+id|Tak Lagi Sama|Noah
+id|Hidup Untukmu Mati Tanpamu|Noah
+id|Wanitaku|Noah
+id|Tak Lagi Sama|Noah
+id|Dara|Naff
+id|Akhirnya Ku Menemukanmu|Naff
+id|Kenangan Terindah|Samsons
+id|Naluri Lelaki|Samsons
+id|Kisah Tak Sempurna|Samsons
+id|Janji Hati|Dewi Sandra
+id|Doo Bee Doo Bee Doo|Maudy Ayunda
+id|Perahu Kertas|Maudy Ayunda
+id|Tahu Diri|Maudy Ayunda
+id|Mimpi|Anggun
+id|Snow on the Sahara|Anggun
+id|Kisah Kasih di Sekolah|Chrisye
+id|Cinta Luar Biasa|Andmesh
+id|Lathi|Weird Genius
+id|Dewi|Ziva Magnolya
+id|Tak Dulu|Ziva
+id|Aku Bukan Jodohnya|Tri Suaka
+id|Mantan Terindah|Kahitna
+id|Bergema Sampai Selamanya|Nidji
+id|Hapus Aku|Nidji
+id|Sudah|Nidji
+id|Disco Lazy Time|Nidji
+id|Arti Cinta|Nidji
+ja|Natsu Matsuri|Jitterbug
+ja|Hanabi|Mr.Children
+ja|Tomorrow Never Knows|Mr.Children
+ja|Sign|Mr.Children
+ja|Innocent World|Mr.Children
+ja|Kimi ga Suki|Mr.Children
+ja|Cross Road|Mr.Children
+ja|Hana|Orange Range
+ja|Ikenai Taiyou|Orange Range
+ja|Kiseki|GReeeeN
+ja|Aitai|GReeeeN
+ja|Haruka|GReeeeN
+ja|Ai Uta|GReeeeN
+ja|Kaibutsu|YOASOBI
+ja|Yoru ni Kakeru|YOASOBI
+ja|Tabun|YOASOBI
+ja|Monster|YOASOBI
+ja|Racing into the Night|YOASOBI
+ja|Gunjou|YOASOBI
+ja|Ano Yume wo Nazotte|YOASOBI
+ja|Mela!|Ryokuoushoku Shakai
+ja|Shunrai|Ryokuoushoku Shakai
+ja|Michi Tsure|Hazel
+ja|Kaze wo Atsumete|Happy End
+ja|Pretender|Official HIGE DANdism
+ja|I LOVE...|Official HIGE DANdism
+ja|Shukumei|Official HIGE DANdism
+ja|Universe|Official HIGE DANdism
+ja|Yesterday|Official HIGE DANdism
+ja|Nobody|Official HIGE DANdism
+ja|Cry Baby|Official HIGE DANdism
+ja|White Noise|Official HIGE DANdism
+ja|Ai wo Tsutaetaidatoka|Aimyon
+ja|Kimi ga Suki|Aimyon
+ja|Naked Heart|Aimyon
+ja|Ai wo Kataru Yori|Aimyon
+ja|Aoku Hikaru|Aimyon
+ja|Harunohi|Aimyon
+ja|Magic Hour|Aimyon
+ja|Gold|Aimyon
+ja|Lemon|Kenshi Yonezu
+ja|Loser|Kenshi Yonezu
+ja|Peace Sign|Kenshi Yonezu
+ja|Flamingo|Kenshi Yonezu
+ja|Kanden|Kenshi Yonezu
+ja|Paprika|Kenshi Yonezu
+ja|Sanka|Kenshi Yonezu
+ja|Pale Blue|Kenshi Yonezu
+ja|Amen|Kenshi Yonezu
+ja|Aoi|Kenshi Yonezu
+ja|Gunjou|YOASOBI
+ja|Ghost|Yoasobi
+ja|Idol|YOASOBI
+ja|Kawaki wo Ameku|Minami
+ja|Kaikai Kitan|Eve
+ja|Dramaturgy|Eve
+ja|Inochi ni Kirawarete Iru|Kanaria
+ja|Ghost Rule|DECO*27
+ja|Vampire|DECO*27
+ja|Rolling Girl|Wowaka
+ja|Senbonzakura|Hatsune Miku
+ja|World is Mine|Hatsune Miku
+ja|Tell Your World|Hatsune Miku
+ja|Melt|Hatsune Miku
+ja|Love Is War|Hatsune Miku
+ja|Magnet|Hatsune Miku
+ja|Odo|Ado
+ja|Usseewa|Ado
+ja|Show|Ado
+ja|Backlight|Ado
+ja|New Genesis|Ado
+ja|Aitai|Ado
+ja|Jibun Kaihatsu|Ado
+ja|Dried Flower|Yuuri
+ja|Betelgeuse|Yuuri
+ja|Gekkou|Yuuri
+ja|Kyoran Hey Kids|THE ORAL CIGARETTES
+ja|Zankyosanka|Aimer
+ja|Brave Shine|Aimer
+ja|Kataomoi|Aimer
+ja|Ref:rain|Aimer
+ja|Tenohira|Aimer
+ja|Torches|Aimer
+ja|Kataomoi|Aimer
+ja|Rolling Star|YUI
+ja|Good-bye Days|YUI
+ja|Again|YUI
+ja|Tokyo|YUI
+ja|Taiyou no Uta|Kome Kome Club
+ja|Kimi ga Iru|Kome Kome Club
+ja|Hoshizora no Waltz|Kome Kome Club
+ja|Kokoro Odoru|Spitz
+ja|Robinson|Spitz
+ja|Cherry|Spitz
+ja|Sora mo Toberu Hazu|Spitz
+ja|Hachimitsu|Spitz
+ja|Namonaki Uta|Mr.Children
+ja|Hikari|Utada Hikaru
+ja|Automatic|Utada Hikaru
+ja|Traveling|Utada Hikaru
+ja|Can You Keep a Secret|Utada Hikaru
+ja|Colors|Utada Hikaru
+ja|Sakura Drops|Utada Hikaru
+ja|One Last Kiss|Utada Hikaru
+ja|Kimi ni Muchuu|Utada Hikaru
+ja|Beautiful World|Utada Hikaru
+ja|Love Letter|Ikimonogakari
+ja|Arigatou|Ikimonogakari
+ja|Blue Bird|Ikimonogakari
+ja|Yell|Ikimonogakari
+ja|Kimagure Romantic|Ikimonogakari
+ja|Get Wild|TM Network
+ja|Cha-La Head-Cha-La|Hironobu Kageyama
+ja|We Are!|Hiroshi Kitadani
+ja|Silhouette|KANA-BOON
+ja|Blue Bird|Kobukuro
+ja|Tsubasa wo Kudasai|Akai Tori
+ja|Sekai ni Hitotsu Dake no Hana|SMAP
+ja|Lion Heart|SMAP
+ja|Hana|Rinne Ringo
+ja|Marunouchi Sadistic|Shiina Ringo
+ja|Yume wo Kanaete Doraemon|Mao
+ja|Doraemon no Uta|Kumiko Osugi
+ja|Hikari no Hou he|Sota Fukushi
+ja|Merry-Go-Round of Life|Joe Hisaishi
+ja|Sen to Chihiro|Rundi
+ja|Itsumo Nando Demo|Youmi Kimura
+ja|Sayonara no Natsu|Mika Nakashima
+ja|Yuki no Hana|Mika Nakashima
+ja|Sakura Sakura|Mika Nakashima
+ja|Shiawase no Neiro|Mika Nakashima
+ja|Sora|Aiko
+ja|Natsuzora|Ikimono-gakari
+ja|Pretty Boy|M-flo
+ja|Daisuki|Hatsune Miku
+ko|Boy With Luv|BTS
+ko|Fake Love|BTS
+ko|DNA|BTS
+ko|Blood Sweat & Tears|BTS
+ko|Life Goes On|BTS
+ko|Permission to Dance|BTS
+ko|Euphoria|BTS
+ko|Serendipity|BTS
+ko|Stay Gold|BTS
+ko|Lights|BTS
+ko|Black Swan|BTS
+ko|Idol|BTS
+ko|Run|BTS
+ko|Mikrokosmos|BTS
+ko|Epiphany|BTS
+ko|Magic Shop|BTS
+ko|Pied Piper|BTS
+ko|Singularity|V
+ko|Love Me Again|V
+ko|Slow Dancing|V
+ko|Christmas Tree|V
+ko|Still With You|Jungkook
+ko|Seven|Jungkook
+ko|Standing Next to You|Jungkook
+ko|Dreamers|Jungkook
+ko|Euphoria|Jungkook
+ko|Hold Me Tight|Jungkook
+ko|Yet To Come|BTS
+ko|Eight|IU
+ko|Celebrity|IU
+ko|Love Wins All|IU
+ko|Blueming|IU
+ko|Lilac|IU
+ko|Strawberry Moon|IU
+ko|Everything's Alright|IU
+ko|Leon|IU
+ko|My Sea|IU
+ko|Peach|IU
+ko|Dear Name|IU
+ko|Ice Cream|BLACKPINK
+ko|How You Like That|BLACKPINK
+ko|Kill This Love|BLACKPINK
+ko|Pink Venom|BLACKPINK
+ko|Shut Down|BLACKPINK
+ko|DDU-DU DDU-DU|BLACKPINK
+ko|Boombayah|BLACKPINK
+ko|As If It's Your Last|BLACKPINK
+ko|Lovesick Girls|BLACKPINK
+ko|Forever Young|BLACKPINK
+ko|Playing with Fire|BLACKPINK
+ko|Whistle|BLACKPINK
+ko|Stay|BLACKPINK
+ko|On the Ground|ROSE
+ko|Gone|ROSE
+ko|Money|LISA
+ko|Lalisa|LISA
+ko|SOLO|JENNIE
+ko|You and Me|JENNIE
+ko|Flower|JISOO
+ko|Attention|NewJeans
+ko|Cookie|NewJeans
+ko|OMG|NewJeans
+ko|Super Shy|NewJeans
+ko|ETA|NewJeans
+ko|Cool With You|NewJeans
+ko|How Sweet|NewJeans
+ko|Supernatural|NewJeans
+ko|Bubble Gum|NewJeans
+ko|Left and Right|Charlie Puth
+ko|Maria|Hwasa
+ko|I'm Not Cool|HYUNA
+ko|Bubble Pop|HYUNA
+ko|Psycho|Red Velvet
+ko|Red Flavor|Red Velvet
+ko|Dumb Dumb|Red Velvet
+ko|Peek-A-Boo|Red Velvet
+ko|Feel My Rhythm|Red Velvet
+ko|Happiness|Red Velvet
+ko|Russian Roulette|Red Velvet
+ko|Rookie|Red Velvet
+ko|Bad Boy|Red Velvet
+ko|Queendom|Red Velvet
+ko|Next Level|aespa
+ko|Black Mamba|aespa
+ko|Savage|aespa
+ko|Spicy|aespa
+ko|Supernova|aespa
+ko|Drama|aespa
+ko|Whiplash|aespa
+ko|Forever|aespa
+ko|Dreams Come True|aespa
+ko|Girls|aespa
+ko|Armageddon|aespa
+ko|Magnetic|ILLIT
+ko|Lucky Girl Syndrome|ILLIT
+ko|Smart|LE SSERAFIM
+ko|Fearless|LE SSERAFIM
+ko|Antifragile|LE SSERAFIM
+ko|Unforgiven|LE SSERAFIM
+ko|Perfect Night|LE SSERAFIM
+ko|Eve, Psyche & the Bluebeard's Wife|LE SSERAFIM
+ko|Easy|LE SSERAFIM
+ko|Crazy|LE SSERAFIM
+ko|After Like|IVE
+ko|I AM|IVE
+ko|Eleven|IVE
+ko|Kitsch|IVE
+ko|Baddie|IVE
+ko|Heya|IVE
+ko|Off the Record|IVE
+ko|Accendio|IVE
+ko|Rebel Heart|IVE
+ko|All Night|IVE
+ko|Candy|NCT DREAM
+ko|Chewing Gum|NCT DREAM
+ko|Beatbox|NCT DREAM
+ko|Glitch Mode|NCT DREAM
+ko|Hot Sauce|NCT DREAM
+ko|Boom|NCT DREAM
+ko|Ridin'|NCT DREAM
+ko|Sticker|NCT 127
+ko|Cherry Bomb|NCT 127
+ko|Kick It|NCT 127
+ko|Favorite|NCT 127
+ko|Regular|NCT 127
+ko|Fact Check|NCT 127
+ko|Lemonade|NCT 127
+ko|Simon Says|NCT 127
+ko|Baby Don't Stop|NCT U
+ko|Make A Wish|NCT U
+ko|Love Shot|EXO
+ko|Growl|EXO
+ko|Call Me Baby|EXO
+ko|Overdose|EXO
+ko|Monster|EXO
+ko|Tempo|EXO
+ko|Ko Ko Bop|EXO
+ko|Power|EXO
+ko|Lotto|EXO
+ko|Love Me Right|EXO
+ko|Cream Soda|EXO
+ko|Wolf|EXO
+ko|Mama|EXO
+ko|Lucky One|EXO
+ko|Unfair|EXO
+ko|Hero|EXO
+ko|Sing For You|EXO
+ko|Drop That|EXO
+ko|Gee|Girls' Generation
+ko|Genie|Girls' Generation
+ko|Oh!|Girls' Generation
+ko|Into the New World|Girls' Generation
+ko|Forever 1|Girls' Generation
+ko|Mr.Mr.|Girls' Generation
+ko|I Got a Boy|Girls' Generation
+ko|Lion Heart|Girls' Generation
+ko|Run Devil Run|Girls' Generation
+ko|The Boys|Girls' Generation
+ko|Hoot|Girls' Generation
+ko|Holiday|Girls' Generation
+ko|Phantom|Girls' Generation
+ko|FOREVER 1|Girls' Generation
+ko|I Am The Best|2NE1
+ko|Fire|2NE1
+ko|I Don't Care|2NE1
+ko|Lonely|2NE1
+ko|Ugly|2NE1
+ko|Come Back Home|2NE1
+ko|Missing You|2NE1
+ko|Bang Bang Bang|BIGBANG
+ko|Haru Haru|BIGBANG
+ko|Lies|BIGBANG
+ko|Fantastic Baby|BIGBANG
+ko|Blue|BIGBANG
+ko|Bae Bae|BIGBANG
+ko|Loser|BIGBANG
+ko|Last Dance|BIGBANG
+ko|Still Life|BIGBANG
+ko|Sober|BIGBANG
+ko|Tonight|BIGBANG
+ko|Gangnam Style|PSY
+ko|Gentleman|PSY
+ko|Daddy|PSY
+ko|That That|PSY
+ko|Hangover|PSY
+ko|New Face|PSY
+ko|Right Now|PSY
+ko|Sherlock|SHINee
+ko|Ring Ding Dong|SHINee
+ko|Lucifer|SHINee
+ko|Replay|SHINee
+ko|View|SHINee
+ko|Married to the Music|SHINee
+ko|Hitchhiking|SHINee
+ko|Don't Call Me|SHINee
+ko|Atlantis|SHINee
+ko|Everybody|SHINee
+ko|Dream Girl|SHINee
+ko|Juliette|SHINee
+ko|Gee|SNSD
+ko|Mirotic|TVXQ
+ko|Rising Sun|TVXQ
+ko|Hug|TVXQ
+ko|Why|TVXQ
+ko|Purple Line|TVXQ
+ko|Balloons|TVXQ
+ko|Sorry Sorry|Super Junior
+ko|Bonamana|Super Junior
+ko|Mr. Simple|Super Junior
+ko|Mamacita|Super Junior
+ko|Devil|Super Junior
+ko|Black Suit|Super Junior
+ko|Opera|Super Junior
+ko|Super Girl|Super Junior
+ko|Rockstar|Super Junior
+ko|Don't Don|Super Junior
+ko|Lo Siento|Super Junior
+ko|Sunny|Super Junior
+ko|Bbuing Bbuing|Super Junior
+ko|One More Time|Super Junior
+ko|Cheer Up|TWICE
+ko|TT|TWICE
+ko|Likey|TWICE
+ko|Fancy|TWICE
+ko|Feel Special|TWICE
+ko|What Is Love|TWICE
+ko|Dance The Night Away|TWICE
+ko|Yes or Yes|TWICE
+ko|More & More|TWICE
+ko|Alcohol-Free|TWICE
+ko|Scientist|TWICE
+ko|Talk That Talk|TWICE
+ko|Set Me Free|TWICE
+ko|I Can't Stop Me|TWICE
+ko|Heart Shaker|TWICE
+ko|Knock Knock|TWICE
+ko|Signal|TWICE
+ko|Candy Pop|TWICE
+ko|Ooh-Ahh|TWICE
+ko|Love Foolish|TWICE
+ko|Strategy|TWICE
+ko|One Spark|TWICE
+ko|Kick It|Itzy
+ko|Dalla Dalla|Itzy
+ko|Wannabe|Itzy
+ko|Icy|Itzy
+ko|Not Shy|Itzy
+ko|Loco|Itzy
+ko|Sneakers|Itzy
+ko|Cheshire|Itzy
+ko|Born to Be|Itzy
+ko|Untouchable|Itzy
+ko|Gold|Itzy
+ko|Mafia in the Morning|Itzy
+ko|Boca|Itzy
+ko|Imaginary Friends|Itzy
+ko|God's Menu|Stray Kids
+ko|Back Door|Stray Kids
+ko|Thunderous|Stray Kids
+ko|S-Class|Stray Kids
+ko|MANIAC|Stray Kids
+ko|Case 143|Stray Kids
+ko|Lalalala|Stray Kids
+ko|Venom|Stray Kids
+ko|Miroh|Stray Kids
+ko|Chk Chk Boom|Stray Kids
+ko|Hellevator|Stray Kids
+ko|Super Bowl|Stray Kids
+ko|Domino|Stray Kids
+ko|Charmer|Stray Kids
+ko|Lose My Breath|Stray Kids
+ko|Walkin On Water|Stray Kids
+ko|Social Path|Stray Kids
+ko|Taste|Stray Kids
+ko|Very Nice|Seventeen
+ko|Don't Wanna Cry|Seventeen
+ko|Pretty U|Seventeen
+ko|Mansae|Seventeen
+ko|Clap|Seventeen
+ko|Home|Seventeen
+ko|Fear|Seventeen
+ko|Left & Right|Seventeen
+ko|HOT|Seventeen
+ko|Super|Seventeen
+ko|Darl+ing|Seventeen
+ko|God of Music|Seventeen
+ko|_WORLD|Seventeen
+ko|Love, Money, Fame|Seventeen
+ko|Hug|Seventeen
+ko|Maestro|Seventeen
+ko|Cheers|Seventeen
+ko|Rock With You|Seventeen
+ko|Fallin' Flower|Seventeen
+ko|Spell|Seventeen
+ko|Ready to Love|Seventeen
+ko|Thanks|Seventeen
+ko|Crazy in Love|Seventeen
+ko|Oh My!|Seventeen
+ko|Hit|Seventeen
+ko|Adore U|Seventeen
+ko|Say the Name|Seventeen
+ko|Snap Shoot|Seventeen
+ko|Aju Nice|Seventeen
+ko|Shining Diamond|Seventeen
+ko|Cheers|Seventeen
+ko|Burning Up|Seventeen
+ko|Moonwalker|Seventeen
+ko|Dream|Seventeen
+ko|Imperfect Love|Seventeen
+ko|Rush|Seventeen
+ko|Pinwheel|Seventeen
+es|Mi Gente|J Balvin
+es|Ginza|J Balvin
+es|Safari|J Balvin
+es|Ay Vamos|J Balvin
+es|Loco Contigo|J Balvin
+es|Con Altura|J Balvin, Rosalia
+es|Malamente|Rosalia
+es|Bizcochito|Rosalia
+es|Despechá|Rosalia
+es|Saoko|Rosalia
+es|Chica Ideal|Sebastian Yatra
+es|Traicionera|Sebastian Yatra
+es|Pareja del Año|Sebastian Yatra
+es|Tacones Rojos|Sebastian Yatra
+es|Un Año|Sebastian Yatra
+es|Robarte un Beso|Carlos Vives
+es|La Bicicleta|Carlos Vives, Shakira
+es|Chantaje|Shakira, Maluma
+es|Clandestino|Shakira, Maluma
+es|La Tortura|Shakira
+es|Ojos Así|Shakira
+es|Estoy Aquí|Shakira
+es|Antología|Shakira
+es|Te Felicito|Shakira
+es|Bzrp Music Sessions Vol. 53|Shakira
+es|La Fórmula|Maluma
+es|Felices los 4|Maluma
+es|Hawái|Maluma
+es|Borro Cassette|Maluma
+es|El Perdedor|Maluma
+es|Sobredosis|Maluma
+es|Corazón|Maluma
+es|Cuatro Babys|Maluma
+es|Tusa|Karol G
+es|Provenza|Karol G
+es|Bichota|Karol G
+es|Mi Cama|Karol G
+es|Ahora Me Llama|Karol G
+es|Secreto|Anuel AA, Karol G
+es|Mamiii|Karol G
+es|El Makinon|Karol G
+es|Si Antes Te Hubiera Conocido|Karol G
+es|Ojitos Lindos|Bad Bunny
+es|Me Porto Bonito|Bad Bunny
+es|Moscow Mule|Bad Bunny
+es|Efecto|Bad Bunny
+es|Neverita|Bad Bunny
+es|Callaita|Bad Bunny
+es|Yonaguni|Bad Bunny
+es|Vete|Bad Bunny
+es|Safaera|Bad Bunny
+es|Yo Perreo Sola|Bad Bunny
+es|Mia|Bad Bunny
+es|Amorfoda|Bad Bunny
+es|I Like It|Cardi B
+es|Taki Taki|DJ Snake
+es|Sin Pijama|Becky G
+es|Shower|Becky G
+es|Bailé|Becky G
+es|Pepas|Farruko
+es|Hasta Que Dios Diga|Anuel AA
+es|China|Anuel AA
+es|Ella Quiere Beber|Anuel AA
+es|Baila Baila Baila|Ozuna
+es|Taki Taki|Ozuna
+es|Se Preparó|Ozuna
+es|La Modelo|Ozuna
+es|Caramelo|Ozuna
+es|Odisea|Ozuna
+es|El Farsante|Ozuna
+es|Vaina Loca|Ozuna
+es|Crees Que|Ozuna
+es|Quiero Repetir|Ozuna
+es|Te Boté|Casper
+es|Ahora Dice|Chris Jeday
+es|Adictiva|Daddy Yankee
+es|Rompe|Daddy Yankee
+es|Limbo|Daddy Yankee
+es|Shaky Shaky|Daddy Yankee
+es|Dura|Daddy Yankee
+es|Con Calma|Daddy Yankee
+es|Lovumba|Daddy Yankee
+es|Llamado de Emergencia|Daddy Yankee
+es|Rompe|Daddy Yankee
+es|Ven Conmigo|Daddy Yankee
+es|Pose|Daddy Yankee
+es|Súbelo|Daddy Yankee
+es|Rumbata|Daddy Yankee
+es|Hasta Abajo|Don Omar
+es|Danza Kuduro|Don Omar
+es|Dale Don Dale|Don Omar
+es|Salió el Sol|Don Omar
+es|Hasta Que Salga el Sol|Don Omar
+es|Taboo|Don Omar
+es|Pobre Diabla|Don Omar
+es|Bandoleros|Don Omar
+es|Aventura|Romeo Santos
+es|Eres Mía|Romeo Santos
+es|Odio|Romeo Santos
+es|Heroe Favorito|Romeo Santos
+es|Imitadora|Romeo Santos
+es|Bachata Rosa|Juan Luis Guerra
+es|Burbujas de Amor|Juan Luis Guerra
+es|Ojalá Que Llueva Café|Juan Luis Guerra
+es|La Bilirrubina|Juan Luis Guerra
+es|El Farolito|Juan Luis Guerra
+es|Rosalia|Juan Luis Guerra
+es|Mariposa Traicionera|Maná
+es|Rayando el Sol|Maná
+es|Clavado en un Bar|Maná
+es|Oye Mi Amor|Maná
+es|Corazón Espinado|Maná
+es|Labios Compartidos|Maná
+es|Eres Mi Religión|Maná
+es|En el Muelle de San Blas|Maná
+es|Vivir Sin Aire|Maná
+es|Te Lloré un Río|Maná
+es|Hasta Que Te Conocí|Juan Gabriel
+es|Amor Eterno|Juan Gabriel
+es|Querida|Juan Gabriel
+es|El Noa Noa|Juan Gabriel
+es|Se Me Olvidó Otra Vez|Juan Gabriel
+es|Abrazame Muy Fuerte|Juan Gabriel
+es|La Diferencia|Juan Gabriel
+es|Yo Te Recuerdo|Juan Gabriel
+es|Ya Lo Sé Que Tu Te Vas|Juan Gabriel
+es|Costumbres|Rocío Dúrcal
+es|Amor Eterno|Rocío Dúrcal
+es|Fue Un Placer Conocerte|Rocío Dúrcal
+es|La Gata Bajo la Lluvia|Rocío Dúrcal
+es|Si Nos Dejan|Luis Miguel
+es|La Incondicional|Luis Miguel
+es|Ahora Te Puedes Marchar|Luis Miguel
+es|Cuando Calienta el Sol|Luis Miguel
+es|La Bikina|Luis Miguel
+es|Culpable o No|Luis Miguel
+es|Sol, Arena y Mar|Luis Miguel
+es|Fría Como el Viento|Luis Miguel
+es|Hasta Que Me Olvides|Luis Miguel
+es|Dame|Luis Miguel
+es|Contigo Aprendí|Luis Miguel
+es|Entrégate|Luis Miguel
+es|Será Que No Me Amas|Luis Miguel
+es|Suave|Luis Miguel
+es|La Media Vuelta|Luis Miguel
+es|El Reloj|Luis Miguel
+es|Sabor a Mí|Luis Miguel
+es|Amarte Es Un Placer|Luis Miguel
+es|No Sé Tú|Luis Miguel
+es|Por Debajo de la Mesa|Luis Miguel
+es|Tu Mirada|Luis Miguel
+es|Júrame|Luis Miguel
+es|Bésame Mucho|Luis Miguel
+es|La Cumbia del Mole|Sonora Santanera
+es|La Negra Tomasa|Caifanes
+es|Mariposa Traicionera|Maná
+es|Rayando el Sol|Maná
+es|Cuando Seas Grande|Miguel Mateos
+es|Persiana Americana|Soda Stereo
+es|De Música Ligera|Soda Stereo
+es|Cuando Pase el Temblor|Soda Stereo
+es|En la Ciudad de la Furia|Soda Stereo
+es|Prófugos|Soda Stereo
+es|Trátame Suavemente|Soda Stereo
+es|La Muralla Verde|Enanitos Verdes
+es|Lamento Boliviano|Enanitos Verdes
+es|Mil Horas|Los Abuelos de la Nada
+es|Color Esperanza|Diego Torres
+es|Sé Que Ya No Volverás|Diego Torres
+es|Corazón Partío|Alejandro Sanz
+es|Mi Soledad y Yo|Alejandro Sanz
+es|Amiga Mía|Alejandro Sanz
+es|Y Solo Se Me Ocurre Amarte|Alejandro Sanz
+es|No Es Lo Mismo|Alejandro Sanz
+es|Cuando Nadie Me Ve|Alejandro Sanz
+es|Hero|Enrique Iglesias
+es|Bailamos|Enrique Iglesias
+es|Rhythm Divine|Enrique Iglesias
+es|Escape|Enrique Iglesias
+es|Tonight|Enrique Iglesias
+es|Be With You|Enrique Iglesias
+es|El Perdedor|Enrique Iglesias
+es|Duele el Corazón|Enrique Iglesias
+es|Subeme la Radio|Enrique Iglesias
+es|Nunca Te Olvidaré|Enrique Iglesias
+es|Ya No Te Quiero|Julio Iglesias
+es|La Vida Sigue Igual|Julio Iglesias
+es|Hey|Julio Iglesias
+es|Me Olvidé de Vivir|Julio Iglesias
+es|Gwendolyne|Julio Iglesias
+es|Corazón|Camila
+es|Mientes|Camila
+es|Todo Cambió|Camila
+es|De Mí|Camila
+es|Alejate de Mí|Camila
+es|Eres|Café Tacvba
+es|La Ingrata|Café Tacvba
+es|Ojalá|Silvio Rodríguez
+es|Gracias a la Vida|Mercedes Sosa
+es|Yolanda|Pablo Milanés
+es|Guantanamera|Celia Cruz
+es|La Vida Es un Carnaval|Celia Cruz
+es|Quimbara|Celia Cruz
+es|Bemba Colorá|Celia Cruz
+es|Yuya|Celia Cruz
+es|Rapsodia|Celia Cruz
+es|Vivir Mi Vida|Marc Anthony
+es|Valió la Pena|Marc Anthony
+es|Flor Pálida|Marc Anthony
+es|Tu Amor Me Hace Bien|Marc Anthony
+es|Y Cómo Es Él|Marc Anthony
+es|Ahora Quién|Marc Anthony
+es|Hasta Ayer|Marc Anthony
+es|Te Conozco Bien|Marc Anthony
+es|Dímelo|Marc Anthony
+es|Vivir Lo Nuestro|Marc Anthony
+es|La Cuca|Aventura
+es|Obsesión|Aventura
+es|Un Beso|Aventura
+es|Dile al Amor|Aventura
+es|Mi Corazoncito|Aventura
+es|Hermanita|Aventura
+es|Todo Está Bien|Aventura
+es|El Desprecio|Aventura
+es|Ella Y Yo|Aventura, Don Omar
+es|Ojitos Lindos|Bad Bunny
+es|Provenza|Karol G
+pt|Ai Se Eu Te Pego|Michel Telo
+pt|Nossa Nossa|Michel Telo
+pt|Balada Boa|Gusttavo Lima
+pt|Inventor dos Amores|Gusttavo Lima
+pt|Bloqueado|Gusttavo Lima
+pt|Fui Fiel|Gusttavo Lima
+pt|Quer Voltar|Gusttavo Lima
+pt|Apelido Carinhoso|Gusttavo Lima
+pt|Cem Mil|Gusttavo Lima
+pt|Tá Tranquilo Tá Favorável|Gusttavo Lima
+pt|Zé da Recaída|Gusttavo Lima
+pt|Largado às Traças|Zé Neto & Cristiano
+pt|Estrela Cadente|Marília Mendonça
+pt|Infiel|Marília Mendonça
+pt|Supera|Marília Mendonça
+pt|Bebi Liguei|Marília Mendonça
+pt|Amante Não Tem Lar|Marília Mendonça
+pt|Leão|Marília Mendonça
+pt|De Quem É a Culpa|Marília Mendonça
+pt|Graveto|Marília Mendonça
+pt|Todo Mundo Vai Sofrer|Marília Mendonça
+pt|Ciumeira|Marília Mendonça
+pt|Eu Sei de Cor|Marília Mendonça
+pt|Seu Astral|Marília Mendonça
+pt|Passa Mal|Marília Mendonça
+pt|Sentimento Louco|Marília Mendonça
+pt|Pior Que Possa Imaginar|Marília Mendonça
+pt|Troca de Calçada|Marília Mendonça
+pt|Sofrência|Maiara & Maraisa
+pt|Medo Bobo|Maiara & Maraisa
+pt|10%|Maiara & Maraisa
+pt|Seu Brilho Sumiu|Maiara & Maraisa
+pt|Me Prende|Maiara & Maraisa
+pt|Pra Que Mudar|Maiara & Maraisa
+pt|Cobaia de Cupido|Maiara & Maraisa
+pt|Vendo Sonhos|Simone & Simaria
+pt|Regime Fechado|Simone & Simaria
+pt|Loka|Simone & Simaria
+pt|Meu Violão e o Nosso Cachorro|Simone & Simaria
+pt|Cuida Bem Dela|Henrique & Juliano
+pt|Flor e o Beija-Flor|Henrique & Juliano
+pt|Recaídas|Henrique & Juliano
+pt|Vício Louco|Henrique & Juliano
+pt|Rosas, Versos e Vinhos|Henrique & Juliano
+pt|Até Você Voltar|Henrique & Juliano
+pt|Sonho Meu|Henrique & Juliano
+pt|Rio de Lágrimas|Tião Carreiro
+pt|Fogo de Palha|Chitãozinho & Xororó
+pt|Fio de Cabelo|Chitãozinho & Xororó
+pt|Daqui Pra Frente|Chitãozinho & Xororó
+pt|Como Um Anjo|Chitãozinho & Xororó
+pt|Pense em Mim|Leandro & Leonardo
+pt|Entre Tapas e Beijos|Leandro & Leonardo
+pt|Rio de Lágrimas|Leandro & Leonardo
+pt|Dá Nela|Leandro & Leonardo
+pt|Tô Ligado|Zezé Di Camargo & Luciano
+pt|É o Amor|Zezé Di Camargo & Luciano
+pt|No Dia em Que Eu Saí de Casa|Zezé Di Camargo & Luciano
+pt|Pra Você Guardei o Amor|Nando Reis
+pt|All Star|Nando Reis
+pt|Resposta|Skank
+pt|Garota Nacional|Skank
+pt|Pacato Cidadão|Skank
+pt|Vamos Fugir|Skank
+pt|Tanto|Skank
+pt|Jackie Tequila|Skank
+pt|Os Cegos do Castelo|Titãs
+pt|Epitáfio|Titãs
+pt|Flores|Titãs
+pt|Comida|Titãs
+pt|Sonífera Ilha|Titãs
+pt|Marvin|Titãs
+pt|Eduardo e Mônica|Legião Urbana
+pt|Será|Legião Urbana
+pt|Faroeste Caboclo|Legião Urbana
+pt|Quando o Sol Bater na Janela do Teu Quarto|Legião Urbana
+pt|Monte Castelo|Legião Urbana
+pt|Que País É Este|Legião Urbana
+pt|Índios|Legião Urbana
+pt|Ainda É Cedo|Legião Urbana
+pt|Vento no Litoral|Legião Urbana
+pt|Há Tempos|Legião Urbana
+pt|Strani Amori|Legião Urbana
+pt|Metal Contra as Nuvens|Legião Urbana
+pt|Exagerado|Cazuza
+pt|Codinome Beija-Flor|Cazuza
+pt|Ideologia|Cazuza
+pt|O Tempo Não Para|Cazuza
+pt|Faz Parte do Meu Show|Cazuza
+pt|Bete Balanço|Cazuza
+pt|Por Que a Gente É Assim|Barão Vermelho
+pt|Pro Dia Nascer Feliz|Barão Vermelho
+pt|Bilhetinho Azul|Barão Vermelho
+pt|Maior Abandonado|Barão Vermelho
+pt|Billy Jean|Zé Ramalho
+pt|Admirável Gado Novo|Zé Ramalho
+pt|Chão de Giz|Zé Ramalho
+pt|Eternas Ondas|Zé Ramalho
+pt|Vila do Sossego|Zé Ramalho
+pt|Mamãe Eu Quero|Carmen Miranda
+pt|O Que É Que a Baiana Tem|Carmen Miranda
+pt|Mas Que Nada|Jorge Ben Jor
+pt|País Tropical|Jorge Ben Jor
+pt|Taj Mahal|Jorge Ben Jor
+pt|Chove Chuva|Jorge Ben Jor
+pt|Fio Maravilha|Jorge Ben Jor
+pt|Aquarela do Brasil|Ary Barroso
+pt|Tristeza|Niltinho
+pt|Construção|Chico Buarque
+pt|Cálice|Chico Buarque
+pt|Apesar de Você|Chico Buarque
+pt|Roda Viva|Chico Buarque
+pt|Carolina|Chico Buarque
+pt|A Banda|Chico Buarque
+pt|Vai Passar|Chico Buarque
+pt|Futuros Amantes|Chico Buarque
+pt|Detalhes|Roberto Carlos
+pt|Emoções|Roberto Carlos
+pt|Como É Grande o Meu Amor Por Você|Roberto Carlos
+pt|Eu Te Amo, Te Amo, Te Amo|Roberto Carlos
+pt|Amada Amante|Roberto Carlos
+pt|Jesus Cristo|Roberto Carlos
+pt|Cavalgada|Roberto Carlos
+pt|O Calhambeque|Roberto Carlos
+pt|Todos Estão Surdos|Roberto Carlos
+pt|Splish Splash|Roberto Carlos
+pt|Lady Laura|Roberto Carlos
+pt|Ai Que Saudade D'Ocê|Vital Farias
+pt|Asa Branca|Luiz Gonzaga
+pt|Baião|Luiz Gonzaga
+pt|Xote das Meninas|Luiz Gonzaga
+pt|Pagode Russo|Luiz Gonzaga
+pt|Légua Tirana|Luiz Gonzaga
+pt|O Xote das Meninas|Zabumba
+pt|Garota de Ipanema|Tom Jobim
+pt|Desafinado|Tom Jobim
+pt|Corcovado|Tom Jobim
+pt|Wave|Tom Jobim
+pt|Insensatez|Tom Jobim
+pt|Eu Sei Que Vou Te Amar|Tom Jobim
+pt|Samba de Uma Nota Só|Tom Jobim
+pt|Se Todos Fossem Iguais a Você|Tom Jobim
+pt|Retrato em Branco e Preto|Tom Jobim
+pt|Aquele Abraço|Gilberto Gil
+pt|Realce|Gilberto Gil
+pt|Palco|Gilberto Gil
+pt|Andar com Fé|Gilberto Gil
+pt|Esperando na Janela|Gilberto Gil
+pt|Toda Menina Baiana|Gilberto Gil
+pt|Filhos de Gandhi|Gilberto Gil
+pt|Domingo no Parque|Gilberto Gil
+pt|Expresso 2222|Gilberto Gil
+pt|Tropicália|Caetano Veloso
+pt|Alegria Alegria|Caetano Veloso
+pt|Sampa|Caetano Veloso
+pt|Cajuína|Caetano Veloso
+pt|Leãozinho|Caetano Veloso
+pt|Oração ao Tempo|Caetano Veloso
+pt|Menino do Rio|Caetano Veloso
+pt|Força Estranha|Caetano Veloso
+pt|Terra|Caetano Veloso
+pt|Qualquer Coisa|Caetano Veloso
+pt|Vaca Profana|Gal Costa
+pt|Baby|Gal Costa
+pt|Festa do Interior|Gal Costa
+pt|Meu Nome é Gal|Gal Costa
+pt|Folhetim|Gal Costa
+pt|Falsa Baiana|Gal Costa
+pt|Como Nossos Pais|Elis Regina
+pt|Atrás da Porta|Elis Regina
+pt|Romaria|Elis Regina
+pt|Upa Neguinho|Elis Regina
+pt|O Bêbado e a Equilibrista|Elis Regina
+pt|Madalena|Elis Regina
+pt|Cais|Elis Regina
+pt|Fascinação|Elis Regina
+pt|Velha Roupa Colorida|Elis Regina
+pt|Maria Maria|Milton Nascimento
+pt|Travessia|Milton Nascimento
+pt|Canción Por la Unidad Latinoamericana|Milton Nascimento
+pt|Fé Cega Faca Amolada|Milton Nascimento
+pt|Coração de Estudante|Milton Nascimento
+pt|Nada Será Como Antes|Milton Nascimento
+pt|Caçador de Mim|Milton Nascimento
+pt|Cálice|Milton Nascimento
+pt|Anunciação|Alceu Valença
+pt|La Belle de Jour|Alceu Valença
+pt|Coração Bobo|Alceu Valença
+pt|Tropicana|Alceu Valença
+pt|Pelas Ruas Que Andei|Alceu Valença
+pt|Morena Tropicana|Alceu Valença
+pt|Cavalo de Pau|Alceu Valença
+pt|Girassol|Alceu Valença
+pt|Chega de Saudade|Tom Jobim
+pt|Paralelas|Belchior
+pt|Como Nossos Pais|Belchior
+pt|Apenas um Rapaz Latino-Americano|Belchior
+pt|Velha Roupa Colorida|Belchior
+pt|Sentimental Demais|Belchior
+pt|Medo de Amar|Belchior
+pt|A Palo Seco|Belchior
+pt|Galos, Noites e Quintais|Belchior
+pt|Mucuripe|Belchior
+pt|Pais e Filhos|Legião Urbana
+pt|Mulher de Fases|Raimundos
+pt|Mulher de Fases|Raimundos
+pt|Me Lambe|Raimundos
+pt|I Saw You Saying|Raimundos
+pt|Esporrei na Manivela|Raimundos
+pt|Pitbull|Raimundos
+pt|Pega Pega|Raimundos
+pt|Pedro Pedreiro|Chico Buarque
+fr|La Bohème|Charles Aznavour
+fr|Hier Encore|Charles Aznavour
+fr|Emmenez-moi|Charles Aznavour
+fr|Comme ils disent|Charles Aznavour
+fr|She|Charles Aznavour
+fr|La Mamma|Charles Aznavour
+fr|Je m'voyais déjà|Charles Aznavour
+fr|Sur ma vie|Charles Aznavour
+fr|Et pourtant|Charles Aznavour
+fr|For Me Formidable|Charles Aznavour
+fr|Mourir d'aimer|Charles Aznavour
+fr|La vie en rose|Louis Armstrong
+fr|Padam Padam|Edith Piaf
+fr|Hymne à l'amour|Edith Piaf
+fr|Milord|Edith Piaf
+fr|L'Accordéoniste|Edith Piaf
+fr|La foule|Edith Piaf
+fr|Mon légionnaire|Edith Piaf
+fr|Mon Dieu|Edith Piaf
+fr|Sous le ciel de Paris|Edith Piaf
+fr|Les Feuilles mortes|Yves Montand
+fr|Les Comédiens|Charles Aznavour
+fr|Ne me quitte pas|Nina Simone
+fr|Amsterdam|Jacques Brel
+fr|La Chanson des vieux amants|Jacques Brel
+fr|Quand on n'a que l'amour|Jacques Brel
+fr|Le Plat Pays|Jacques Brel
+fr|Les Bourgeois|Jacques Brel
+fr|Mathilde|Jacques Brel
+fr|Madeleine|Jacques Brel
+fr|La Mer|Charles Trenet
+fr|Douce France|Charles Trenet
+fr|Que reste-t-il de nos amours|Charles Trenet
+fr|Ménilmontant|Charles Trenet
+fr|Y'a d'la joie|Charles Trenet
+fr|Je t'aime moi non plus|Serge Gainsbourg
+fr|La Javanaise|Serge Gainsbourg
+fr|Ces petits riens|Serge Gainsbourg
+fr|Bonnie and Clyde|Serge Gainsbourg
+fr|Comme un boomerang|Serge Gainsbourg
+fr|Aux armes et caetera|Serge Gainsbourg
+fr|Initials B.B.|Serge Gainsbourg
+fr|Love on the Beat|Serge Gainsbourg
+fr|Poupée de cire poupée de son|France Gall
+fr|Ella, elle l'a|France Gall
+fr|Résiste|France Gall
+fr|Débranche|France Gall
+fr|Laisse tomber les filles|France Gall
+fr|Si maman si|France Gall
+fr|Évidemment|France Gall
+fr|Tout pour la musique|France Gall
+fr|Il jouait du piano debout|France Gall
+fr|Pour que tu m'aimes encore|Céline Dion
+fr|D'amour ou d'amitié|Céline Dion
+fr|Je sais pas|Céline Dion
+fr|S'il suffisait d'aimer|Céline Dion
+fr|On ne change pas|Céline Dion
+fr|Pour que tu m'aimes encore|Celine Dion
+fr|Tous les blues sont écrits pour toi|Celine Dion
+fr|Ordinaire|Robert Charlebois
+fr|L'Hymne à l'amour|Céline Dion
+fr|Parler à mon père|Céline Dion
+fr|Immortelle|Céline Dion
+fr|La Mer|Dalida
+fr|Gigi l'amoroso|Dalida
+fr|Paroles, paroles|Dalida
+fr|Bambino|Dalida
+fr|Il venait d'avoir 18 ans|Dalida
+fr|Mourir sur scène|Dalida
+fr|Salma ya salama|Dalida
+fr|Laissez-moi danser|Dalida
+fr|Gigi in Paradisis|Dalida
+fr|Génération 78|Dalida
+fr|Ciao Amore Ciao|Dalida
+fr|J'attendrai|Dalida
+fr|Le temps des fleurs|Dalida
+fr|Les enfants du Pirée|Dalida
+fr|Mon coeur|Dalida
+fr|Quand on n'a que l'amour|Dalida
+fr|Besame Mucho|Dalida
+fr|La Salsa|Dalida
+fr|Tout, tout pour ma chérie|Dalida
+fr|Capri c'est fini|Hervé Vilard
+fr|Retiens la nuit|Johnny Hallyday
+fr|Allumer le feu|Johnny Hallyday
+fr|Que je t'aime|Johnny Hallyday
+fr|Gabrielle|Johnny Hallyday
+fr|L'envie|Johnny Hallyday
+fr|Le Pénitencier|Johnny Hallyday
+fr|Noir c'est noir|Johnny Hallyday
+fr|Quelque chose de Tennessee|Johnny Hallyday
+fr|Marie|Johnny Hallyday
+fr|Ma gueule|Johnny Hallyday
+fr|Né dans la rue|Johnny Hallyday
+fr|Souvenirs souvenirs|Johnny Hallyday
+fr|Ne m'oublie pas|Johnny Hallyday
+fr|Laura|Johnny Hallyday
+fr|Sang pour sang|Johnny Hallyday
+fr|Oh! Ma jolie Sarah|Johnny Hallyday
+fr|La Musique que j'aime|Johnny Hallyday
+fr|Johnny Hallyday Ma Gueule|Johnny Hallyday
+fr|Si tu t'appelles mélancolie|Joe Dassin
+fr|L'été indien|Joe Dassin
+fr|Et si tu n'existais pas|Joe Dassin
+fr|Salut|Joe Dassin
+fr|Les Dalton|Joe Dassin
+fr|Dans les yeux d'Émilie|Joe Dassin
+fr|Ça va pas changer le monde|Joe Dassin
+fr|La Fleur aux dents|Joe Dassin
+fr|Taka Takata|Joe Dassin
+fr|La Bande à Bonnot|Joe Dassin
+fr|Siffler sur la colline|Joe Dassin
+fr|Les Champs-Élysées|Joe Dassin
+fr|Aline|Christophe
+fr|Les Mots bleus|Christophe
+fr|Il est libre Max|Hervé Vilard
+fr|Les Lacs du Connemara|Michel Sardou
+fr|La Maladie d'amour|Michel Sardou
+fr|Je vais t'aimer|Michel Sardou
+fr|En chantant|Michel Sardou
+fr|Être une femme|Michel Sardou
+fr|Je viens du sud|Michel Sardou
+fr|Vladimir Ilitch|Michel Sardou
+fr|Le France|Michel Sardou
+fr|Musica|Michel Sardou
+fr|Marie-Jeanne|Michel Sardou
+fr|Zombie Nation|Michel Sardou
+fr|Dis-moi|BB Brunes
+fr|Sapé comme jamais|Maître Gims
+fr|Tout donner|Maître Gims
+fr|J'me tire|Maître Gims
+fr|Est-ce que tu m'aimes|Maître Gims
+fr|Belle|Maître Gims
+fr|Brisé|Maître Gims
+fr|Zombie|Maître Gims
+fr|Mi Gna|Super Sako
+fr|Seul|Soprano
+fr|Mon Everest|Soprano
+fr|Le Coach|Soprano
+fr|Hiro|Soprano
+fr|Cosmo|Soprano
+fr|Ensemble|Soprano
+fr|Femme Like U|K-Maro
+fr|Les Rois du monde|Roméo et Juliette
+fr|Aimer|Roméo et Juliette
+fr|Le Temps des cathédrales|Daniel Lavoie
+fr|Belle|Notre-Dame de Paris
+fr|Danse mon Esmeralda|Notre-Dame de Paris
+fr|Vivre|Notre-Dame de Paris
+fr|L'Envie d'aimer|Dove Attia
+fr|Tourner dans le vide|Indila
+fr|Love Story|Indila
+fr|S.O.S|Indila
+fr|Parle à ta tête|Indila
+fr|Run Run|Indila
+fr|Tourner dans le vide|Indila
+fr|Mini World|Indila
+fr|Ainsi bas la vida|Indila
+fr|Feuille d'automne|Indila
+fr|Où est ma place|Indila
+fr|Dernière danse|Indila
+fr|Je suis malade|Serge Lama
+fr|Femme libérée|Cookie Dingler
+fr|Joe le taxi|Vanessa Paradis
+fr|Tandem|Vanessa Paradis
+fr|Be My Baby|Vanessa Paradis
+fr|La Seine|Vanessa Paradis
+fr|Dis-lui toi que je t'aime|Vanessa Paradis
+fr|Marilyn & John|Vanessa Paradis
+fr|Divine Idylle|Vanessa Paradis
+fr|Mon amie la rose|Françoise Hardy
+fr|Tous les garçons et les filles|Françoise Hardy
+fr|Comment te dire adieu|Françoise Hardy
+fr|Message personnel|Françoise Hardy
+fr|Le temps de l'amour|Françoise Hardy
+fr|Voilà|Barbara Pravi
+fr|Tout|Barbara Pravi
+fr|Je ne suis pas un héros|Daniel Balavoine
+fr|L'Aziza|Daniel Balavoine
+fr|Sauver l'amour|Daniel Balavoine
+fr|Le Chanteur|Daniel Balavoine
+fr|Mon fils ma bataille|Daniel Balavoine
+fr|SOS d'un terrien en détresse|Daniel Balavoine
+fr|Tous les cris les SOS|Daniel Balavoine
+fr|La Vie ne m'apprend rien|Daniel Balavoine
+fr|Lady Marlène|Daniel Balavoine
+fr|Dis-moi pourquoi|Daniel Balavoine
+fr|Aimer d'amour|Daniel Balavoine
+fr|Vendeur de larmes|Daniel Balavoine
+fr|Un enfant assis attend la pluie|Daniel Balavoine
+fr|La Vie en bleu|Alizée
+fr|Moi... Lolita|Alizée
+fr|J'en ai marre|Alizée
+fr|J'ai pas vingt ans|Alizée
+fr|Gourmandises|Alizée
+fr|À contre-courant|Alizée
+fr|Parler tout bas|Alizée
+fr|Mademoiselle Juliette|Alizée
+fr|Mamma Mia|Camélia Jordana
+it|Perfect Symphony|Andrea Bocelli
+it|Il mare calmo della sera|Andrea Bocelli
+it|Vivo per lei|Andrea Bocelli
+it|Time to Say Goodbye|Andrea Bocelli, Sarah Brightman
+it|Because We Believe|Andrea Bocelli
+it|Un amore così grande|Andrea Bocelli
+it|Canto della terra|Andrea Bocelli
+it|Dove c'è musica|Eros Ramazzotti
+it|Più bella cosa|Eros Ramazzotti
+it|Cose della vita|Eros Ramazzotti
+it|Se bastasse una canzone|Eros Ramazzotti
+it|Un'emozione per sempre|Eros Ramazzotti
+it|Terra promessa|Eros Ramazzotti
+it|Adesso tu|Eros Ramazzotti
+it|Musica è|Eros Ramazzotti
+it|Fuoco nel fuoco|Eros Ramazzotti
+it|Un angelo disteso al sole|Eros Ramazzotti
+it|Ancora un minuto di sole|Eros Ramazzotti
+it|Quanto amore sei|Umberto Tozzi
+it|Stella stai|Umberto Tozzi
+it|Immensamente|Umberto Tozzi
+it|Tu|Umberto Tozzi
+it|Eva|Umberto Tozzi
+it|Notte rosa|Umberto Tozzi
+it|Gente di mare|Umberto Tozzi, Raf
+it|Self Control|Raf
+it|Cosa resterà degli anni 80|Raf
+it|Ti pretendo|Raf
+it|Sei la più bella del mondo|Raf
+it|Il tempo di morire|Lucio Battisti
+it|Emozioni|Lucio Battisti
+it|Il mio canto libero|Lucio Battisti
+it|Pensieri e parole|Lucio Battisti
+it|La canzone del sole|Lucio Battisti
+it|Una donna per amico|Lucio Battisti
+it|Ancora tu|Lucio Battisti
+it|Acqua azzurra acqua chiara|Lucio Battisti
+it|Anna|Lucio Battisti
+it|Con il nastro rosa|Lucio Battisti
+it|Un'avventura|Lucio Battisti
+it|La luce dell'est|Lucio Battisti
+it|Sì, viaggiare|Lucio Battisti
+it|Amarsi un po'|Lucio Battisti
+it|Mi ritorni in mente|Lucio Battisti
+it|Se mi innamoro|Pooh
+it|Parsifal|Pooh
+it|Chi fermerà la musica|Pooh
+it|Uomini soli|Pooh
+it|Pensiero|Pooh
+it|Dammi solo un minuto|Pooh
+it|Tanta voglia di lei|Pooh
+it|Noi due nel mondo e nell'anima|Pooh
+it|Piccola Katy|Pooh
+it|Canzone per te|Sergio Endrigo
+it|La vita è adesso|Claudio Baglioni
+it|Questo piccolo grande amore|Claudio Baglioni
+it|Strada facendo|Claudio Baglioni
+it|Avrai|Claudio Baglioni
+it|Poster|Claudio Baglioni
+it|Mille giorni di te e di me|Claudio Baglioni
+it|E tu...|Claudio Baglioni
+it|Sabato pomeriggio|Claudio Baglioni
+it|Notte di note, note di notte|Claudio Baglioni
+it|Via|Claudio Baglioni
+it|Acqua dalla luna|Claudio Baglioni
+it|Piccolo grande amore|Claudio Baglioni
+it|Con tutto l'amore che c'è|Claudio Baglioni
+it|Mille giorni|Claudio Baglioni
+it|Le ragazze di Gauguin|Claudio Baglioni
+it|Fotoromanza|Gianna Nannini
+it|Bello e impossibile|Gianna Nannini
+it|America|Gianna Nannini
+it|Meravigliosa creatura|Gianna Nannini
+it|Sei nell'anima|Gianna Nannini
+it|Un'estate italiana|Gianna Nannini, Edoardo Bennato
+it|Profumo|Gianna Nannini
+it|I maschi|Gianna Nannini
+it|Aria|Gianna Nannini
+it|Dispettosa|Gianna Nannini
+it|Ragazzo dell'Europa|Gianna Nannini
+it|Cuore di Mamma|Gianna Nannini
+it|Scandalo|Gianna Nannini
+it|Sorridi|Gianna Nannini
+it|Cinque minuti ancora|Gianna Nannini
+it|Cinque giorni|Michele Zarrillo
+it|Strade di Roma|Michele Zarrillo
+it|L'elefante e la farfalla|Michele Zarrillo
+it|Una rosa blu|Michele Hunziker
+it|Ti sposerò perché|Michele Zarrillo
+it|Ancora|Eduardo De Crescenzo
+it|Maledetta primavera|Loretta Goggi
+it|Ciao ciao bambina|Domenico Modugno
+it|Meraviglioso|Domenico Modugno
+it|Piove|Domenico Modugno
+it|Dio come ti amo|Domenico Modugno
+it|Tu si na cosa grande|Domenico Modugno
+it|Il vecchio frack|Domenico Modugno
+it|La lontananza|Domenico Modugno
+it|Amara terra mia|Domenico Modugno
+it|Come prima|Tony Dallara
+it|Arrivederci Roma|Renato Rascel
+it|'O sole mio|Luciano Pavarotti
+it|Nessun dorma|Luciano Pavarotti
+it|Funiculì funiculà|Luciano Pavarotti
+it|Caruso|Luciano Pavarotti
+it|Granada|Luciano Pavarotti
+it|Torna a Surriento|Luciano Pavarotti
+it|Santa Lucia|Luciano Pavarotti
+it|Parlami d'amore Mariù|Luciano Pavarotti
+it|Core 'ngrato|Luciano Pavarotti
+it|Mattinata|Luciano Pavarotti
+it|Ave Maria|Luciano Pavarotti
+it|Lucia Lucia|Luciano Pavarotti
+it|Non ti scordar di me|Luciano Pavarotti
+it|Tu ca nun chiagne|Luciano Pavarotti
+it|Fenesta ca lucive|Luciano Pavarotti
+it|Rondine al nido|Luciano Pavarotti
+it|Il canto|Luciano Pavarotti
+it|La donna è mobile|Luciano Pavarotti
+it|Una furtiva lagrima|Luciano Pavarotti
+it|Che gelida manina|Luciano Pavarotti
+it|E lucevan le stelle|Luciano Pavarotti
+it|Vesti la giubba|Luciano Pavarotti
+it|Libiamo|Luciano Pavarotti
+it|Amor ti vieta|Luciano Pavarotti
+it|Aprite un po' quegli occhi|Luciano Pavarotti
+it|Dormi dormi|Luciano Pavarotti
+it|Nel blu dipinto di blu|Gipsy Kings
+it|Margherita|Riccardo Cocciante
+it|Se stiamo insieme|Riccardo Cocciante
+it|Bella senz'anima|Riccardo Cocciante
+it|Cervo a primavera|Riccardo Cocciante
+it|Questione di feeling|Mina, Riccardo Cocciante
+it|Era già tutto previsto|Riccardo Cocciante
+it|Quando finisce un amore|Riccardo Cocciante
+it|Celeste nostalgia|Riccardo Cocciante
+it|Un uomo felice|Riccardo Cocciante
+it|Il mare d'inverno|Loredana Bertè
+it|Non sono una signora|Loredana Bertè
+it|E la luna bussò|Loredana Bertè
+it|Dedicato|Loredana Bertè
+it|Sei bellissima|Loredana Bertè
+it|Mare mare|Luca Carboni
+it|Ci vuole un fisico bestiale|Luca Carboni
+it|Luca lo stesso|Luca Carboni
+it|Ci stiamo sbagliando|Luca Carboni
+it|Silvia lo sai|Luca Carboni
+it|Farfallina|Luca Carboni
+it|Le storie d'amore|Luca Carboni
+it|Il mondo|Luca Carboni
+it|Si può dare di più|Morandi, Tozzi, Ruggeri
+it|Uno su mille|Gianni Morandi
+it|Fatti mandare dalla mamma|Gianni Morandi
+it|In ginocchio da te|Gianni Morandi
+it|Scende la pioggia|Gianni Morandi
+it|Occhi di ragazza|Gianni Morandi
+it|Un mondo d'amore|Gianni Morandi
+it|C'era un ragazzo che come me amava i Beatles e i Rolling Stones|Gianni Morandi
+it|Canzoni stonate|Gianni Morandi
+it|Se perdo anche te|Gianni Morandi
+it|Rinascimento|Gianni Morandi
+it|Il pescatore|Fabrizio De André
+it|La canzone di Marinella|Fabrizio De André
+it|Bocca di rosa|Fabrizio De André
+it|Via del campo|Fabrizio De André
+it|Il testamento di Tito|Fabrizio De André
+it|La guerra di Piero|Fabrizio De André
+it|Don Raffaè|Fabrizio De André
+it|Fiume Sand Creek|Fabrizio De André
+it|Amico fragile|Fabrizio De André
+it|Andrea|Fabrizio De André
+it|Hotel Supramonte|Fabrizio De André
+it|Crêuza de mä|Fabrizio De André
+it|Volta la carta|Fabrizio De André
+it|La cattiva strada|Fabrizio De André
+it|Valzer per un amore|Fabrizio De André
+it|Il bombarolo|Fabrizio De André
+it|Preghiera in gennaio|Fabrizio De André
+it|Un giudice|Fabrizio De André
+it|Il gorilla|Fabrizio De André
+it|La ballata dell'amore cieco|Fabrizio De André
+it|Rimini|Fabrizio De André
+it|Verranno a chiederti del nostro amore|Fabrizio De André
+it|Canzone dell'amore perduto|Fabrizio De André
+it|L'estate|Fabrizio De André
+it|Smisurata preghiera|Fabrizio De André
+it|La domenica delle salme|Fabrizio De André
+it|Anime salve|Fabrizio De André
+it|Le acciughe fanno il pallone|Fabrizio De André
+it|Khorakhané|Fabrizio De André
+it|Dolcenera|Fabrizio De André
+it|Il suonatore Jones|Fabrizio De André
+it|Cantico dei drogati|Fabrizio De André
+it|Nuvole barocche|Fabrizio De André
+it|Rosario|Fabrizio De André
+it|Mi sono innamorato di te|Luigi Tenco
+it|Ciao amore ciao|Luigi Tenco
+it|Vedrai vedrai|Luigi Tenco
+it|Se stasera sono qui|Luigi Tenco
+it|Un giorno dopo l'altro|Luigi Tenco
+it|Lontano lontano|Luigi Tenco
+it|Angela|Luigi Tenco
+it|Quando|Luigi Tenco
+it|Io sì|Luigi Tenco
+it|Una brava ragazza|Luigi Tenco
+it|Il tempo passa|Luigi Tenco
+it|Dolce Remo|Luigi Tenco
+it|Ho capito che ti amo|Luigi Tenco
+it|Cara maestra|Luigi Tenco
+it|Tra tanta gente|Luigi Tenco
+it|Ragazzo mio|Luigi Tenco
+it|Perdere l'amore|Massimo Ranieri
+it|Rose rosse|Massimo Ranieri
+it|Se bruciasse la città|Massimo Ranieri
+it|Erba di casa mia|Massimo Ranieri
+it|Vent'anni|Massimo Ranieri
+it|Anna verrà|Massimo Ranieri
+it|Via del conservatorio|Massimo Ranieri
+it|Quando l'amore diventa poesia|Massimo Ranieri
+it|Ti penso|Massimo Ranieri
+it|Rose rosse|Massimo Ranieri
+it|Io che amo solo te|Sergio Endrigo
+it|Era bella|Pino Daniele
+it|Napul'è|Pino Daniele
+it|Je so' pazzo|Pino Daniele
+it|Quando|Pino Daniele
+it|Che Dio ti benedica|Pino Daniele
+it|Yes I Know My Way|Pino Daniele
+it|Terra mia|Pino Daniele
+it|Quanno chiove|Pino Daniele
+it|Lazzari felici|Pino Daniele
+it|Alleria|Pino Daniele
+it|Mascalzone latino|Pino Daniele
+it|Tutta n'ata storia|Pino Daniele
+it|A me me piace 'o blues|Pino Daniele
+it|Chi tene 'o mare|Pino Daniele
+it|Anna verrà|Pino Daniele
+it|Giorno dopo giorno|Pino Daniele
+it|Quanno chiove|Pino Daniele
+it|Scacciapensieri|Pino Daniele
+it|Dubbi non ho|Pino Daniele
+it|Che male c'è|Pino Daniele
+it|Mareluna|Pino Daniele
+de|Atemlos|Helene Fischer
+de|Fehlerfrei|Helene Fischer
+de|Phänomen|Helene Fischer
+de|Von hier bis unendlich|Helene Fischer
+de|Du hast mein Herz|Helene Fischer
+de|Ich will immer wieder... dieses Fieber spür'n|Helene Fischer
+de|Mitten im Paradies|Helene Fischer
+de|Nur mit dir|Helene Fischer
+de|Die Hölle morgen früh|Helene Fischer
+de|Fliegen|Helene Fischer
+de|Weihnachten|Helene Fischer
+de|Du lebst in mir|Helene Fischer
+de|Nur ein Tag|Helene Fischer
+de|Ein Mensch|Helene Fischer
+de|Allein|Helene Fischer
+de|Ewig|Helene Fischer
+de|Marathon|Helene Fischer
+de|Mut|Helene Fischer
+de|Wenn Du Mich Küsst|Helene Fischer
+de|Frag Mich Einfach|Helene Fischer
+de|Alles Was Ich Brauche|Helene Fischer
+de|Weißt du nicht|Helene Fischer
+de|Rendezvous|Helene Fischer
+de|Perfekt|Helene Fischer
+de|Du bist die Welt|Helene Fischer
+de|Tanzen|Helene Fischer
+de|Lass mich in dein Leben|Helene Fischer
+de|Das Karussell|Helene Fischer
+de|Heut Nacht|Helene Fischer
+de|Himmelsstürmer|Helene Fischer
+de|Weil's Sonst Keiner Tut|Helene Fischer
+de|Im Grunde ist ein Leben|Helene Fischer
+de|Warum Ich|Helene Fischer
+de|Weiße Taube|Helene Fischer
+de|Ich geb mein Herz|Helene Fischer
+de|Gigi|Helene Fischer
+de|Wie schön du bist|Sarah Connor
+de|Vincent|Sarah Connor
+de|Bye Bye|Sarah Connor
+de|Wie schön du bist|Sarah Connor
+de|From Sarah with Love|Sarah Connor
+de|Mein Herz|Sarah Connor
+de|Wie Soll Ein Mensch|Sarah Connor
+de|Du Bist Das Beste|Sarah Connor
+de|Mit Dir|Sarah Connor
+de|Von Mir Aus|Sarah Connor
+de|Liebe ist|Sarah Connor
+de|Mein Haus|Sarah Connor
+de|Tränen|Sarah Connor
+de|Das Beste|Silbermond
+de|Symphonie|Silbermond
+de|Irgendwas bleibt|Silbermond
+de|Leichtes Gepäck|Silbermond
+de|Krieger des Lichts|Silbermond
+de|Zeit für Optimisten|Silbermond
+de|Mach's Dir Selbst|Silbermond
+de|Himmel auf|Silbermond
+de|Das Ende ist der Anfang|Silbermond
+de|Lass Uns Gehen|Silbermond
+de|Verloren|Silbermond
+de|Durch die Nacht|Silbermond
+de|Nach Hause|Silbermond
+de|Ja|Silbermond
+de|Stark|Ich + Ich
+de|Vom selben Stern|Ich + Ich
+de|Pflaster|Ich + Ich
+de|Du erinnerst mich an Liebe|Ich + Ich
+de|Dein Lied|Ich + Ich
+de|So soll es bleiben|Ich + Ich
+de|Gute Reise|Ich + Ich
+de|Geh Davon Aus|Ich + Ich
+de|Mein Leben|Ich + Ich
+de|Spring|Ich + Ich
+de|Und wenn ein Lied|Söhne Mannheims
+de|Geh Davon Aus|Söhne Mannheims
+de|Ein Teil von mir|Söhne Mannheims
+de|Das hat die Welt noch nicht gesehen|Söhne Mannheims
+de|Und Wenn Ein Lied|Söhne Mannheims
+de|Hier|Söhne Mannheims
+de|Wenn Du Mich Brauchst|Söhne Mannheims
+de|Ich Hab Mir Fest Vorgenommen|Udo Jürgens
+de|Aber bitte mit Sahne|Udo Jürgens
+de|Ein ehrenwertes Haus|Udo Jürgens
+de|Griechischer Wein|Udo Jürgens
+de|Merci, Chérie|Udo Jürgens
+de|Immer wieder geht die Sonne auf|Udo Jürgens
+de|Mit 66 Jahren|Udo Jürgens
+de|Ich war noch niemals in New York|Udo Jürgens
+de|Aber der Himmel Ist Blau|Udo Jürgens
+de|Vielen Dank für die Blumen|Udo Jürgens
+de|Was ich dir sagen will|Udo Jürgens
+de|Lieb' Vaterland|Udo Jürgens
+de|Zeig Mir Den Platz an der Sonne|Udo Jürgens
+de|Er war ja gar nicht so schlecht|Udo Jürgens
+de|Liebe ohne Leiden|Udo Jürgens
+de|Ihr von morgen|Udo Jürgens
+de|Walzer für ein Lächeln|Udo Jürgens
+de|Es wird Nacht Señorita|Udo Jürgens
+de|Du bist mein Stern|Udo Jürgens
+de|Du hast mich geliebt|Udo Jürgens
+de|Rosen, Rosen und Rosen|Udo Jürgens
+de|Die Gedanken sind frei|Udo Jürgens
+de|Ich lieb dich|Udo Jürgens
+de|Deine Spuren im Sand|Udo Jürgens
+de|Ich glaube|Udo Jürgens
+de|Heute beginnt der Rest deines Lebens|Udo Jürgens
+de|Ich will immer wieder|Udo Jürgens
+de|Ich weiß was ich will|Udo Jürgens
+de|Reich mir die Hand|Udo Jürgens
+de|Tausend Mal Du|Udo Jürgens
+de|Mädchen Wie Du|Die Toten Hosen
+de|Tage wie diese|Die Toten Hosen
+de|Hier kommt Alex|Die Toten Hosen
+de|Bayern|Die Toten Hosen
+de|Bonnie & Clyde|Die Toten Hosen
+de|Hier kommt Alex|Die Toten Hosen
+de|Wünsch Dir was|Die Toten Hosen
+de|Steh auf wenn du am Boden bist|Die Toten Hosen
+de|Kein Alkohol (ist auch keine Lösung)|Die Toten Hosen
+de|Alles aus Liebe|Die Toten Hosen
+de|Schönen Gruß, Ihre Hosen|Die Toten Hosen
+de|Liebeslied|Die Toten Hosen
+de|Tauschen gegen|Die Toten Hosen
+de|Ein kleines bisschen Horrorschau|Die Toten Hosen
+de|Pushed Again|Die Toten Hosen
+de|Wannsee|Die Toten Hosen
+de|Alles was war|Die Toten Hosen
+de|Unter den Wolken|Die Toten Hosen
+de|Auswärtsspiel|Die Toten Hosen
+de|Opel-Gang|Die Toten Hosen
+de|Hier kommt Alex|Die Ärzte
+de|Zu spät|Die Ärzte
+de|Männer sind Schweine|Die Ärzte
+de|Westerland|Die Ärzte
+de|Schrei nach Liebe|Die Ärzte
+de|Junge|Die Ärzte
+de|Ein Lied für dich|Die Ärzte
+de|Lasse redn|Die Ärzte
+de|Ist das alles?|Die Ärzte
+de|Deine Schuld|Die Ärzte
+de|Himmelblau|Die Ärzte
+de|Lied vom Scheitern|Die Ärzte
+de|Manchmal haben Frauen|Die Ärzte
+de|Teenager Liebe|Die Ärzte
+de|Mach die Augen zu|Die Ärzte
+de|Ohne dich|Die Ärzte
+de|Bitte bitte|Die Ärzte
+de|Käfer|Die Ärzte
+de|Quark|Die Ärzte
+de|Sweet Sweet Gwendoline|Die Ärzte
+de|Männer|Herbert Grönemeyer
+de|Bochum|Herbert Grönemeyer
+de|Mensch|Herbert Grönemeyer
+de|Flugzeuge im Bauch|Herbert Grönemeyer
+de|Der Weg|Herbert Grönemeyer
+de|Halt mich|Herbert Grönemeyer
+de|Land unter|Herbert Grönemeyer
+de|Currywurst|Herbert Grönemeyer
+de|Kinder an die Macht|Herbert Grönemeyer
+de|Vollmond|Herbert Grönemeyer
+de|Demo|Herbert Grönemeyer
+de|Musik nur wenn sie laut ist|Herbert Grönemeyer
+de|Was soll das|Herbert Grönemeyer
+de|Alkohol|Herbert Grönemeyer
+de|Zeit, dass sich was dreht|Herbert Grönemeyer
+de|Stück vom Himmel|Herbert Grönemeyer
+de|Sekundenglück|Herbert Grönemeyer
+de|Blick zurück|Herbert Grönemeyer
+de|Kopf hoch, tanzen|Herbert Grönemeyer
+de|Tanzen|Herbert Grönemeyer
+de|Lied 1|Herbert Grönemeyer
+de|Neuland|Herbert Grönemeyer
+de|Ich dreh mich um dich|Herbert Grönemeyer
+de|Was muss muss|Herbert Grönemeyer
+de|Mambo|Herbert Grönemeyer
+de|Amerika|Rammstein
+de|Ich will|Rammstein
+de|Mein Herz brennt|Rammstein
+de|Engel|Rammstein
+de|Du riechst so gut|Rammstein
+de|Reise, Reise|Rammstein
+de|Mutter|Rammstein
+de|Rosenrot|Rammstein
+de|Ohne dich|Rammstein
+de|Links 2 3 4|Rammstein
+de|Feuer frei!|Rammstein
+de|Benzin|Rammstein
+de|Haifisch|Rammstein
+de|Deutschland|Rammstein
+de|Radio|Rammstein
+de|Ausländer|Rammstein
+de|Mein Teil|Rammstein
+de|Keine Lust|Rammstein
+de|Pussy|Rammstein
+de|Zeit|Rammstein
+de|Sehnsucht|Rammstein
+de|Spieluhr|Rammstein
+de|Du hast|Rammstein
+de|Stripped|Rammstein
+de|Rammlied|Rammstein
+de|Dalai Lama|Rammstein
+de|Mehr|Rammstein
+de|Moskau|Dschinghis Khan
+de|Dschinghis Khan|Dschinghis Khan
+de|Hadschi Halef Omar|Dschinghis Khan
+de|Rocking Son of Dschinghis Khan|Dschinghis Khan
+de|Wir sitzen alle im selben Boot|Dschinghis Khan
+de|Rom|Dschinghis Khan
+de|Pistolero|Dschinghis Khan
+de|Der Letzte Der Dschinghis Khan|Dschinghis Khan
+de|Mädchen|Die Prinzen
+de|Millionär|Die Prinzen
+de|Küssen verboten|Die Prinzen
+de|Alles nur geklaut|Die Prinzen
+de|Deutschland|Die Prinzen
+de|Bombe|Die Prinzen
+de|Gabi und Klaus|Die Prinzen
+de|Du musst ein Schwein sein|Die Prinzen
+de|Schwein|Die Prinzen
+de|Alles Mit Dir|Die Prinzen
+de|Mein Herz|Die Prinzen
+de|Du bist wunderbar|Die Prinzen
+de|Wir Sind Alle|Die Prinzen
+de|Das Leben ist grausam|Die Prinzen
+de|Les Gens Qui Doutent|Die Prinzen
+de|Wo bist du|Die Prinzen
+de|Frau Müller|Die Prinzen
+de|Schlaflos|Die Prinzen
+de|Elf Jahre|Die Prinzen
+de|Liebe Ist Alles|Rosenstolz
+de|Ich bin ich (Wir sind wir)|Rosenstolz
+de|Liebe ist alles|Rosenstolz
+de|Ich geh in Flammen auf|Rosenstolz
+de|Wie weit ist vorbei|Rosenstolz
+de|Willkommen im Leben|Rosenstolz
+de|Gib mir Sonne|Rosenstolz
+de|Wir sind am Leben|Rosenstolz
+de|Das große Leuchten|Rosenstolz
+de|Ein Neuer Morgen|Rosenstolz
+vi|Chúng Ta Không Thuộc Về Nhau|Sơn Tùng M-TP
+vi|Lạc Trôi|Sơn Tùng M-TP
+vi|Hãy Trao Cho Anh|Sơn Tùng M-TP
+vi|Em Của Ngày Hôm Qua|Sơn Tùng M-TP
+vi|Nơi Này Có Anh|Sơn Tùng M-TP
+vi|Chạy Ngay Đi|Sơn Tùng M-TP
+vi|Có Chắc Yêu Là Đây|Sơn Tùng M-TP
+vi|Muộn Rồi Mà Sao Còn|Sơn Tùng M-TP
+vi|Đừng Làm Trái Tim Anh Đau|Sơn Tùng M-TP
+vi|Đi Để Trở Về|Soobin Hoàng Sơn
+vi|Phía Sau Một Cô Gái|Soobin Hoàng Sơn
+vi|Đừng Quên Tên Anh|Hoa Vinh
+vi|Có Ai Thương Em Như Anh|Tóc Tiên
+vi|Em Gì Ơi|Jack, K-ICM
+vi|Hồng Nhan|Jack
+vi|Bạc Phận|Jack, K-ICM
+vi|Sóng Gió|Jack, K-ICM
+vi|Anh Đã Quen Với Cô Đơn|Soobin Hoàng Sơn
+vi|Nàng Thơ|Hoàng Dũng
+vi|Mất Kết Nối|Dương Domic
+vi|Đế Vương|Đình Dũng
+vi|Thương Em Là Điều Anh Không Thể Ngờ|Noo Phước Thịnh
+vi|Cô Gái M52|HuyR, Tùng Viu
+vi|Có Hẹn Với Thanh Xuân|MONSTAR
+vi|Lễ Đường|Kai Đinh
+vi|Anh Nhớ Ra|Vũ Duy Khánh
+vi|Anh Đếch Cần Gì Nhiều Ngoài Em|Đen Vâu
+vi|Đưa Nhau Đi Trốn|Đen Vâu
+vi|Bài Này Chill Phết|Đen Vâu
+vi|Lối Nhỏ|Đen Vâu
+vi|Mang Tiền Về Cho Mẹ|Đen Vâu
+vi|Hai Triệu Năm|Đen Vâu
+vi|Bầu Trời Mới|Da LAB, Minh Tốc
+vi|Ngày Mai Em Đi|Lê Hiếu
+vi|Ngày Đầu Tiên|Đức Phúc
+vi|Hết Thương Cạn Nhớ|Đức Phúc
+vi|Hoa Cỏ Lau|Phong Max
+vi|See Tình|Hoàng Thùy Linh
+vi|Để Mị Nói Cho Mà Nghe|Hoàng Thùy Linh
+vi|Gieo Quẻ|Hoàng Thùy Linh
+vi|Tìm Lại Bầu Trời|Tóc Tiên
+vi|Hãy Về Với Nhau|Nguyễn Văn Chung
+vi|Nơi Tình Yêu Bắt Đầu|Bùi Anh Tuấn
+vi|Đường Tôi Chở Em Về|buitruonglinh
+vi|Chỉ Là Không Cùng Nhau|Tăng Phúc
+vi|Tháng Tư Là Lời Nói Dối Của Em|Hà Anh Tuấn
+vi|Tuý Âm|Xesi, Masew
+vi|Buồn Của Anh|K-ICM, Đạt G
+vi|Cưới Thôi|Masiu
+vi|Mười Năm|Đen Vâu
+vi|Họa Mi Tóc Nâu|Hồng Nhung
+vi|Về Đâu Mái Tóc Người Thương|Quang Lê
+vi|Sầu Tím Thiệp Hồng|Như Quỳnh
+vi|Người Tình Mùa Đông|Phi Nhung
+vi|Đêm Lạnh|Mạnh Quỳnh
+vi|Bông Hồng Cài Áo|Khánh Hà
+vi|Một Mình|Ngọc Lan
+vi|Chiều Mưa Biên Giới|Nhạc Lính
+th|Sorry|Pop Pongkool
+th|Sanaeha|Loso
+th|Pen Pen|Zeal
+th|Lek|Parn Thanaporn
+th|Mai Pen Rai|Potato
+th|Mea|Potato
+th|Kaew Ta|Tattoo Colour
+th|Ruk|Bird Thongchai
+th|Rak Tae Tae|Bird Thongchai
+th|Pen Fan Kan Dai Mai|Bird Thongchai
+th|Gub Ngai|Bodyslam
+th|Khon Dee Kee|Bodyslam
+th|Wan Kuen Kuen|Bodyslam
+th|Yark|Bodyslam
+th|Luk Pee Kok|Bodyslam
+th|Phoo Thi Mi Phlang|Bodyslam
+th|Yud|Bodyslam
+th|Rak Tae|Bodyslam
+th|Seu|Bodyslam
+th|Wela|Bodyslam
+th|Why|Tata Young
+th|Sexy Naughty Bitchy|Tata Young
+th|Dhoom Dhoom|Tata Young
+th|Ice Cream|Tata Young
+th|Hola|Tata Young
+th|Ruk Tae|Tata Young
+th|Sam Fan|Tata Young
+th|Goodbye|Tata Young
+th|Dai Kae Nan|Tata Young
+th|Tong Ma|Tata Young
+th|Sitting on the Dock|Tata Young
+th|Kon Kon Kon|Tata Young
+th|Wa Duay Rak|Tata Young
+th|Mai Mee Krai|Tata Young
+th|Mai Pen Rai|Tata Young
+th|Wai Wai|Tata Young
+th|Mai Kid|Tata Young
+th|Rak Mai|Tata Young
+th|Ha Ha Ha|Tata Young
+th|Ya Ya Ya|Tata Young
+th|Kid Tueng|Tata Young
+th|Dok Mai|Tata Young
+th|Kwam Rak|Tata Young
+th|Yim|Tata Young
+th|Prom|Tata Young
+th|Mai Ao|Tata Young
+th|Koh|Tata Young
+th|Nam Ta|Tata Young
+th|Sa-Ngop|Tata Young
+th|Pen Yang Ngai|Tata Young
+ms|Bunga Bunga Cinta|Ziana Zain
+ms|Madah Berhelah|Ziana Zain
+ms|Selamat Tinggal Cinta|Ziana Zain
+ms|Cinta Muka Buku|Ziana Zain
+ms|Berpisah Di Hujung Jalan|Ziana Zain
+ms|Mengenangmu|Ziana Zain
+ms|Hanya Memori|Ziana Zain
+ms|Hanya Kau|Ziana Zain
+ms|Satu|Ziana Zain
+ms|Kau Satu Satunya|Ziana Zain
+ms|Pelangi Petang|Ziana Zain
+ms|Pelangi|Ziana Zain
+ms|Terlalu|Ziana Zain
+ms|Semalam|Ziana Zain
+ms|Terima Kasih|Ziana Zain
+ms|Tiada Lagi|Ziana Zain
+ms|Rindu Serindu Rindunya|Ziana Zain
+ms|Gerimis Mengundang|Slam
+ms|Pelita|Slam
+ms|Pelita Cinta|Slam
+ms|Kota Kinabalu|Slam
+ms|Bila Aku Jatuh Cinta|Nidji
+ms|Hati Yang Terluka|Faizal Tahir
+ms|Sehingga Hujung Nyawa|Faizal Tahir
+ms|Sampai Syurga|Faizal Tahir
+ms|Cinta Terbaik|Siti Nurhaliza
+ms|Sayang Sayang|Siti Nurhaliza
+ms|Jerat Percintaan|Siti Nurhaliza
+ms|Purnama Merindu|Siti Nurhaliza
+ms|Sebuah Cinta|Siti Nurhaliza
+ms|Percayalah|Siti Nurhaliza
+ms|Hati Kama|Siti Nurhaliza
+ms|Wajah Kekasih|Siti Nurhaliza
+ms|Cindai|Siti Nurhaliza
+ms|Seindah Biasa|Siti Nurhaliza
+ms|Bukan Cinta Biasa|Siti Nurhaliza
+ms|Nirmala|Siti Nurhaliza
+ms|Anggapanmu|Siti Nurhaliza
+ms|Aku Cinta Padamu|Siti Nurhaliza
+ms|Kau Kekasihku|Siti Nurhaliza
+ms|Kita|Siti Nurhaliza
+ms|Tanpamu|Siti Nurhaliza
+ms|Mungkin|Siti Nurhaliza
+ms|Hidup Ini Satu|Siti Nurhaliza
+ms|Lagi Lagi|Siti Nurhaliza
+ms|Cinta Gila|Siti Nurhaliza
+ms|Bunga|Siti Nurhaliza
+ms|Hanya Padamu|Siti Nurhaliza
+ms|Lagu Raya|Siti Nurhaliza
+ms|Kesah Perjalanan|Siti Nurhaliza
+ms|Tahan Seksa|Siti Nurhaliza
+ms|Tolong|Siti Nurhaliza
+ms|Cinta Sampai Syurga|Siti Nurhaliza
+ms|Selamat Pengantin Baru|Siti Nurhaliza
+ms|Tak Tun Tuang|Siti Nurhaliza
+ms|Jadikan Aku Isterimu|Siti Nurhaliza
+ms|Rindukan Dirimu|Siti Nurhaliza
+ur|Pasoori|Ali Sethi, Shae Gill
+ur|Tu Jhoom|Abida Parveen, Naseebo Lal
+ur|Afreen Afreen|Rahat Fateh Ali Khan
+ur|Zaroori Tha|Rahat Fateh Ali Khan
+ur|Teri Meri|Rahat Fateh Ali Khan
+ur|Tere Bin|Rahat Fateh Ali Khan
+ur|Sajna|Rahat Fateh Ali Khan
+ur|Mast Qalandar|Rahat Fateh Ali Khan
+ur|O Re Piya|Rahat Fateh Ali Khan
+ur|Dil Kare|Rahat Fateh Ali Khan
+ur|Tum Ho|Rahat Fateh Ali Khan
+ur|Chaap Tilak|Rahat Fateh Ali Khan
+ur|Dama Dam Mast Qalandar|Nusrat Fateh Ali Khan
+ur|Tere Bin Nahin Lagda|Nusrat Fateh Ali Khan
+ur|Yaad Piya Ki Aane Lagi|Nusrat Fateh Ali Khan
+ur|Kinna Sohna|Nusrat Fateh Ali Khan
+ur|Mera Piya Ghar Aaya|Nusrat Fateh Ali Khan
+ur|Sanu Ik Pal|Nusrat Fateh Ali Khan
+ur|Afreen Afreen|Nusrat Fateh Ali Khan
+ur|Aaj Jaane Ki Zid Na Karo|Farida Khanum
+ur|Hum Dekhenge|Iqbal Bano
+ur|Yeh Dil Yeh Pagal Dil Mera|Ghulam Ali
+ur|Chupke Chupke Raat Din|Ghulam Ali
+ur|Hungama Hai Kyon Barpa|Ghulam Ali
+ur|Kal Chaudhvin Ki Raat Thi|Ghulam Ali
+ur|Mere Humsafar|Ghulam Ali
+ur|Dil Mein Ek Lehar|Ghulam Ali
+ur|Mujhe Tum Nazar Se|Mehdi Hassan
+ur|Rafta Rafta|Mehdi Hassan
+ur|Zindagi Mein Toh Sabhi Pyar|Mehdi Hassan
+ur|Gulon Mein Rang Bhare|Mehdi Hassan
+ur|Ranjish Hi Sahi|Mehdi Hassan
+ur|Ab Ke Hum Bichde|Mehdi Hassan
+ur|Aap Ki Aankhon Mein|Mehdi Hassan
+ur|Pyar Bhare Do Sharmile Nain|Mehdi Hassan
+ur|Dil Dil Pakistan|Vital Signs
+ur|Sab Bhula Ke|Vital Signs
+ur|Goray Rang Ka Zamana|Vital Signs
+ur|Aye Khuda|Junoon
+ur|Sayonee|Junoon
+ur|Jazba-e-Junoon|Junoon
+ur|Bulleya|Junoon
+ur|Yaar Bina|Junoon
+ur|Pappu Yaar|Junoon
+ur|Khwab|Junoon
+ur|Saeen|Junoon
+ur|Talaash|Junoon
+ur|Pyaar Ka Rog|Junoon
+ur|Aankhon Ke Sagar|Junoon
+ur|Zindagi|Junoon
+ur|Mera Piya|Junoon
+ur|Neend Aati Nahin|Junoon
+ur|Ishq|Junoon
+ur|Dosti|Junoon
+ur|Roshni|Junoon
+ur|Sayyaan|Junoon
+ur|Tere Pyar Mein|Junoon
+ur|Teri Yaad|Junoon
+ur|Sanwal|Junoon
+ur|Roke Na Ruke|Junoon
+ur|Mere Naal|Junoon
+ur|Chal Diye|Junoon
+ur|Yeh Zindagi|Junoon
+ur|Pehla Pehla|Junoon
+ur|Dil Ka Rishta|Junoon
+ur|Mohabbat|Junoon
+ur|Allah Hu|Junoon
+bn|Tumi Robe Nirobe|Rabindranath Tagore
+bn|Ekla Cholo Re|Rabindranath Tagore
+bn|Amar Sonar Bangla|Rabindranath Tagore
+bn|Jodi Tor Dak Shune|Rabindranath Tagore
+bn|Aguner Poroshmoni|Rabindranath Tagore
+bn|Tumi Jake Bhalobasho|Anupam Roy
+bn|Ami Shob Dekhe Shune|Anupam Roy
+bn|Ekbar Bol|Anupam Roy
+bn|Amake Amar Moto Thakte Dao|Anupam Roy
+bn|Ei To Ami|Anupam Roy
+bn|Bojhena Shey Bojhena|Arijit Singh
+bn|Tomake Chai|Arijit Singh
+bn|Mon Majhi Re|Arijit Singh
+bn|Tomar Chokhe Dekha|Arijit Singh
+bn|Amake Amar Moto|Arijit Singh
+bn|Ei Shomoy|Arijit Singh
+bn|Bhalobasar Morshum|Anupam Roy
+bn|Rangabati|Nachiketa
+bn|Neel Nirjone|Nachiketa
+bn|Kothay Tumi|Nachiketa
+bn|Ekti Chhoto Kotha|Nachiketa
+bn|Esho Esho|Nachiketa
+bn|Tumi Ele Tai|Nachiketa
+bn|Majhe Majhe Tobo|Rabindranath Tagore
+bn|Aaj Jyotsna Raate|Rabindranath Tagore
+bn|Bhalobasi Bhalobasi|Nachiketa
+bn|Chokher Aloy|Anupam Roy
+bn|Guli Maro|Anupam Roy

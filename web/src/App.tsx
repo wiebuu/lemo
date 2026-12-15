@@ -216,7 +216,7 @@ export default function App() {
           {/* phones: the video above the graph */}
           {phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone />}
           {/* phones: a little air between the song's name and the graph */}
-          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4', phone && results && 'max-h-[30dvh]' /* phones' results: a smaller graph, more room for the video and the scores */)}>
+          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4', phone && results && 'pb-2' /* phones' results: the graph takes the room, with a little air below */)}>
             <ErrorBoundary label="graph">
               <Graph onImport={() => setPanel('load')} hidden={lyricsOnly} overlay={lyricsOnly && (
                 <PinchLyrics className={cx('fade-in absolute inset-0 flex items-center justify-center', !results && 'pb-[10vh]')} /* a little above the middle reads better — not on the results, whose panel already sits below */>
@@ -229,7 +229,7 @@ export default function App() {
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
-            results ? (phone ? 'flex-1 min-h-[8.5rem] max-h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
+            results ? (phone ? 'pt-1 pb-0.5' /* phones: just as tall as the scores need, down by the player */ : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player

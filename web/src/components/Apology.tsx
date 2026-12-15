@@ -15,11 +15,9 @@ const CHANGES = [
 /** A note from Vishwas about the new look: sorry, why, and what changed. */
 export function Apology({ onClose }: { onClose: () => void }) {
   const [never, setNever] = useState(false)
-  const video = useRef<HTMLVideoElement>(null)
-  // the picture under the video: the man standing, then the bow where the video can't play.
-  // The video shows only once it is really moving, so a phone that won't play it never shows an empty box.
-  const [moving, setMoving] = useState(false)
-  const [bow, setBow] = useState(false)
+  // an animated picture, not a video: phones play it always (a video may be refused in battery or data
+  // saver mode and sit on one frame). Plays once and stays on the bow; a fresh copy each time it opens.
+  const [src] = useState(() => `/apology.webp?${Date.now()}`)
   const close = () => {
     apologyShown()
     if (never) hideApology()
@@ -49,45 +47,14 @@ export function Apology({ onClose }: { onClose: () => void }) {
     }
   }, [])
 
-  // it plays once and stays on its last picture; where it may not play by itself (less motion
-  // asked for, a phone saving battery) it rests on the bow
-  useEffect(() => {
-    const v = video.current!
-    // the bow, where it can't play
-    const rest = () => {
-      setBow(true)
-      setMoving(false)
-      v.pause()
-    }
-    const onPlaying = () => setMoving(true)
-    v.addEventListener('playing', onPlaying)
-    v.muted = true
-    let t: ReturnType<typeof setTimeout> | undefined
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) rest()
-    else {
-      v.play().catch(rest) // blocked (battery saver, data saver): rests on the bow
-      // a phone can accept play() and still not move: after a moment, if it hasn't, rest on the bow
-      t = setTimeout(() => v.currentTime < 0.15 && rest(), 4000)
-    }
-    v.addEventListener('error', rest)
-    return () => {
-      clearTimeout(t)
-      v.removeEventListener('error', rest)
-      v.removeEventListener('playing', onPlaying)
-    }
-  }, [])
-
   return createPortal(
     <div data-page-dialog className="overlay-in fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && settled() && close()}>
       <div role="dialog" aria-modal aria-labelledby="apology-title"
         className="sheet-in modal-card relative w-full sm:max-w-[25rem] rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94dvh] overflow-y-auto overscroll-contain">
         <div className="relative h-40 sm:h-44 flex justify-center overflow-hidden" style={{ background: STAGE }}>
-          <img src={bow ? '/apology-bow.jpg' : '/apology.jpg'} alt="a man kneels down and bows low to say sorry" width={640} height={480}
+          <img src={src} alt="a man kneels down and bows low to say sorry" width={400} height={300}
             className="absolute top-0 left-1/2 -translate-x-1/2 h-full w-[213px] sm:w-[235px] max-w-none object-cover" />
-          <video ref={video} src="/apology.mp4" muted playsInline preload="auto" disablePictureInPicture aria-hidden
-            className="absolute top-0 left-1/2 -translate-x-1/2 h-full w-[213px] sm:w-[235px] max-w-none object-cover pointer-events-none transition-opacity duration-300"
-            style={{ opacity: moving && !bow ? 1 : 0 }} />
           {/* soft sides, drawn over the video (a CSS mask on a video shows nothing on some phones) */}
           <div aria-hidden className="absolute inset-0 pointer-events-none"
             style={{ background: `linear-gradient(90deg, ${STAGE} 0%, transparent 22%, transparent 78%, ${STAGE} 100%)` }} />

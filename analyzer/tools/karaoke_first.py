@@ -282,7 +282,7 @@ def process(state: dict, batch: list[dict]) -> None:
                 del pending[sid]
             elif st == "done":
                 del pending[sid]
-                judge(state, r)
+                judge(state, r, q.get(sid, {}).get("karaoke"))
         save(state)
         blocked = [r for r in batch if r["status"] == "blocked"]
         if blocked and not pending:
@@ -298,7 +298,7 @@ def process(state: dict, batch: list[dict]) -> None:
             retrying(admin, "/api/start", {})
 
 
-def judge(state: dict, r: dict) -> None:
+def judge(state: dict, r: dict, admin_result: dict | None = None) -> None:
     sid = r["sid"]
     entry = catalog.load().get(sid)
     if not entry:
@@ -306,6 +306,25 @@ def judge(state: dict, r: dict) -> None:
         r["error"] = "not in the catalog after analysis"
         return
     print("match", r["title"], "-", r["artist"], flush=True)
+    if admin_result and admin_result.get("state") in ("matched", "none", "waiting"):
+        # the admin panel already matched it (and wrote data/karaoke.part-admin.json and the VPS karaoke.json)
+        st = admin_result["state"]
+        if st == "waiting":
+            r["status"], r["error"] = "blocked", "waiting for YouTube"
+            return
+        if st == "matched":
+            r["match"] = {"video": admin_result["video"], "offset": admin_result["offset"]}
+            r["status"] = "matched"
+            print("  MATCH (admin)", r["match"]["video"], "offset", r["match"]["offset"], flush=True)
+            return
+        r["match"], r["status"] = None, "nomatch"
+        print("  no match (admin): deleting", sid, flush=True)
+        try:
+            admin("/api/song/delete", {"sid": sid})
+        except Exception as e:
+            print("  could not delete:", e, flush=True)
+            r["status"] = "nomatch-undeleted"
+        return
     res = karaoke_match.match_song(sid, entry)
     r["match"] = res.get("match")
     errs = [str(c.get("error")) for c in res.get("candidates", []) if c.get("error")]

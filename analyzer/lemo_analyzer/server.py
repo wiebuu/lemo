@@ -574,6 +574,7 @@ def _karaoke() -> dict:
         _karaoke_cache["none"] = {
             i for i, r in raw.items()
             if isinstance(r, dict) and not r.get("match") and not r.get("error") and not r.get("retry")
+            and (not r.get("candidates") or any("score" in c for c in r["candidates"]))  # (every candidate failed: not a verdict)
         }
         _karaoke_cache["mtime"] = m
     return _karaoke_cache["map"]

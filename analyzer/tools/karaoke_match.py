@@ -184,6 +184,11 @@ def match_song(song_id: str, entry: dict) -> dict:
             result["candidates"].append(c)
     if fetched:
         shutil.rmtree(fetched, ignore_errors=True)
+    cands = result["candidates"]
+    if cands and all("error" in c for c in cands):  # every candidate failed (YouTube refusing downloads): not a verdict
+        result["retry"] = True
+        result["error"] = "downloads blocked: " + str(cands[0].get("error"))[:100]
+        return result
     ok = [c for c in result["candidates"] if "score" in c and c["keyShift"] == 0 and c["score"] >= MIN_SCORE and c["drift"] <= MAX_DRIFT and c["offset"] <= MAX_OFFSET]
     ok.sort(key=lambda c: -c["score"])
     for c in ok:
@@ -228,10 +233,19 @@ def main() -> None:
         ids = ids[a.shard :: a.workers]
     for i in ids:
         print(f"\n{i}  {cat[i].get('title')} — {cat[i].get('artist')}", flush=True)
-        try:
-            r = match_song(i, cat[i])
-        except Exception as e:  # one bad song never stops the run
-            r = {"id": i, "error": str(e)[:200]}
+        wait = 15 * 60
+        while True:
+            try:
+                r = match_song(i, cat[i])
+            except Exception as e:  # one bad song never stops the run
+                r = {"id": i, "error": str(e)[:200]}
+            if r.get("retry") and "blocked" in str(r.get("error")):
+                # YouTube is refusing downloads: nothing is recorded for this song; wait (15, 30, 60 min) and try it again
+                print(f"   blocked by YouTube: waiting {wait // 60} min", flush=True)
+                time.sleep(wait)
+                wait = min(wait * 2, 3600)
+                continue
+            break
         for c in r.get("candidates", []):
             print(f"   {c['video']}  {c.get('title','')[:60]!r:64} key {c.get('keyShift')} offset {c.get('offset')}s drift {c.get('drift')} score {c.get('score')} {c.get('error','')}", flush=True)
         print("   ->", ("MATCH " + r["match"]["video"] + f" offset {r['match']['offset']}s") if r.get("match") else "no match", flush=True)

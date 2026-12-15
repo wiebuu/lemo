@@ -253,7 +253,7 @@ ${faqHtml(HELP_FAQ)}
 <h2>What it costs to run</h2>
 <p>Free for you doesn’t mean free to run. Here’s where the money goes:</p>
 <ul>
-<li><b>The server.</b> Every song’s music, separated voice and melody are stored and streamed from Lemody’s own server, along with accounts, scores and today’s top. Over a thousand songs take a lot of storage and bandwidth.</li>
+<li><b>The server.</b> Every song’s melody and lyrics data are stored and served from Lemody’s own server (for some songs also a music-only copy), along with accounts, scores and today’s top. The songs themselves and their karaoke versions play from YouTube. Over a thousand songs still take storage and bandwidth.</li>
 <li><b>Analysing songs.</b> Each new song goes through AI models that separate the voice from the music and trace the melody note by note. That takes serious computing power for every single song.</li>
 <li><b>The website.</b> Hosting for the site, the domain name, and the sign-in and email services.</li>
 <li><b>Time.</b> The biggest cost of all: building new features, adding songs, fixing lyrics and answering messages.</li>
@@ -281,7 +281,7 @@ ${tryIt('Start singing')}`,
 <h2>How Lemody uses songs</h2>
 <ul>
 <li>Lemody is a free singing practice tool. It doesn’t sell songs or charge for access to them, and it shows no ads.</li>
-<li>To let people practise, a song’s voice is separated from the music and its melody is traced as notes, which are drawn on a graph that singers follow.</li>
+<li>To let people practise, a song is analysed once: its melody is traced as notes, which are drawn on a graph that singers follow. The song’s sound plays from its own YouTube video, and on the results a karaoke version from YouTube plays under your take where one exists.</li>
 <li>Song audio is only played inside the practice app. It can’t be downloaded from Lemody.</li>
 <li>Lyrics are shown only inside the practice app, in time with the song. The public song pages show facts about the melody (such as its range and difficulty), not lyrics.</li>
 <li>Every song is credited to its artists.</li>

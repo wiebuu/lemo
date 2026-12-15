@@ -1,0 +1,171 @@
+"""Find a karaoke / instrumental YouTube video for a song and work out how it lines up with the original.
+
+For one song (or the first N): search YouTube, download each likely candidate's audio to a temp
+folder, compare it with the song's own music (the stored backing stem) and keep the best one:
+which video, how many seconds it starts later or earlier than the original, and how sure we are.
+The downloads are deleted straight after; only the answer is kept (data/karaoke.json).
+
+  .venv/bin/python tools/karaoke_match.py yt-S15GwOj_1us          one song
+  .venv/bin/python tools/karaoke_match.py --first 10              the first ten songs
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import librosa
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from lemo_analyzer import youtube  # noqa: E402
+
+DATA = ROOT / "data"
+OUT = DATA / "karaoke.json"
+SR = 16000
+HOP = 1600  # 0.1 s
+FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
+GOOD = ("karaoke", "instrumental", "backing", "no vocals", "without vocals", "minus one", "off vocal", "sing king")
+BAD = ("cover", "live", "reaction", "lesson", "tutorial", "remix", "slowed", "reverb", "nightcore", "8d")
+# accepted when the pieces of the song line up this well and the key is the same
+MIN_SCORE = 0.62
+MAX_DRIFT = 0.35  # seconds of disagreement between the start, middle and end of the song
+
+
+def run(cmd: list[str], timeout: float = 300) -> str:
+    r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout)
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr.strip().splitlines() or ["failed"])[-1])
+    return r.stdout
+
+
+def decode(src: Path, dst: Path) -> None:
+    run([FFMPEG, "-nostdin", "-hide_banner", "-loglevel", "error", "-y", "-i", str(src), "-vn", "-ac", "1", "-ar", str(SR), str(dst)])
+
+
+def chroma(wav: Path) -> np.ndarray:
+    y, _ = librosa.load(str(wav), sr=SR, mono=True)
+    c = librosa.feature.chroma_stft(y=y, sr=SR, hop_length=HOP, n_fft=4096, tuning=0.0)
+    c = c / (np.linalg.norm(c, axis=0, keepdims=True) + 1e-9)
+    return c  # (12, frames)
+
+
+def best_lag(a: np.ndarray, b: np.ndarray, max_lag: int) -> tuple[int, float]:
+    """Lag (frames) at which b lines up with a, and the mean agreement there. b[t] ~ a[t + lag]."""
+    best = (0, -1.0)
+    n = min(a.shape[1], b.shape[1])
+    for lag in range(-max_lag, max_lag + 1):
+        if lag >= 0:
+            x, y = a[:, lag:n], b[:, : n - lag]
+        else:
+            x, y = a[:, : n + lag], b[:, -lag:n]
+        m = min(x.shape[1], y.shape[1])
+        if m < 200:
+            continue
+        s = float((x[:, :m] * y[:, :m]).sum(0).mean())
+        if s > best[1]:
+            best = (lag, s)
+    return best
+
+
+def compare(orig: np.ndarray, cand: np.ndarray) -> dict:
+    """How the candidate lines up with the original: key, start offset and agreement."""
+    max_lag = int(40 / 0.1)
+    # whole song, all twelve keys, coarse: the key is the rotation that agrees best
+    coarse = [(k, *best_lag(orig[:, ::2], np.roll(cand, k, axis=0)[:, ::2], max_lag // 2)) for k in range(12)]
+    k, lag2, s = max(coarse, key=lambda r: r[2])
+    lag = lag2 * 2
+    # the same offset checked in three stretches (start, middle, end): equal in all three means the same tempo
+    cand = np.roll(cand, k, axis=0)
+    parts = []
+    n = min(orig.shape[1], cand.shape[1])
+    for i in range(3):
+        a0, a1 = int(n * (0.05 + i * 0.3)), int(n * (0.35 + i * 0.3))
+        sub_o = orig[:, a0:a1]
+        sub_c = cand[:, max(0, a0 - lag): max(0, a0 - lag) + (a1 - a0)] if True else None
+        l, sc = best_lag(sub_o, sub_c, int(6 / 0.1)) if sub_c is not None and sub_c.shape[1] > 200 else (0, 0.0)
+        parts.append((lag + l, sc))
+    offs = [p[0] * 0.1 for p in parts]
+    score = float(np.mean([p[1] for p in parts]))
+    return {"keyShift": int(k), "offset": round(float(np.median(offs)), 2), "drift": round(float(max(offs) - min(offs)), 2), "score": round(score, 3)}
+
+
+def search(title: str, artist: str | None, duration: float) -> list[dict]:
+    q = f"{title} {artist or ''} karaoke instrumental".strip()
+    out = run([*youtube._base(), "-J", "--flat-playlist", f"ytsearch10:{q}"], timeout=120)
+    found = []
+    for e in json.loads(out).get("entries") or []:
+        t = (e.get("title") or "").lower()
+        d = float(e.get("duration") or 0)
+        if not e.get("id") or not any(g in t for g in GOOD) or any(b in t for b in BAD):
+            continue
+        if not duration * 0.8 <= d <= duration * 1.3 + 30:
+            continue
+        found.append({"video": e["id"], "title": e.get("title"), "channel": e.get("channel") or e.get("uploader"), "duration": d})
+    return found[:5]
+
+
+def embeddable(video: str) -> bool:
+    try:
+        meta = json.loads(run([*youtube._base(), "-J", f"https://www.youtube.com/watch?v={video}"], timeout=120))
+        return meta.get("playable_in_embed") is not False
+    except Exception:
+        return False
+
+
+def match_song(song_id: str, entry: dict) -> dict:
+    d = DATA / "songs" / song_id
+    backing = d / "backing.m4a"
+    if not backing.exists():
+        return {"id": song_id, "error": "no music stored for this song"}
+    result = {"id": song_id, "title": entry.get("title"), "artist": entry.get("artist"), "candidates": []}
+    with tempfile.TemporaryDirectory(prefix="karaoke-") as tmp:
+        tmp = Path(tmp)
+        decode(backing, tmp / "orig.wav")
+        orig = chroma(tmp / "orig.wav")
+        for c in search(entry.get("title") or "", entry.get("artist"), float(entry.get("duration") or 0)):
+            try:
+                run([*youtube._base(), "-f", "bestaudio", "-o", str(tmp / "cand.%(ext)s"), f"https://www.youtube.com/watch?v={c['video']}"], timeout=300)
+                src = next(tmp.glob("cand.*"))
+                decode(src, tmp / "cand.wav")
+                m = compare(orig, chroma(tmp / "cand.wav"))
+                c.update(m)
+            except Exception as e:
+                c["error"] = str(e)[:120]
+            for f in tmp.glob("cand.*"):
+                f.unlink()
+            result["candidates"].append(c)
+    ok = [c for c in result["candidates"] if "score" in c and c["keyShift"] == 0 and c["score"] >= MIN_SCORE and c["drift"] <= MAX_DRIFT]
+    ok.sort(key=lambda c: -c["score"])
+    for c in ok:
+        if embeddable(c["video"]):
+            result["match"] = c
+            break
+    return result
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("ids", nargs="*")
+    ap.add_argument("--first", type=int, default=0)
+    a = ap.parse_args()
+    cat = json.loads((DATA / "catalog.json").read_text())
+    ids = a.ids or [i for i in cat if (DATA / "songs" / i / "backing.m4a").exists()][: a.first]
+    done = json.loads(OUT.read_text()) if OUT.exists() else {}
+    for i in ids:
+        print(f"\n{i}  {cat[i].get('title')} — {cat[i].get('artist')}", flush=True)
+        r = match_song(i, cat[i])
+        for c in r.get("candidates", []):
+            print(f"   {c['video']}  {c.get('title','')[:60]!r:64} key {c.get('keyShift')} offset {c.get('offset')}s drift {c.get('drift')} score {c.get('score')} {c.get('error','')}", flush=True)
+        print("   ->", ("MATCH " + r["match"]["video"] + f" offset {r['match']['offset']}s") if r.get("match") else "no match", flush=True)
+        done[i] = r
+        OUT.write_text(json.dumps(done, indent=1))
+
+
+if __name__ == "__main__":
+    main()

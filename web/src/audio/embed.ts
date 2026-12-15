@@ -86,6 +86,8 @@ export class EmbedAudio implements MediaLink {
   stalled = false
   /** the player can't be used: it won't embed, or would not start (the song then plays from Lemody's own copy) */
   failed = false
+  /** YouTube's error code when it refused (101 / 150: not on other sites), 0 when it would not start */
+  failCode = 0
   onStall: (() => void) | null = null
   onResume: (() => void) | null = null
   onFail: ((why: string) => void) | null = null
@@ -138,7 +140,10 @@ export class EmbedAudio implements MediaLink {
               if (w) this.kick(w.t, w.rate, w.play, w.muted)
             },
             onStateChange: (e: { data: number }) => this.state(e.data),
-            onError: (e: { data: number }) => this.fail(e.data === 101 || e.data === 150 ? 'This video can’t be played on other sites.' : 'The video could not be played.'),
+            onError: (e: { data: number }) => {
+              this.failCode = e.data
+              this.fail(e.data === 101 || e.data === 150 ? 'This video can’t be played on other sites.' : 'The video could not be played.')
+            },
             onAutoplayBlocked: () => this.block(),
           },
         })

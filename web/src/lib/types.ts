@@ -82,6 +82,8 @@ export interface ReferenceTrack {
   karaoke?: { video: string; offset: number }
   /** looked for, and there is none: the results play the song's own video with your voice */
   karaokeNone?: boolean
+  /** the song's own video won't play on other sites: another upload of the same recording that does, and where the song sits in it */
+  video?: { id: string; offset: number }
   lyricsAt?: number
   loudness?: LoudnessEnvelope
   harmony?: HarmonySegment[]

@@ -580,6 +580,57 @@ def _karaoke() -> dict:
     return _karaoke_cache["map"]
 
 
+_alt_cache: dict = {"mtime": 0.0, "map": {}}
+
+
+def _video_alt() -> dict:
+    """{song id: {id, offset}}: another upload of a song whose own video won't play on other sites (tools/embed_alt.py)."""
+    f = CONFIG.data_dir / "embed_alt.json"
+    try:
+        m = f.stat().st_mtime
+    except OSError:
+        return {}
+    if m != _alt_cache["mtime"]:
+        try:
+            raw = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            return _alt_cache["map"]
+        _alt_cache["map"] = {
+            i: {"id": r["match"]["video"], "offset": r["match"]["offset"]}
+            for i, r in raw.items()
+            if isinstance(r, dict) and isinstance(r.get("match"), dict) and r["match"].get("video")
+        }
+        _alt_cache["mtime"] = m
+    return _alt_cache["map"]
+
+
+_fail_lock = threading.Lock()
+
+
+@app.post("/api/songs/{song_id}/embed-fail")
+def embed_fail(song_id: str, body: dict = Body(default={})) -> dict:
+    """A visitor's player refused this song's video (YouTube's error code): noted, so another upload can be found."""
+    if not re.fullmatch(r"yt-[A-Za-z0-9_-]{11}", song_id) or not _song(song_id).exists():
+        raise HTTPException(404, "no such song")
+    code = body.get("code")
+    code = str(code) if isinstance(code, int) and 0 <= code < 1000 else "0"
+    f = CONFIG.data_dir / "embed_fail.json"
+    with _fail_lock:
+        try:
+            data = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            data = {}
+        r = data.setdefault(song_id, {"n": 0, "codes": {}})
+        if r["n"] < 1000:
+            r["n"] += 1
+            r["codes"][code] = r["codes"].get(code, 0) + 1
+        r["last"] = int(time.time())
+        tmp = f.with_suffix(".tmp")
+        tmp.write_text(json.dumps(data))
+        tmp.replace(f)
+    return {"ok": True}
+
+
 @app.get("/api/songs/{song_id}/reference")
 def reference(song_id: str) -> dict:
     d = _song(song_id)
@@ -597,6 +648,8 @@ def reference(song_id: str) -> dict:
     storage.touch(d)
     _active()
     ref["featured"] = d.name in storage.featured_ids()
+    if v := _video_alt().get(song_id):  # its own video won't play on other sites: another upload of it that does
+        ref["video"] = v
     if k := _karaoke().get(song_id):  # a karaoke video that lines up with the music (see tools/karaoke_match.py)
         ref["karaoke"] = k
     elif song_id in _karaoke_cache["none"]:

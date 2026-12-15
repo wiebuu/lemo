@@ -481,7 +481,7 @@ export class Studio {
       // is downloaded from Lemody. If that video can't play here, the song plays from Lemody's copy.
       const viaVideo = id.startsWith('yt-') && !this.embedBlocked.has(id)
       if (viaVideo) {
-        const emb = new EmbedAudio(id.slice(3))
+        const emb = this.songVideo(id, ref.video)
         emb.onFail = (why) => this.embedFailed(id, why)
         emb.onNote = (text) => this.toast(text, 3000)
         this.embed = emb
@@ -597,7 +597,7 @@ export class Studio {
       if (!id || !e || !this.embedding) return
       e.setLink(null)
       // the song's own video stays, playing beside the karaoke video: "song" shows and plays it
-      const song = this.embed && this.embed.videoId === id.slice(3) && !this.embed.failed ? this.embed : null
+      const song = this.embed && this.embed.videoId === (this.snap.track?.video?.id ?? id.slice(3)) && !this.embed.failed ? this.embed : null
       if (!song) this.embed?.destroy()
       const emb = new EmbedAudio(k.video)
       emb.offset = k.offset
@@ -682,7 +682,7 @@ export class Studio {
     this.karaokeOn = false
     if (!emb || emb.failed) {
       emb?.destroy()
-      emb = new EmbedAudio(id.slice(3))
+      emb = this.songVideo(id, this.snap.track?.video)
     }
     emb.onFail = (why) => this.embedFailed(id, why)
     emb.onNote = (text) => this.toast(text, 3000)
@@ -705,8 +705,16 @@ export class Studio {
   }
 
   /** The video would not play (blocked for embedding, or no connection to it): the song plays from Lemody's copy. */
+  /** The song's own video: its YouTube video, or (where that one won't play on other sites) another upload of it that does. */
+  private songVideo(id: string, alt?: { id: string; offset: number }): EmbedAudio {
+    const emb = new EmbedAudio(alt?.id ?? id.slice(3))
+    emb.offset = alt?.offset ?? 0
+    return emb
+  }
+
   private embedFailed(id: string, why: string) {
     if (this.analyzerId !== id || !this.embed) return
+    void analyzer.embedFail(id, this.embed.failCode) // so Lemody finds a copy of the song that plays here
     this.embedBlocked.add(id)
     this.toast(`${why} Playing the song from Lemody instead.`, 4500)
     void this.loadAnalyzed(id)

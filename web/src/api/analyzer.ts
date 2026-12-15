@@ -294,6 +294,9 @@ export const analyzer = {
   status: (id: string) => fetch(`/api/songs/${id}/status`).then((r) => json<JobStatus>(r)),
   cancel: (id: string) => fetch(`/api/songs/${id}/cancel`, { method: 'POST' }).then((r) => json<JobStatus>(r)),
   reference: (id: string) => fetch(`/api/songs/${id}/reference`).then((r) => json<ReferenceTrack>(r)),
+  /** the song's video would not play here (YouTube's error code): Lemody looks for another upload of it */
+  embedFail: (id: string, code: number) =>
+    fetch(`/api/songs/${id}/embed-fail`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) }).catch(() => undefined),
   /** "Someone is practising" — the analyzer holds background work while this keeps coming. */
   activity: () => fetch('/api/activity', { method: 'POST' }).catch(() => undefined),
   /** someone got a result on this song: one more play for Explore */

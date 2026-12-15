@@ -223,3 +223,54 @@ de|Haus am See|Peter Fox
 de|Dieser Weg|Xavier Naidoo
 de|Sonne|Rammstein
 de|Wunder gescheh'n|Nena
+tl|With a Smile|Eraserheads
+tl|Huling Sayaw|Kamikazee
+tl|Buwan|Juan Karlos
+tl|Torete|Moonstar88
+tl|Dilaw|Maki
+tl|Ikaw at Ako|Moira Dela Torre, Jason Marvin
+tl|Tagpuan|Moira Dela Torre
+tl|Malibu|Moira Dela Torre
+tl|Paubaya|Moira Dela Torre
+tl|Kathang Isip|Ben&Ben
+tl|Leaves|Ben&Ben
+tl|Maybe the Night|Ben&Ben
+tl|Kung 'Di Rin Lang Ikaw|December Avenue, Moira Dela Torre
+tl|Sa Ngalan ng Pag-ibig|December Avenue
+tl|Heaven Knows|Zack Tabudlo
+tl|Give Me Your Forever|Zack Tabudlo
+tl|Binibini|Zack Tabudlo
+tl|Turn on the Camera|Bad History
+tl|Hasimukh|Bad History
+tl|Tala|Sarah Geronimo
+tl|Kilometro|Sarah Geronimo
+tl|Ikaw|Yeng Constantino
+tl|Hawak Kamay|Yeng Constantino
+tl|Ligaya|Eraserheads
+tl|Pare Ko|Eraserheads
+tl|Alapaap|Eraserheads
+tl|Magasin|Eraserheads
+tl|Harana|Parokya ni Edgar
+tl|Mr. Suave|Parokya ni Edgar
+tl|Hari ng Sablay|Sugarfree
+tl|Mundo|IV of Spades
+tl|Hanggang Kailan|Orange and Lemons
+tl|Pagsubok|Orange and Lemons
+tl|Upuan|Gloc-9, Jeazell Grutas
+tl|Pasilyo|SunKissed Lola
+tl|Gusto|Zack Tabudlo
+tl|Pasensya Ka Na|Silent Sanctuary
+tl|Hindi Tayo Pwede|Juan Karlos
+tl|Ere|Juan Karlos
+tl|Mahika|Adie, Janine Berdin
+tl|Pano|Zack Tabudlo
+tl|Dati|Tommy Esguerra
+tl|Perfect Combination|Bamboo
+en|drivers license|Olivia Rodrigo
+en|vampire|Olivia Rodrigo
+en|good 4 u|Olivia Rodrigo
+en|deja vu|Olivia Rodrigo
+en|Hold On|Justin Bieber
+en|God's Plan|Drake
+en|One Dance|Drake
+en|Hotline Bling|Drake

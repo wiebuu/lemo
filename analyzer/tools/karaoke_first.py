@@ -39,7 +39,7 @@ PART = ROOT / "data" / "karaoke.part-new.json"  # picked up by karaoke_match --m
 ADMIN = "http://localhost:8790"
 SONGS_ONLY = "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D"
 LOCALE = {"hi": ("en", "IN"), "en": ("en", "US"), "pa": ("en", "IN"), "hr": ("en", "IN"), "id": ("id", "ID"), "ja": ("ja", "JP"),
-          "fr": ("fr", "FR"), "it": ("it", "IT"), "pt": ("pt", "BR"), "es": ("es", "MX"), "ko": ("ko", "KR"), "de": ("de", "DE")}
+          "fr": ("fr", "FR"), "it": ("it", "IT"), "pt": ("pt", "BR"), "es": ("es", "MX"), "ko": ("ko", "KR"), "tl": ("en", "PH"), "gw": ("en", "IN"), "de": ("de", "DE")}
 NATIVE_TITLES = ("ja", "ko")  # their YouTube Music names are in the native script: the list's own names are kept
 OTHER = re.compile(r"remix|\blive\b|cover|instrumental|karaoke|off ?vocal|acoustic|sped|slowed|reverb|piano|orchestra|"
                    r"tv ?size|movie ver|ライブ|カラオケ|インスト|オルゴール", re.I)
@@ -366,12 +366,15 @@ def main() -> None:
     todo = [r for k, r in state.items() if k in keys and r["status"] in ("searched", "queued", "matched")]
     # interleave the languages so every one gets songs early
     todo.sort(key=lambda r: (rows.index((r["lang"], r["title"], r["artist"])) if (r["lang"], r["title"], r["artist"]) in rows else 0))
-    by_lang: dict[str, list] = {}
+    # the languages that rank easiest on Google go first (Filipino before all), then the rest alternate
+    first = ("tl", "gw", "hr", "pa", "id", "ja")
+    order = [r for L in first for r in todo if r["lang"] == L and r["status"] != "never"]
+    rest: dict[str, list] = {}
     for r in todo:
-        by_lang.setdefault(r["lang"], []).append(r)
-    order = [x for grp in zip(*[by_lang[k] for k in sorted(by_lang)]) for x in grp] if len(by_lang) > 1 else todo
-    seen = {id(x) for x in order}
-    order += [x for x in todo if id(x) not in seen]
+        if r["lang"] not in first:
+            rest.setdefault(r["lang"], []).append(r)
+    from itertools import zip_longest
+    order += [x for grp in zip_longest(*[rest[k] for k in sorted(rest)]) for x in grp if x]
     for i in range(0, len(order), a.chunk):
         batch = order[i:i + a.chunk]
         # a matched song of an earlier, interrupted run is published again below

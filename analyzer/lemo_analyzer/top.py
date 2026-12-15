@@ -97,7 +97,7 @@ def _frames(raw: bytes) -> dict:
 def _encode(voice_wav: Path, d: Path) -> None:
     """The voice as small AAC (plays in every browser): ~0.5 MB a minute."""
     r = subprocess.run([FFMPEG, "-v", "error", "-y", "-i", str(voice_wav), "-ac", "1", "-ar", "24000",
-                        "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", str(d / (VOICE + ".tmp.m4a"))],
+                        "-c:a", "aac", "-b:a", "80k", "-movflags", "+faststart", str(d / (VOICE + ".tmp.m4a"))],
                        capture_output=True, timeout=120)
     tmp = d / (VOICE + ".tmp.m4a")
     if r.returncode != 0 or not tmp.exists():

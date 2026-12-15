@@ -133,7 +133,16 @@ export class PlaybackEngine {
     this.master.gain.value = 0.5
     const limiter = this.ctx.createWaveShaper()
     limiter.curve = softClip()
-    for (const g of [this.backingGain, this.guideGain, this.metroGain, this.voiceGain]) g.connect(this.master)
+    for (const g of [this.backingGain, this.guideGain, this.metroGain]) g.connect(this.master)
+    // your voice is evened out before the limiter: loud notes are held down so a voice turned up
+    // (over a YouTube video) stays clear instead of crackling in the limiter
+    const even = this.ctx.createDynamicsCompressor()
+    even.threshold.value = -16
+    even.knee.value = 8
+    even.ratio.value = 6
+    even.attack.value = 0.003
+    even.release.value = 0.15
+    this.voiceGain.connect(even).connect(this.master)
     this.master.connect(limiter).connect(this.ctx.destination)
     this.voiceChain = new VoiceChain(this.ctx, this.voiceGain)
     this.musicTap = this.ctx.createAnalyser()

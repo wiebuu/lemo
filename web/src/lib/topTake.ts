@@ -61,17 +61,34 @@ export function unpackFrames(p: { t: number[]; m: (number | null)[]; c: number[]
   })
 }
 
-/** Down to `rate` (averaging the samples each output sample spans, so it doesn't alias), as 16-bit mono WAV. */
+/** Down to `rate` (low-passed first, so nothing folds back as noise), as 16-bit mono WAV. */
 export function wavOf(samples: Float32Array, sampleRate: number, rate = TOP_RATE): Blob {
   const step = sampleRate / rate
   const n = Math.floor((samples.length * rate) / sampleRate + 1e-9)
   const out = new Int16Array(n)
+  // a proper low-pass before taking fewer samples (a plain average lets the hiss above the new
+  // limit fold back down as a harsh noise): a windowed sinc, cut a little below the new limit
+  const taps = step > 1.01 ? 63 : 1
+  const h = new Float32Array(taps)
+  const fc = (0.42 * rate) / sampleRate
+  const mid = (taps - 1) / 2
+  let norm = 0
+  for (let k = 0; k < taps; k++) {
+    const x = k - mid
+    const sinc = x === 0 ? 2 * fc : Math.sin(2 * Math.PI * fc * x) / (Math.PI * x)
+    const w = taps === 1 ? 1 : 0.42 - 0.5 * Math.cos((2 * Math.PI * k) / (taps - 1)) + 0.08 * Math.cos((4 * Math.PI * k) / (taps - 1)) // Blackman
+    h[k] = sinc * w
+    norm += h[k]
+  }
+  for (let k = 0; k < taps; k++) h[k] /= norm
   for (let i = 0; i < n; i++) {
-    const a = Math.floor(i * step)
-    const b = Math.max(a + 1, Math.min(samples.length, Math.floor((i + 1) * step)))
+    const c = Math.round(i * step) - mid
     let sum = 0
-    for (let j = a; j < b; j++) sum += samples[j]
-    const v = Math.max(-1, Math.min(1, sum / (b - a)))
+    for (let k = 0; k < taps; k++) {
+      const j = c + k
+      if (j >= 0 && j < samples.length) sum += samples[j] * h[k]
+    }
+    const v = Math.max(-1, Math.min(1, sum))
     out[i] = Math.round(v * 32767)
   }
   const head = new DataView(new ArrayBuffer(44))

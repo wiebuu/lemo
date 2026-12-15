@@ -717,12 +717,12 @@ export class PlaybackEngine {
     const link = this.link!
     const d = link.drift(t)
     if (d === null || !this.anchor) return
-    if (Math.abs(d) < 0.1) return
+    if (Math.abs(d) < 0.05) return // (the player's time arrives in steps: less than this is just that)
     if (this.voice) {
       // listening back: your recording follows the clock, so it is the player that moves
       if (Math.abs(d) > 0.4) link.seek(t)
     } else if (Math.abs(d) > 1.5) link.seek(t)
-    else this.anchor.songStart += d * 0.5
+    else this.anchor.songStart += Math.max(-0.025, Math.min(0.025, d * 0.25)) // many tiny nudges, never one visible jump
     link.settled()
   }
 

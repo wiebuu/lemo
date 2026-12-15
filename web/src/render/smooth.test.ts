@@ -36,3 +36,17 @@ describe('Spring', () => {
     expect(s.x).toBeCloseTo(10, 1)
   })
 })
+
+describe('SongClock: small corrections', () => {
+  it('eases a small step back instead of jumping to it', () => {
+    const c = new SongClock()
+    let now = 0
+    let raw = 10
+    for (let i = 0; i < 60; i++, now += 1 / 60, raw += 1 / 60) c.read(raw, now)
+    const before = c.read(raw, now)
+    raw -= 0.06 // the clock is nudged back a little
+    now += 1 / 60
+    const after = c.read(raw, now)
+    expect(Math.abs(after - before)).toBeLessThan(0.03)
+  })
+})

@@ -20,7 +20,8 @@ export class SongClock {
   read(raw: number, now: number): number {
     const dt = now - this.at
     this.at = now
-    const jumped = Math.abs(raw - this.shown) > 0.25 || raw < this.raw - 0.03
+    // a seek or a loop is a real jump; a small step back (the clock being nudged into step with the video) is eased, not snapped
+    const jumped = Math.abs(raw - this.shown) > 0.25 || (raw < this.raw - 0.03 && Math.abs(raw - this.shown) > 0.1)
     if (raw !== this.raw) {
       const span = now - this.movedAt
       // the speed it really plays at (0.75× practice included), measured over a short stretch

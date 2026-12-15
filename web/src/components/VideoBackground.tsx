@@ -18,7 +18,8 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
   const host = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
   const [played, setPlayed] = useState(false) // (a held picture shows only after its first play)
-  const track = useStudio().track?.id
+  const info = useStudio().track
+  const track = info?.id
 
   // computer: how light the picture is under the graph, so its lines can turn dark over it
   useEffect(() => {
@@ -77,6 +78,21 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
 
   // phones: the picture is there from the start (paused, before the song plays); the computer's backdrop waits for the first frame
   const on = (shown || (phone && (!embed.holdPicture || played))) && visible
+  // before the karaoke video's first play: the song and its singer, then they give way to the picture
+  const card = embed.holdPicture && !played && visible && !!info
+  const title = info && (
+    <div
+      className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-8 text-center"
+      style={{
+        opacity: card ? 1 : 0,
+        transform: card ? 'none' : 'translateY(-8px) scale(1.04)',
+        transition: 'opacity 700ms ease, transform 900ms cubic-bezier(.2,.7,.2,1)',
+      }}
+    >
+      <div className="text-text font-semibold leading-tight text-[clamp(20px,5vw,34px)] max-w-[28ch]">{info.title}</div>
+      {info.artist && <div className="text-sub text-[clamp(13px,3vw,18px)] tracking-wide">{info.artist}</div>}
+    </div>
+  )
   return (
     <div
       ref={box}
@@ -87,14 +103,18 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
     >
       {phone ? (
         // a rounded picture with a faint glow of the theme colour
+        <>
         <div className="absolute inset-0 rounded-2xl overflow-hidden transition-opacity duration-700"
           style={{ opacity: on ? 1 : 0, boxShadow: '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)' }}>
           <div ref={host} className="absolute inset-0" />
         </div>
+        {title}
+        </>
       ) : (
         <>
           <div ref={host} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0 }} />
           <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0, background: SHADE_SCREEN }} />
+          {title}
         </>
       )}
     </div>

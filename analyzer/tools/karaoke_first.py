@@ -284,6 +284,16 @@ def process(state: dict, batch: list[dict]) -> None:
                 del pending[sid]
                 judge(state, r)
         save(state)
+        blocked = [r for r in batch if r["status"] == "blocked"]
+        if blocked and not pending:
+            for tries in range(4):  # 30, 60, 90, 120 minutes
+                print(time.strftime("%H:%M"), f"YouTube is limiting downloads: waiting {30 * (tries + 1)} min", flush=True)
+                time.sleep(1800 * (tries + 1))
+                for r in [r for r in blocked if r["status"] == "blocked"]:
+                    judge(state, r)
+                    save(state)
+                if not any(r["status"] == "blocked" for r in blocked):
+                    break
         if pending and not admin("/api/state").get("running"):
             retrying(admin, "/api/start", {})
 
@@ -298,6 +308,13 @@ def judge(state: dict, r: dict) -> None:
     print("match", r["title"], "-", r["artist"], flush=True)
     res = karaoke_match.match_song(sid, entry)
     r["match"] = res.get("match")
+    errs = [str(c.get("error")) for c in res.get("candidates", []) if c.get("error")]
+    if not r["match"] and errs and len(errs) >= len(res.get("candidates", [])):
+        # every video failed to download (YouTube's bot check): that says nothing about the song
+        r["status"] = "blocked"
+        r["error"] = errs[0][:160]
+        print("  YouTube refused the downloads; will try this song again later", flush=True)
+        return
     if res.get("retry") or (res.get("error") and not res.get("match")):
         r["status"] = "failed"
         r["error"] = str(res.get("error"))[:200]

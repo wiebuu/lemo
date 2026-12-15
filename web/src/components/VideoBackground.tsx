@@ -17,6 +17,7 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
   const box = useRef<HTMLDivElement>(null)
   const host = useRef<HTMLDivElement>(null)
   const [shown, setShown] = useState(false)
+  const [played, setPlayed] = useState(false) // (a held picture shows only after its first play)
   const track = useStudio().track?.id
 
   // computer: how light the picture is under the graph, so its lines can turn dark over it
@@ -61,8 +62,10 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
   }, [embed, phone])
 
   useEffect(() => {
+    setPlayed(false)
     embed.attach(host.current!)
     embed.onPicture = (on) => {
+      if (on) setPlayed(true)
       setShown(on)
       studio.setVideoOn(on && !phone) // behind the graph (computer): the graph draws only its lines
     }
@@ -73,7 +76,7 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
   }, [embed, phone])
 
   // phones: the picture is there from the start (paused, before the song plays); the computer's backdrop waits for the first frame
-  const on = (shown || phone) && visible
+  const on = (shown || (phone && (!embed.holdPicture || played))) && visible
   return (
     <div
       ref={box}

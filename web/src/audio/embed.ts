@@ -67,6 +67,8 @@ export class EmbedAudio implements MediaLink {
   private timer: ReturnType<typeof setTimeout> | undefined
   private vol = 1
   private rateNow = 1
+  /** the picture stays hidden until it has played once (the karaoke video on the results: nothing shows before play) */
+  holdPicture = false
   /** song time = this video's time + offset (a karaoke video that starts earlier or later than the original) */
   offset = 0
   private at = (t: number) => Math.max(0, t - this.offset)

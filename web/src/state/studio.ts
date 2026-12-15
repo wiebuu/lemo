@@ -577,6 +577,7 @@ export class Studio {
       this.embed?.destroy()
       const emb = new EmbedAudio(k.video)
       emb.offset = k.offset
+      emb.holdPicture = true
       emb.onFail = () => void this.karaokeFailed(id)
       emb.onNote = (text) => this.toast(text, 3000)
       this.embed = emb

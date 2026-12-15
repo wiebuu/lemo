@@ -32,7 +32,15 @@ SR = 16000
 HOP = 1600  # 0.1 s
 FFMPEG = shutil.which("ffmpeg") or "ffmpeg"
 GOOD = ("karaoke", "instrumental", "backing", "no vocals", "without vocals", "minus one", "off vocal", "sing king")
-BAD = ("cover", "live", "reaction", "lesson", "tutorial", "remix", "slowed", "reverb", "nightcore", "8d")
+BAD = ("cover", "live", "reaction", "lesson", "tutorial", "remix", "slowed", "reverb", "nightcore", "8d",
+       "with vocal", "backing vocal", "lead vocal", "guide vocal", "with melody", "duet with")
+# channels whose uploads are the music alone (no lead or guide melody), tried first and preferred
+PREFERRED = ("sing king", "sing2piano", "sing2guitar", "party tyme", "stingray", "saregama")
+INDIAN = {"hi", "pa", "ur", "bn", "ta", "te", "ml", "kn", "mr", "gu", "hr", "gw", "bho"}
+
+
+def preferred(c: dict) -> bool:
+    return any(p in f"{c.get('channel') or ''} {c.get('title') or ''}".lower() for p in PREFERRED)
 # accepted when the pieces of the song line up this well and the key is the same
 MIN_SCORE = 0.62
 MAX_DRIFT = 0.35  # seconds of disagreement between the start, middle and end of the song
@@ -121,19 +129,31 @@ def refine(orig_wav: Path, cand_wav: Path, offset: float) -> float:
     return round(best[0], 2)
 
 
-def search(title: str, artist: str | None, duration: float) -> list[dict]:
-    q = f"{title} {artist or ''} karaoke instrumental".strip()
-    out = run([*youtube._base(), "-J", "--flat-playlist", f"ytsearch10:{q}"], timeout=120)
-    found = []
-    for e in json.loads(out).get("entries") or []:
-        t = (e.get("title") or "").lower()
-        d = float(e.get("duration") or 0)
-        if not e.get("id") or not any(g in t for g in GOOD) or any(b in t for b in BAD):
+def search(title: str, artist: str | None, duration: float, lang: str | None = None) -> list[dict]:
+    name = f"{title} {artist or ''}".strip()
+    # the channels with music-only versions first (Saregama for Indian songs), then a plain search
+    queries = [f"{name} Saregama karaoke"] if lang in INDIAN else [f"{name} Sing King karaoke", f"{name} Stingray karaoke"]
+    queries.append(f"{name} karaoke instrumental")
+    found, seen = [], set()
+    for q in queries:
+        try:
+            out = run([*youtube._base(), "-J", "--flat-playlist", f"ytsearch8:{q}"], timeout=120)
+        except Exception:
             continue
-        if not duration * 0.8 <= d <= duration * 1.3 + 30:
-            continue
-        found.append({"video": e["id"], "title": e.get("title"), "channel": e.get("channel") or e.get("uploader"), "duration": d})
-    return found[:5]
+        for e in json.loads(out).get("entries") or []:
+            t = (e.get("title") or "").lower()
+            d = float(e.get("duration") or 0)
+            c = {"video": e.get("id"), "title": e.get("title"), "channel": e.get("channel") or e.get("uploader"), "duration": d}
+            if not c["video"] or c["video"] in seen or any(b in t for b in BAD):
+                continue
+            if not (any(g in t for g in GOOD) or preferred(c)):
+                continue
+            if not duration * 0.8 <= d <= duration * 1.3 + 30:
+                continue
+            seen.add(c["video"])
+            found.append(c)
+    found.sort(key=lambda c: not preferred(c))  # (stable: each keeps its search order)
+    return found[:6]
 
 
 def embeddable(video: str) -> bool:
@@ -168,7 +188,7 @@ def match_song(song_id: str, entry: dict) -> dict:
         tmp = Path(tmp)
         decode(backing, tmp / "orig.wav")
         orig = chroma(tmp / "orig.wav")
-        for c in search(entry.get("title") or "", entry.get("artist"), float(entry.get("duration") or 0)):
+        for c in search(entry.get("title") or "", entry.get("artist"), float(entry.get("duration") or 0), entry.get("lang")):
             try:
                 run([*youtube._base(), "-f", "bestaudio", "-o", str(tmp / "cand.%(ext)s"), f"https://www.youtube.com/watch?v={c['video']}"], timeout=300)
                 src = next(tmp.glob("cand.*"))
@@ -190,7 +210,7 @@ def match_song(song_id: str, entry: dict) -> dict:
         result["error"] = "downloads blocked: " + str(cands[0].get("error"))[:100]
         return result
     ok = [c for c in result["candidates"] if "score" in c and c["keyShift"] == 0 and c["score"] >= MIN_SCORE and c["drift"] <= MAX_DRIFT and c["offset"] <= MAX_OFFSET]
-    ok.sort(key=lambda c: -c["score"])
+    ok.sort(key=lambda c: (not preferred(c), -c["score"]))  # a music-only channel's version first
     for c in ok:
         if embeddable(c["video"]):
             result["match"] = c

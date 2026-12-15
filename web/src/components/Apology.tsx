@@ -17,22 +17,32 @@ export function Apology({ onClose }: { onClose: () => void }) {
   const [never, setNever] = useState(false)
   const video = useRef<HTMLVideoElement>(null)
   const close = () => {
+    apologyShown()
     if (never) hideApology()
     onClose()
   }
   const closing = useRef(close)
   closing.current = close
+  // a tap or key that was meant for what was on screen a moment ago (the guide, the tour) must not
+  // close the note the instant it appears: it takes no dismissal in its first second and a half
+  const opened = useRef(performance.now())
+  const settled = () => performance.now() - opened.current > 1500
 
   useEffect(() => {
-    apologyShown()
+    // it counts as seen only once it has really been on screen for a few seconds: if the page
+    // reloads or something covers it at once, it comes back next time
+    const seen = setTimeout(apologyShown, 4000)
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
+      if (e.key === 'Escape' && settled()) {
         e.stopPropagation()
         closing.current()
       }
     }
     window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
+    return () => {
+      clearTimeout(seen)
+      window.removeEventListener('keydown', onKey, true)
+    }
   }, [])
 
   // it plays once and stays on its last picture; where it may not play by itself (less motion
@@ -47,7 +57,7 @@ export function Apology({ onClose }: { onClose: () => void }) {
 
   return createPortal(
     <div data-page-dialog className="overlay-in fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-6"
-      onMouseDown={(e) => e.target === e.currentTarget && close()}>
+      onMouseDown={(e) => e.target === e.currentTarget && settled() && close()}>
       <div role="dialog" aria-modal aria-labelledby="apology-title"
         className="sheet-in modal-card relative w-full sm:max-w-[25rem] rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94dvh] overflow-y-auto overscroll-contain">
         <div className="h-40 sm:h-44 flex justify-center overflow-hidden" style={{ background: STAGE }}>

@@ -26,6 +26,7 @@ import { signedIn, useAuth } from './auth/firebase'
 import { firstVisitWelcome, freshAccount } from './state/welcome'
 import { apologyDue } from './state/apology'
 import { Tour } from './components/Tour'
+import { useTour } from './state/tour'
 import { PhoneSongName } from './components/SongCounts'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
@@ -79,11 +80,12 @@ export default function App() {
   const [apology, setApology] = useState(false)
   const welcomePending = firstVisitWelcome(s.settings) && !s.track
   const [apologyOn] = useState(() => apologyDue() && location.pathname === '/')
+  const touring = useTour() !== null // the guided tour (from "Show me around") finishes first
   useEffect(() => {
-    if (!apologyOn || welcome || welcomePending || !apologyDue()) return
+    if (!apologyOn || welcome || welcomePending || touring || !apologyDue()) return
     const t = setTimeout(() => !studio.snap.session && setApology(true), 500)
     return () => clearTimeout(t)
-  }, [apologyOn, welcome, welcomePending])
+  }, [apologyOn, welcome, welcomePending, touring])
   // ocean until a signed-in singer picks a theme: signing in brings theirs, signing out ocean back
   const authStatus = useAuth().status
   useEffect(() => {

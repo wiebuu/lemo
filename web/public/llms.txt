@@ -5,11 +5,12 @@
 ## What it does
 - Live pitch graph: your voice drawn on top of the original singer's melody as you sing.
 - Scores for every take: melody shape (pitch), in key, rhythm, steadiness, tone and dynamics, on easy, normal or strict.
-- Thousands of songs in many languages (Hindi, Punjabi, English, Spanish, Indonesian, Japanese and more), each split into the music and the original vocal.
+- Over a thousand songs in many languages (Hindi, Punjabi, English, Spanish, Indonesian, Japanese and more). Songs play from their own YouTube videos; on the results your take is heard with a karaoke version of the song.
 - Synced lyrics in the song's own script, or in English letters (Hinglish, romaji).
 - A free singing course: short lessons that teach you to find and hold a note in tune.
 - A daily leaderboard (today's top 100 takes) and practice-time boards.
-- Slow a song down without changing its pitch, loop a line, hear your take next to the original.
+- Slow a song down without changing its pitch, loop a line, hear your take back.
+- Per-song pages with the vocal range, difficulty and tips (for example how hard a song is to sing), and singer pages ranking their songs from easiest to hardest.
 
 ## Useful pages
 - [Sing a song](https://www.lemodysounds.online/): the app.

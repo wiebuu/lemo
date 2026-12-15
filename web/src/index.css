@@ -680,6 +680,15 @@ textarea:focus-visible {
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
   mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent);
 }
+/* the continuous line under the graph: what was sung fades away on the left, what's coming fades in on the right */
+.lyric-ticker.lyric-flow {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 22%, #000 88%, transparent);
+}
+[dir='rtl'] .lyric-ticker.lyric-flow, .lyric-ticker.lyric-flow:has(> [dir='rtl']) {
+  -webkit-mask-image: linear-gradient(270deg, transparent, #000 22%, #000 88%, transparent);
+  mask-image: linear-gradient(270deg, transparent, #000 22%, #000 88%, transparent);
+}
 /* no colour fade: a word leaving "now" goes from clipped-transparent text to solid
    and would vanish for the length of the fade */
 .lyric-word[data-state='past'] {

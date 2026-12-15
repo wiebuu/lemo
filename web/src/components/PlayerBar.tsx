@@ -92,11 +92,11 @@ export function PlayerBar() {
               <Tip tip="Your voice — how loud your recording plays back.">
                 <label className="flex items-center gap-1.5 text-main">
                   <MicVocal size={14} className="shrink-0" />
-                  <input type="range" min={0} max={1.5} step={0.01} value={s.settings.voiceVolume}
+                  <input type="range" min={0} max={2} step={0.01} value={s.settings.voiceVolume}
                     onChange={(e) => studio.updateSettings({ voiceVolume: Number(e.target.value) })} className="w-14 sm:w-20" />
                 </label>
               </Tip>
-            ) : (
+            ) : s.caps?.embed ? null : (
               <Tip tip="Original singer's volume.">
                 <label className="flex items-center gap-1.5 text-main">
                   <UserRound size={14} className="shrink-0" />
@@ -205,8 +205,9 @@ function VolumeMenu() {
   const s = useStudio()
   const second = s.replay
     ? s.listenSource === 'me'
-      ? { icon: <MicVocal size={14} />, label: 'your voice', max: 1.5, value: s.settings.voiceVolume, set: (v: number) => studio.updateSettings({ voiceVolume: v }) }
-      : { icon: <UserRound size={14} />, label: 'original singer', max: 1, value: s.settings.guideVolume, set: (v: number) => studio.updateSettings({ guideVolume: v }) }
+      ? { icon: <MicVocal size={14} />, label: 'your voice', max: 2, value: s.settings.voiceVolume, set: (v: number) => studio.updateSettings({ voiceVolume: v }) }
+      : s.caps?.embed ? null // (the song plays from its own video: no separate singer to turn down)
+        : { icon: <UserRound size={14} />, label: 'original singer', max: 1, value: s.settings.guideVolume, set: (v: number) => studio.updateSettings({ guideVolume: v }) }
     : s.caps?.hasGuide
       ? { icon: <UserRound size={14} />, label: 'original singer', max: 1, value: s.settings.guideVolume, set: (v: number) => studio.updateSettings({ guideVolume: v }) }
       : null
@@ -218,9 +219,8 @@ function VolumeMenu() {
       <input type="range" min={0} max={max} step={0.01} value={value} onChange={(e) => set(Number(e.target.value))} className="flex-1 min-w-0 w-full" />
     </label>
   )
-  // an iPhone's video player takes no volume level from a page, only mute: one switch there
-  const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-  const switchOnly = iphone && !!s.caps?.embed && !s.replay
+  // a phone's video player takes no volume level from a page, only mute: one switch there (your voice keeps its slider)
+  const switchOnly = !!s.caps?.embed
   const on = s.settings.backingVolume > 0.01
   return (
     <Menu tip="Volume" button={on || !switchOnly ? <Volume2 size={18} /> : <VolumeX size={18} />} buttonClassName="w-10 h-10 flex items-center justify-center">
@@ -232,7 +232,7 @@ function VolumeMenu() {
             <span className="flex items-center gap-2"><Music size={14} />music</span>
             <span className={on ? 'text-main' : ''}>{on ? 'on' : 'off'}</span>
           </button>
-          <p className="px-2 pt-1 text-[11px] leading-snug">For louder or softer, use your phone’s volume buttons.</p>
+          <p className="px-2 pt-1 text-[11px] leading-snug">{second?.label === 'your voice' ? 'For louder music, use your phone’s volume buttons; your voice has its own level below.' : 'For louder or softer, use your phone’s volume buttons.'}</p>
         </div>
       ) : row(<Music size={14} />, 'music', 1, s.settings.backingVolume, (v) => studio.updateSettings({ backingVolume: v }))}
       {second && row(second.icon, second.label, second.max, second.value, second.set)}

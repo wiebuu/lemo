@@ -1817,7 +1817,9 @@ export class Studio {
     } else if (this.embedding) this.embed!.volume(s.backingVolume)
     // Both vocals keep running in sync; switching only crossfades their volumes.
     this.engine?.setVolume('guide', listen ? (me ? 0 : s.guideVolume || 0.8) : s.guideVolume)
-    this.engine?.setVolume('voice', listen && me ? s.voiceVolume * this.snap.voiceFx.volume : 0)
+    // over a YouTube video (loud, and on phones its level can't be turned down) your voice is lifted, so it stays clear
+    const lift = this.pair || this.embedding ? 1.6 : 1
+    this.engine?.setVolume('voice', listen && me ? s.voiceVolume * this.snap.voiceFx.volume * lift : 0)
   }
 
   // ---- disco lights ----------------------------------------------------------------------

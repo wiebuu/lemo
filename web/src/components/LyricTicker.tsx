@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
-import { itemAt, lyricRows, rowAt, sungPoint, wavePath } from '../lib/lyricTiming'
+import { itemAt, lyricRows, rowAt, sungPoint, tickerItems, wavePath, type LyricRow } from '../lib/lyricTiming'
 import { studio } from '../state/studio'
 import { tidyTitle } from '../lib/titles'
 import { Languages } from 'lucide-react'
@@ -16,7 +16,10 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
   const s = useStudio()
   const onPhone = usePhone()
   const z = lyricSizes(focus ? 'focus' : big ? 'big' : 'normal', onPhone, s.settings.lyricsScale)
-  const rows = useMemo(() => lyricRows(s.lyricsShown), [s.lyricsShown])
+  // under the graph: the whole song as one continuous line, gliding along, so the next words
+  // are always on their way in; lyrics only: line by line, with the lines before and after
+  const rows = useMemo<LyricRow[]>(() => (focus ? lyricRows(s.lyricsShown)
+    : [{ line: 0, text: s.lyricsShown.map((l) => l.text).join(' '), switchAt: 0, items: tickerItems(s.lyricsShown) }]), [s.lyricsShown, focus])
   const [cur, setCur] = useState(() => rowAt(rows, studio.heardTime()))
   const curRef = useRef(cur)
   // the lyrics are over: they fade away completely, then the song's name and singer
@@ -39,6 +42,7 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
   // Word colours are set here, not by React — otherwise any unrelated re-render
   // would reset them to "upcoming" for a frame (that was the blinking).
   const shown = useRef(-2)
+  const layout = useRef<{ starts: number[]; end: number } | null>(null)
   const shift = useRef<number | null>(null)
   const lastPaint = useRef(0)
   const gliding = useRef(false)
@@ -69,9 +73,10 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
       }
       // The point being sung always sits in the centre. It moves steadily from one item's
       // start to the next one's (word, space and pause alike), so it never jumps between them.
+      // (where each item starts is read once per layout: the continuous line has hundreds of them)
       const edge = (el: HTMLSpanElement | null, end: boolean) => (el ? el.offsetLeft + (rtl !== end ? el.offsetWidth : 0) : 0)
-      const starts = items.map((_, k) => edge(els.current[k], false))
-      const x = sungPoint(items, starts, edge(els.current[items.length - 1], true), r < 0 ? -1 : t)
+      if (!layout.current) layout.current = { starts: items.map((_, k) => edge(els.current[k], false)), end: edge(els.current[items.length - 1], true) }
+      const x = sungPoint(items, layout.current.starts, layout.current.end, r < 0 ? -1 : t)
       // full-screen lyrics: the pause line waves gently, swelling a little on each beat, and
       // fills like a pen drawing it — its round tip right at the centre, where the singing is
       if (focus && i >= 0 && items[i].kind === 'gap') {
@@ -79,7 +84,9 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
         const tr = studio.snap.track
         drawWave(el, reducedMotion() ? null : { t, tempo: tr?.tempo, firstBeat: tr?.firstBeat }, rtl ? el.offsetLeft + el.offsetWidth - x : x - el.offsetLeft)
       }
-      const target = wrap.current.clientWidth / 2 - x
+      // the continuous line keeps the singing a third of the way in, so most of it shows what's coming
+      const at = focus ? 0.5 : rtl ? 0.68 : 0.32
+      const target = wrap.current.clientWidth * at - x
       // Eased towards the target, so a seek or a slow frame glides instead of jumping;
       // a new line starts in place (it slides in on its own).
       const now = performance.now()
@@ -97,7 +104,18 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
   // A new middle line starts in place (no glide from the last line's position).
   useLayoutEffect(() => void (shift.current = null), [cur, rows])
   // After every render (before the browser paints), re-apply the current colours.
-  useLayoutEffect(() => paint(true))
+  useLayoutEffect(() => {
+    layout.current = null
+    paint(true)
+  })
+  // the words' places change with the size of the text or the screen: read again
+  useEffect(() => {
+    const el = track.current
+    if (!el) return
+    const ro = new ResizeObserver(() => void (layout.current = null))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
 
   useEffect(() => {
     let raf = 0
@@ -141,7 +159,7 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
       <div key={cur} className="lyric-rows flex flex-col items-center" style={{ gap: `${z.gap}rem` }}>
         {/* under the graph: just the line being sung; the lines around it only in lyrics-only view */}
         {focus && <SideLine text={prev?.text} z={z} lines={2} align="end" />}
-        <div ref={wrap} className="lyric-ticker w-full overflow-hidden transition-[height] duration-300" style={{ height: `${z.midRow}rem` }}>
+        <div ref={wrap} className={cx('lyric-ticker w-full overflow-hidden transition-[height] duration-300', !focus && 'lyric-flow')} style={{ height: `${z.midRow}rem` }}>
           <div ref={track} dir={rtl ? 'rtl' : 'ltr'} className="flex items-center h-full w-max whitespace-pre will-change-transform font-medium tracking-tight transition-[font-size] duration-300"
             style={{ fontSize: `${z.mid}rem` }}>
             {items.map((it, k) =>
@@ -157,7 +175,9 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
                   )}
                 </span>
               ) : (
-                <span key={k} ref={(el) => void (els.current[k] = el)} className="lyric-word">{it.text}</span>
+                // a new line of the song begins: a little room before it (when no pause line already parts them)
+                <span key={k} ref={(el) => void (els.current[k] = el)} className="lyric-word"
+                  style={!focus && k > 0 && items[k - 1].kind === 'word' && (items[k - 1] as { line: number }).line !== it.line ? { marginInlineStart: '0.9em' } : undefined}>{it.text}</span>
               ),
             )}
           </div>

@@ -9,6 +9,7 @@ export interface YTPlayer {
   playVideo(): void
   pauseVideo(): void
   seekTo(s: number, ahead: boolean): void
+  cueVideoById(o: { videoId: string; startSeconds: number }): void
   getCurrentTime(): number
   getPlayerState(): number
   setPlaybackRate(r: number): void
@@ -229,6 +230,7 @@ export class EmbedAudio implements MediaLink {
       this.p.setVolume(Math.round(this.vol * 100))
     }
     this.rate(rate)
+    if (!play && this.cueAt(t)) return
     this.p.seekTo(this.at(t), true)
     this.last = { v: -1, at: 0 }
     this.diffs = []
@@ -256,9 +258,18 @@ export class EmbedAudio implements MediaLink {
     if (this.ready && !this.failed) this.p!.pauseVideo()
   }
 
+  /** Not started yet and not asked to play: a seek would start it, so it is cued at the spot instead (its picture stays clean). */
+  private cueAt(t: number): boolean {
+    const st = this.p!.getPlayerState()
+    if (this.want?.play || (st !== -1 && st !== 5)) return false
+    this.p!.cueVideoById({ videoId: this.videoId, startSeconds: this.at(t) })
+    return true
+  }
+
   seek(t: number) {
     if (this.want) this.want.t = t
     if (this.ready && !this.failed) {
+      if (this.cueAt(t)) return
       this.p!.seekTo(this.at(t), true)
       this.last = { v: -1, at: 0 }
       this.diffs = []

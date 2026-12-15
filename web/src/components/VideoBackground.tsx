@@ -13,13 +13,12 @@ import { useStudio } from './ui'
  * Phone: the video sits above the graph, as wide as the screen (nothing cut off), rounded, shown
  * (paused) from the moment the song opens.
  */
-export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; visible: boolean; phone: boolean }) {
+export function VideoBackground({ pictures, visible, phone }: { pictures: { all: EmbedAudio[]; front: EmbedAudio }; visible: boolean; phone: boolean }) {
   const box = useRef<HTMLDivElement>(null)
-  const host = useRef<HTMLDivElement>(null)
-  const [shown, setShown] = useState(false)
-  const [played, setPlayed] = useState(false) // (a held picture shows only after its first play)
+  const [, redraw] = useState(0)
   const info = useStudio().track
   const track = info?.id
+  const { all, front } = pictures
 
   // computer: how light the picture is under the graph, so its lines can turn dark over it
   useEffect(() => {
@@ -33,53 +32,46 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
     }
   }, [track, phone])
 
+  // every player's picture fills the box (16:9, cut to cover it)
   useEffect(() => {
     const el = box.current!
     const fit = () => {
-      const f = host.current?.querySelector('iframe')
-      if (!f) return
       const w = el.clientWidth
       const h = el.clientHeight
       if (!w || !h) return
       const k = Math.max(w / 16, h / 9)
-      f.style.position = 'absolute'
-      f.style.pointerEvents = 'none'
-      f.style.width = `${16 * k}px`
-      f.style.height = `${9 * k}px`
-      f.style.left = `${(w - 16 * k) / 2}px`
-      f.style.top = `${(h - 9 * k) / 2}px`
-      f.setAttribute('tabindex', '-1')
+      el.querySelectorAll('iframe').forEach((f) => {
+        f.style.position = 'absolute'
+        f.style.pointerEvents = 'none'
+        f.style.width = `${16 * k}px`
+        f.style.height = `${9 * k}px`
+        f.style.left = `${(w - 16 * k) / 2}px`
+        f.style.top = `${(h - 9 * k) / 2}px`
+        f.setAttribute('tabindex', '-1')
+      })
     }
     const ro = new ResizeObserver(fit)
     ro.observe(el)
-    // the player swaps its element for an iframe a moment after it is made
+    // a player swaps its element for an iframe a moment after it is made
     const mo = new MutationObserver(fit)
-    mo.observe(host.current!, { childList: true })
+    mo.observe(el, { childList: true, subtree: true })
     fit()
     return () => {
       ro.disconnect()
       mo.disconnect()
     }
-  }, [embed, phone])
+  }, [phone])
 
+  // the one in front tells the computer's graph that a picture is behind it
+  const frontOn = front.pictureOn
   useEffect(() => {
-    setPlayed(false)
-    embed.attach(host.current!)
-    embed.onPicture = (on) => {
-      if (on) setPlayed(true)
-      setShown(on)
-      studio.setVideoOn(on && !phone) // behind the graph (computer): the graph draws only its lines
-    }
-    return () => {
-      embed.onPicture = null
-      studio.setVideoOn(false)
-    }
-  }, [embed, phone])
+    studio.setVideoOn(frontOn && !phone)
+    return () => studio.setVideoOn(false)
+  }, [frontOn, phone])
 
-  // phones: the picture is there from the start (paused, before the song plays); the computer's backdrop waits for the first frame
-  const on = (shown || (phone && (!embed.holdPicture || played))) && visible
-  // before the karaoke video's first play: the song and its singer, then they give way to the picture
-  const card = embed.holdPicture && !played && visible && !!info
+  const shows = (e: EmbedAudio) => (e.pictureOn || (phone && (!e.holdPicture || e.hasPlayed))) && visible
+  // before the first play on the results: the song and its singer, then they give way to the picture
+  const card = front.holdPicture && !front.hasPlayed && visible && !!info
   const title = info && (
     <div
       className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-8 text-center"
@@ -93,6 +85,9 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
       {info.artist && <div className="text-sub text-[clamp(13px,3vw,18px)] tracking-wide">{info.artist}</div>}
     </div>
   )
+  const layers = all.map((e) => (
+    <Layer key={e.videoId} embed={e} on={e === front && shows(e)} onChange={() => redraw((n) => n + 1)} />
+  ))
   return (
     <div
       ref={box}
@@ -104,21 +99,37 @@ export function VideoBackground({ embed, visible, phone }: { embed: EmbedAudio; 
       {phone ? (
         // a rounded picture with a faint glow of the theme colour
         <>
-        <div className="absolute inset-0 rounded-2xl overflow-hidden transition-opacity duration-700"
-          style={{ opacity: on ? 1 : 0, boxShadow: '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)' }}>
-          <div ref={host} className="absolute inset-0" />
-        </div>
-        {title}
+          <div className="absolute inset-0 rounded-2xl overflow-hidden transition-shadow duration-700"
+            style={{ boxShadow: shows(front) ? '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)' : 'none' }}>
+            {layers}
+          </div>
+          {title}
         </>
       ) : (
         <>
-          <div ref={host} className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0 }} />
-          <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: on ? 1 : 0, background: SHADE_SCREEN }} />
+          {layers}
+          <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: shows(front) ? 1 : 0, background: SHADE_SCREEN }} />
           {title}
         </>
       )}
     </div>
   )
+}
+
+/** One player's picture; the one not in front stays (playing, unheard) under a fade, ready to swap in. */
+function Layer({ embed, on, onChange }: { embed: EmbedAudio; on: boolean; onChange: () => void }) {
+  const host = useRef<HTMLDivElement>(null)
+  const change = useRef(onChange)
+  change.current = onChange
+  useEffect(() => {
+    embed.attach(host.current!)
+    embed.onPicture = () => change.current()
+    change.current()
+    return () => {
+      embed.onPicture = null
+    }
+  }, [embed])
+  return <div ref={host} className="absolute inset-0 transition-opacity duration-500 ease-out" style={{ opacity: on ? 1 : 0 }} />
 }
 
 const BG = 'var(--bg)'

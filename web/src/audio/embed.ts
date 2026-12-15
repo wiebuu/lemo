@@ -62,13 +62,24 @@ export class EmbedAudio implements MediaLink {
   private p: YTPlayer | null = null
   private ready = false
   private dead = false
-  private want: { t: number; rate: number; play: boolean } | null = null
+  private want: { t: number; rate: number; play: boolean; muted?: boolean } | null = null
   private waiters: ((t: number | null) => void)[] = []
   private timer: ReturnType<typeof setTimeout> | undefined
   private vol = 1
   private rateNow = 1
-  /** the picture stays hidden until it has played once (the karaoke video on the results: nothing shows before play) */
-  holdPicture = false
+  /** the picture stays hidden until it has played once (the results: nothing shows before play) */
+  private held = false
+  get holdPicture() {
+    return this.held
+  }
+  set holdPicture(v: boolean) {
+    this.held = v
+    if (v) this.hasPlayed = false
+  }
+  /** it has played since its picture was last held */
+  hasPlayed = false
+  /** its picture is moving now */
+  pictureOn = false
   /** song time = this video's time + offset (a karaoke video that starts earlier or later than the original) */
   offset = 0
   private at = (t: number) => Math.max(0, t - this.offset)
@@ -124,7 +135,7 @@ export class EmbedAudio implements MediaLink {
               this.p!.setVolume(Math.round(this.vol * 100))
               host.dispatchEvent(new Event('embed-ready'))
               const w = this.want
-              if (w) this.kick(w.t, w.rate, w.play)
+              if (w) this.kick(w.t, w.rate, w.play, w.muted)
             },
             onStateChange: (e: { data: number }) => this.state(e.data),
             onError: (e: { data: number }) => this.fail(e.data === 101 || e.data === 150 ? 'This video can’t be played on other sites.' : 'The video could not be played.'),
@@ -162,6 +173,11 @@ export class EmbedAudio implements MediaLink {
       this.p!.setVolume(Math.round(this.vol * 100))
       return
     }
+    if (s === PLAYING && !this.want?.play) {
+      // a seek on a video that hasn't started yet starts it: it stays paused until it is asked to play
+      this.p!.pauseVideo()
+      return
+    }
     if (s === PLAYING) {
       clearTimeout(this.timer)
       this.last = { v: -1, at: 0 }
@@ -169,6 +185,8 @@ export class EmbedAudio implements MediaLink {
       const t = this.p!.getCurrentTime() + this.offset
       const was = this.stalled
       this.stalled = false
+      this.hasPlayed = true
+      this.pictureOn = true
       this.onPicture?.(true)
       const w = this.waiters.splice(0)
       w.forEach((f) => f(t))
@@ -178,7 +196,10 @@ export class EmbedAudio implements MediaLink {
         this.stalled = true
         this.onStall?.()
       }
-    } else if (s === 2) this.onPicture?.(false)
+    } else if (s === 2) {
+      this.pictureOn = false
+      this.onPicture?.(false)
+    }
   }
 
   private fail(why: string) {
@@ -187,6 +208,7 @@ export class EmbedAudio implements MediaLink {
     clearTimeout(this.timer)
     const w = this.waiters.splice(0)
     w.forEach((f) => f(null))
+    this.pictureOn = false
     this.onPicture?.(false)
     this.onFail?.(why)
   }
@@ -194,8 +216,8 @@ export class EmbedAudio implements MediaLink {
   // ---- MediaLink: what the engine asks of the player ---------------------------------------
 
   /** Seek and start. Called straight from the tap that starts the song (the browser allows sound then). */
-  kick(t: number, rate: number, play = true) {
-    this.want = { t, rate, play }
+  kick(t: number, rate: number, play = true, muted = false) {
+    this.want = { t, rate, play, muted }
     if (!this.p || !this.ready || this.failed) return
     if (this.priming) {
       this.priming = false
@@ -206,7 +228,8 @@ export class EmbedAudio implements MediaLink {
     this.last = { v: -1, at: 0 }
     this.diffs = []
     if (play) {
-      this.p.unMute()
+      if (muted) this.p.mute()
+      else this.p.unMute()
       this.p.playVideo()
       clearTimeout(this.timer)
       this.timer = setTimeout(() => this.waiters.length && this.fail('The video did not start.'), START_TIMEOUT)
@@ -274,6 +297,27 @@ export class EmbedAudio implements MediaLink {
     return s[s.length >> 1]
   }
 
+  /** It is playing now (not paused, not loading). */
+  get playing(): boolean {
+    return this.ready && !this.failed && this.p!.getPlayerState() === PLAYING
+  }
+
+  /** It is meant to be playing (it was started and not paused since). */
+  get wanted(): boolean {
+    return !!this.want?.play
+  }
+
+  /** Volume without remembering it as the level (for fades). */
+  level(v: number) {
+    if (this.want) this.want.muted = v <= 0.01
+    if (!this.ready || this.failed) return
+    if (v <= 0.01) this.p!.mute()
+    else {
+      this.p!.unMute()
+      this.p!.setVolume(Math.round(Math.min(1, v) * 100))
+    }
+  }
+
   /** Forget the readings (the clock was just adjusted). */
   settled() {
     this.diffs = []
@@ -289,5 +333,129 @@ export class EmbedAudio implements MediaLink {
       /* already gone */
     }
     this.p = null
+  }
+}
+
+/**
+ * The results with a karaoke video: the karaoke video (your cover) and the song's own video (the
+ * song) play together, in step, and only one is heard and seen. Switching between them is a
+ * short crossfade, with nothing stopping or reloading.
+ */
+export class EmbedPair implements MediaLink {
+  readonly cover: EmbedAudio
+  readonly song: EmbedAudio
+  private front: EmbedAudio
+  private vol = 1
+  private speed = 1
+  /** how far ahead to aim a seek of the one not heard, and whether it has been moved yet */
+  private lead = 0
+  private seeked = false
+  private backSeen = performance.now()
+  private fade: ReturnType<typeof setInterval> | undefined
+  onStall: (() => void) | null = null
+  onResume: (() => void) | null = null
+
+  constructor(cover: EmbedAudio, song: EmbedAudio) {
+    this.cover = cover
+    this.song = song
+    this.front = cover
+    for (const e of [cover, song]) {
+      e.onStall = () => e === this.front && this.onStall?.()
+      e.onResume = () => e === this.front && this.onResume?.()
+    }
+  }
+
+  private get back() {
+    return this.front === this.cover ? this.song : this.cover
+  }
+  private get both() {
+    return this.song.failed ? [this.cover] : [this.cover, this.song]
+  }
+
+  /** Which one is heard and seen: your cover (the karaoke video) or the song. */
+  show(cover: boolean) {
+    const next = cover || this.song.failed ? this.cover : this.song
+    if (next === this.front) return
+    const prev = this.front
+    this.front = next
+    this.backSeen = performance.now()
+    clearInterval(this.fade)
+    // a quick crossfade (phones' players only obey mute: there it is a clean cut)
+    const steps = 8
+    let i = 0
+    next.level(0.02)
+    this.fade = setInterval(() => {
+      i++
+      const k = i / steps
+      prev.level(this.vol * (1 - k))
+      next.level(this.vol * k)
+      if (i >= steps) {
+        clearInterval(this.fade)
+        prev.level(0)
+        next.level(this.vol)
+      }
+    }, 28)
+  }
+
+  get stalled() {
+    return this.front.stalled
+  }
+  get failed() {
+    return this.cover.failed
+  }
+
+  kick(t: number, rate: number, play = true) {
+    this.speed = rate
+    this.backSeen = performance.now() + 2000 // (time to start)
+    clearInterval(this.fade)
+    this.front.volume(this.vol)
+    this.back.level(0)
+    this.front.kick(t, rate, play)
+    if (!this.back.failed) this.back.kick(t, rate, play, true)
+  }
+  started() {
+    return this.front.started()
+  }
+  pause() {
+    this.both.forEach((e) => e.pause())
+  }
+  seek(t: number) {
+    this.both.forEach((e) => e.seek(t))
+  }
+  rate(r: number) {
+    this.speed = r
+    this.both.forEach((e) => e.rate(r))
+  }
+  volume(v: number) {
+    this.vol = Math.max(0, Math.min(1, v))
+    clearInterval(this.fade)
+    this.front.volume(this.vol)
+    this.back.level(0)
+  }
+  drift(engineTime: number) {
+    // the one not heard keeps in step by itself: started again if a phone stopped it, moved if it wandered
+    const b = this.back
+    if (!b.failed && this.front.wanted) {
+      const now = performance.now()
+      if (b.playing) this.backSeen = now
+      // not playing for a moment (a phone paused it, or it got stuck loading): started again, unheard
+      if (!b.wanted || now - this.backSeen > 1500) {
+        this.backSeen = now
+        b.kick(engineTime + this.lead, this.speed, true, true)
+      } else if (b.playing) {
+        const d = b.drift(engineTime)
+        if (d !== null && Math.abs(d) > 0.1) {
+          // a seek lands a little late (the player has to load): it learns by how much and aims that far ahead
+          if (this.seeked) this.lead = Math.max(0, Math.min(1, this.lead - d))
+          this.seeked = true
+          b.seek(engineTime + this.lead)
+          b.settled()
+        }
+      }
+    }
+    return this.front.drift(engineTime)
+  }
+  settled() {
+    this.front.settled()
   }
 }

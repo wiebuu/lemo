@@ -102,18 +102,18 @@ export function VoiceSwitch() {
   const canOriginal = !!s.caps?.hasGuide
   return (
     <div className="relative flex items-center bg-sub-alt rounded-full p-0.5 text-[11px]">
-      <span className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-main transition-transform duration-300 ease-out"
+      <span className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-main transition-transform duration-300 ease-[cubic-bezier(.3,.9,.3,1)]"
         style={{ transform: me ? 'translateX(0)' : 'translateX(100%)' }} />
-      <Tip tip="▶ plays your take with the music (V)">
+      <Tip tip="▶ plays your cover: your voice with the karaoke music (V)">
         <button type="button" onClick={() => studio.setListenSource('me')}
-          className={cx('relative z-10 flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full w-14 sm:w-[5.5rem] justify-center', me ? 'text-bg' : 'text-sub hover:text-text')}>
-          <MicVocal size={12} /> you
+          className={cx('relative z-10 flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full w-[4.25rem] sm:w-[5.5rem] justify-center transition-colors duration-300', me ? 'text-bg' : 'text-sub hover:text-text')}>
+          <MicVocal size={12} /> cover
         </button>
       </Tip>
-      <Tip tip={canOriginal ? '▶ plays the original singer, to compare (V)' : 'This song has no separate original vocal.'}>
+      <Tip tip={canOriginal ? '▶ plays the original song, to compare (V)' : 'The original song can’t play here.'}>
         <button type="button" onClick={() => studio.setListenSource('original')} disabled={!canOriginal}
-          className={cx('relative z-10 flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full w-14 sm:w-[5.5rem] justify-center disabled:opacity-30', !me ? 'text-bg' : 'text-sub hover:text-text')}>
-          <Music2 size={12} /> <span className="hidden sm:inline">original</span><span className="sm:hidden">song</span>
+          className={cx('relative z-10 flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full w-[4.25rem] sm:w-[5.5rem] justify-center transition-colors duration-300 disabled:opacity-30', !me ? 'text-bg' : 'text-sub hover:text-text')}>
+          <Music2 size={12} /> song
         </button>
       </Tip>
     </div>
@@ -151,7 +151,7 @@ function ResultsBody({ tabs, compact }: { tabs: React.ReactNode; /** phones: all
       )}
       {/* one row; on narrow screens it scrolls sideways instead of wrapping out of its space */}
       <div className="flex items-center gap-3">
-      <div className={compact ? 'flex-1 min-w-0 grid grid-cols-4 items-end gap-x-2 gap-y-2'
+      <div className={compact ? 'flex-1 min-w-0 flex flex-nowrap items-end justify-between gap-x-1'
         : 'edge-fade flex-1 min-w-0 flex flex-nowrap items-end gap-x-5 overflow-x-auto [&>*]:shrink-0 -mx-1 px-1 py-0.5'}>
         {!compact && overall}
         {keys.map((k) => (
@@ -230,9 +230,9 @@ function MetricTile({ k, m, selected, selectable, compact }: { k: MetricKey; m: 
   return (
     <Tip wide tip={<>{ABOUT[k]}{lines.map((l) => <span key={l} className="block mt-1 opacity-80">{l}</span>)}{selectable && <span className="block mt-1 opacity-60">Click to see where on the graph.</span>}</>}>
       <button type="button" disabled={!selectable} onClick={() => studio.setReviewAspect(ASPECT_OF[k])}
-        className={cx('text-left pb-1 border-b-2', selected ? 'border-main' : 'border-transparent hover:border-sub-alt', !selectable && 'cursor-default')}>
-        <div className={cx('tabular-nums leading-none', compact ? 'text-lg' : 'text-xl', m.score === null ? 'text-sub' : 'text-text')}>{pct(m.score)}</div>
-        <div className={cx('mt-1 truncate', compact ? 'text-[10px]' : 'text-[11px]', selected ? 'text-main' : 'text-sub')}>{SHORT[k]}</div>
+        className={cx('pb-1 border-b-2 transition-colors', compact ? 'min-w-0 text-center' : 'text-left', selected ? 'border-main' : 'border-transparent hover:border-sub-alt', !selectable && 'cursor-default')}>
+        <div className={cx('tabular-nums leading-none', compact ? 'text-[15px]' : 'text-xl', m.score === null ? 'text-sub' : 'text-text')}>{pct(m.score)}</div>
+        <div className={cx('mt-1 whitespace-nowrap', compact ? 'text-[9px] tracking-tight' : 'text-[11px] truncate', selected ? 'text-main' : 'text-sub')}>{SHORT[k]}</div>
       </button>
     </Tip>
   )

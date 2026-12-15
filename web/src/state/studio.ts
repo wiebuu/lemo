@@ -15,7 +15,7 @@ const OPEN_SHARE = 0.07
 const OPEN_MIN_SEC = 6
 import { isBluetoothMic, MicError, MicInput, type MicReading } from '../audio/mic'
 import { midiToNoteName } from '../lib/music'
-import { EmbedAudio, nearestRate } from '../audio/embed'
+import { EmbedAudio, EmbedPair, nearestRate } from '../audio/embed'
 import { tidyTitle } from '../lib/titles'
 import { parseLrc } from '../lib/parsers/lrc'
 import { parseMidi } from '../lib/parsers/midi'
@@ -185,6 +185,17 @@ export class Studio {
   private embedBlocked = new Set<string>()
   /** the results are playing a karaoke video (see useKaraoke); songs whose karaoke video would not play */
   private karaokeOn = false
+  /** results with a karaoke video: the song's own video, kept playing beside it for the song / cover switch */
+  private songEmbed: EmbedAudio | null = null
+  private pair: EmbedPair | null = null
+
+  /** The videos on screen, in a fixed order (the song's own first), and the one in front. */
+  get pictures(): { all: EmbedAudio[]; front: EmbedAudio } | null {
+    if (!this.embed) return null
+    if (!this.pair || !this.songEmbed) return { all: [this.embed], front: this.embed }
+    const front = this.snap.listenSource === 'original' && !this.songEmbed.failed ? this.songEmbed : this.embed
+    return { all: [this.songEmbed, this.embed], front }
+  }
   private karaokeBlocked = new Set<string>()
   private mic = new MicInput()
   private listeners = new Set<Listener>()
@@ -585,19 +596,36 @@ export class Studio {
       const e = this.engine
       if (!id || !e || !this.embedding) return
       e.setLink(null)
-      this.embed?.destroy()
+      // the song's own video stays, playing beside the karaoke video: "song" shows and plays it
+      const song = this.embed && this.embed.videoId === id.slice(3) && !this.embed.failed ? this.embed : null
+      if (!song) this.embed?.destroy()
       const emb = new EmbedAudio(k.video)
       emb.offset = k.offset
       emb.holdPicture = true
       emb.onFail = () => void this.karaokeFailed(id)
       emb.onNote = (text) => this.toast(text, 3000)
       this.embed = emb
+      this.songEmbed = song
       this.videoActive = false
-      emb.volume(this.snap.settings.backingVolume)
-      e.setLink(emb)
+      if (song) {
+        song.holdPicture = true
+        song.onFail = () => {
+          // the song's own video stopped working: the cover goes on alone
+          this.pair?.show(true)
+          const c = this.snap.caps
+          this.set({ caps: c && { ...c, hasGuide: false }, listenSource: 'me' })
+        }
+        this.pair = new EmbedPair(emb, song)
+        this.pair.volume(this.snap.settings.backingVolume)
+        e.setLink(this.pair)
+      } else {
+        emb.volume(this.snap.settings.backingVolume)
+        e.setLink(emb)
+      }
       this.karaokeOn = true
+      const c = this.snap.caps
+      this.set({ caps: c && { ...c, hasGuide: !!song, embed: true } }) // the picture shows the karaoke video now
       this.applyVolumes()
-      this.set({}) // the picture shows the karaoke video now
     }))
   }
 
@@ -605,15 +633,15 @@ export class Studio {
   private async karaokeFailed(id: string) {
     if (this.analyzerId !== id || !this.karaokeOn) return
     this.karaokeBlocked.add(id)
-    this.karaokeOn = false
     const e = this.engine
     if (!e) return
-    e.setLink(null)
-    this.embed?.destroy()
-    this.embed = new EmbedAudio(id.slice(3)) // (the song's own video again, for when practice returns)
-    this.set({ caps: this.snap.caps && { ...this.snap.caps, embed: true } })
-    await this.useStems()
-    if (this.analyzerId === id) await e.play().catch(() => {})
+    const wasPlaying = e.playing
+    // your take is heard with the song's own video instead
+    this.backToSongVideo(id)
+    const c = this.snap.caps
+    this.set({ caps: c && { ...c, hasGuide: true, embed: true }, listenSource: 'me' })
+    this.applyVolumes()
+    if (wasPlaying && this.analyzerId === id) await e.play().catch(() => {})
   }
 
   /** Back from results that used a karaoke video: the song's own video again, in place. */
@@ -622,16 +650,7 @@ export class Studio {
       const id = this.analyzerId
       const e = this.engine
       if (!id || !e || !this.karaokeOn) return
-      e.setLink(null)
-      this.embed?.destroy()
-      const emb = new EmbedAudio(id.slice(3))
-      emb.onFail = (why) => this.embedFailed(id, why)
-      emb.onNote = (text) => this.toast(text, 3000)
-      this.embed = emb
-      this.videoActive = false
-      this.karaokeOn = false
-      emb.volume(this.snap.settings.backingVolume)
-      e.setLink(emb)
+      this.backToSongVideo(id)
       this.applyVolumes()
       this.set({})
     }))
@@ -652,7 +671,31 @@ export class Studio {
     }))
   }
 
+  /** Leave the karaoke video: the song's own video (the one already playing beside it, or a new one) is the sound again. */
+  private backToSongVideo(id: string) {
+    const e = this.engine
+    e?.setLink(null)
+    this.embed?.destroy()
+    let emb = this.songEmbed
+    this.songEmbed = null
+    this.pair = null
+    this.karaokeOn = false
+    if (!emb || emb.failed) {
+      emb?.destroy()
+      emb = new EmbedAudio(id.slice(3))
+    }
+    emb.onFail = (why) => this.embedFailed(id, why)
+    emb.onNote = (text) => this.toast(text, 3000)
+    this.embed = emb
+    this.videoActive = false
+    emb.volume(this.snap.settings.backingVolume)
+    e?.setLink(emb)
+  }
+
   private dropEmbed() {
+    this.songEmbed?.destroy()
+    this.songEmbed = null
+    this.pair = null
     if (!this.embed) return
     this.engine?.setLink(null)
     this.embed.destroy()
@@ -1290,12 +1333,12 @@ export class Studio {
     const seq = ++this.reviewSeq
     const focus = { start: Math.max(0, take.from - 0.6), end: Math.min(e.duration, take.to + 0.6) }
     const karaoke = this.karaokeFor()
-    // no karaoke video exists for this song: your take is heard with the song's own video, which stays
-    const ownVideo = !karaoke && !!this.snap.track?.karaokeNone && this.embedding
+    // no karaoke video for this song (yet): your take is heard with the song's own video, which stays
+    const ownVideo = !karaoke && this.embedding
     if (ownVideo && this.embed) {
       this.embed.holdPicture = true // nothing of the video shows before you press play
       const c = this.snap.caps
-      this.set({ caps: c && { ...c, hasGuide: false } })
+      this.set({ caps: c && { ...c, hasGuide: true } }) // "song": the same video without your voice
     }
     if (this.embedding && !karaoke && !ownVideo) e.setLink(null)
     e.window = focus
@@ -1327,6 +1370,7 @@ export class Studio {
     this.set({ focus: null, preparing: false, playSoon: false })
     this.exitReplay()
     if (this.embed) this.embed.holdPicture = false
+    if (this.songEmbed) this.songEmbed.holdPicture = false
     void (this.karaokeOn ? this.useMainAgain() : this.useVideoAgain())
     // back to a clean practice view
     this.frames = []
@@ -1759,7 +1803,10 @@ export class Studio {
     const listen = this.snap.replay
     const me = this.snap.listenSource === 'me'
     // (in the results the music is Lemody's own copy; before that, the song's own video)
-    if (this.embedding) this.embed!.volume(s.backingVolume)
+    if (this.pair) {
+      this.pair.volume(s.backingVolume)
+      this.pair.show(!listen || me)
+    } else if (this.embedding) this.embed!.volume(s.backingVolume)
     // Both vocals keep running in sync; switching only crossfades their volumes.
     this.engine?.setVolume('guide', listen ? (me ? 0 : s.guideVolume || 0.8) : s.guideVolume)
     this.engine?.setVolume('voice', listen && me ? s.voiceVolume * this.snap.voiceFx.volume : 0)

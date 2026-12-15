@@ -38,7 +38,7 @@ export function VoiceFxPanel({ onClose }: { onClose: () => void }) {
         </button>
         <div className="min-w-0">
           <div className="text-sm font-semibold text-text leading-tight">Your voice</div>
-          {s.listenSource !== 'me' && <div className="text-[11px] text-sub leading-tight">switch to “you” to hear it</div>}
+          {s.listenSource !== 'me' && <div className="text-[11px] text-sub leading-tight">switch to “cover” to hear it</div>}
         </div>
         <span className="flex-1" />
         <button type="button" onClick={() => studio.resetVoiceFx()} disabled={!changed} aria-label="reset effects"

@@ -186,7 +186,7 @@ export default function App() {
     <div className={cx('relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10', s.track ? 'h-dvh min-h-[420px] [@media(pointer:fine)]:min-h-[540px] overflow-hidden' /* phones: never taller than the screen, or the player hangs off the bottom */ : 'h-dvh min-h-[480px] overflow-hidden')}>
       {/* the song's own video: the whole screen behind everything on a computer, fitted to the width on a phone */}
       {/* computer: the video is the whole screen's backdrop (in the results it is off: you hear your take with Lemody's own copy of the music) */}
-      {s.track && !phone && studio.embed && <VideoBackground embed={studio.embed} visible={!!s.caps?.embed} phone={false} />}
+      {s.track && !phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone={false} />}
       <Header open={setPanel} />
 
       {s.track ? (
@@ -214,9 +214,9 @@ export default function App() {
             )) : undefined} />
           </ErrorBoundary>
           {/* phones: the video above the graph */}
-          {phone && studio.embed && <VideoBackground embed={studio.embed} visible={!!s.caps?.embed} phone />}
+          {phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone />}
           {/* phones: a little air between the song's name and the graph */}
-          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4')}>
+          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4', phone && results && 'max-h-[30dvh]' /* phones' results: a smaller graph, more room for the video and the scores */)}>
             <ErrorBoundary label="graph">
               <Graph onImport={() => setPanel('load')} hidden={lyricsOnly} overlay={lyricsOnly && (
                 <PinchLyrics className={cx('fade-in absolute inset-0 flex items-center justify-center', !results && 'pb-[10vh]')} /* a little above the middle reads better — not on the results, whose panel already sits below */>
@@ -229,7 +229,7 @@ export default function App() {
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
-            results ? (phone ? 'h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
+            results ? (phone ? 'flex-1 min-h-[8.5rem] max-h-[12rem] py-1' : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player
@@ -252,7 +252,7 @@ export default function App() {
         {s.track ? (
           <Tip wide tip={
             <span className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-              {[['space', 'play / pause'], ['tab', 'try the phrase again'], ['← →', 'previous / next phrase'], ['L', 'loop phrase'], ['M', 'microphone on / off'], ['N', 'mute'], ['B', 'breath mark'], ['T', 'start / end a test'], ['V', 'results: hear you / the original'], ['Esc', 'end the test · close the results']].map(([k, v]) => (
+              {[['space', 'play / pause'], ['tab', 'try the phrase again'], ['← →', 'previous / next phrase'], ['L', 'loop phrase'], ['M', 'microphone on / off'], ['N', 'mute'], ['B', 'breath mark'], ['T', 'start / end a test'], ['V', 'results: your cover / the song'], ['Esc', 'end the test · close the results']].map(([k, v]) => (
                 <span key={k} className="contents"><b>{k}</b><span>{v}</span></span>
               ))}
             </span>

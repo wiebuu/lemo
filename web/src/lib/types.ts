@@ -80,6 +80,8 @@ export interface ReferenceTrack {
   /** when the server's lyrics for this song last changed (seconds): newer than what was saved → reload them */
   /** a karaoke video that lines up with the music: where the song's time sits in it (offset s: song time = video time + offset) */
   karaoke?: { video: string; offset: number }
+  /** looked for, and there is none: the results play the song's own video with your voice */
+  karaokeNone?: boolean
   lyricsAt?: number
   loudness?: LoudnessEnvelope
   harmony?: HarmonySegment[]

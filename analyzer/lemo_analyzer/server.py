@@ -550,7 +550,7 @@ def cancel(song_id: str) -> dict:
     return st
 
 
-_karaoke_cache: dict = {"at": 0.0, "mtime": 0.0, "map": {}}
+_karaoke_cache: dict = {"at": 0.0, "mtime": 0.0, "map": {}, "none": set()}
 
 
 def _karaoke() -> dict:
@@ -569,6 +569,11 @@ def _karaoke() -> dict:
             i: {"video": r["match"]["video"], "offset": r["match"]["offset"]}
             for i, r in raw.items()
             if isinstance(r, dict) and isinstance(r.get("match"), dict) and r["match"].get("video")
+        }
+        # looked for and not found (a song whose music could not be fetched is not one of these)
+        _karaoke_cache["none"] = {
+            i for i, r in raw.items()
+            if isinstance(r, dict) and not r.get("match") and not r.get("error") and not r.get("retry")
         }
         _karaoke_cache["mtime"] = m
     return _karaoke_cache["map"]
@@ -593,6 +598,8 @@ def reference(song_id: str) -> dict:
     ref["featured"] = d.name in storage.featured_ids()
     if k := _karaoke().get(song_id):  # a karaoke video that lines up with the music (see tools/karaoke_match.py)
         ref["karaoke"] = k
+    elif song_id in _karaoke_cache["none"]:
+        ref["karaokeNone"] = True  # none exists: the results play the song's own video with your voice
     try:  # when this song's lyrics were last found / pasted / transcribed (the site reloads newer ones)
         ref["lyricsAt"] = json.loads((d / "lyrics.json").read_text()).get("preparedAt")
     except (OSError, json.JSONDecodeError):

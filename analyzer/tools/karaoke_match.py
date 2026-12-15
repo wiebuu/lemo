@@ -16,6 +16,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 import librosa
@@ -150,11 +151,18 @@ def match_song(song_id: str, entry: dict) -> dict:
     if not backing.exists():  # on the VPS only: a copy, deleted when done
         fetched = Path(tempfile.mkdtemp(prefix="karaoke-src-"))
         backing = fetched / "backing.m4a"
-        try:
-            run(["scp", "-q", "-o", "BatchMode=yes", f"{VPS}:{VPS_SONGS}/{song_id}/backing.m4a", str(backing)], timeout=300)
-        except Exception as e:
+        err = None
+        for wait in (0, 20, 60, 180):  # the server sometimes closes a connection: try again a little later
+            time.sleep(wait)
+            try:
+                run(["scp", "-q", "-o", "BatchMode=yes", f"{VPS}:{VPS_SONGS}/{song_id}/backing.m4a", str(backing)], timeout=300)
+                err = None
+                break
+            except Exception as e:
+                err = e
+        if err:
             shutil.rmtree(fetched, ignore_errors=True)
-            return {"id": song_id, "error": f"no music: {e}"}
+            return {"id": song_id, "retry": True, "error": f"no music: {err}"}
     result = {"id": song_id, "title": entry.get("title"), "artist": entry.get("artist"), "candidates": []}
     with tempfile.TemporaryDirectory(prefix="karaoke-") as tmp:
         tmp = Path(tmp)
@@ -185,18 +193,39 @@ def match_song(song_id: str, entry: dict) -> dict:
     return result
 
 
+def merge(write: bool) -> dict:
+    """karaoke.json plus every worker's part file (a part is newer, so it wins)."""
+    out = json.loads(OUT.read_text()) if OUT.exists() else {}
+    for f in sorted(OUT.parent.glob("karaoke.part*.json")):
+        out.update(json.loads(f.read_text()))
+    if write:
+        OUT.write_text(json.dumps(out, indent=1))
+        print(f"{len(out)} songs, {sum(1 for r in out.values() if r.get('match'))} matched")
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--first", type=int, default=0)
+    ap.add_argument("--workers", type=int, default=1, help="how many matchers run at once (each is started with its own --shard 0..n-1)")
+    ap.add_argument("--shard", type=int, default=0)
+    ap.add_argument("--merge", action="store_true", help="write karaoke.json from the workers' part files")
     ap.add_argument("--all", action="store_true", help="every song (resumes where it stopped)")
     a = ap.parse_args()
     cat = json.loads((DATA / "catalog.json").read_text())
-    done = json.loads(OUT.read_text()) if OUT.exists() else {}
+    if a.merge:
+        merge(write=True)
+        return
+    done = merge(write=False)
+    part = OUT.with_name(f"karaoke.part{a.shard}.json") if a.workers > 1 else OUT
+    mine = json.loads(part.read_text()) if part.exists() else {}
     if a.all:  # every song, in the order of the catalog, skipping what is already done
-        ids = [i for i in cat if i.startswith("yt-") and i not in done]
+        ids = [i for i in cat if i.startswith("yt-") and (i not in done or done[i].get("retry") or str(done[i].get("error", "")).startswith("no music: scp"))]
     else:
         ids = a.ids or [i for i in cat if (DATA / "songs" / i / "backing.m4a").exists()][: a.first]
+    if a.workers > 1:  # the songs are shared out between the workers
+        ids = ids[a.shard :: a.workers]
     for i in ids:
         print(f"\n{i}  {cat[i].get('title')} — {cat[i].get('artist')}", flush=True)
         try:
@@ -206,8 +235,8 @@ def main() -> None:
         for c in r.get("candidates", []):
             print(f"   {c['video']}  {c.get('title','')[:60]!r:64} key {c.get('keyShift')} offset {c.get('offset')}s drift {c.get('drift')} score {c.get('score')} {c.get('error','')}", flush=True)
         print("   ->", ("MATCH " + r["match"]["video"] + f" offset {r['match']['offset']}s") if r.get("match") else "no match", flush=True)
-        done[i] = r
-        OUT.write_text(json.dumps(done, indent=1))
+        mine[i] = r
+        part.write_text(json.dumps(mine, indent=1))
 
 
 if __name__ == "__main__":

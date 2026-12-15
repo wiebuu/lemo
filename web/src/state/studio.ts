@@ -550,7 +550,18 @@ export class Studio {
           this.set({ caps: c && { ...c, hasGuide: false }, listenSource: 'me' })
         }
       } catch (err) {
-        if ((err as Error).name !== 'AbortError') this.toast('The song could not be loaded for listening back.', 3500)
+        if ((err as Error).name !== 'AbortError' && this.analyzerId === id && this.embed) {
+          // no music-only copy of this song (and no karaoke video for it): your take is heard with the
+          // original song, from its own video
+          try {
+            await e.setSource(embedSource(track.duration), e.time())
+            e.setLink(this.embed)
+            const c = this.snap.caps
+            this.set({ caps: c && { ...c, hasGuide: false, embed: true }, listenSource: 'me' })
+          } catch {
+            this.toast('The song could not be loaded for listening back.', 3500)
+          }
+        }
       }
       if (this.analyzerId === id) this.applyVolumes()
     }))
@@ -1279,13 +1290,20 @@ export class Studio {
     const seq = ++this.reviewSeq
     const focus = { start: Math.max(0, take.from - 0.6), end: Math.min(e.duration, take.to + 0.6) }
     const karaoke = this.karaokeFor()
-    if (this.embedding && !karaoke) e.setLink(null)
+    // no karaoke video exists for this song: your take is heard with the song's own video, which stays
+    const ownVideo = !karaoke && !!this.snap.track?.karaokeNone && this.embedding
+    if (ownVideo && this.embed) {
+      this.embed.holdPicture = true // nothing of the video shows before you press play
+      const c = this.snap.caps
+      this.set({ caps: c && { ...c, hasGuide: false } })
+    }
+    if (this.embedding && !karaoke && !ownVideo) e.setLink(null)
     e.window = focus
     e.seek(focus.start)
     this.set({ replay: true, listenSource: 'me', focus, preparing: true, playSoon: false })
     // your take is heard with the music: a karaoke video that lines up with the song when there is one, else Lemody's own copy
     if (karaoke) await this.useKaraoke(karaoke)
-    if (!this.karaokeOn) await this.useStems()
+    if (!this.karaokeOn && !ownVideo) await this.useStems()
     if (seq !== this.reviewSeq) return // left the results meanwhile
     const buf = e.ctx.createBuffer(1, take.samples.length, take.sampleRate)
     buf.copyToChannel(this.playable(take) as Float32Array<ArrayBuffer>, 0)
@@ -1308,6 +1326,7 @@ export class Studio {
     if (this.snap.preparing) this.engine?.cancelLoad() // its music is still on the way: not needed any more
     this.set({ focus: null, preparing: false, playSoon: false })
     this.exitReplay()
+    if (this.embed) this.embed.holdPicture = false
     void (this.karaokeOn ? this.useMainAgain() : this.useVideoAgain())
     // back to a clean practice view
     this.frames = []

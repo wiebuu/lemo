@@ -417,6 +417,41 @@ class CollectTests(unittest.TestCase):
         self.assertEqual(r["totals"]["visitors"], 1)
         self.assertEqual(r["excluded"]["ips"], 3 - 1)
 
+    def test_today_against_the_same_time_on_other_days(self):
+        from datetime import datetime
+        now = analytics._ist_midnight(analytics.today(self.t0)) + 15 * 3600 + 30 * 60  # 3:30 pm India time, today
+        day = lambda n: analytics._ist_midnight(analytics.today(now) - timedelta(days=n))  # noqa: E731
+        # 3 earlier days (counting started 3 days ago): 2 / 4 / 6 visitors before 3:30 pm, plus 1 more each after it
+        for n, people in ((3, 2), (2, 4), (1, 6)):
+            for i in range(people):
+                self.pv(f"visitor-d{n}p{i:03d}", f"session-d{n}p{i:04d}", at=day(n) + 10 * 3600 + i * 60)
+            self.pv(f"visitor-late{n:03d}", f"session-late{n:04d}", at=day(n) + 20 * 3600)
+        for i in range(3):  # today so far
+            self.pv(f"visitor-t{i:06d}", f"session-t{i:07d}", at=day(0) + 9 * 3600 + i * 60)
+        self.pv("visitor-t000000", "session-t0000009", at=day(0) + 15 * 3600, p="/top")
+        self.pv(None, None, at=now + 3600, ip="2.2.2.2")  # a later visit today: not yet "now"
+        r = analytics.rhythm(now=now)
+        self.assertEqual((r["nowLabel"], r["today"]["visitors"], r["today"]["visits"], r["today"]["pageviews"]), ("3:30 pm", 3, 4, 4))
+        w = {x["key"]: x for x in r["windows"]}
+        self.assertEqual(w["yesterday"]["atNow"]["visitors"], 6.0)
+        self.assertEqual(w["week"]["days"], 3)  # only the days since counting started
+        self.assertEqual(w["week"]["atNow"]["visitors"], 4.0)  # (2 + 4 + 6) / 3
+        self.assertEqual(w["week"]["fullDay"]["visitors"], 5.0)  # each day's late visitor too
+        self.assertEqual(w["weekday"]["days"], 0 if analytics.today(now).weekday() else 0)
+        self.assertEqual(r["tomorrow"]["weekday"], (analytics.today(now) + timedelta(days=1)).strftime("%A"))
+        h10 = r["hours"][10]
+        self.assertEqual((h10["week"]["visitors"], h10["today"]["visitors"]), (4.0, 0))
+        self.assertEqual(r["hours"][9]["today"]["visitors"], 3)
+        self.assertIsNone(r["hours"][20]["today"])  # the hours still to come
+        self.assertEqual(r["hours"][20]["week"]["visitors"], 1.0)
+        self.assertEqual(r["thisHour"]["hour"], 15)
+        # filters apply: nobody on a tablet
+        self.assertEqual(analytics.rhythm(device="tablet", now=now)["windows"], [])
+
+    def test_rhythm_with_no_visits(self):
+        r = analytics.rhythm()
+        self.assertEqual((r["days"], r["windows"], r["hours"]), (0, [], []))
+
     def test_tidy_forgets_old_days(self):
         old = self.t0 - (analytics.RETENTION_DAYS + 3) * 86400
         self.pv("visitor-aaaaaaaa", "session-old11111", at=old)

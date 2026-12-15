@@ -718,3 +718,93 @@ def visits(dim: str = "all", value: str | None = None, frm: str | None = None, t
         "days": [{"day": d["day"].isoformat(), "visits": int(d["visits"]), "visitors": int(d["visitors"])} for d in days],
         "items": items,
     }
+
+
+# ---- "right now vs usual": today so far against the same time of day on other days -----------------
+
+RHYTHM_DAYS = 60
+_METRICS = ("visitors", "visits", "pageviews")
+
+
+def _ist_midnight(d: date) -> float:
+    return datetime(d.year, d.month, d.day, tzinfo=IST).timestamp()
+
+
+def _mean(rows: list[dict]) -> dict:
+    n = len(rows)
+    return {m: round(sum(r[m] for r in rows) / n, 1) if n else None for m in _METRICS}
+
+
+def rhythm(country: str | None = None, source: str | None = None, device: str | None = None, quality: str | None = None,
+           now: float | None = None) -> dict:
+    """How today is going against other days at the same time of day (India time).
+    Counts are people (cls = human) who viewed a page: `visitors` different people, `visits`
+    visits that had a page view, `pageviews`. Averages cover only days since counting started
+    (days with no visitors count as 0), so a young dashboard says how many days it rests on."""
+    now = time.time() if now is None else now
+    today_ = today(now)
+    cutoff = now - _ist_midnight(today_)  # seconds into today (India time)
+    f, fa = _filters(country, source, device, quality)
+    where = f"s.cls = 'human' AND p.day BETWEEN %s AND %s{f}"
+    args = (today_ - timedelta(days=RHYTHM_DAYS), today_, *fa)
+    sod = "EXTRACT(EPOCH FROM (to_timestamp(p.at) AT TIME ZONE 'Asia/Kolkata')::time)"
+    agg = "COUNT(DISTINCT s.vid) AS visitors, COUNT(DISTINCT s.sid) AS visits, COUNT(*) AS pageviews"
+    from_ = "FROM lemo_pageviews p JOIN lemo_sessions s ON s.sid = p.sid"
+    first = _q(f"SELECT MIN(p.day) AS d {from_} WHERE {where}", args, one=True)["d"]
+    hourly = _q(f"""SELECT p.day, EXTRACT(HOUR FROM (to_timestamp(p.at) AT TIME ZONE 'Asia/Kolkata'))::int AS h, {agg}
+                    {from_} WHERE {where} GROUP BY 1, 2""", args)
+    upto = _q(f"SELECT p.day, {agg} {from_} WHERE {where} AND {sod} <= %s GROUP BY 1", (*args, cutoff))
+    full = _q(f"SELECT p.day, {agg} {from_} WHERE {where} GROUP BY 1", args)
+
+    def table(rows) -> dict:
+        return {r["day"]: {m: int(r[m]) for m in _METRICS} for r in rows}
+
+    zero = {m: 0 for m in _METRICS}
+    t_upto, t_full = table(upto), table(full)
+    by_hour: dict = {}
+    for r in hourly:
+        by_hour.setdefault(r["day"], {})[r["h"]] = {m: int(r[m]) for m in _METRICS}
+    if not first:  # no visits in the period
+        return {"now": now, "nowLabel": datetime.fromtimestamp(now, IST).strftime("%-I:%M %p").lower(), "days": 0,
+                "today": zero, "windows": [], "tomorrow": None, "hours": [], "lastHour": None, "basedOn": 0}
+
+    def pick(days: list[date]) -> list[date]:
+        return [d for d in days if first <= d < today_]
+
+    ago = lambda n: today_ - timedelta(days=n)  # noqa: E731
+    tomorrow = today_ + timedelta(days=1)
+    wins = [
+        ("yesterday", "Yesterday", pick([ago(1)])),
+        ("week", "Last 7 days", pick([ago(k) for k in range(1, 8)])),
+        ("month", "Last 30 days", pick([ago(k) for k in range(1, 31)])),
+        ("weekday", f"Last 8 {today_.strftime('%A')}s", pick([ago(7 * k) for k in range(1, 9)])),
+    ]
+    windows = []
+    for key, label, days in wins:
+        windows.append({"key": key, "label": label, "days": len(days),
+                        "atNow": _mean([t_upto.get(d, zero) for d in days]), "fullDay": _mean([t_full.get(d, zero) for d in days])})
+    wd_days = pick([tomorrow - timedelta(days=7 * k) for k in range(1, 9)])
+    tom = {"weekday": tomorrow.strftime("%A"), "date": tomorrow.isoformat(), "days": len(wd_days),
+           "atNow": _mean([t_upto.get(d, zero) for d in wd_days]), "fullDay": _mean([t_full.get(d, zero) for d in wd_days])}
+
+    def hour_avg(days: list[date]) -> list[dict]:
+        return [_mean([by_hour.get(d, {}).get(h, zero) for d in days]) for h in range(24)]
+
+    sets = {"week": wins[1][2], "month": wins[2][2], "weekday": wins[3][2], "tomorrow": wd_days}
+    avg = {k: hour_avg(v) for k, v in sets.items()}
+    cur_h = datetime.fromtimestamp(now, IST).hour
+    todays = by_hour.get(today_, {})
+    hours = [{"hour": h, "today": todays.get(h, zero) if h <= cur_h else None,
+              **{k: avg[k][h] for k in sets}} for h in range(24)]
+    # the last 60 minutes against the same hour on other days is a sharper "right now" than a whole hour
+    part = (cutoff - cur_h * 3600) / 3600  # how much of this hour has passed
+    cur = todays.get(cur_h, zero)
+    usual = avg["month"][cur_h]
+    return {
+        "now": now, "nowLabel": datetime.fromtimestamp(now, IST).strftime("%-I:%M %p").lower(), "hour": cur_h,
+        "today": t_upto.get(today_, zero), "todayFull": t_full.get(today_, zero),
+        "windows": windows, "tomorrow": tom, "hours": hours, "basedOn": len(wins[2][2]),
+        "firstDay": first.isoformat(),
+        "thisHour": {"hour": cur_h, "soFar": cur, "partOfHour": round(part, 2), "usualWholeHour": usual,
+                     "usualSoFar": ({m: round(usual[m] * part, 1) for m in _METRICS} if usual["visitors"] is not None else None)},
+    }

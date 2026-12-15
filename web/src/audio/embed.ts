@@ -67,6 +67,9 @@ export class EmbedAudio implements MediaLink {
   private timer: ReturnType<typeof setTimeout> | undefined
   private vol = 1
   private rateNow = 1
+  /** song time = this video's time + offset (a karaoke video that starts earlier or later than the original) */
+  offset = 0
+  private at = (t: number) => Math.max(0, t - this.offset)
   stalled = false
   /** the player can't be used: it won't embed, or would not start (the song then plays from Lemody's own copy) */
   failed = false
@@ -161,7 +164,7 @@ export class EmbedAudio implements MediaLink {
       clearTimeout(this.timer)
       this.last = { v: -1, at: 0 }
       this.diffs = []
-      const t = this.p!.getCurrentTime()
+      const t = this.p!.getCurrentTime() + this.offset
       const was = this.stalled
       this.stalled = false
       this.onPicture?.(true)
@@ -197,7 +200,7 @@ export class EmbedAudio implements MediaLink {
       this.p.setVolume(Math.round(this.vol * 100))
     }
     this.rate(rate)
-    this.p.seekTo(Math.max(0, t), true)
+    this.p.seekTo(this.at(t), true)
     this.last = { v: -1, at: 0 }
     this.diffs = []
     if (play) {
@@ -226,7 +229,7 @@ export class EmbedAudio implements MediaLink {
   seek(t: number) {
     if (this.want) this.want.t = t
     if (this.ready && !this.failed) {
-      this.p!.seekTo(Math.max(0, t), true)
+      this.p!.seekTo(this.at(t), true)
       this.last = { v: -1, at: 0 }
       this.diffs = []
     }
@@ -261,7 +264,7 @@ export class EmbedAudio implements MediaLink {
     const v = this.p!.getCurrentTime()
     if (v !== this.last.v) {
       this.last = { v, at: performance.now() }
-      this.diffs.push(v - engineTime)
+      this.diffs.push(v - engineTime + this.offset)
       if (this.diffs.length > 9) this.diffs.shift()
     }
     if (this.diffs.length < 6) return null

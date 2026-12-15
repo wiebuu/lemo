@@ -183,6 +183,9 @@ export class Studio {
   embed: EmbedAudio | null = null
   /** Songs whose video wouldn't play here: they play from Lemody's own copy instead. */
   private embedBlocked = new Set<string>()
+  /** the results are playing a karaoke video (see useKaraoke); songs whose karaoke video would not play */
+  private karaokeOn = false
+  private karaokeBlocked = new Set<string>()
   private mic = new MicInput()
   private listeners = new Set<Listener>()
   private liveListeners = new Set<(l: LiveInfo) => void>()
@@ -553,6 +556,75 @@ export class Studio {
     }))
   }
 
+  /** The karaoke video to play under the results, when the song has one that can play here. */
+  private karaokeFor(): { video: string; offset: number } | null {
+    const k = this.snap.track?.karaoke
+    const id = this.analyzerId
+    if (!k || !id || !this.embedding || this.karaokeBlocked.has(id)) return null
+    return k
+  }
+
+  /**
+   * Results with a karaoke video: the video of the song's music alone plays under your take, in the
+   * song's own timing (its offset), so nothing of Lemody's own copy of the music is needed.
+   */
+  private useKaraoke(k: { video: string; offset: number }): Promise<void> {
+    return (this.switching = this.switching.then(async () => {
+      const id = this.analyzerId
+      const e = this.engine
+      if (!id || !e || !this.embedding) return
+      e.setLink(null)
+      this.embed?.destroy()
+      const emb = new EmbedAudio(k.video)
+      emb.offset = k.offset
+      emb.onFail = () => void this.karaokeFailed(id)
+      emb.onNote = (text) => this.toast(text, 3000)
+      this.embed = emb
+      this.videoActive = false
+      emb.volume(this.snap.settings.backingVolume)
+      e.setLink(emb)
+      this.karaokeOn = true
+      this.applyVolumes()
+      this.set({}) // the picture shows the karaoke video now
+    }))
+  }
+
+  /** The karaoke video would not play (blocked, or no connection): the results use Lemody's copy of the music. */
+  private async karaokeFailed(id: string) {
+    if (this.analyzerId !== id || !this.karaokeOn) return
+    this.karaokeBlocked.add(id)
+    this.karaokeOn = false
+    const e = this.engine
+    if (!e) return
+    e.setLink(null)
+    this.embed?.destroy()
+    this.embed = new EmbedAudio(id.slice(3)) // (the song's own video again, for when practice returns)
+    this.set({ caps: this.snap.caps && { ...this.snap.caps, embed: true } })
+    await this.useStems()
+    if (this.analyzerId === id) await e.play().catch(() => {})
+  }
+
+  /** Back from results that used a karaoke video: the song's own video again, in place. */
+  private useMainAgain(): Promise<void> {
+    return (this.switching = this.switching.then(async () => {
+      const id = this.analyzerId
+      const e = this.engine
+      if (!id || !e || !this.karaokeOn) return
+      e.setLink(null)
+      this.embed?.destroy()
+      const emb = new EmbedAudio(id.slice(3))
+      emb.onFail = (why) => this.embedFailed(id, why)
+      emb.onNote = (text) => this.toast(text, 3000)
+      this.embed = emb
+      this.videoActive = false
+      this.karaokeOn = false
+      emb.volume(this.snap.settings.backingVolume)
+      e.setLink(emb)
+      this.applyVolumes()
+      this.set({})
+    }))
+  }
+
   private useVideoAgain(): Promise<void> {
     return (this.switching = this.switching.then(async () => {
       const track = this.snap.track
@@ -573,6 +645,7 @@ export class Studio {
     this.engine?.setLink(null)
     this.embed.destroy()
     this.embed = null
+    this.karaokeOn = false
     this.videoActive = false
   }
 
@@ -1204,11 +1277,14 @@ export class Studio {
     // it is set at once, before the music loads, so the screen changes a single time.
     const seq = ++this.reviewSeq
     const focus = { start: Math.max(0, take.from - 0.6), end: Math.min(e.duration, take.to + 0.6) }
-    if (this.embedding) e.setLink(null)
+    const karaoke = this.karaokeFor()
+    if (this.embedding && !karaoke) e.setLink(null)
     e.window = focus
     e.seek(focus.start)
     this.set({ replay: true, listenSource: 'me', focus, preparing: true, playSoon: false })
-    await this.useStems() // your take is heard with the music: Lemody's own copy, not the video
+    // your take is heard with the music: a karaoke video that lines up with the song when there is one, else Lemody's own copy
+    if (karaoke) await this.useKaraoke(karaoke)
+    if (!this.karaokeOn) await this.useStems()
     if (seq !== this.reviewSeq) return // left the results meanwhile
     const buf = e.ctx.createBuffer(1, take.samples.length, take.sampleRate)
     buf.copyToChannel(this.playable(take) as Float32Array<ArrayBuffer>, 0)
@@ -1231,7 +1307,7 @@ export class Studio {
     if (this.snap.preparing) this.engine?.cancelLoad() // its music is still on the way: not needed any more
     this.set({ focus: null, preparing: false, playSoon: false })
     this.exitReplay()
-    void this.useVideoAgain()
+    void (this.karaokeOn ? this.useMainAgain() : this.useVideoAgain())
     // back to a clean practice view
     this.frames = []
     this.ghost = []

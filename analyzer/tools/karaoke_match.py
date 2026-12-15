@@ -35,6 +35,9 @@ BAD = ("cover", "live", "reaction", "lesson", "tutorial", "remix", "slowed", "re
 # accepted when the pieces of the song line up this well and the key is the same
 MIN_SCORE = 0.62
 MAX_DRIFT = 0.35  # seconds of disagreement between the start, middle and end of the song
+MAX_OFFSET = 0.3  # a video that starts with LESS than the original can't be played from the original's start
+VPS = "wiecodes@143.244.128.206"
+VPS_SONGS = "/var/www/lemo-songs"
 
 
 def run(cmd: list[str], timeout: float = 300) -> str:
@@ -95,6 +98,28 @@ def compare(orig: np.ndarray, cand: np.ndarray) -> dict:
     return {"keyShift": int(k), "offset": round(float(np.median(offs)), 2), "drift": round(float(max(offs) - min(offs)), 2), "score": round(score, 3)}
 
 
+def refine(orig_wav: Path, cand_wav: Path, offset: float) -> float:
+    """The offset to 0.01 s: cross-correlate the two onset curves around the coarse answer."""
+    def onsets(p: Path) -> np.ndarray:
+        y, _ = librosa.load(str(p), sr=SR, mono=True)
+        return librosa.onset.onset_strength(y=y, sr=SR, hop_length=160, n_fft=1024)
+    a, b = onsets(orig_wav), onsets(cand_wav)
+    best = (offset, -1e9)
+    for step in range(-25, 26):  # +-0.25 s in 0.01 s
+        o = offset + step * 0.01
+        lag = int(round(o * 100))  # frames of 0.01 s: orig time = cand time + o
+        x = a[max(0, lag):] if lag >= 0 else a
+        y = b[: len(x)] if lag >= 0 else b[-lag:]
+        m = min(len(x), len(y))
+        if m < 1000:
+            continue
+        x, y = x[:m] - x[:m].mean(), y[:m] - y[:m].mean()
+        sc = float((x * y).sum() / (np.linalg.norm(x) * np.linalg.norm(y) + 1e-9))
+        if sc > best[1]:
+            best = (o, sc)
+    return round(best[0], 2)
+
+
 def search(title: str, artist: str | None, duration: float) -> list[dict]:
     q = f"{title} {artist or ''} karaoke instrumental".strip()
     out = run([*youtube._base(), "-J", "--flat-playlist", f"ytsearch10:{q}"], timeout=120)
@@ -121,8 +146,15 @@ def embeddable(video: str) -> bool:
 def match_song(song_id: str, entry: dict) -> dict:
     d = DATA / "songs" / song_id
     backing = d / "backing.m4a"
-    if not backing.exists():
-        return {"id": song_id, "error": "no music stored for this song"}
+    fetched = None
+    if not backing.exists():  # on the VPS only: a copy, deleted when done
+        fetched = Path(tempfile.mkdtemp(prefix="karaoke-src-"))
+        backing = fetched / "backing.m4a"
+        try:
+            run(["scp", "-q", "-o", "BatchMode=yes", f"{VPS}:{VPS_SONGS}/{song_id}/backing.m4a", str(backing)], timeout=300)
+        except Exception as e:
+            shutil.rmtree(fetched, ignore_errors=True)
+            return {"id": song_id, "error": f"no music: {e}"}
     result = {"id": song_id, "title": entry.get("title"), "artist": entry.get("artist"), "candidates": []}
     with tempfile.TemporaryDirectory(prefix="karaoke-") as tmp:
         tmp = Path(tmp)
@@ -134,13 +166,17 @@ def match_song(song_id: str, entry: dict) -> dict:
                 src = next(tmp.glob("cand.*"))
                 decode(src, tmp / "cand.wav")
                 m = compare(orig, chroma(tmp / "cand.wav"))
+                if m["keyShift"] == 0 and m["score"] >= MIN_SCORE:
+                    m["offset"] = refine(tmp / "orig.wav", tmp / "cand.wav", m["offset"])
                 c.update(m)
             except Exception as e:
                 c["error"] = str(e)[:120]
             for f in tmp.glob("cand.*"):
                 f.unlink()
             result["candidates"].append(c)
-    ok = [c for c in result["candidates"] if "score" in c and c["keyShift"] == 0 and c["score"] >= MIN_SCORE and c["drift"] <= MAX_DRIFT]
+    if fetched:
+        shutil.rmtree(fetched, ignore_errors=True)
+    ok = [c for c in result["candidates"] if "score" in c and c["keyShift"] == 0 and c["score"] >= MIN_SCORE and c["drift"] <= MAX_DRIFT and c["offset"] <= MAX_OFFSET]
     ok.sort(key=lambda c: -c["score"])
     for c in ok:
         if embeddable(c["video"]):
@@ -153,13 +189,20 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--first", type=int, default=0)
+    ap.add_argument("--all", action="store_true", help="every song (resumes where it stopped)")
     a = ap.parse_args()
     cat = json.loads((DATA / "catalog.json").read_text())
-    ids = a.ids or [i for i in cat if (DATA / "songs" / i / "backing.m4a").exists()][: a.first]
     done = json.loads(OUT.read_text()) if OUT.exists() else {}
+    if a.all:  # every song, in the order of the catalog, skipping what is already done
+        ids = [i for i in cat if i.startswith("yt-") and i not in done]
+    else:
+        ids = a.ids or [i for i in cat if (DATA / "songs" / i / "backing.m4a").exists()][: a.first]
     for i in ids:
         print(f"\n{i}  {cat[i].get('title')} — {cat[i].get('artist')}", flush=True)
-        r = match_song(i, cat[i])
+        try:
+            r = match_song(i, cat[i])
+        except Exception as e:  # one bad song never stops the run
+            r = {"id": i, "error": str(e)[:200]}
         for c in r.get("candidates", []):
             print(f"   {c['video']}  {c.get('title','')[:60]!r:64} key {c.get('keyShift')} offset {c.get('offset')}s drift {c.get('drift')} score {c.get('score')} {c.get('error','')}", flush=True)
         print("   ->", ("MATCH " + r["match"]["video"] + f" offset {r['match']['offset']}s") if r.get("match") else "no match", flush=True)

@@ -550,6 +550,30 @@ def cancel(song_id: str) -> dict:
     return st
 
 
+_karaoke_cache: dict = {"at": 0.0, "mtime": 0.0, "map": {}}
+
+
+def _karaoke() -> dict:
+    """{song id: {video, offset}} for the songs with a matched karaoke video (data/karaoke.json)."""
+    f = CONFIG.data_dir / "karaoke.json"
+    try:
+        m = f.stat().st_mtime
+    except OSError:
+        return {}
+    if m != _karaoke_cache["mtime"]:
+        try:
+            raw = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            return _karaoke_cache["map"]
+        _karaoke_cache["map"] = {
+            i: {"video": r["match"]["video"], "offset": r["match"]["offset"]}
+            for i, r in raw.items()
+            if isinstance(r, dict) and isinstance(r.get("match"), dict) and r["match"].get("video")
+        }
+        _karaoke_cache["mtime"] = m
+    return _karaoke_cache["map"]
+
+
 @app.get("/api/songs/{song_id}/reference")
 def reference(song_id: str) -> dict:
     d = _song(song_id)
@@ -567,6 +591,8 @@ def reference(song_id: str) -> dict:
     storage.touch(d)
     _active()
     ref["featured"] = d.name in storage.featured_ids()
+    if k := _karaoke().get(song_id):  # a karaoke video that lines up with the music (see tools/karaoke_match.py)
+        ref["karaoke"] = k
     try:  # when this song's lyrics were last found / pasted / transcribed (the site reloads newer ones)
         ref["lyricsAt"] = json.loads((d / "lyrics.json").read_text()).get("preparedAt")
     except (OSError, json.JSONDecodeError):

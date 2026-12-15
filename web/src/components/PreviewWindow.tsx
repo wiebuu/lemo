@@ -49,6 +49,18 @@ function cardRect(el: HTMLElement): DOMRect {
   return b
 }
 
+/** The box the card is shown in: its nearest sideways-clipping parent, else the whole width. */
+function clipBox(el: HTMLElement, vw: number): { left: number; right: number } {
+  for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+    const o = getComputedStyle(n).overflowX
+    if (o === 'auto' || o === 'scroll' || o === 'hidden' || o === 'clip') {
+      const r = n.getBoundingClientRect()
+      if (r.width > 120) return { left: Math.max(0, r.left), right: Math.min(vw, r.right) }
+    }
+  }
+  return { left: 0, right: vw }
+}
+
 function Window({ st }: { st: PreviewState }) {
   const { id, loading, playing, silent, anchor } = st
   const open = !!id
@@ -68,8 +80,10 @@ function Window({ st }: { st: PreviewState }) {
       const h = VIDEO_H + BAR
       const r = anchor ? cardRect(anchor) : null
       if (!r) return setPos({ left: vw - w - EDGE, top: vh - h - EDGE, arrow: -1, above: true, w })
-      const cx = r.left + r.width / 2
-      const left = Math.max(EDGE, Math.min(cx - w / 2, vw - w - EDGE))
+      // never outside the column the card is in: a shelf scrolled sideways hides its card, and the window stays inside it
+      const box = clipBox(anchor!, vw)
+      const cx = Math.max(box.left + 18, Math.min(r.left + r.width / 2, box.right - 18))
+      const left = Math.max(EDGE, box.left, Math.min(cx - w / 2, vw - w - EDGE, box.right - w))
       const above = r.top - GAP - EDGE >= h || (r.bottom + GAP + h > vh - EDGE && r.top > vh - r.bottom)
       const top = above ? Math.max(EDGE, r.top - GAP - h) : Math.min(vh - h - EDGE, r.bottom + GAP)
       setPos({ left, top, arrow: Math.max(18, Math.min(w - 18, cx - left)), above, w })

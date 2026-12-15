@@ -1,0 +1,225 @@
+# lang|title|artist   (most popular songs per language; songs already in Lemody are skipped)
+hi|Tum Hi Ho|Arijit Singh
+hi|Kesariya|Arijit Singh
+hi|Channa Mereya|Arijit Singh
+hi|Apna Bana Le|Arijit Singh
+hi|Raataan Lambiyan|Jubin Nautiyal
+hi|Kal Ho Naa Ho|Sonu Nigam
+hi|Tujhe Dekha To|Kumar Sanu
+hi|Chaiyya Chaiyya|Sukhwinder Singh
+hi|Tum Se Hi|Mohit Chauhan
+hi|Agar Tum Saath Ho|Alka Yagnik
+hi|Ae Dil Hai Mushkil|Arijit Singh
+hi|Kabira|Tochi Raina
+hi|Pehla Nasha|Udit Narayan
+hi|Tere Naam|Udit Narayan
+hi|Gerua|Arijit Singh
+hi|Humsafar|Akhil Sachdeva
+hi|Satranga|Arijit Singh
+hi|Heeriye|Jasleen Royal
+hi|O Maahi|Arijit Singh
+hi|Zara Zara Behekta Hai|Bombay Jayashri
+hi|Dil Diyan Gallan|Atif Aslam
+hi|Phir Le Aaya Dil|Arijit Singh
+hi|Jeena Jeena|Atif Aslam
+hi|Tujh Mein Rab Dikhta Hai|Roop Kumar Rathod
+hi|Ek Ladki Ko Dekha Toh Aisa Laga|Kumar Sanu
+hi|Raabta|Arijit Singh
+hi|Muskurane Ki Wajah|Arijit Singh
+hi|Bekhayali|Sachet Tandon
+hi|Hawayein|Arijit Singh
+hi|Kaun Tujhe|Palak Muchhal
+en|Shape of You|Ed Sheeran
+en|Perfect|Ed Sheeran
+en|Someone Like You|Adele
+en|Let Her Go|Passenger
+en|Blinding Lights|The Weeknd
+en|Shallow|Lady Gaga, Bradley Cooper
+en|All of Me|John Legend
+en|Thinking Out Loud|Ed Sheeran
+en|Counting Stars|OneRepublic
+en|Photograph|Ed Sheeran
+en|Hello|Adele
+en|Rolling in the Deep|Adele
+en|Girls Like You|Maroon 5
+en|Closer|The Chainsmokers, Halsey
+en|Believer|Imagine Dragons
+en|Say You Won't Let Go|James Arthur
+en|Love Yourself|Justin Bieber
+en|Stay|The Kid LAROI, Justin Bieber
+en|As It Was|Harry Styles
+en|Happier|Marshmello, Bastille
+en|Yellow|Coldplay
+en|Fix You|Coldplay
+en|Viva La Vida|Coldplay
+en|Dancing Queen|ABBA
+en|Let It Be|The Beatles
+en|Billie Jean|Michael Jackson
+en|Sweet Child O' Mine|Guns N' Roses
+en|Don't Stop Believin'|Journey
+en|Wonderwall|Oasis
+en|Hotel California|Eagles
+pa|Lover|Diljit Dosanjh
+pa|Brown Munde|AP Dhillon
+pa|Excuses|AP Dhillon
+pa|Softly|Karan Aujla
+pa|Qismat|Ammy Virk
+pa|Suit Punjabi|Jass Manak
+pa|Lehanga|Jass Manak
+pa|295|Sidhu Moose Wala
+pa|Laembadgini|Diljit Dosanjh
+pa|Proper Patola|Diljit Dosanjh
+pa|Nikle Currant|Jassie Gill
+pa|Jind Mahi|Diljit Dosanjh
+pa|Peg|Diljit Dosanjh
+pa|Do You Know|Diljit Dosanjh
+pa|Ik Vaari Aa|Arijit Singh
+pa|Mundian To Bach Ke|Panjabi MC
+hr|52 Gaj Ka Daman|Renuka Panwar
+hr|Teri Aakhya Ka Yo Kajal|Sapna Choudhary
+hr|Solid Body|Raju Punjabi
+hr|Gajban|Pardeep Boora
+hr|Tu Cheez Lajawab|Pardeep Boora
+hr|Badli Badli Laage|Sapna Choudhary
+id|Hati-Hati di Jalan|Tulus
+id|Pamer Bojo|Didi Kempot
+id|Lathi|Weird Genius
+id|Tak Ingin Usai|Keisya Levronka
+id|Sial|Mahalini
+id|Akad|Payung Teduh
+id|Cinta Luar Biasa|Andmesh Kamaleng
+id|Separuh Aku|NOAH
+id|Mungkin Nanti|Peterpan
+id|Kangen|Dewa 19
+id|Pupus|Dewa 19
+id|Laskar Pelangi|Nidji
+id|Ojo Dibandingke|Farel Prayoga
+id|Mangu|Fourtwnty
+id|Nina|Feast
+id|Sempurna|Andra and The Backbone
+id|Bertaut|Nadin Amizah
+id|Rumah ke Rumah|Hindia
+id|Tabola Bale|Silet Open Up
+id|Satu Bulan|Bernadya
+ja|Lemon|Kenshi Yonezu
+ja|Pretender|Official HIGE DANdism
+ja|Yoru ni Kakeru|YOASOBI
+ja|Idol|YOASOBI
+ja|Kaikai Kitan|Eve
+ja|Gurenge|LiSA
+ja|Marigold|Aimyon
+ja|Subtitle|Official HIGE DANdism
+ja|Dried Flower|Yuuri
+ja|Sakura|Ikimono-gakari
+ja|First Love|Utada Hikaru
+ja|Flavor of Life|Utada Hikaru
+ja|Homura|LiSA
+ja|Shinunoga E-Wa|Fujii Kaze
+ja|Orion|Kenshi Yonezu
+ja|Uchiage Hanabi|DAOKO, Kenshi Yonezu
+ja|Zenzenzense|RADWIMPS
+ja|Nandemonaiya|RADWIMPS
+ja|Kick Back|Kenshi Yonezu
+ja|Cry Baby|Official HIGE DANdism
+fr|Papaoutai|Stromae
+fr|Alors on danse|Stromae
+fr|Formidable|Stromae
+fr|Je veux|ZAZ
+fr|Derniere danse|Indila
+fr|Ne me quitte pas|Jacques Brel
+fr|La vie en rose|Edith Piaf
+fr|Non, je ne regrette rien|Edith Piaf
+fr|Les Champs-Elysees|Joe Dassin
+fr|Ma philosophie|Amel Bent
+fr|Sape comme jamais|Maitre Gims
+fr|Bella|Maitre Gims
+fr|Djadja|Aya Nakamura
+fr|Pookie|Aya Nakamura
+fr|Je t'aime|Lara Fabian
+fr|Pour que tu m'aimes encore|Celine Dion
+fr|Mistral gagnant|Renaud
+fr|Comme d'habitude|Claude Francois
+fr|Tous les memes|Stromae
+fr|Je te promets|Johnny Hallyday
+it|Con te partiro|Andrea Bocelli
+it|Volare|Domenico Modugno
+it|L'italiano|Toto Cutugno
+it|Felicita|Al Bano, Romina Power
+it|Azzurro|Adriano Celentano
+it|Caruso|Lucio Dalla
+it|Albachiara|Vasco Rossi
+it|Vita spericolata|Vasco Rossi
+it|Ti amo|Umberto Tozzi
+it|Gloria|Umberto Tozzi
+it|Salirò|Daniele Silvestri
+it|Zitti e buoni|Maneskin
+it|Soldi|Mahmood
+it|Brividi|Mahmood, Blanco
+it|Occidentali's Karma|Francesco Gabbani
+it|Sere nere|Tiziano Ferro
+it|Perdono|Tiziano Ferro
+it|Il mondo|Jimmy Fontana
+it|Estate|Bruno Martino
+it|Nel blu dipinto di blu|Domenico Modugno
+pt|Evidencias|Chitaozinho & Xororo
+pt|Ai Se Eu Te Pego|Michel Telo
+pt|Garota de Ipanema|Tom Jobim, Vinicius de Moraes
+pt|Trem-Bala|Ana Vilela
+pt|Epitafio|Titas
+pt|Pais e Filhos|Legiao Urbana
+pt|Tempo Perdido|Legiao Urbana
+pt|Preciso Dizer Que Te Amo|Cazuza
+pt|Meteoro|Luan Santana
+pt|Te Esperando|Luan Santana
+pt|Dona de Mim|IZA
+pt|Aquele Abraco|Gilberto Gil
+pt|Aguas de Marco|Elis Regina
+pt|Chega de Saudade|Joao Gilberto
+pt|Girassol|Whindersson Nunes
+pt|Sozinho|Caetano Veloso
+pt|Deixa Acontecer|Grupo Revelacao
+pt|Mal Acostumado|Pericles
+es|Despacito|Luis Fonsi, Daddy Yankee
+es|Bailando|Enrique Iglesias
+es|Gasolina|Daddy Yankee
+es|Vivir Mi Vida|Marc Anthony
+es|Bésame Mucho|Consuelo Velazquez
+es|Cielito Lindo|Pedro Infante
+es|Corazon Partio|Alejandro Sanz
+es|Eres|Cafe Tacvba
+es|Mi Gente|J Balvin, Willy William
+es|Danza Kuduro|Don Omar, Lucenzo
+es|Darte un Beso|Prince Royce
+es|Propuesta Indecente|Romeo Santos
+es|Ella Baila Sola|Eslabon Armado, Peso Pluma
+es|Titi Me Pregunto|Bad Bunny
+es|Dakiti|Bad Bunny, Jhay Cortez
+es|La Camisa Negra|Juanes
+es|A Dios Le Pido|Juanes
+es|Obsesion|Aventura
+es|Tusa|Karol G, Nicki Minaj
+es|Mayores|Becky G, Bad Bunny
+ko|Dynamite|BTS
+ko|Spring Day|BTS
+ko|Gangnam Style|PSY
+ko|Hype Boy|NewJeans
+ko|Ditto|NewJeans
+ko|Through the Night|IU
+ko|Good Day|IU
+ko|Palette|IU
+ko|Gee|Girls' Generation
+ko|Fantastic Baby|BIGBANG
+ko|Love Dive|IVE
+ko|Butter|BTS
+de|99 Luftballons|Nena
+de|Atemlos durch die Nacht|Helene Fischer
+de|Major Tom|Peter Schilling
+de|Du hast|Rammstein
+de|Auf uns|Andreas Bourani
+de|Ein Hoch auf uns|Andreas Bourani
+de|Verdammt ich lieb dich|Matthias Reim
+de|Cordula Gruen|Jopi Heesters
+de|Haus am See|Peter Fox
+de|Dieser Weg|Xavier Naidoo
+de|Sonne|Rammstein
+de|Wunder gescheh'n|Nena

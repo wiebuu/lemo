@@ -193,7 +193,7 @@ def prepare(state: dict, rows: list[tuple[str, str, str]]) -> None:
               "shownTitle": title if lang in NATIVE_TITLES else shown,
               "shownArtist": artist if lang in NATIVE_TITLES else ", ".join(hit["artists"])}
         try:
-            cands = karaoke_match.search(title, artist, float(hit["duration"]))
+            cands = karaoke_match.search(title, artist, float(hit["duration"]), lang)
         except Exception as e:
             print("ERR karaoke search", title, str(e)[:120], flush=True)
             time.sleep(30)

@@ -128,7 +128,7 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
       {overlay}
       {s.track && !noMelody && !hidden && (
         <div className="absolute top-1 left-10 flex items-center gap-4 text-[11px] text-sub pointer-events-none" aria-hidden>
-          <span className="flex items-center gap-1.5"><span className="w-4 h-[3px] rounded-full bg-voice" />you</span>
+          <span className="flex items-center gap-1.5"><span className="legend-you w-4 h-[3px] rounded-full bg-voice" />you</span>
           <span className="flex items-center gap-1.5"><span className="w-4 h-[3px] rounded-full bg-text/60" />original</span>
         </div>
       )}

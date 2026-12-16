@@ -1181,3 +1181,8 @@ input[type='range'].fx-range::-moz-range-thumb { width: 16px; height: 16px; back
 .tour-ripple { opacity: 0; animation: tour-ripple 1.5s ease-out infinite; }
 @keyframes tour-ripple { 0%, 38% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-tap, .tour-hand, .tour-ripple { animation: none; } }
+
+/* Over a video your line takes the theme's accents (render/graph.ts): so does its key. */
+:root[data-video] .legend-you {
+  background: linear-gradient(90deg, var(--main), var(--main-2));
+}

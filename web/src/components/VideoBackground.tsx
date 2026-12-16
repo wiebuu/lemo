@@ -65,7 +65,11 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
   const frontOn = front.pictureOn
   useEffect(() => {
     studio.setVideoOn(frontOn && !phone)
-    return () => studio.setVideoOn(false)
+    document.documentElement.toggleAttribute('data-video', frontOn && !phone) // (the graph's legend follows)
+    return () => {
+      studio.setVideoOn(false)
+      document.documentElement.removeAttribute('data-video')
+    }
   }, [frontOn, phone])
 
   const shows = (e: EmbedAudio) => (e.pictureOn || (phone && (!e.holdPicture || e.hasPlayed))) && visible

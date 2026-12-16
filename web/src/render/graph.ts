@@ -1,4 +1,4 @@
-import { shadeUnder, type Backdrop } from '../lib/backdropLight'
+import { shadeUnder, SHADE_STOPS, type Backdrop } from '../lib/backdropLight'
 // Canvas renderer for the scrolling pitch graph. Called once per animation
 // frame by the studio loop — React never re-renders for audio frames.
 
@@ -540,7 +540,9 @@ export class GraphRenderer {
     if (!now.some((s) => s > 0.01)) return
     const { ctx, w, h } = this
     const g = ctx.createLinearGradient(0, 0, w, 0)
-    now.forEach((s, i) => g.addColorStop((i + 0.5) / now.length, `rgba(12,14,18,${(0.86 * s).toFixed(3)})`))
+    // towards an ink tinted with the theme, not a flat black
+    const ink = fromHsl(accents(this.p)[0][0], 0.42, 0.11).join(',')
+    now.forEach((s, i) => g.addColorStop((i + 0.5) / now.length, `rgba(${ink},${(0.9 * s).toFixed(3)})`))
     ctx.save()
     ctx.globalCompositeOperation = 'source-atop'
     ctx.fillStyle = g
@@ -548,17 +550,24 @@ export class GraphRenderer {
     ctx.restore()
   }
 
-  /** Your line over a picture: your theme colour over dark parts, a deep vivid blue over light ones. */
-  private voiceStroke(): string | CanvasGradient {
+  /**
+   * Your line over a picture: the theme's accent, running into its second shade across the graph
+   * (like the play button). Bright over the dark parts, a deep jewel tone over the light ones.
+   */
+  private voiceStroke(): CanvasGradient {
     const { p, w } = this
+    const [a, b] = accents(p)
     const now = this.shadeNow
-    if (!now || !now.some((s) => s > 0.01)) return p.voice
     const g = this.ctx.createLinearGradient(0, 0, w, 0)
-    const from = rgb(hexOr(p.voice, '#7ccbc2'))
-    now.forEach((s, i) => {
-      const c = from.map((v, k) => Math.round(v + (ON_LIGHT[k] - v) * s))
-      g.addColorStop((i + 0.5) / now.length, `rgb(${c.join(',')})`)
-    })
+    const stops = now?.length ?? SHADE_STOPS
+    for (let i = 0; i < stops; i++) {
+      const at = (i + 0.5) / stops
+      const [h, s] = mixHue(a, b, at)
+      const onDark = fromHsl(h, Math.max(0.68, s), 0.68)
+      const onLight = fromHsl(h, Math.max(0.78, s), 0.27)
+      const k = now?.[i] ?? 0
+      g.addColorStop(at, `rgb(${onDark.map((v, c) => Math.round(v + (onLight[c] - v) * k)).join(',')})`)
+    }
     return g
   }
 
@@ -1027,7 +1036,7 @@ export class GraphRenderer {
       const end = tip as Pt | null
       if (!end) continue
       if (style === 'main') {
-        const mine = this.voiceStroke()
+        const mine = this.bareNow ? this.voiceStroke() : p.voice
         // on the plain page: a soft glow of your colour around it, then a thin dark edge so your line
         // stands apart from the lit melody under it. Over a picture: the line alone, no borders.
         ctx.save()
@@ -1272,14 +1281,39 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.roundRect(x, y, w, h, r)
 }
 
-/** Your line's colour over the light parts of a picture. */
-const ON_LIGHT = [22, 56, 214]
+type Hsl = [number, number, number]
 
-/** '#abc' or '#aabbcc' as [r, g, b]. */
-function rgb(c: string): number[] {
-  const h = c.slice(1)
-  const n = parseInt((h.length === 3 ? h.split('').map((x) => x + x).join('') : h).slice(0, 6), 16)
-  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
+/** '#abc' or '#aabbcc' as hue (0-360), saturation and lightness (0-1). */
+function toHsl(c: string): Hsl {
+  const x = c.slice(1)
+  const n = parseInt((x.length === 3 ? x.split('').map((d) => d + d).join('') : x).slice(0, 6), 16)
+  const r = ((n >> 16) & 255) / 255, g = ((n >> 8) & 255) / 255, b = (n & 255) / 255
+  const max = Math.max(r, g, b), min = Math.min(r, g, b), d = max - min
+  const l = (max + min) / 2
+  if (!d) return [0, 0, l]
+  const h = max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4
+  return [h * 60, d / (1 - Math.abs(2 * l - 1)), l]
+}
+
+function fromHsl(h: number, s: number, l: number): number[] {
+  const f = (n: number) => {
+    const k = (n + h / 30) % 12
+    return Math.round(255 * (l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1))))
+  }
+  return [f(0), f(8), f(4)]
+}
+
+/** The theme's two accent shades. A colourless theme (mono) borrows your line's colour, or a teal. */
+function accents(p: Palette): [Hsl, Hsl] {
+  const pick = (c: string) => (c.startsWith('#') && toHsl(c)[1] > 0.2 ? toHsl(c) : null)
+  const a = pick(p.main) ?? pick(p.voice) ?? toHsl('#7ccbc2')
+  return [a, pick(p.main2) ?? a]
+}
+
+/** Part of the way from one accent to the other, the short way round the colour wheel. */
+function mixHue(a: Hsl, b: Hsl, t: number): [number, number] {
+  const d = ((b[0] - a[0] + 540) % 360) - 180
+  return [(a[0] + d * t + 360) % 360, a[1] + (b[1] - a[1]) * t]
 }
 
 function readPalette(): Palette {

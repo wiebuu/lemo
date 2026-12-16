@@ -24,7 +24,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from lemo_analyzer import youtube  # noqa: E402
+from lemo_analyzer import config, youtube  # noqa: E402,F401  (config reads analyzer/.env: the YouTube cookies)
 
 DATA = ROOT / "data"
 OUT = DATA / "karaoke.json"

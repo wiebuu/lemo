@@ -208,6 +208,7 @@ export class GraphRenderer {
     const mLo = Math.floor(this.center - span / 2) - 1
     const mHi = Math.ceil(this.center + span / 2) + 1
     this.bareNow = !!v.bare
+    this.refPath = null
     if (v.showGrid && !v.bare) {
       for (let m = mLo; m <= mHi; m++) {
         const y = Math.round(Y(m)) + 0.5
@@ -327,6 +328,7 @@ export class GraphRenderer {
     if (showExact) this.drawUser(v.frames, v, X, yourY, t0, t1, showShape ? 'faded' : 'main', false)
     // the song's lines take their shade from the picture here; your own line gets its own colours
     this.shade(v, step)
+    if (this.refPath) this.lineShadow(this.refPath, this.thick(3.5))
     const head = showShape || showExact ? this.drawUser(v.frames, v, X, yourY, t0, t1, 'main', showShape) : null
 
     // Playhead + live dot (at the smoothed current pitch)
@@ -479,20 +481,35 @@ export class GraphRenderer {
 
   /** A picture is behind the graph (computer): the lines are a touch thicker. */
   private bareNow = false
+  private refPath: Path2D | null = null
   private thick(w: number) {
     return this.bareNow ? w * 1.12 : w
   }
-  /** A faint blurred shadow under a line over a picture: no edge, no outline. */
-  private softShadow(path: Path2D, w: number, color: string | CanvasGradient) {
+  /**
+   * A small shadow that fades out around a line over a picture, in the line's opposite tone: dark
+   * round light lines, light round dark ones, blending across the graph as the picture does. It is
+   * painted behind everything already drawn, so it never dulls a line.
+   */
+  private lineShadow(path: Path2D, w: number) {
     if (!this.bareNow) return
     const { ctx } = this
+    const now = this.shadeNow ?? [0, 0]
+    const g = ctx.createLinearGradient(0, 0, this.w, 0)
+    now.forEach((s, i) => {
+      const v = Math.round(255 * s)
+      g.addColorStop((i + 0.5) / now.length, `rgb(${v},${v},${v})`)
+    })
     ctx.save()
-    ctx.shadowColor = 'rgba(0,0,0,0.32)'
-    ctx.shadowBlur = 6
-    ctx.shadowOffsetY = 1
-    ctx.strokeStyle = color
-    ctx.lineWidth = w
-    ctx.stroke(path)
+    ctx.globalCompositeOperation = 'destination-over'
+    ctx.lineCap = 'round'
+    ctx.lineJoin = 'round'
+    ctx.strokeStyle = g
+    // layers of growing width and falling strength make the fade (no blur filter: not in every browser)
+    for (const [extra, alpha] of [[2.5, 0.2], [5, 0.11], [8, 0.07], [11, 0.035]]) {
+      ctx.globalAlpha = alpha
+      ctx.lineWidth = w + extra
+      ctx.stroke(path)
+    }
     ctx.restore()
   }
 
@@ -516,7 +533,7 @@ export class GraphRenderer {
     const now = (this.shadeNow ??= want.map(() => 0))
     let moving = false
     for (let i = 0; i < want.length; i++) {
-      now[i] += (want[i] - now[i]) * Math.min(1, dt * 6)
+      now[i] += (want[i] - now[i]) * Math.min(1, dt * 14)
       if (Math.abs(want[i] - now[i]) > 0.01) moving = true
     }
     if (moving) this.stale = true
@@ -741,7 +758,7 @@ export class GraphRenderer {
     }
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    this.softShadow(path, this.thick(3.5), withAlpha(p.text, 0.35))
+    this.refPath = path
     ctx.lineWidth = this.thick(3.5)
     this.strokeSinger(path, this.bareNow ? 0.68 : 0.5)
 
@@ -822,7 +839,7 @@ export class GraphRenderer {
     }
     ctx.lineJoin = 'round'
     ctx.lineCap = 'round'
-    this.softShadow(path, this.thick(3), withAlpha(this.p.text, 0.35))
+    this.refPath = path
     ctx.lineWidth = this.thick(3)
     this.strokeSinger(path, this.bareNow ? 0.68 : 0.5)
     const ni = noteAt(v.notes, v.time)
@@ -1011,7 +1028,6 @@ export class GraphRenderer {
       if (!end) continue
       if (style === 'main') {
         const mine = this.voiceStroke()
-        this.softShadow(path, this.thick(width), mine)
         // on the plain page: a soft glow of your colour around it, then a thin dark edge so your line
         // stands apart from the lit melody under it. Over a picture: the line alone, no borders.
         ctx.save()
@@ -1027,6 +1043,7 @@ export class GraphRenderer {
         ctx.lineWidth = this.thick(width)
         ctx.stroke(path)
         ctx.restore()
+        this.lineShadow(path, this.thick(width))
       } else {
         ctx.strokeStyle = withAlpha(p.sub, style === 'faded' ? 0.28 : 0.35)
         ctx.lineWidth = width

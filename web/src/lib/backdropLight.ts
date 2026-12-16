@@ -36,11 +36,11 @@ function gridOf(img: HTMLImageElement): number[] | null {
   }
 }
 
-/** The video's pictures averaged into one grid, or null when none could be read. */
+/** The video's pictures (16:9 ones only, so they line up with the player) averaged into one grid, or null when none could be read. */
 export function backdropGrid(video: string): Promise<number[] | null> {
   let p = cache.get(video)
   if (!p) {
-    p = Promise.all(['mqdefault', '1', '2', '3'].map((n) => load(`https://i.ytimg.com/vi/${video}/${n}.jpg`))).then((imgs) => {
+    p = Promise.all(['mqdefault', 'mq1', 'mq2', 'mq3'].map((n) => load(`https://i.ytimg.com/vi/${video}/${n}.jpg`))).then((imgs) => {
       const grids = imgs.map((i) => (i ? gridOf(i) : null)).filter((g): g is number[] => g !== null)
       return grids.length ? grids[0].map((_, k) => grids.reduce((a, g) => a + g[k], 0) / grids.length) : null
     })

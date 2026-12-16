@@ -1,3 +1,4 @@
+import type { Backdrop } from '../lib/backdropLight'
 // The studio controller: owns the playback engine, microphone, takes and
 // scoring, and drives the per-frame render loop. React subscribes to a small
 // snapshot that only changes on user-visible state changes (not per frame).
@@ -380,11 +381,11 @@ export class Studio {
 
   /** A picture is playing behind the graph (set by the video backdrop): the graph then draws only its lines. */
   videoActive = false
-  /** The picture behind the graph is light: the graph draws dark lines (see lib/backdropLight). */
-  backdropLight = false
-  setBackdropLight(on: boolean) {
-    if (this.backdropLight === on) return
-    this.backdropLight = on
+  /** How bright the picture behind the graph is, place by place: the lines shade to it (lib/backdropLight). */
+  backdrop: Backdrop | null = null
+  setBackdrop(b: Backdrop | null) {
+    if (this.backdrop === b) return
+    this.backdrop = b
     this.viewDirty = true
   }
   setVideoOn(on: boolean) {
@@ -2527,7 +2528,7 @@ export class Studio {
       semitoneSpan: s.semitoneSpan,
       showGrid: s.showGrid,
       bare: this.videoActive,
-      light: this.backdropLight,
+      backdrop: this.backdrop,
       showNoteNames: s.showNoteNames,
       melodyView: s.melodyView,
       lineDetail: s.lineDetail,

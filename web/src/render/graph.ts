@@ -1,3 +1,4 @@
+import { shadeUnder, type Backdrop } from '../lib/backdropLight'
 // Canvas renderer for the scrolling pitch graph. Called once per animation
 // frame by the studio loop — React never re-renders for audio frames.
 
@@ -38,8 +39,8 @@ export interface GraphView {
   showGrid: boolean
   /** a picture plays behind the graph: no grid, just the lines */
   bare?: boolean
-  /** the picture behind is light: dark lines */
-  light?: boolean
+  /** how bright that picture is, place by place */
+  backdrop?: Backdrop | null
   showNoteNames: boolean
   melodyView: MelodyView
   lineDetail: LineDetail
@@ -71,7 +72,6 @@ export class GraphRenderer {
   private center = 64
   private p: Palette = readPalette()
   private pBase = this.p
-  private pLight = lightPalette(this.p)
   private font = '"Roboto Mono", ui-monospace, monospace'
   private canvas: HTMLCanvasElement
   /** lit melody, the dot's spring, sparks, pops and the streak (see juice.ts) */
@@ -113,7 +113,6 @@ export class GraphRenderer {
 
   refreshTheme() {
     this.pBase = readPalette()
-    this.pLight = lightPalette(this.pBase)
     this.p = this.pBase
     this.stale = true
   }
@@ -133,7 +132,7 @@ export class GraphRenderer {
   }
 
   draw(view: GraphView) {
-    this.p = view.bare && view.light ? this.pLight : this.pBase
+    this.p = this.pBase
     const { ctx, w, h, p } = this
     const now = performance.now() / 1000
     const step = this.drawnAt && now - this.drawnAt < 0.5 ? Math.min(0.05, now - this.drawnAt) : 1 / 60
@@ -209,7 +208,6 @@ export class GraphRenderer {
     const mLo = Math.floor(this.center - span / 2) - 1
     const mHi = Math.ceil(this.center + span / 2) + 1
     this.bareNow = !!v.bare
-    this.lightNow = !!v.bare && !!v.light
     if (v.showGrid && !v.bare) {
       for (let m = mLo; m <= mHi; m++) {
         const y = Math.round(Y(m)) + 0.5
@@ -327,6 +325,8 @@ export class GraphRenderer {
     const showExact = v.layers.exact
     if (showShape || showExact) this.drawUser(v.ghost, v, X, yourY, t0, t1, 'ghost', showShape)
     if (showExact) this.drawUser(v.frames, v, X, yourY, t0, t1, showShape ? 'faded' : 'main', false)
+    // the song's lines take their shade from the picture here; your own line gets its own colours
+    this.shade(v, step)
     const head = showShape || showExact ? this.drawUser(v.frames, v, X, yourY, t0, t1, 'main', showShape) : null
 
     // Playhead + live dot (at the smoothed current pitch)
@@ -477,33 +477,78 @@ export class GraphRenderer {
     ctx.restore()
   }
 
-  /** A picture is behind the graph (computer): the lines are a little thicker, with a soft dark halo so they stand out. */
+  /** A picture is behind the graph (computer): the lines are a touch thicker. */
   private bareNow = false
-  private lightNow = false
   private thick(w: number) {
     return this.bareNow ? w * 1.12 : w
   }
-  private darkHalo(path: Path2D, w: number) {
+  /** A faint blurred shadow under a line over a picture: no edge, no outline. */
+  private softShadow(path: Path2D, w: number, color: string | CanvasGradient) {
     if (!this.bareNow) return
     const { ctx } = this
-    // a soft shadow under the line (blurred, no hard edge); the line itself is painted over it
     ctx.save()
-    const halo = this.lightNow ? '255,255,255' : '0,0,0'
-    ctx.shadowColor = `rgba(${halo},0.55)`
-    ctx.shadowBlur = 9
+    ctx.shadowColor = 'rgba(0,0,0,0.32)'
+    ctx.shadowBlur = 6
     ctx.shadowOffsetY = 1
-    ctx.strokeStyle = `rgba(${halo},0.55)`
+    ctx.strokeStyle = color
     ctx.lineWidth = w
     ctx.stroke(path)
-    if (this.lightNow) {
-      // dark lines over a picture that is light in places and dark in others: a light edge keeps them clear on both
-      ctx.shadowBlur = 0
-      ctx.strokeStyle = 'rgba(255,255,255,0.85)'
-      ctx.lineWidth = w + 3.2
-      ctx.stroke(path)
-    }
     ctx.restore()
   }
+
+  /**
+   * Over a picture, darken what was drawn wherever the picture behind it is light, fading smoothly
+   * from one to the other across the graph; over dark parts the lines keep their colours.
+   */
+  private shade(v: GraphView, dt: number) {
+    const b = v.bare ? v.backdrop : null
+    if (!b) {
+      this.shadeNow = null
+      return
+    }
+    const key = `${this.w}x${this.h}:${window.innerWidth}x${window.innerHeight}`
+    if (b !== this.shadeFor || key !== this.shadeKey) {
+      this.shadeFor = b
+      this.shadeKey = key
+      this.shadeWant = shadeUnder(b, this.canvas.getBoundingClientRect(), { width: window.innerWidth, height: window.innerHeight })
+    }
+    const want = this.shadeWant
+    const now = (this.shadeNow ??= want.map(() => 0))
+    let moving = false
+    for (let i = 0; i < want.length; i++) {
+      now[i] += (want[i] - now[i]) * Math.min(1, dt * 6)
+      if (Math.abs(want[i] - now[i]) > 0.01) moving = true
+    }
+    if (moving) this.stale = true
+    if (!now.some((s) => s > 0.01)) return
+    const { ctx, w, h } = this
+    const g = ctx.createLinearGradient(0, 0, w, 0)
+    now.forEach((s, i) => g.addColorStop((i + 0.5) / now.length, `rgba(12,14,18,${(0.86 * s).toFixed(3)})`))
+    ctx.save()
+    ctx.globalCompositeOperation = 'source-atop'
+    ctx.fillStyle = g
+    ctx.fillRect(0, 0, w, h)
+    ctx.restore()
+  }
+
+  /** Your line over a picture: your theme colour over dark parts, a deep vivid blue over light ones. */
+  private voiceStroke(): string | CanvasGradient {
+    const { p, w } = this
+    const now = this.shadeNow
+    if (!now || !now.some((s) => s > 0.01)) return p.voice
+    const g = this.ctx.createLinearGradient(0, 0, w, 0)
+    const from = rgb(hexOr(p.voice, '#7ccbc2'))
+    now.forEach((s, i) => {
+      const c = from.map((v, k) => Math.round(v + (ON_LIGHT[k] - v) * s))
+      g.addColorStop((i + 0.5) / now.length, `rgb(${c.join(',')})`)
+    })
+    return g
+  }
+
+  private shadeFor: Backdrop | null = null
+  private shadeKey = ''
+  private shadeWant: number[] = []
+  private shadeNow: number[] | null = null
 
   /**
    * Results review: repaint each note's stretch of the melody line in red — the
@@ -580,14 +625,16 @@ export class GraphRenderer {
       ctx.beginPath()
       ctx.rect(x0 - 2, 0, x1 - x0 + 4, plotH)
       ctx.clip()
-      // the glow: a wide, faint stroke under the line, then the line itself
-      ctx.globalAlpha = 0.16
-      ctx.lineWidth = width + 9
       ctx.strokeStyle = g
-      ctx.stroke(path)
-      ctx.globalAlpha = 0.3
-      ctx.lineWidth = width + 4
-      ctx.stroke(path)
+      // the glow: a wide, faint stroke under the line, then the line itself (over a picture, the line alone)
+      if (!this.bareNow) {
+        ctx.globalAlpha = 0.16
+        ctx.lineWidth = width + 9
+        ctx.stroke(path)
+        ctx.globalAlpha = 0.3
+        ctx.lineWidth = width + 4
+        ctx.stroke(path)
+      }
       ctx.globalAlpha = 1
       ctx.lineWidth = width
       ctx.stroke(path)
@@ -694,9 +741,9 @@ export class GraphRenderer {
     }
     ctx.lineCap = 'round'
     ctx.lineJoin = 'round'
-    this.darkHalo(path, this.thick(3.5))
+    this.softShadow(path, this.thick(3.5), withAlpha(p.text, 0.35))
     ctx.lineWidth = this.thick(3.5)
-    this.strokeSinger(path, 0.5)
+    this.strokeSinger(path, this.bareNow ? 0.68 : 0.5)
 
     // The sung part lights up just behind the playhead and fades out —
     // it glides forward with the music instead of jumping note to note.
@@ -775,9 +822,9 @@ export class GraphRenderer {
     }
     ctx.lineJoin = 'round'
     ctx.lineCap = 'round'
-    this.darkHalo(path, this.thick(3))
+    this.softShadow(path, this.thick(3), withAlpha(this.p.text, 0.35))
     ctx.lineWidth = this.thick(3)
-    this.strokeSinger(path, 0.5)
+    this.strokeSinger(path, this.bareNow ? 0.68 : 0.5)
     const ni = noteAt(v.notes, v.time)
     if (v.review) this.paintReview(path, v, X, t0, t1, plotH, this.thick(3.5))
     else if (ni >= 0 || v.notes.length) this.paintTrail(path, X(v.time), v.pxPerSec, plotH, this.thick(3.5))
@@ -963,18 +1010,21 @@ export class GraphRenderer {
       const end = tip as Pt | null
       if (!end) continue
       if (style === 'main') {
-        this.darkHalo(path, width)
-        // a soft glow of your colour around it, then a thin dark edge so your line stands
-        // apart from whatever is under it (the lit melody especially: white on white in mono)
+        const mine = this.voiceStroke()
+        this.softShadow(path, this.thick(width), mine)
+        // on the plain page: a soft glow of your colour around it, then a thin dark edge so your line
+        // stands apart from the lit melody under it. Over a picture: the line alone, no borders.
         ctx.save()
-        ctx.strokeStyle = withAlpha(hexOr(p.voice, '#7ccbc2'), discoLive.on ? 0.16 : 0.07)
-        ctx.lineWidth = width + 9
-        ctx.stroke(path)
-        ctx.strokeStyle = withAlpha(p.bg, 0.8)
-        ctx.lineWidth = width + 2
-        ctx.stroke(path)
-        ctx.strokeStyle = p.voice
-        ctx.lineWidth = width
+        if (!this.bareNow) {
+          ctx.strokeStyle = withAlpha(hexOr(p.voice, '#7ccbc2'), discoLive.on ? 0.16 : 0.07)
+          ctx.lineWidth = width + 9
+          ctx.stroke(path)
+          ctx.strokeStyle = withAlpha(p.bg, 0.8)
+          ctx.lineWidth = width + 2
+          ctx.stroke(path)
+        }
+        ctx.strokeStyle = mine
+        ctx.lineWidth = this.thick(width)
         ctx.stroke(path)
         ctx.restore()
       } else {
@@ -1205,16 +1255,14 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.roundRect(x, y, w, h, r)
 }
 
-/** The same palette turned dark, for lines over a light picture. */
-function lightPalette(p: Palette): Palette {
-  const dark = (c: string, k: number) => {
-    if (!c.startsWith('#')) return '#1b2024'
-    const h = c.slice(1)
-    const n = parseInt((h.length === 3 ? h.split('').map((x) => x + x).join('') : h).slice(0, 6), 16)
-    const f = (v: number) => Math.round(v * k).toString(16).padStart(2, '0')
-    return `#${f((n >> 16) & 255)}${f((n >> 8) & 255)}${f(n & 255)}`
-  }
-  return { ...p, bg: '#ffffff', text: '#0e1215', sub: '#2b3238', main: dark(p.main, 0.5), main2: dark(p.main2, 0.5), voice: dark(p.voice, 0.55) }
+/** Your line's colour over the light parts of a picture. */
+const ON_LIGHT = [22, 56, 214]
+
+/** '#abc' or '#aabbcc' as [r, g, b]. */
+function rgb(c: string): number[] {
+  const h = c.slice(1)
+  const n = parseInt((h.length === 3 ? h.split('').map((x) => x + x).join('') : h).slice(0, 6), 16)
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255]
 }
 
 function readPalette(): Palette {

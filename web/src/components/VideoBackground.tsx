@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import type { EmbedAudio } from '../audio/embed'
 import { studio } from '../state/studio'
-import { backdropBrightness, isLight, bgLight } from '../lib/backdropLight'
+import { backdropGrid, bgLight } from '../lib/backdropLight'
 import { useStudio } from './ui'
 
 /**
@@ -20,17 +20,16 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
   const track = info?.id
   const { all, front } = pictures
 
-  // computer: how light the picture is under the graph, so its lines can turn dark over it
+  // computer: how light the picture is, place by place, so the graph's lines can shade to it
+  const video = front.videoId
   useEffect(() => {
-    if (phone || !track?.startsWith('yt-')) return void studio.setBackdropLight(false)
+    if (phone || !track?.startsWith('yt-')) return void studio.setBackdrop(null)
     let live = true
-    studio.setBackdropLight(false)
-    void backdropBrightness(track.slice(3)).then((b) => live && studio.setBackdropLight(isLight(b, bgLight())))
+    void backdropGrid(video).then((grid) => live && studio.setBackdrop(grid ? { grid, bg: bgLight() } : null))
     return () => {
       live = false
-      studio.setBackdropLight(false)
     }
-  }, [track, phone])
+  }, [track, video, phone])
 
   // every player's picture fills the box (16:9, cut to cover it)
   useEffect(() => {

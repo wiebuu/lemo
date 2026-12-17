@@ -6399,3 +6399,2362 @@ de|Lej|Don Xhoni, Dhurata Dora
 de|Durch den Monsun (Original Version 2003)|Tokio Hotel
 de|The End Of The World|SIENNA SPIRO
 de|VOGUE (feat. Tame Impala & FKA Twigs)|Don Toliver
+# ---- round 6: songs of YouTube Music "top <language> songs" playlists (tools/playlist_songs.py) ----
+ta|Aalaporaan Thamizhan|A. R. Rahman, Deepak, Vivek,  Pooja AV
+ta|Koodamela Koodavechi|Prasanna Rao, Vandana Srinivasan
+ta|Aathangara Orathil|Kabilan, MC Vickey, Harris Jayaraj, Gana Bala
+ta|Ava Enna|Prasanna Rao, Harris Jayaraj, Karthik, Thamarai
+ta|Pookkal Pookkum|Harini, Roop Kumar Rathod, Andrea Jeremiah, G. V. Prakash Kumar
+ta|Kannala Kannala (The Melting Point of Love)|Hiphop Tamizha, Padma Latha, Kaushik Krish
+ta|Aaluma Doluma|Badshah, Anirudh Ravichander, G. Rokesh
+ta|Danga Maari Oodhari Video / Dhanush / Harris / Super Hit Dance Song|Mahesh Bhatt, Mili Nair
+ta|Unakkenna Venum Sollu|Benny Dayal, Mahathi
+ta|Un Mele Oru Kannu|Jithin Raj, Mahalaxmi, Yugabharathi
+ta|Nenjukkul Peidhidum|Hariharan, Harris Jayaraj, Thamarai, Prasanna Rao
+ta|Kannamma|Nandini Srikar
+ta|Mersal - Maacho Tamil Video / Vijay, Kajal Aggarwal / A.R. Rahman|SonyMusicSouthVEVO
+ta|Sodakku|Anirudh Ravichander, Anthony Daasan
+ta|Kangal Irandal Song|Belliraj, Deepa Mariam
+ta|En Kadhal Solla|Yuvan Shankar Raja, Tanvi Shah
+ta|Mundhinam|Harris Jayaraj, Prashanthini, Thamarai, Naresh Iyer
+ta|Adada Mazhaida|Saindhavi, Rahul Nambiar, Na. Muthukumar
+ta|Senjitaley|Anirudh Ravichander, Vignesh Shivan
+ta|Enna Solla (The New Life of Tamizh)|Anirudh Ravichander, Shwetha Mohan, Dhanush
+ta|Pookkalae Sattru Oyivedungal|Haricharan, Shreya Ghoshal
+ta|Hosanna|A. R. Rahman, Vijay Prakash, Blaaze, Suzanne D'Mello
+ta|Oh Penne|Vishal Dadlani, Anirudh Ravichander
+ta|Adhaaru Adhaaru|Vijay Prakash, Gana Bala
+ta|Mersalaayitten|Anirudh Ravichander, Neeti Mohan
+ta|Ennodu Nee Irundhaal|Sid Sriram, Sunitha Sarathy
+ta|Chinna Thamarai|Krish, Vijay Antony, Suchitra, Viveka
+ta|Yaar Indha Saalai Oram|Saindhavi, G. V. Prakash Kumar
+ta|Soi Soi|Yugabharathi, Magizhini Manimaaran
+ta|Sirikkadhey|Anirudh Ravichander, Arjun Kanungo, Srinidhi Venkatesh, Vignesh ShivN
+ta|Mersal Arasan|A. R. Rahman, Vishwa Prasad, Sharanya Srinivas, Naresh Iyer
+ta|Innum Konjam Naeram|Kabilan, A. R. Rahman, Shweta Mohan, Vijay Prakash
+ta|Yamma Yamma|Shweta Mohan
+ta|Kadhal Aasai|Kabilan, Sooraj Santosh
+ta|Usure Pogudhey|A. R. Rahman, Karthik
+ta|Kanna Kaattu Podhum|Shreya Ghoshal
+ta|Kannai Vittu|Pravin Saivi, Madhan Karky, Tippu, Harris Jayaraj
+ta|Ennamo Yeadho|Madhan Karky, Emcee Jesz, Sricharan, Prashanthini
+ta|Nan pogiren|Thamarai, James Vasanthan, K.S. Chithra, S. P. Balasubrahmanyam
+ta|Halena|Madhan Karky, Harris Jayaraj, Christopher Stanley, Abhay Jodhpurkar
+ta|Mental Manadhil|Jonita Gandhi, A. R. Rahman
+ta|Anbe Anbe Video / Udhayanidhi Stalin, Nayanthara|Harini, Harris Raghavendra
+ta|Senthoora|SonyMusicSouthVEVO
+ta|Adiyae Kolluthey|Shruti Haasan, Krish, Benny Dayal, Harris Jayaraj
+ta|Neethanae|Shreya Ghoshal, A. R. Rahman, Vivek
+ta|Mazhai Vara Pogudhae|Karthik, Emcee Jesz
+ta|Azhagu Video / Baby Sara / G.V. Prakash / Super Hit Tamil Song|Uthara Unnikrishnan
+ta|Velaikkaran - Karuthavanlaam Galeejaam Video / Sivakarthikeyan, Nayanthara / Anirudh|Sony Music South
+ta|Tamilselvi|Anirudh Ravichander, Nakash Aziz, Vignesh ShivN
+ta|Saarattu Vandiyila|Tippu, A. R. Rahman, AR Raihanah, Nikhita Gandhi
+ta|Azhagho Azhaghu|Naresh Iyer
+ta|Dhimu Dhimu|Harris Jayaraj, Karthik, Na. Muthukumar
+ta|Sollitaley Ava Kaadhala|Ranjith, Shreya Ghoshal, Yugabharathi
+ta|Naani Koni|Shreya Ghoshal, Harris Jayaraj, Shekinah Shawn, Karthik
+ta|Adiyae Ivalaey|Anthony Daasan, Madhan Karky
+ta|Kadhal Cricket (Love (Not Out))|Kharesma Ravichandran
+ta|Lalaa Kadai Saanthi|Benny Dayal, Sunidhi Chauhan
+ta|Darling Dambakku|Anirudh Ravichander, Benny Dayal, Sunidhi Chauhan
+ta|Yaendi Yaendi|Vijay, Shruti Haasan
+ta|Yembuttu Irukkuthu Aasai|Sean Roldan, Kalyani Nair, Yugabharathi
+ta|Dandanakka|Anirudh Ravichander
+ta|Ei Suzhali|Vijaynarain, Vivek, Santhosh Narayanan
+ta|Jingiliya|Devi Sri Prasad,  Pooja AV, Javed Ali
+ta|Ennai Saaithaalae|Hariharan, Shreya Ghoshal, Harris Jayaraj
+ta|Yennamma Ippadi Panreengalaema|SonyMusicSouthVEVO
+ta|Ladio|Madhan Karky, A. R. Rahman, Nikhita Gandhi
+ta|Nenjukulle|Shakthisree Gopalan, A. R. Rahman
+ta|Open the Tasmac|Anirudh Ravichander
+ta|Ayayayoo Aananthamey|Haricharan
+ta|Velaikkaran - Iraiva Lyric Video / Anirudh, Jonita Gandhi / Sivakarthikeyan, Nayanthara l Mohan Raja|Sony Music South
+ta|Oru Kan Jaadai|Benny Dayal, Shweta Pandit
+ta|Aila Aila|Aditya Rao, Natalie Di Luccio
+ta|Thoovaanam|Vishal Dadlani, Thamarai, Sunitha Sarathy
+ta|Rajinimurugan|Sivakarthikeyan
+ta|Idhayathai Yedho Ondru Video / Ajith Kumar, Harris Jayaraj|Harris Jayaraj
+ta|Maari 2 - Rowdy Baby (Video Song) / Dhanush, Sai Pallavi / Yuvan Shankar Raja / Balaji Mohan|Wunderbar Films
+ta|Arabic Kuthu - Video Song / Beast / Thalapathy Vijay / Pooja Hegde / Sun Pictures / Nelson / Anirudh|Jonita Gandhi, Anirudh Ravichander
+ta|Tum Tum|Roshini, Aditi Bhavaraju, Srivardhani Kuchi, Thaman S
+ta|Vaathi Coming|Gana Balachandar, Anirudh Ravichander
+ta|Achacho|Kharesma Ravichandran, Srinisha Jayaseelan, Hiphop Tamizha
+ta|Arabic Kuthu / Halamithi Habibo -Lyric Video/ Beast/ Thalapathy Vijay/ Sun Pictures/ Nelson/ Anirudh|Sun TV
+ta|Enjoy Enjaami|Dhee
+ta|Adi Penne (Duet)|T Suriavelan, Stephen Zechariah, Srinisha Jayaseelan
+ta|Aasa Kooda|Sai Abhyankkar, Sai Smriti
+ta|JAILER - Kaavaalaa Video Song / Superstar Rajinikanth / Sun Pictures / Anirudh / Nelson / Tamannaah|Sun TV
+ta|Pavazha Malli|Sai Abhyankkar, Shruti Haasan
+ta|Mutta Kalakki|Ken Karunaas
+ta|Monica|Sublahshini, Anirudh Ravichander, Asal Kolaar
+ta|Don'u Don'u Don'u (The Don's Romance)|Anirudh Ravichander, Alisha Thomas, Dhanush
+ta|Golden Sparrow|Wunderbar Films
+ta|Kanaa - Vaayadi Petha Pulla Lyric / AishwaryaRajesh, Sivakarthikeyan / Dhibu Ninan Thomas|Sony Music South
+ta|Morrakka Mattrakkaa|Uthara Unnikrishnan
+ta|Naa Ready|Thalapathy Vijay
+ta|Kannaana Kanney Full Video Song / Viswasam Video Songs / Ajith Kumar, Nayanthara / D Imman / Siva|MRT Music
+ta|Ranjithame|M.M. Manasi
+ta|Petta - Marana Mass Official Video (Tamil) / Rajinikanth / Anirudh Ravichander|Anirudh Ravichander, Vivek, S. P. Balasubrahmanyam
+ta|Oorum Blood|Sai Abhyankkar, Paal Dabba, Deepthi Suresh  , Bebhumika
+ta|Katchi Sera|Sai Abhyankkar
+ta|Guleba|Anirudh Ravichander, Mervin Solomon, Vivek-Mervin
+ta|Vaa Vaathi Full Video Song / Vaathi Movie / Dhanush, Samyuktha / GV Prakash Kumar / Venky Atluri|Aditya Music Tamil
+ta|Mangalyam|Roshini, Thaman S, Silambarasan TR
+ta|Manasilaayo|Malaysia Vasudevan
+ta|Water Packet - Video Song / RAAYAN / Dhanush / Sun Pictures / A.R. Rahman / Santhosh Narayanan|Sun TV
+ta|JAILER - Kaavaalaa Lyric Video / Superstar Rajinikanth / Sun Pictures / Anirudh / Nelson / Tamannaah|Sun TV
+ta|Thaai Kelavi - Official Video Song / Thiruchitrambalam / Dhanush / Anirudh / Sun Pictures|Anirudh Ravichander, Dhanush
+ta|GaandaKannazhagi - Video Song / Namma Veettu Pillai /Sivakarthikeyan /SunPictures /Pandiraj /D.Imman|Sun TV
+ta|The Life of Ram|Pradeep Kumar, Govind Vasantha
+ta|JAILER - Hukum Lyric Video / Superstar Rajinikanth / Sun Pictures / Anirudh / Nelson|Sun TV
+ta|#SaamiSaami (Tamil) Lyrical / Pushpa Songs / Allu Arjun, Rashmika / DSP / Senthiganesh / Sukumar (feat. Allu Arjun, Rashmika Mandanna)|Mounika.
+ta|Aura 10/10|Hiphop Tamizha
+ta|Dharala Prabhu - Title Track Video / Harish Kalyan / Anirudh Ravichander / Tanya Hope|Anirudh Ravichander, Anantha Sriram
+ta|Mallipoo|A R Rahman, Pooja AV
+ta|Theri Songs / En Jeevan Official Video Song / Vijay, Samantha / Atlee / G.V.Prakash Kumar|Saindhavi, Vijayalakshmi, Hariharan
+ta|Thalapathy Kacheri|Anirudh Ravichander
+ta|Othaiyadi Pathayila|Anirudh Ravichander, Arun Raja Kamraj, Dhibu Ninan Thomas
+ta|Anbae Peranbae|Uma Devi, Shreya Ghoshal, Yuvan Shankar Raja, Sid Sriram
+ta|Kutty Pattas Music Video / Ashwin / Reba John / Venki / Santhosh Dhayanidhi / Sandy|Sony Music South
+ta|Mudhal Nee Mudivum Nee Title Track|Darbuka Siva, Sid Sriram
+ta|Thee Thalapathy|Silambarasan TR
+ta|Maari Thara Local (Here Comes Maari)|Anirudh Ravichander, Dhanush
+ta|Selfie Pulla - Video Song / Kaththi / Vijay / Samantha / Anirudh Ravichander / A. R. Murugadoss|Sony Music South
+ta|Pottala Muttaye|Santhosh Narayanan, Sublahshini, Vivek
+ta|Hey Minnale|G.V. Prakash Kumar
+ta|Velai Illa Pattadhaari #D25 #VIP - Udhungada Sangu / Full Video Song|Wunderbar Films
+ta|Eena Meena Teeka|G. V. Prakash Kumar, Uthara Unnikrishnan
+ta|Ennai Kollathey|Kumaresh, Ztish, Keshini
+ta|Appadi Podu - Video Song / Ghilli / Thalapathy Vijay / Trisha / Vidyasagar / Sun Music|Sun Music
+ta|Vaadi Pulla Vaadi|Hiphop Tamizha
+ta|Aandipatti|Senthildass, Surmukhi
+ta|Megham Karukatha - Official Video Song / Thiruchitrambalam / Dhanush / Anirudh / Sun Pictures|Anirudh Ravichander, Dhanush
+ta|Kodi Aruvi|Pradeep Kumar, Nithya shree kasiappan
+ta|Monica - Video Song / COOLIE / Superstar Rajinikanth / Sun Pictures / Lokesh / Anirudh / Pooja Hegde|Sun TV
+ta|Idhazhin Oram") (The Innocence of Love)|Aishwarya R Dhanush, Anirudh Ravichander, Ajees
+ta|Maruvaarthai - Lyric Video / Enai Noki Paayum Thota / Dhanush / Darbuka Siva / Gautham Menon|Ondraga Entertainment
+ta|Chinna Machan|Rajalakshmi Senthilganesh, Senthil Ganesh
+ta|Unakku Thaan|Dhibu Ninan Thomas, Santhosh Narayanan, Dhvani Kailas
+ta|Single Pasanga|Hiphop Tamizha, Arivu, Kaka Balachander, Gana Ulagam Dharani
+ta|Jimikki Ponnu|Anirudh Ravichander
+ta|Neeyum Naanum Anbe|Hiphop Tamizha, Jithin Raj, Raghu Dixit, Sathyaprakash
+ta|Adiye|Kapil Kapilan, Dhibu Ninan Thomas
+ta|Muththa Mazhai|Chinmayi, A. R. Rahman, Dhee, Siva Ananth
+ta|Kaattumalli|Ilaiyaraaja & Ananya Bhat
+ta|Verithanam|A. R. Rahman, Vivek, Vijay
+ta|AR Rahman Hit Songs / Ennai Kaanavillaye Song / Kadhal Desam Tamil Movie / Vineeth / Tabu / Abbas|API Tamil Songs
+ta|Thaarame Thaarame|Muzik247
+ta|Bullet Song|Silambarasan TR
+ta|Minikki Minikki|Sinduri Vishal
+ta|Mukkala Mukkabala Video Song / Kadhalan Movie Songs / Prabhudeva / Nagma / AR Rahman|API Tamil Songs
+ta|Kannaana Kanney Song with Lyrics / Viswasam Songs / Ajith Kumar,Nayanthara / D.Imman/Siva/Sid Sriram|Shashank Sheshagiri
+ta|MATTA|Yuvan Shankar Raja, Shenbagaraj, Velu, Sam
+ta|Kanima|Santhosh Narayanan
+ta|Dhanush & Swetha Mohan's "Vaa Vaathi" Performance / Vaathi - Audio Launch / Best Moments / Sun TV|Sun TV
+ta|Bullet Full Video Song (Tamil) / Ram Pothineni, Krithi Shetty / Simbu / Lingusamy / DSP|Aditya Music Tamil
+ta|Ayyayo|Prashanthini, S.P. Charan, S. P. Balasubrahmanyam
+ta|Private Party|Jonita Gandhi, Anirudh Ravichander, Sivakarthikeyan
+ta|Nee Singam Dhan|A. R. Rahman, Yogi Sekar
+ta|Lubber Pandhu - Chillanjirukkiye Video Song / Harish Kalyan, Attakathi Dinesh / Sean Roldan|Sean Roldan
+ta|Oo Anthiya Oo Oo Anthiya (feat. Allu Arjun, Samantha)|Mangli
+ta|Master - Vaathi Coming Lyric / Thalapathy Vijay / Anirudh Ravichander / Lokesh Kanagaraj|Sony Music South
+ta|Master - Kutti Story Video / Thalapathy Vijay / Anirudh Ravichander / Lokesh Kanagaraj|Sony Music South
+ta|Doctor - Chellamma Lyric / Sivakarthikeyan / Anirudh Ravichander / Nelson Dilipkumar / Jonita Gandhi|Sony Music South
+ta|Thendral Vanthu Theendum Pothu    மனதை லேசாக்கும் தென்றல் வந்து|4K Tamil Cinema
+ta|Sathya / Valai Osai / Ilaiyaraaja / S. P. Balasubrahmanyam, Lata Mangeshkar / Kamal Haasan|Ilaiyaraaja, Lata Mangeshkar, S. P. Balasubrahmanyam
+ta|Sundari kannal oru sethi Ilayaraja Concert 2011|GOOGLE GENIUS OF INDIA MASTER AMEER
+ta|Putham Pudhu Kaalai - Megha / Full Video Song|JSK Prime Media
+ta|Nee Partha|Hariharan
+ta|Ooru Sanam Thoongirichu  / 4K Remastered / Mella Thirandhathu Kadhavu / MS Viswanathan /|AP International
+ta|En Iniya Pon Nilave HD என் இனிய பொன் நிலாவே     K.J.ஜேசுதாஸ் பாடிய மூடுபனி பட பாடல்|Tamil cinema
+ta|Nenjukkule Innarendru|S. Janaki, R. V. Udayakumar, Ilaiyaraaja, S. P. Balasubrahmanyam
+ta|Kamal Haasan Revathi Songs / Inji Idupazhaga Song / தேவர் மகன் / Music Master|Music Master / Tamil Songs
+ta|Thalattum Poongatru Song Gopura Vasalile S Janaki Karthik Bhanupriya|Vaali, Ilaiyaraaja, Singer: Mano, K. S. Chithra
+ta|Kuzhaloodum Kannanukku|K.S. Chithra, Ilaiyaraaja
+ta|Ithu Oru Ponmalai with Lyrics / Nizhalgal / Ilaiyaraaja, S.P.Balasubrahmanyam, Vairamuthu / HD Tamil|S. P. Balasubrahmanyam
+ta|Rakkamma Kaiya Thattu / HD Video Song 5.1 REMASTERED /  Rajinikanth / SPB / Maniratnam / Illayaraja|Thenappan P - Shree Raajalakshmi Films
+ta|elangathu veesudhe song / Shreya ghoshal|Shreya Ghoshal Hits
+ta|Mudhal Murai|Ilaiyaraaja, Sunidhi Chauhan
+ta|Isaignaani ILAIYARAJA - SPB Duet song / Ennai thaalatta varuvalo / Kadhalukku mariyadhai|Kodai FM Ravichandran
+ta|Mella Thiranthathu Kadhavu - Thedum Kann Paarvai song|API Tamil Songs
+ta|Pottu Vaitha Oru Vatta Nila KJ|KJ Yesudas
+ta|Ennavendru Solvathamma - 4K Video Song / என்னவென்று சொல்வதம்மா / Rajakumaran / Prabhu / Ilaiyaraaja|Ayngaran Music
+ta|Aasai athigam vachu Song S.ஜானகி பாடிய பாடல் ஆசை அதிகம் வச்சு ...|4K Tamil Songs
+ta|Vaa Vennila Unnaithane|S. P. Balasubrahmanyam, S. Janaki
+ta|Ninaivo Oru Paravai Songs / Sigappu Rojakkal / Kamal Hassan,Sri Devi / S.Janaki / Ilaiyaraaja|Classic Movies
+ta|Konji Konji Male   S  P  Balasubrahmanyam|cinematic
+ta|Maalai Yen Vedhanai|Ilaiyaraaja, Unnikrishnan, Arunmozhi
+ta|Malliga Mottu Video Song / Sakthivel Tamil Movie / Selva / Kanaka / Music Master|Music Master / Tamil Songs
+ta|KJ Yesudas & SP Bala in Singapore – Kaattu Kuyilin Manasukkuley|VisitSingapore
+ta|காதோரம்  லோலாக்கு // 1080p // HD // kathoram lolakku //  Prabhu Sukanya Love song|PS Thenisaii
+ta|Chinna Chinna Thooral Video Song / Senthamizh Paatu Tamil Movie / SPB / Anuradha / சின்ன சின்ன தூரல்|WAMIndiaTamil
+ta|Marupadiyum Movie Songs / Nallathor Veenai Video Song / Aravind Swamy / Revathi / Ilaiyaraaja|Pyramid Music
+ta|En Uyir Neethane Full Video Song / Priya Tamil Movie Songs / Rajinikanth / Sridevi / Ilayaraja|Mango Music Tamil
+ta|Thalattuthe Vaanam Kadal Meengal Kamal|S. Janaki, P. Jayachandran
+ta|Vaa Vennila|S. Janaki, Ilaiyaraaja, S. P. Balasubrahmanyam
+ta|Mullum Malarum Tamil Movie Video Songs / Senthazham Poovil Video Song / Rajinikanth / Sarath Babu|AP International
+ta|Ayiram Thamarai Mottukale 1080p/ Alaigal Oivathillai / S. P. B S. Janaki / Karthik Super Hit songs|Tamil Music Collection
+ta|Anthi Malai Polikirathu Song / Raja Paarvai /Kamal Haasan / SPB Hits, Janaki Hits / Ilaiyaraaja Hits|S. Janaki, T.V. Gopalakrishnan, S. P. Balasubrahmanyam
+ta|Marupadiyum Tamil Movie Songs / Nalam Vazha Video Song / Revathi / Arvind Swamy|Music Master / Tamil Songs
+ta|Nizhalgal Tamil Movie Songs / Poongathavae Video Song / Nizhalgal Ravi / Raadhu / Ilayaraja|Pyramid Glitz Music
+ta|காதல் வானிலே - Kadhal Vaanile - Video Song / Raasaiyya / Prabhu Deva / Roja / Ilaiyaraaja / Ayngaran|Ayngaran
+ta|En Vaanilay HD Song- Johnny / Rajinikanth / Sridevi / Deepa / Kannadasan / Ilaiyaraja / Music Studio|SPE Music
+ta|Koondu kulla Enna Vachu Video Songs # Tamil Songs # Chinna Gounder # Ilaiyaraja Tamil Hit Songs|Movie World Tamil Film Songs
+ta|Poonthalir Aada Song / Panneer Pushpangal / Ilaiyaraaja / SPB / S Janaki / Pratap Pothen|Ilaiyaraaja
+ta|Ninaivo Oru|S. Janaki
+ta|SANGATHIL PADATHA // சங்கத்தில் பாடாத கவிதை // Tamil Love Song //  Rare Song // HD|PS Thenisaii
+ta|ANANDHA RAGAM KETKUM KAALAM - தமிழ் HD வரிகளில் Tamil Lyrics|Cotleg Channel-Imbibe Thamizh
+ta|Madai Thiranthu|Chorus, S. P. Balasubrahmanyam
+ta|Singaravelan Movie Song / Pottu Vaitha Kadhal Thitam Video Song / Kamal Haasan / Kushboo / Ilayaraja|Pyramid Glitz Music
+ta|அடுக்கு மல்லி எடுத்து வந்து தொடுத்துவச்சேன் மாலை  / Adukku malli yeduthu / S.P.B S.Janaki / 4K HQ|PS TAMIL SONG
+ta|Oru Maina Maina Video Song HD / Uzhaippali Tamil Movie Songs / Rajinikanth / Roja / Ilayaraja|Pyramid Music
+ta|Unnaithane Thanjam Endru|Manjula Gururaj, Ilaiyaraaja, K.J. Yesudas
+ta|Oru Iniya Manathu // Johnny // Rajinikanth // Sridevi //|Metro Music
+ta|Aasaiye Kaathule HD Song- Johnny / Rajinikanth / Sridevi / SP Sailaja / Ilaiyaraja / Music Studio|SPE Music
+ta|Anbe Nee Enna Antha Song|RajVideoVision
+ta|Raja Raajathi - Video Song / Agni Natchathiram / Prabhu, Karthik, Amala / Ilaiyaraaja / Vaali Songs|Rajshri Tamil
+ta|Ilamai Enum Poongatru--இளமை எனும் பூங்காற்று-S P Balasurahmanyam Melody H D Video Love Song|PS TAMIL SONG
+ta|SPB Hit Song / Kanmaniye Kadhal / ஆறிலிருந்து அறுபது வரை / SPB / S Janaki / Rajini / Ilaiyaraja|Pyramid Glitz Music
+ta|Unna Nenachu|Kabilan, Ilaiyaraaja, Sid Sriram
+ta|Ponnoviyam|S. Janaki, Chorus, Ilaiyaraaja
+ta|Kathal Oviyam|Ilaiyaraaja, Jency Anthony
+ta|Perai sollava / Guru / Ilayaraja / SPB, S Janaki|Music Maestro
+ta|Muthumani Malai # Chinna Gounder # Ilaiyaraja Tamil Hits Songs # Vijaykanth, Sukanya|Movie World Tamil Film Songs
+ta|Chinna Rasave Chitherumbu High Quality Audio Song / Ilayaraja|TamilTube Music
+ta|Ennai Thalatta Varuvala|Hariharan, Bavatharini
+ta|Pudhu Maapillaiku / Aboorva Sagotharagal / Ilayaraja / SPB & SP Shailaja /|Music Wave
+ta|Mella Thiranthathu Kadhavu Tamil Movie / Vaa Vennila Video Song / Mohan / Amala|AP International
+ta|Aagaya Gangai Revival Film  Dharma Yuddham|Malayasia Vasudevan, S Janaki
+ta|Neela Vanna Odaiyil 4K Official HD Video Song   Vazhvey Maayam Movie HD Video Songs   SPB|JD Music
+ta|Kaatril Enthan Geetham Song - Johnny / Rajinikanth / Sridevi / S Janaki / Ilaiyaraja / Music Studio|SPE Music
+ta|En Mana Vaanil-Kasi-Isaignani Ilayaraja|Golden Voice Of Hariharan
+ta|Saami Kitta Solli|S. P. Balasubrahmanyam, S. Janaki
+ta|அக்கரைச் சீமை அழகினிலே / 1080p HD song / Rajini Love songs / Priya Movie / கே.ஜே. யேசுதாஸ்|Tamil Music Collection
+ta|Idhu Oru Nila Kalam Lyrical / Tik Tik Tik / Madhavi, Kamal / S. Janaki / Evergreen Romantic Song|Rajshri Tamil
+ta|Paartha Vizhi(with tamil lyrics - Click on description) - Guna|anahds
+ta|Anbe Vaa Arugile  Song lyric / Kilipetchu Ketkava / Kjyesudas / Mammootty / Kanaka / Ilayaraja|Tamil Sky Music Box
+ta|Kuzhaloodum Kannanukku Video Song / 4K Remastered / Mella Thirandhathu Kadhavu /|AP International
+ta|Indha Poovilum|S Janaki
+ta|Aagaya Gangai Video Song - Dharma Yuddham / Rajinikanth / Sridevi /  MalaysiaVasudevan /Ilaiyaraaja/|SPE Music
+ta|Kanmani Anbodu Full Video Song / Guna Movie Songs / Kamal Haasan / Tamil Hit Songs|Music Master / Tamil Songs
+ta|Chinna Thayaval / Full Song 4K UHD / 5.1 Remastered / Thalapathi  Movie / Ilayaraja / S. Janaki|4K Cinemas
+ta|Naanaga Naanillai - Thoongathe Thambi Thoongathe (1983) / நானாக நானில்லை - தூங்காதே தம்பி தூங்காதே /|Prasad Manokaran
+ta|என்ன சத்தம் இந்த நேரம்  SPB பாடிய புன்னகை மன்னன் பட பாடல்|Tamil cinema
+ta|Kadhal Kavithaigal Song / Gopura Vasalile Tamil Movie /  SP Balasubramaniam / Ilaiyaraaja Official|K.S. Chithra, Ilaiyaraaja
+ta|Poongatru Puthithanathu / 24 Bit Song / Moondram Pirai / Ilayaraja / KJ Yesudas|Music Wave
+ta|Maalaiyil Yaaro|Ilaiyaraaja
+ta|Thenmadurai Vaigai Nadhi|P. Susheela, Ilaiyaraaja, Malaysia Vasudevan, S. P. Balasubrahmanyam
+ta|Oru Naalum Full Video Song 4K / Ejamaan Movie Songs / Rajinikanth / Meena / SPB / Janaki|AP International
+ta|Poo Maalaiye - Pagal Nilavu Movie Songs / Mani Ratnam / Revathi, Sathyaraj/Ilaiyaraaja Official|Ilaiyaraaja
+ta|Poththi Vaccha Malliga Mottu High Quality Audio Song / Ilayaraja|TamilTube Music
+ta|Pani Vizhum Malarvanam - Ninaivellam Nithya / Ilayaraja / 24 Bit Song / SPB|Music Wave
+ta|Shenbagame Shenbagame - Male / Enga Ooru Pattukaran / Ilaiyaraaja / Ramarajan / Mano|Piraisoodan, Swarnalatha, Ilaiyaraaja
+ta|Karpoora Bommai Video Song / Keladi Kanmani Tamil Movie Songs / P. Susheela / SPB / Ilayaraja|Pyramid Music
+ta|Sangeetha Megam song / ilayaraja special / SPB songs / Mohan Hits / சங்கீத மேகம் HD / Tamil|Cva Media
+ta|Veezha Veera|Tippu, Sai Abhyankkar
+ta|Aeroplane|Paal Dabba
+ta|Alaakaa Loova|Sai Abhyankkar, Kumaar, Romy
+ta|Aasa Aththaan|Shivani Panneerselvam, G. V. Prakash Kumar, Yugabharathi
+ta|Rathinamo|Tanisha Gnanavel
+ta|Radhimaa|Sai Abhyankkar, Nargis Teji, Asma Teji, Sai Smriti
+ta|Pesamale|Siri Xander
+ta|Karuppa Kooda Va|Sai Abhyankkar, V.M. Mahalingam
+te|Prati Roju Pandaage Video Songs / Oo Baava Full Video Song / Sai Tej / Raashi Khanna / Thaman S|Lahari Music
+te|Gangamma Rangamma|M.M.Manasi, Devi Sri Prasad
+te|Sye Raa|Shreya Ghoshal, Sunidhi Chauhan
+te|Jigelu Rani|G VENKATA LAKSHMI, Rela Kumar
+te|Vachaadayyo Saami|Divya Kumar, Kailash Kher
+te|Disco Raja Video Songs / Nuvvu Naatho Emannavo Full Video Song / Ravi Teja / Payal Rajput / Thaman S|Thaman S, Pradeep, Vivek
+te|Saahore Baahubali|M. M. Keeravani, Mounima, Daler Mehndi
+te|Yentha Sakkagunnave|Devi Sri Prasad
+te|Dandaalayyaa|Kaala Bhairava
+te|Ammadu Let's Do Kummudu|Ranina Reddy, Devi Sri Prasad
+te|Ranga Ranga Rangasthalaana|Rahul Sipligunj
+te|Kanna Nidurinchara Full Video Song [Telugu] / Baahubali 2 - The Conclusion / Prabhas, Anushka Shetty|Lahari Music
+te|Bharat Ane Nenu (The Song Of Bharat)|David Simon
+te|Hamsa Naava Full Video Song [Telugu] / Baahubali 2 - The Conclusion / Prabhas, Anushka Shetty|Shweta Mohan, Vijay Yesudas
+te|Pakka Local|Sagar, Geetha Madhuri
+te|Ratthaalu|Jasmine Sandlas, Nakash Aziz
+te|Bhaje Bhaaje|Haricharan
+te|Nuvvante Na Navvu|Haricharan, Sinduri Vishal
+te|Who are you- Video Song HD //One NenokkadineTelugu Movie /Mahesh Babu,Kriti Sanon/DSP|Lahari Music Telugu
+te|Disco Raja Video Songs / Freak Out Full Video Song / Ravi Teja / Bobby Simha / VI Anand / Thaman S|Lahari Music
+te|London Babu Video Song HD/One NenokkadineTelugu Movie /Mahesh Babu,Kriti Sanon/DSP|Lahari Music Telugu
+te|You're My Love Video Song HD/One NenokkadineTelugu Movie /Mahesh Babu,Kriti Sanon/DSP|Lahari Music Telugu
+te|Inthena Inthena Full Video Song / Suryakantam / Niharika Konidela, Rahul Vijay, Perlene / Sid Sriram|Lahari Music
+te|Kalala Kadhala|Harini Ivaturi
+te|Pacha Bottesi Full Video Song [Telugu] / Baahubali - The Beginning / Prabhas,Tamannaah /MM Keeravani|Lahari Music
+te|Ide Kalala Vunnadhe Full Video Song / Bharat Ane Nenu / Mahesh Babu, Kiara Advani / DSP /|Lahari Music
+te|Disco Raja Video Songs / Rum Pum Bum Video Song / Ravi Teja / Bappi Lahiri / VI Anand / Thaman S|Lahari Music
+te|Disco Raja Video Songs / Dilliwala Full Video Song / Ravi Teja / Nabha Natesh / VI Anand / Thaman S|Lahari Music
+te|Srirastu Subhamastu Video Songs / Anu Anu Full Video Song / Allu Sirish,Lavanya Tripathi / SS Thaman|Lahari Music
+te|Your Are My High|Raashi Khanna, Deepu, Rahul Nambiar
+te|Mouna Hrudaya Ragame - Lyrical / Thipparaa Meesam Telugu / Vishnu, Nikki Tamboli / Suresh bobbili|Lahari Music
+te|Bhantureethi Koluvu Video Song / NTR Biopic / Nandamuri Balakrishna, Vidya Balan / MM Keeravaani|Lahari Music
+te|Nenena Nenena Video Song - Suryakantam - Niharika, Rahul Vijay, Perlene Bhesania / Pranith B|Lahari Music
+te|Po Pove Full Video Song - Suryakantam / Niharika Konidela, Rahul Vijay, Perlene Bhesania|Lahari Music
+te|Apple Beauty|Neha Bhasin, Yazin Nizar
+te|Love You Love You|Ramya Behara, Sri Krishna
+te|Nee Selvadigi|Shweta Mohan
+te|O Sari Try Chei|Mallikarjuna
+te|O Vasumathi|Yazin Nizar, Rita
+te|Orayyo|Chandrabose
+te|I Dont Know|Farhan Akhtar
+te|Jayaho Janatha|Sukhwinder Singh, Vijay Prakash
+te|Pranaamam|Shankar Mahadevan
+te|Aa Gattununtaava|Shiva Naagulu
+te|Neeru Neeru Full Video Song / Khaidi No 150 Full Video Songs - Chiranjeevi, Kajal Aggarwal|Lahari Music
+te|Sundari|Jaspreet
+te|Tyagala Veena Songs // Veerulara Full Song // Iwdra, Suman, Preethi Nigam|Lahari Music
+te|Devudu Varamanadisthe|Dheepu
+te|Zara Zara Navvaradhe|Mohit Chauhan, Srikar
+te|Endaro Full Video Song // Bhale Bhale Magadivoi // Nani, Lavanya Tripathi|Lahari Music
+te|Motta Modatisari|Sachin Warrier
+te|Baahubali Video Songs Telugu / Nippulaa Swasa Ga Video Song / Prabhas,Anushka Shetty,Rana,Tamannaah|Lahari Music
+te|Challa Gaali Thakuthunna|Senthil, Rihitha, Radhan
+te|Enduko Enduko|Kailash Kher
+te|Pada Pada|Viswa, K.S. Chithra
+te|Nee Kanti Choopullo|K.S. Chithra, Vijay Yesudas
+te|Latest Telugu Legend Video Songs Full Title Track / Balakrishana, Jagapathi [HD]|Lahari Music
+te|Race Gurram Songs / Race Gurram Title Track /  Allu Arjun, Shruti hassan, S.S Thaman|Lahari Music
+te|Chethilona Cheyyesi|Prathima Rao, S. P. Balasubrahmanyam
+te|Andhamaina Premaraa Song / Bangari Balaraju Songs / Raaghav, Karonya Kathrin / Telugu Songs 2018|Lahari Music Telugu
+te|Gokula Krishna Gopala Krishna|K.S. Chithra, S. P. Balasubrahmanyam
+te|Prema O Prema|S. P. Balasubrahmanyam
+te|Gaayam Songs - Alupannadi Unda song / Jagapathi Babu / Urmila Matondkar / Telugu Old Songs|Lahari Music
+te|Rowdy Alludu – Chiluka Kshemama Lyrical Video / Chiranjeevi / Divya Bharathi / Shobana/ Bappi Lahiri|K.S. Chithra, Mano
+te|Niggadeesi Adugu|SP Balasubrahmanyam
+te|Guppedu Gundenu|K.S. Chithra, S. P. Balasubrahmanyam
+te|Ela Ela|M.M.Manasi, Thaman S
+te|Latest Telugu Legend Video Songs / Om Sarvani / Balakrishana, Jagapathi [HD]|Lahari Music
+te|Idi Tholi Rathri Lyrical Video Song / Majnu Songs / Nagarjuna, Rajani / Telugu Old Songs|Laxmikant–Pyarelal, K. J. Yesudas
+te|Neeli Mabbu Nuragalo|K.S. Chithra, SP Balasubrahmanyam
+te|Kammani Vodi Bommani Audio Song / Allari Alludu Songs / Nagarjuna,Nagma,Meena,Vanisri / MM Keeravani|Kavita Krishnamurthy, Udit Narayan
+te|Chitapata Chinukulu|K.S. Chithra, S. P. Balasubrahmanyam
+te|Entha Ghatu Premayo|K.S. Chithra, SP Balasubrahmanyam
+te|Na Cheli Rojave|Sujatha, S. P. Balasubrahmanyam
+te|Priya Sakhio|Srilekha, S. P. Balasubrahmanyam
+te|Kondapalliraja - A KASILO song / Venkatesh, Nagma / Telugu Old Songs|Lahari Music
+te|Koosindi Koyelamma|K.S. Chithra, S. P. Balasubrahmanyam
+te|Hariloranga Hari Video Song / Billa Telugu Movie / Prabhas, Anushka / Mani Sharma / Telugu Hit Song|Lahari Music Telugu
+te|Ellora Silpaani 4K Full Video Song / Billa (Telugu) / Prabhas,Anushka Shetty,Hansika / Mani Sharma /|Lahari Music Telugu
+te|Bommali [4K] Video Song / Billa Telugu Movie / Prabhas, Anushka / Mani Sharma / Telugu Hit Song|Lahari Music Telugu
+te|Misa Misa Merupula|K.S. Chithra, S. P. Balasubrahmanyam
+te|Kalaga Ochinavu|K.S. Chithra, S. P. Balasubrahmanyam
+te|Soundarya Lahari|K.S. Chithra, S. P. Balasubrahmanyam
+te|Gaayam Songs - Chelimeeda song / Jagapathi Babu / Urmila Matondkar / Telugu Old Songs|Lahari Music
+te|Swathilo Muthyamantha|K.S. Chithra, SP Balasubrahmanyam
+te|Jummane Tummeda Veta|K.S. Chithra, S. P. Balasubrahmanyam
+te|Master -  THILOTTAMA song / CHIRANJEEVI, SAKSHI SHIVANAND / Telugu Old Songs|Lahari Music
+te|Nee Navvu|S. P. Balasubrahmanyam
+te|Naa Intimundunna|Sujatha, S. P. Balasubrahmanyam
+te|O Prema|Asha Bhosle, S. P. Balasubrahmanyam
+te|Cheppana Unnapani|S. Janaki, S. P. Balasubrahmanyam
+te|Swathi Mutyamala Song / Chinna Rayudu / Venkatesh, Vijayashanti / Telugu Old Songs / Lahari Music /|Lahari Music
+te|Oo Andi Pilla Audio Song / Gokulamlo Seetha / Pawan Kalyan, Raasi / Koti / Telugu Old Songs|Lahari Music
+te|Mr. Romeo – Egireti Aasaleni Audio Song / A. R. Rahman / Prabhu Deva / Shilpa Shetty / Madhubala|Lahari Music
+te|Poosindi Poosindi|K.S. Chithra, S. P. Balasubrahmanyam
+te|Meghama Maruvake|K.S. Chithra, S. P. Balasubrahmanyam
+te|Karma Bhoomilo Audio Song / Sri Ramulayya / Mohan Babu, Soundarya / Vandemataram Srinivas|Lahari Music
+te|Ee Manase Se Se|S. P. Balasubrahmanyam
+te|Tholi Prema Telugu Movie Songs - Emaindo Emo Eevela Song / Pawan Kalyan, Keerthi Reddy|Lahari Music
+te|Nuvvostanante Nenoddantana Video Songs / Chandrulo Unde Video Song / Siddharth|Sri Balaji Music
+te|Uppenantha|K.K.
+te|Nuvvostanante Nenoddantana Video Songs / Niluvaddam Ninne Video Song / Siddharth|Sri Balaji Music
+te|Aaraduguluntada Full Video Song // SVSC Movie // Venkatesh, Mahesh Babu, Samantha, Anjali|Aditya Movies
+te|Mari Antaga|Sreerama Chandra
+te|Naa Autograph (Sweet Memories) Songs - Gurtukostunnayi - Ravi Teja,|Volga Video
+te|Inka Cheppale Full Video Song // Svsc Video Songs // Venkatesh, Mahesh Babu, Samantha, Anjali|Aditya Movies
+te|Jatha Kalise / Full Video Song / Srimanthudu Movie / Mahesh Babu / Shruti Haasan / DSP|Mahesh Babu
+te|Mirchi Songs / Idedo Bagundi Video Song / Latest Telugu Songs / Prabhas, Anushka @SriBalajiMovies|SriBalajiMovies
+te|Inkem Inkem Full Video Song / Geetha Govindam / Vijay Deverakonda, Rashmika, Gopi Sunder|Geetha Arts Music
+te|Yenti Yenti Full Video Song / Geetha Govindam / Vijay Deverakonda, Rashmika Mandanna, Gopi Sunder|GA2 Pictures
+te|Ninnu Kori Telugu Movie Full Songs 4K / Unnattundi Gundey Video Song / Nani / Nivetha Thomas / Aadhi|DVV Entertainment
+te|Ela Ela Naalo|Shweta Pandit
+te|Undiporaadhey|Sid Sriram
+te|Gaali Vaaluga|Anirudh Ravichander
+te|Baitikochi Chuste|Anirudh Ravichander
+te|Hoyna Hoyna|Anirudh Ravichander, Inno Genga, Anantha Sriram
+te|Spirit Of Jersey|Kaala Bhairava
+te|Aarambhame Le|Anirudh Ravichander
+te|Kopam Ga Kopam Ga|Thaman S
+te|Hello Title Video Song / Hello Video Songs / Akhil Akkineni, Kalyani Priyadarshan|Annapurna Studios
+te|Anaganaga Oka Uru Video Song // Hello Video Songs // Akhil Akkineni, Kalyani Priyadarshan|Annapurna Studios
+te|Thalachi Thalachi|Haricharan
+te|Oosupodu|Shakthikanth Karthick
+te|Maate Vinadhuga|Sid Sriram
+te|Inthalo Ennenni Vinthalo Male|Naresh Iyer
+te|Oohalu Gusagusalade Video Songs HD - Em Sandeham Ledu Song - Vel Records|Vel Records
+te|Nannaku Prematho (Full Video Song) / Jr.NTR / Rakul Preeet Singh / DSP / Telugu Song / Movie Song|Junglee Music Telugu
+te|Mr. Nookayya Songs // Oke Oka Jeevitham - Manoj Manchu, Kriti Kharbanda, Sana Khan|Volga Video
+te|Vedam Video Songs - Rupai - Allu Arjun, Anushka, Manchu Manoj, Lekha Washington|Vel Records
+te|Nee Yadalo Naaku|Shashank Vennelakanti, Tanvi Shah, Sagar Desai, Yuvan Shankar Raja
+te|Kallu Moosi Yoschisthey - Veedokkade Songs / Suriya / Tamannaah / Harris Jayaraj / KV Anand / AVM|AVM Productions - Movies
+te|Surya Son of Krishnan Movie / Nalone Pongenu Narmada Video Song / Surya, Sameera Reddy, Ramya|Shalimar Film Express
+te|Oh Priya Priya Full Video Song // Ishq Movie // Nitin // Nithya Menon // Anup Rubens|Shalimar Film Express
+te|Chinnadana Neekosam Full Video Song // Ishq Movie // Nitin // Nithya Menon // Anup Rubens|Shalimar Film Express
+te|Nenu Nuvvantu|Naresh Iyer, Nadeesh, U.V.Jackey
+te|Crazy Feeling Full Video Song / Nenu Sailaja Movie / Ram Pothineni / Keerthy Suresh/ Devi Sri Prasad|Ram Pothineni
+te|Nee Jathaga|Shreya Ghoshal
+te|Neneppudaina|Shreya Ghoshal
+te|Karige Loga|Kunal Ganjawala, Megha
+te|Baby He Loves You|Devi Sri Prasad
+te|Ninnila|Armaan Malik
+te|Choosi Chudangane|Mahati Swara Sagar
+te|Apudo Ipudo|Siddharth
+te|Bommarillu Songs With Lyrics - Bommani Geesthe Song - Siddharth, Genelia|Srinivas
+te|Nammavemo|Saketh Komanduri
+te|Kushi Telugu Movie Songs / Cheliya Cheliya Video Song / Pawan Kalyan / Bhumika Chawla / Mani Sharma|Shemaroo Telugu
+te|Asale Pilla|Harris Jayaraj
+te|Emantave Song - Kurradu Video Songs - Varun Sandesh, Neha Sharma|Karthik
+te|Oye Songs / Oye (Title Song) Video Song / Telugu Latest Video Songs / Siddharth / Sri Balaji Video|SriBalajiMovies
+te|Oye Songs / Seheri Seheri Video Song / Telugu Latest Video Songs / Siddharth / Sri Balaji Video|SriBalajiMovies
+te|Oye Songs / Anukoledenadu Video Song / Telugu Latest Video Songs / Siddharth / Sri Balaji Video|SriBalajiMovies
+te|Oye Songs / Saradaga Video Song / Telugu Latest Video Songs / Siddharth / Sri Balaji Video|SriBalajiMovies
+te|Andhrudu Songs / Kokilamma Video Song / Gopichand, Gowri Pandit / Sri Balaji Video|SriBalajiMovies
+te|Dil Deewana Pyar Haseena - Superhit Song - In Gemini Telugu Movie|Rose Telugu Movies
+te|Sye Songs / Nalla Nallaani Kalla Video Song / Nithin, Genelia / Sri Balaji Video|SriBalajiMovies
+te|Nuvvu Nuvvu Full  Video Song // Khadgam Movie // Srikanth, Sonali Bendre, Sangeetha|Shalimar Film Express
+te|Muvvala Navvakala Song / Pournami Movie Songs / Prabhas / Trisha|TeluguOne
+te|Kopama Napina|Shreya Ghoshal
+te|Neeve|G. V. Prakash Kumar, Anantha Sriram
+te|Feel My Love Video Song // Aarya Video Songs // Allu Arjun, Anuradha Mehta|Aditya Movies
+te|Edo Priyaragam|Aditya Movies
+te|Happy Days Video Songs / Arey Rey Video Song / Varun Sandesh, Tamannah / Sri Balaji Video|Sri Balaji Music
+te|Kotha Bangaru Lokam Songs / Nenani Neevani Video Song / Varun Sandesh / Shweta Basu Prasad|Shemaroo Telugu
+te|Nenunnanu Video Songs / Nenunnanani Video Song / Nagarjuna, Aarti, Shriya / Sri Balaji Video|Sri Balaji Music
+te|Style Songs / Merupai Saagara Video Song / Raghava Lawrence, Prabhu Deva / Sri Balaji Video|SriBalajiMovies
+te|Allasani Vaari|Shreya Ghoshal
+te|Ye Kadha Video Song - Kerintha|Dil Raju
+te|Kerintha Video Song - Kerintha|Dil Raju
+te|Kerintha Full Video Songs - Thanks to Zindagi Video Song|Dil Raju
+te|Avunanaa Kadhanaa Song With Lyrics // Leader Movie // Rana, Richa Gangopadhyay, Priya Anand|Shweta Pandit
+te|Rooba Rooba|Shail Hada, Chinmayi
+te|Hello Rammante|D.Burn, Devan Ekambaram, Vijay Prakash
+te|Orange Movie Song With Lyrics - Chilipiga Choosthavala - Ram Charan Teja,Genelia / Telugu Love Songs|Harris Jayaraj, Karthik, Na. Muthukumar
+te|Mila Mila Video Song - Kerintha|Dil Raju
+te|Inka Edho|Prashanthini, Suraj Jagan
+te|Pranama|Rahul Nambiar
+te|Chal Chalo Chalo Full Song : S/O Satyamurthy Full Video Song - Allu Arjun, Upendra, Sneha|Star Maa Music
+te|Jaaruko Full Song : S/O Satyamurthy Full Video Song - Allu Arjun, Upendra, Sneha|Star Maa Music
+te|Seethakalam Full Song : S/O Satyamurthy Full Video Song - Allu Arjun, Upendra, Sneha|Star Maa Music
+te|Sailaja Sailaja Full Video Song / Nenu Sailaja Movie / Ram Pothineni / Keerthi Suresh / DSP|Ram Pothineni
+te|Masti Masti Full Video Song / Nenu Sailaja Movie / Ram Pothineni / Keerthi Suresh / Devi Sri Prasad|Ram Pothineni
+te|Prema Vennela|Sudarshan Ashok
+te|Yevevo Video Song // Hello Video Songs // Akhil Akkineni, Kalyani Priyadarshan|Annapurna Studios
+te|Hrudhayam|Hemachandra
+te|Egire Mabbulalona Telugu Video Song // Happy Movie // Allu Arjun, Genelia|Geetha Arts
+te|Panchadara Bomma Full Video Song // Magadheera Movie // Ram Charan, Kajal Agarwal|Geetha Arts
+te|My Heart Is Beating Full HD Video Song // Jalsa Telugu Movie // Pawan Kalyan , Ileana|Geetha Arts Music
+te|Iddarammayilatho Video Songs / Violin Song (Girl Just) Video Song / Allu Arjun, Amala Paul|Sri Balaji Music
+te|Choosa Choosa|Padma Latha
+te|Poolane Kunukeyamantaa|Shreya Ghoshal, Haricharan
+te|Baby Won't You Tell Me|Shankar Mahadevan, Siddharth Mahadevan, Shweta Mohan
+te|Ye Chota Nuvvunna Full video / Saaho / Prabhas, Shraddha K/ Guru R, Tulsi K, Haricharan S /Krishna K (feat. Shakthisree Gopalan & Haricharan)|Guru Randhawa
+te|Vellipomaake|Sid Sriram, ADK
+te|I Wanna Fly|Sanjith Hegde, Hiphop Tamizha, L.V. Revanth
+te|Naalo Chilipi Kala Full Video Song / Lover / Raj Tarun, Riddhi Kumar / Yazin Nizar / Sai Kartheek|Jubin Nautiyal, Renjini Jose
+te|Adbhutam|Jubin Nautiyal
+te|Beautiful Love Full Video Song / Naa Peru Surya Naa illu India / Allu Arjun Hits / Telugu Love Songs|Karthik, Sameera Bharadwaj
+te|Adhento Gaani Vunnapaatuga / JERSEY / Nani, Shraddha Srinath / Anirudh Ravichander / Telugu Song|Zee Music South
+te|Thippukuntannav|Ramu Rathod
+te|Rambai Neemeeda Naku|Anurag Kulkarni
+te|Sancharame|Hesham Abdul Wahab
+te|Jajikaya Jajikaya|Brijesh Shandilya
+te|Anaga Anaga America|Sanjith Hegde
+te|Bhimavaram Balma|Naveen Polishetty
+te|Dheere Dheere|Sanjith Hegde
+te|Pallelloni Sandhallanni Meeve|Shweta Mohan
+te|Yama Yamma|Bheems Ceciroleo
+te|Raju Gaari Pelli Ro|Anurag Kulkarni
+te|Naa Praanam (feat. Santosh Sobhan & Manasa Varanasi)|Kapil Kapilan
+te|Rattatataav|Ram Miriyala
+te|Naa Kallalo (feat. Santosh Sobhan & Manasa Varanasi)|Shakthishree Gopalan
+te|Shiva Shiva - Hindi (feat. Samyuktha & Nandamuri Balakrishna)|Kumara Vagdevi
+te|Andhra To Telangana|Dhanunjay Seepana
+te|The Thaandavam - Malayalam (feat. Nandamuri Balakrishna & Samyuktha Menon)|Shankar Mahadevan, Deepak Blue, Kailash Kher
+te|Naato Raa Ila (feat. Santosh Sobhan & Manasa Varanasi)|Kapil Kapilan
+te|Enno Vaasanthaalu Video Song / Euphoria / Bhumika, Sara Arjun, Vignesh / Gunasekhar / Kaala Bhairava|Aditya Music
+te|Chandamama (feat. Kayadu Lohar)|Eswar Dathu
+te|O Nesthamai Full Video Song / Couple Friendly / Santosh Soban, Manasa Varanasi / Ashwin Chandrasekar (feat. Santosh Sobhan & Manasa Varanasi)|Aditya Ravindran
+te|Fighter Fighter Full Video / Biker / Sharwanand, Malvika Nair / Dr Rajashekhar / Ghibran / Abhilash|Aditya Music
+te|Bubblegum (feat. Sharwanand & Malvika Nair)|Sahithi Chaganti
+te|Varaale Panche Full Video Song / Couple Friendly/ Santosh Soban,Manasa Varanasi /Ashwin Chandrasekar (feat. Santosh Sobhan & Manasa Varanasi)|Pradeep Kumar
+te|Inka Inka Gurthe Undhi (feat. Priyadarshi Pulikonda & Drishika Chander)|P V N S Rohit
+te|Kadile Megham Tho (feat. Devan Ekambaram & Dhanya Balakrishnan)|Sindhuja Srinivasan
+te|Basinga Balaalu|Srinidhi Narella, Swamy Naresh, Kalyan Keys
+te|Veera Veera|Ritesh G Rao, Sai Abhyankkar, Kasarla Shyam
+te|Diviki Diviki|Madhupriya
+te|Mallepoola Pallaki|Dappu Srinu
+te|Yeshanagula|Singer Prabha, Jangi Reddy, Anirudh Ravichander, Kasarla Shyam
+te|Alaakaa Loova|Sai Abhyankkar, Ram Miriyala, Arun Kaundinya
+te|Endhayya Saami|Ajay-Atul, Karthik, Shweta Mohan, Varadaraj Chikkaballapura
+te|Ruku Ruku Rukmini|Anurag Kulkarni
+te|Bhaja Govindam|Vaikom Vijayalakshmi, Bheems Ceciroleo
+te|Neno Butterfly Full Video Song 4K / Vishwanath and Sons / Suriya, Mamitha Baiju / G.V. Prakash Kumar (feat. Suriya & Mamitha Baiju)|Sublahshini
+te|Seethakoka (feat. Yashwanth Pendyala, Tanvi Negi & Trinadh Varma)|Ahmed Khan Durani (AKD)
+te|Aaya Sher|Jangi Reddy, Arjun Chandy, Anirudh Ravichander, Kasarla Shyam
+te|MALLEPOOLA PALLAKI (Song) / Ravi Teja / GV Prakash / Dappu Srinu / Shiva Nirvana / Irumudi|Sunkara Anjaneyulu, Yugabharathi, G. V. Prakash Kumar, Velmurugan
+te|Irumudi Kattu|Shiva Nirvana, Ananthu, G. V. Prakash Kumar, Kalyan Chakravarthy Tripuraneni
+te|Full Video: Yaalalo Yaalalo / Irumudi / Ravi Teja / GV Prakash / Hesham / Shiva Nirvana|Hesham Abdul Wahab, Sadhika K R, Balaji Venugopal, G. V. Prakash Kumar
+te|Karthika Maasam|Shiva Nirvana, G. V. Prakash Kumar
+te|Neno Butterfly Lyric Video/ Vishwanath and Sons / Suriya, Mamitha Baiju / G.V. Prakash, Venky Atluri (feat. Suriya & Mamitha Baiju)|Brinda
+te|FOMO|Dhanush
+te|Chitti Chitti Cheema|Ramya Behara, G. V. Prakash Kumar, Sreemani
+te|Bandi Rajayya Manumada|Madhu Priya, Jangi Reddy, Venkat Ajmeera
+te|Hellallallo|Rakshita Suresh, A. R. Rahman, Varadaraj Chikkaballapura
+te|Apudo Ipudo Video Song (4K) / Bommarillu Movie Songs / Siddharth, Genelia / Devi Sri Prasad|Babul Supriyo
+te|MAMIDI KONALA MEENA|Madhupriya, Nagavva chunchu
+te|Full Video: Mallepoola Pallaki / Ravi Teja / GV Prakash K / Dappu Srinu / Shiva Nirvana / Irumudi|Sunkara Anjaneyulu, Yugabharathi, G. V. Prakash Kumar, Velmurugan
+te|Rambai Neemeedha Naku|Anurag Kulkarni, Jayasri Pallem
+te|Sangeeth|Rohini Sorrat , Sri Krishna
+te|Baraat Beat|Suresh Bobbili
+te|Virisina (feat. Ankita Saha, Bismi Naas & Sai Ronak)|K. S. Harisankar
+te|Pichhi Premalo|Karthik
+te|Chamiki|Bhaskarabhatla, Ken Karunaas, G.V. Prakash Kumar
+te|Sanna Sanna Biyyame (feat. Eshwar Sai & Madhuri Rathod)|singer gangamani, Singer Shirisha
+te|Nimmathota Vanamulo|Singer Prabha
+te|Kurchi Madathapetti (feat. Meenakshii Chaudhary & Sreeleela)|Sahithi Chaganti, Mahesh Babu, Thaman S, Sri Krishna
+te|YAALALO YAALALO Lyrical / Irumudi / Ravi Teja / GV Prakash / Hesham / Shiva Nirvana|Hesham Abdul Wahab, Sadhika K R, Balaji Venugopal, G. V. Prakash Kumar
+te|Rakasikara|Ramajogayya Sastry, Jangi Reddy, Thaman S
+te|Evare Nuvve - Full Video / I'm Game (Telugu) / Dulquer Salmaan & Kayadu Lohar / Armaan Malik, Jakes|Jakes Bejoy, Armaan Malik, Sanare
+te|Malle Chettu|Kalyan Keys, Dilip Boddu
+mr|Ka Kalena Song - Mumbai Pune Mumbai / Romantic Marathi Songs / Swapnil Joshi, Mukta Barve|Everest Marathi
+mr|Tu Jithe Mi Tithe with Lyrics / Photocopy / Marathi Love Songs 2016 / Swapnil Bandodkar, Neha Rajpal|Everest Marathi
+mr|Shivaji Maharaj Powada with Lyrics / Me Shivajiraje Bhosale Boltoy / Marathi Song / Mahesh Manjrekar|Everest Marathi
+mr|Veer Marathe Song Video / Marathi Songs 2018 / Shreyash Jadhav (The King JD) / मराठी गाणी|Everest Marathi
+mr|Ti Talwar (Powada) ft Shreyas Talpade / Superhit Marathi Songs / Baghtos Kay Mujra Kar / Amitraj|Everest Marathi
+mr|Nimbonichya Zadamage with Lyrics - Bala Gau Kashi Angai / Marathi Angai Geete / Asha Kale|Everest Marathi
+mr|Marathi Balgeet Collection 2016 / Marathi Kids Songs मराठी गाणी / Marathi Rhymes For Children|Everest Marathi
+mr|O Kaka Song - YZ / Superhit Marathi Songs / Sagar Deshmukh, Akshay Tanksale / Adarsh Shinde|Everest Marathi
+mr|Pune RAP Song feat. Shreyash Jadhav (The King JD) / Superhit Marathi Songs / मराठी गाणी|Everest Marathi
+mr|Gavran Kombda Song - Baghtos Kay Mujra Kar / Superhit Marathi Songs / Anand Shinde / Amitraj|Everest Marathi
+mr|Dance Masti - Biggest Marathi Dance & Fun Songs Collection / Marathi Party Songs Non Stop|Everest Marathi
+mr|Morya Morya Song - Daagdi Chaawl / Ankush Chaudhary / Adarsh Shinde / Amitraj /Marathi Ganpati Songs|Everest Marathi
+mr|Superhit Ganpati Marathi Songs 2016 - Morya Morya / Tuch Mazhi Aai Deva / मराठी गाणी|Everest Marathi
+mr|Krishna Janmala Song Video - Kanha / Marathi Krishna Songs / Marathi Bhakti Geet / Vaibhav, Gauri|Everest Marathi
+mr|Kadhi Tu Song - Mumbai Pune Mumbai / Romantic Marathi Songs / Swapnil Joshi, Mukta Barve|Everest Marathi
+mr|🌹Valentine's Day Special🌹 - Best Romantic Marathi Love Songs / Top 18 Prem Geet मराठी गाणी|Everest Marathi
+mr|Best 10 Marathi Love Songs 2016 - Rain Special / Dhaga Dhaga / Kadhi Tu / Bhijun Gela Wara|Everest Marathi
+mr|Pipani Song Video - Movie Photocopy / Superhit Marathi Dance Songs / Parna Pethe, Chetan Chitnis|Everest Marathi
+mr|Best Romantic Marathi Songs Collection - Love Is In The Air / Valentine Special Love Songs|Everest Marathi
+mr|Majhya Raja Ra Song - Baghtos Kay Mujra Kar / Adarsh Shinde / Amitraj / Shivaji Maharaj Marathi Song|Everest Marathi
+mr|Bhijun Gela Wara with Lyrics / Irada Pakka / Marathi Love Songs / Siddharth Jadhav, Sonalee Kulkarni|Everest Marathi
+mr|Nimbonichya Zadamage Full Song - Bala Gau Kashi Angai / Marathi Angai Geete / Asha Kale|Everest Marathi
+mr|Tu Disate Song - Baghtos Kay Mujra Kar / New Marathi Songs 2017 / Jitendra Joshi / Amitraj|Everest Marathi
+mr|Baghtos Kay Mujra Kar Song Video / Siddharth Mahadevan / Marathi Songs / Shivaji Maharaj Songs|Everest Marathi
+mr|Tu Jithe Mi Tithe Song - Photocopy / New Marathi Romantic Songs 2016 / Parna Pethe, Chetan Chitnis|Everest Marathi
+mr|Dahi Handi (Govinda) Marathi Songs / Krishna Janmastami Songs / Mitra / Govinda Re Gopala|Everest Marathi
+mr|Mitra Song Video - Kanha / Marathi Dahi Handi Songs / Vaibhav Tatwawdi, Gashmeer Mahajani|Everest Marathi
+mr|Govinda Re Gopala Song Video - Kanha / Marathi Krishna Songs / Suresh Wadkar, Kailash Kher|Everest Marathi
+mr|Priyakara Song - YZ / New Marathi Songs 2016 / Sagar Deshmukh, Parna Pethe / Ketaki, Swapnil|Everest Marathi
+mr|Saath De Tu Mala Song Video - Mumbai Pune Mumbai 2 / Marathi Romantic Songs / Swapnil Joshi, Mukta|Everest Marathi
+mr|Maar Kick Re Govinda Song - Kanha / Marathi Dahi Handi Songs / Avadhoot Gupte, Swapnil Bandodkar|Everest Marathi
+mr|Oli Ti Maati Song Video - Photocopy / Marathi Romantic Songs / Parna Pethe, Chetan Chitnis|Everest Marathi
+mr|Kanha कान्हा Movie Songs / New Marathi Songs 2016 / Avadhoot Gupte / Vaibhav, Gashmeer, Gauri|Everest Marathi
+mr|Aare Krishna Aare Kanha Song Video - YZ / New Marathi Songs 2016 / Sagar Deshmukh, Akshay Tanksale|Everest Marathi
+mr|Niramay Song - YZ / New Marathi Songs 2016 / Sagar Deshmukh, Sai Tamankar / Madhura Datar|Everest Marathi
+mr|Michi Maja Vyalo Song - YZ / New Marathi Songs 2016 / Sagar Deshmukh / Jasraj Joshi|Everest Marathi
+mr|35% Katthavar Pass Song Video - Superhit Marathi Songs / Prathamesh Parab, Rohit Raut|Everest Marathi
+mr|Moharle He Song Video - 35% Katthavar Pass / New Marathi Songs 2016 / Prathamesh Parab, Ayli Ghiya|Everest Marathi
+mr|Kashyala Lavato (Lavani Song) - Poshter Girl / Superhit Marathi Song / Rasika / Amitraj, Bela Shende|Everest Marathi
+mr|Dhaga Dhaga with Lyrics - Dagdi Chawl / Superhit Marathi Songs 2015 / Ankush Chaudhari, Pooja Sawant|Everest Marathi
+mr|Vithala Konta Zenda Gheu Hati Song - Zenda / Marathi Songs / Dnyaneshwar Meshram, Avdhoot Gupte|Everest Marathi
+mr|Saath De Tu Mala with Lyrics - Mumbai Pune Mumbai 2 Songs / Superhit Marathi Songs / Swapnil, Mukta|Everest Marathi
+mr|Band Baja with lyrics - Mumbai Pune Mumbai 2 / Superhit Marathi Songs / Swapnil, Mukta|Everest Marathi
+mr|Shivaji Maharaj Powada - Me Shivajiraje Bhosale Boltoy / Superhit Marathi Song / Mahesh Manjrekar|Everest Marathi
+mr|Band Baja Song Video - Mumbai Pune Mumbai 2 / Superhit Marathi Songs / Swapnil Joshi, Mukta Barve|Everest Marathi
+mr|Rang He Nave Nave Song - Marathi Romantic Songs / Coffee Ani Barach Kahi / Sasha Tirupathi|Everest Marathi
+mr|Bhijun Gela Wara / Irada Pakka / Marathi Romantic Songs / Siddharth Jadhav, Sonalee Kulkarni|Everest Marathi
+mr|Tu Astis Tar Song Video - Coffee Ani Barach Kahi / Marathi Songs 2015 / Pandit Sanjeev Abhyankar|Everest Marathi
+mr|Mokale / Song Video - Rajwade And Sons / Shankar Mahadevan / Latest Marathi Songs 2015|Everest Marathi
+mr|Fresh Song Video - Happy Journey / Marathi Songs / Priya Bapat, Atul Kulkarni, Shalmali Kholgade|Everest Marathi
+mr|Coffee Ani Barach Kahi (Title Song) - Marathi Songs 2015 / Prarthana, Vaibbhav / Sasha, Rohit Raut|Everest Marathi
+mr|Tagmag Official Song Video - Rajwade And Sons Marathi Movie / New Marathi Songs 2015|Everest Marathi
+mr|Ka Saang Na Song Video - Happy Journey / Marathi Songs 2015 / Atul Kulkarni, Pallavi Subhash|Everest Marathi
+mr|Haravato Sukhacha - Premachi Goshta / Marathi Love Songs / Atul Kulkarni, Sagarika Ghatge|Everest Marathi
+mr|Ka Sang Na With Lyrics / Happy Journey - Marathi Movie / Full Song / Atul Kulkarni, Pallavi Subhash|Everest Marathi
+mr|Fresh with Lyrics - Happy Journey / Marathi Full Songs / Atul Kulkarni, Priya Bapat, Shalmali|Everest Marathi
+mr|Aakash Jhale (Lullaby) with Lyrics - Happy Journey / Marathi Songs / Shalmali Khogade|Everest Marathi
+mr|Olya Sanjveli with Lyrics - Premachi Goshta / Marathi Songs / Atul Kulkarni, Sagarika Ghatge|Everest Marathi
+mr|35% Katthavar Pass with Lyrics - New Marathi Songs 2016 / Prathamesh Parab, Rohit Raut|Everest Marathi
+mr|Moharle He with Lyrics - 35% Katthavar Pass / New Marathi Songs 2016 / Prathamesh Parab, Ayli Ghiya|Everest Marathi
+mr|Mitra Song with Lyrics - Kanha / Marathi Dahi Handi (Gokulashtami) Songs / Adarsh Shinde, Rohit Raut|Everest Marathi
+mr|Saang Mana Song - Photocopy / Latest Marathi Songs 2016 / Parna Pethe, Chetan Chitnis / Neha Rajpal|Everest Marathi
+mr|Mora Piya Song - Photocopy / Latest Marathi Songs 2016 / Parna Pethe, Chetan Chitnis / Adarsh Shinde|Everest Marathi
+mr|Aai (आई) Song - Photocopy / Latest Marathi Songs 2016 / Parna Pethe, Vandana Gupte|Everest Marathi
+mr|Aai (आई) Song with Lyrics - Photocopy / New Marathi Songs 2016 / Parna Pethe, Vandana Gupte|Everest Marathi
+mr|Pipani Song Video with Lyrics - Photocopy / Marathi Dance Songs 2016 / Parna Pethe, Chetan Chitnis|Everest Marathi
+mr|Baghtos Kay Mujra Kar with Lyrics / Marathi Songs / Shivaji Maharaj Songs / Siddharth / Amitraj|Everest Marathi
+mr|Tu Disate Song with Lyrics - Baghtos Kay Mujra Kar / Marathi Songs 2017 / Jitendra Joshi / Amitraj|Everest Marathi
+mr|Mala Sanga with Lyrics - Mumbai Pune Mumbai 2 / Marathi Songs / Prashant Damle, Swapnil Joshi, Mukta|Everest Marathi
+mr|Huppa Huiyya Title Song with Lyrics / Marathi Hanuman Songs / Siddharth Jadhav / Swapnil Bandodkar|Everest Marathi
+mr|Ka Kalena|Bela Shende, Avinash Vishwajeet, Swapnil Bandodkar
+mr|Kadhi Tu|Avinash Vishwajeet, Hrishikesh Ranade
+mr|Gaav Sutana|Padmanabh Gaikwad, Avdhoot Gupte
+mr|Chirabharni|Chorus, Ajay Gogavale
+mr|प्रथम तुला वंदितो / Pratham Tula Vandito / Ganpati Song Marathi / गणपतीची गाणी / Ganpati Bappa Song|Nakoda Music Company
+mr|तुझ मागतो मी आता / Tujh Magato Mi Aata / Ganpati Songs Marathi / Ganesh Bhaktigeet / गणपतीची गाणी|Ranjana Jogalekar
+mr|आला आला माझा गणराज आला - गणपतीची गाणी / Ganpati Songs Marathi / Sanaicha Sur Kasa / Ganpatichi Gani|Nakoda Music Company
+mr|गौरी गीत / गौरी गणपतीचे सणाला / Gauri Ganpatiche Sanala / Superhit Ganpati Song / Gauri Ganpati Song|Nakoda Music Company
+mr|Ranjan Gavala Mahaganpati Nandla|Rajeshree Kulkarni
+mr|रुणझुणूत्या पाखरा / गौरी गीत / Runujhunatya Pakhara / Superhit Ganpati Song / Gauri Ganpati Songs|Nakoda Music Company
+mr|मोरया बोलत गणपतीची गाणी / Swara Bhagat / Morya Bolat / Ganpati Songs / Ganesh Chaturthi Special 2022|Nakoda Music Company
+mr|टॉप ६ गणपतीची गाणी - बाप्पा मोरया रे / Ganpati Songs Marathi / Ganesh Bhaktigeete /गणेश चतुर्थी २०२२|Nakoda Music Company
+mr|बाल भक्तालाही तुची आसरा / Bal Bhaktalahi Tuchi Aasara / Ganpati Song / Ballaleshwar Ganpati Song|Nakoda Music Company
+mr|गणपती राया पडते मी पाया / Ganpatiraya Padte Mi Paya / गणपतीची गाणी / Ganpati Song Marathi / Video|Nakoda Music Company
+mr|मंगल दिन हा सोन्याचा गणपतीची गाणी / Mangal Din Ha Soniyacha / Ganpati Songs Marathi / गणेश भक्तिगीते|Nakoda Music Company
+mr|Parvatichya Bala|Rahul Shinde
+mr|Top 5 गाजलेली गणपतीची गाणी - Parvatichya Bala /पार्वतीच्या बाळा / Ganpati Songs / Ganesh Bhaktigeete|Nakoda Music Company
+mr|Ganpati Aarti|Anuradha Paudwal
+mr|पार्वतीच्या बाळा गणपतीची गाणी / Ganpati Songs Marathi / Parvatichya Bala / गणेश भक्तिगीते / Video|Nakoda Music Company
+mr|बाप्पा मोरया रे गणपतीची गाणी / Bappa Morya Re Ganpati Songs Marathi /गणेश भक्तिगीते /Ganpatichi Gani|Nakoda Music Company
+mr|Ganpati Bappa Morya Pudchya Varshi Lavkar Ya|Vitthal Kamble
+mr|अशी चिक मोत्याची माळ गणपतीची गाणी / Ganpati Songs Marathi / Ashi Chikmotyachi Maal / Ganpatiche Gane|Nakoda Music Company
+mr|Mantra Pushpanjali|Rajeshree Kulkarni
+mr|चांदन चांदन झाली रात गणपतीची गाणी  - Ganpati Aale Gharat / Ganpati Songs Marathi / Ganesh Bhaktigeet|Sangeeta Kulkarni
+mr|Tim Tim Timbali Dhol Tasha Vaja|Sudhir Waghmode
+mr|गणेश चतुर्थी विशेष - Top 10 पार्वतीच्या बाळा / गणपतीची गाणी / Ganpati Songs Marathi / गणेश भक्तिगीते|Nakoda Music Company
+mr|Aala Aala Majha Ganraj Aala / Ganpati Songs Marathi / सनईचा सूर / गणपतीची गाणी / Ganpati chi Gani|Rahul Shinde
+mr|ढोल ताशाच्या गजरात गणपती आला नाचत / Dhol Tashachya Gajarat Ganapati Aala Nachat / गणपतीचे गाणे|Rahul Shinde
+mr|7 Nonstop नाचायला लावणारी गणपतीची गाणी - गणपती माझा नाचत आला / Ganesha Songs / Ganpati Bappa Songs|Nakoda Music Company
+mr|टॉप ५ मनमोहक गणपतीची गाणी - बाप्पा मोरया रे / Ganesh Bhaktigeete / Ganpatichi Gani / Sanaicha Sur|Nakoda Music Company
+mr|Ganraj Rangi Nachato|Usha Mangeshkar, Lata Mangeshkar
+mr|Top 10 Ganapatichi Gani - गजानना श्री गणराया गणपतीची गाणी / Ganpati Songs Marathi / गणेश भक्तिगीते|Nakoda Music Company
+mr|10 Non Stop Ganpati Che Gane / गणपतीची गाणी / गणेश भक्तिगीते / Ganpati Songs / Ganpati Bappa Song|Nakoda Music Company
+mr|Ganesh Chaturthi Special - Sampoorna Aarti Sangrah by Anuradha Paudwal / Marathi Aarti Sangrah|Nakoda Music Company
+mr|Gun Ganache Gauya|Ashitosh Bhosale
+mr|गौरी पूजन विशेष - बंधू येईल माहेरी न्यायला गौरी गीते / Ghagar Ghumu De / बायांची गाणी / फुगड्या गीते|Nakoda Music Company
+mr|Bappa Morya Re - Rakhi Chaure / बाप्पा मोरया रे गणपतीची गाणी / Ganpati Songs Marathi /गणेश भक्तिगीते|Rakhi Chaure
+mr|धनी मला गणपती दाखवाल का / Dhani Mala Ganpati Dakhaval Ka / Ganpati Video Devotional Song|Nakoda Music Company
+mr|गजानना श्री गणराया गणपतीची गाणी - Gajanana Shree Ganraya / Ganpati Song Marathi / Ganpatichi Gani|Rajeshree Kulkarni
+mr|Top 9 गणपतीची गाणी - गजानन श्री गणराया / Ganpati Songs / Ganpati Bappa Song / Ganesh Bhaktigeet|Nakoda Music Company
+mr|संपूर्ण आरती संग्रह - सुखकर्ता दुःखहर्ता गणपतीची आरती / Sampurna Aarti Sangrah / लवलवती विक्राळ|Nakoda Music Company
+mr|Hari Om Namastay Ganpataye|Mona Bhore, Sagar Shinde
+mr|Parvatichya Ladacha Ganraj Aala|Rakhi Chaure
+mr|रांजणगावाला महागणपती / गणपतीची गाणी / Ganpati Song Marathi / Ganpati Bappa Song / गणेश भक्तिगीते|Nakoda Music Company
+mr|गणेश धुन (अष्टविनायक दर्शन सह) / Ganesh Dhun (Ashtavinayak Darshan Saha) - Ganpatichi Gani|Nakoda Music Company
+mr|टॉप ८ गोड गणपतीची गाणी - मुखी मोरया बोलत / Ganpati Songs Marathi / Ganesh Bhaktigeete #Ganpati|Nakoda Music Company
+mr|Shaky|Sanju Rathod, G-SPXRK
+mr|गुलाबी साडी|Sanju Rathod
+mr|Zingaat|Ajay Gogavale
+mr|Chandoba Chandoba Bhaglas Ka (Chandomama Chandomama Bhaglas Ka) Marathi Kids song / Balgeet|Jingle Toons
+mr|हाई झुमका वाली पोर|Vinod Kumavat
+mr|Chandra Official Song / Chandramukhi / Marathi Song 2022 / Ajay - Atul feat. Shreya Ghoshal / Amruta|Shreya Ghoshal
+mr|Fuge Ghya Fuge Kesavar Fuge|Anna Surwade, Sachin Kumavat
+mr|Aai Tuz Deul|Yogesh Agravkar
+mr|Nauvari|Sanju Rathod, G-SPXRK
+mr|Govyachya Kinaryav|Pravin Koli, Shubhangi Kedar, Rajneesh Patel
+mr|Kaali Bindi|Sanju Rathod, G-SPXRK
+mr|Tila Firvin Majhya Gaadivar - Dekhnya Rupachi Song - Official Video - Sumeet Music|Sumeet Music
+mr|Majhi Baay Go (feat. Nick Shinde)|Sanket Gurav, Keval Walanj, Prashant Nakti, Sonali Sonawane
+mr|Shantabai - Official Video - शांताबाई - Marathi Song - Sumeet Music|Sumeet Music
+mr|Bhakta Pundalika Saathi Ubha Rahila Vithevari - Shri Vitthal Bhakti Geet - Sumeet Music|Sumeet Music
+mr|Devak Kalji Re|Ajay Gogavale
+mr|Mamachya Gavala Jauya / Zuk zuk Aagingadi Top Marathi Balgeet / Marathi Children Song by JingleToons|Jingle Toons
+mr|Sang Sang Bholanath / Marathi kids song, Marathi balgeet by Jingle Toons|Jingle Toons
+mr|Sairat Jhala Ji|Ajay Gogavale
+mr|#Video_Song /🕊️ Pakhara Aazad Kela Tula 💔 / पाखरा आझाद केलं तुला..💔 Kishor Jawale KK 🎙️|ROYAL MELODY BANJO TRACK
+mr|Aamdar Zalya Sarkha Vatatay - आमदार झाल्या सारखं वाटतंय - Official Video - Sumeet Music|Sumeet Music
+mr|Sonu Tujha Majhyavar Bharosa Nay Kay - Official Video सोनू तुझा माझ्यावर भरोसा नाय काय Sumeet Music|Sumeet Music
+mr|Khanderaya Zaali Majhi Daina|Vaibhav londhe
+mr|Aapli Yaari|Prashant Nakti, Adarsh Shinde, Sonali Sonawane
+mr|Saaj Hyo Tuza Song - Movie Baban / Onkarswaroop / Suhas Munde / Bhaurao Nanasaheb Karhade|Everest Marathi
+mr|Nach Re Mora - Kids Songs - Marathi - 4|Ultra Marathi
+mr|Dhaga Dhaga Song Video - Daagdi Chaawl / Marathi Song / Ankush Chaudhari, Pooja Sawant / Amitraj|Aanandi Joshi, Harshvardhan Bavre
+mr|पाटलांचा बैलगाडा / Patlancha Bailgada / Video Song / Gautami Patil / Prakash Dhindale / Radha Khude|Nateshwari Music Pvt Ltd
+mr|Jagnyala Pankh Futle|Onkarswaroop, Anweshaa
+mr|Dekh Tuni Bayko Kashi Nachi Rayni|Anjana Barlekar
+mr|Pori Tujhe Nadan (feat. Sonali Sonawane)|Prashant Nakti
+mr|Nawari Distes G|Karan Shelke
+mr|Lagnalu|Janardan Khandalkar
+mr|#Bulletwali - Official Video / बुलेट वाली / #sanjurathod / G-SPXRK / Sonali S / Darshan R/Shraddha T (feat. Darshan Rathod)|Sanju Rathod, G-SPXRK, Sonali Sonawane
+mr|LYRICAL - Kevadyacha Paan Tu - केवडयाचं पान तू ❤️ - Ajay Gogavle, Arya Ambekar - Onkar B Isha K|Ultra Music Marathi
+mr|Deva Tujhya Gabharyala|Kirti Killedar, Anandi Joshi, Adarsh Shinde
+mr|Sar Sukhachi Shravani|Bela Shende, Abhijeet Sawant
+mr|Bhurum Bhurum / Pandu / Sonalee Kulkarni & Bhau Kadam / Avadhoot Gupte & Vaishali Samant|Zee Music Marathi
+mr|ओ शेठ - O SHETH / OFFICIAL MAKING VIDEO / NEW MARATHI TRENDING 2021 / UMESH GAWALI / LOGIC STUDIO|Logic Studio
+mr|Ala Baburao DJ- Official Video - Marathi Lokgeet - Sumeet Music|Sumeet Music
+mr|Aaplich Hawa|Prashant Nakti, Adarsh Shinde, Sonali Sonawane
+mr|Dimple (Rap)|Sanju Rathod, G-SPXRK
+mr|Birthday Aahe Bhawacha|Shekhar Gaikwad
+mr|Girlfriend Nastana|Prashant Nakti, Sonali Sonawane
+mr|Ek Phool / TDM / Bhaurao Karhade / Rohit Nagbhide / Onkarswaroop/ Priyanka Barve / Pruthvi-Kalindi|Chitraksha Nirmitee
+mr|Kajwa|Harshavardhan Wavare, Sonali Sonawane
+mr|Lajran Sajra Mukhda (feat. Prashant Nakti & Sonali Sonawane)|Keval Walanj
+mr|Pori Tujhe Nadan 2|Prashant Nakti, Harshavardhan Wavare, Sonali Sonawane
+mr|Tu Abhaal|Ravindra Khomne, Javed Ali
+mr|Bappa Wala Gana / Sanju Rathod / Marathi Song 2023 / Bappa Song / Lakho Me Ek Hai Tu Sabse Nirala|Sanju Rathod, G-SPXRK
+mr|Chaal Turu Turu|Abhijeet Sawant
+mr|ना सांगताच आज / Na Sangatach Aaj / Saglikade Bombabomb / Best Marathi Romantic Song / मराठी गाणी|Ishtar Regional
+mr|Alwar Sajni|Preeti Joshi, Vijay Bhate
+mr|RAGHU PINJRYAT ALA Official Song / Daagdi Chaawl 2 / Marathi Song 2022 / Amitraj,Mugdha / Daisy Shah|Everest Marathi
+mr|Choru Chorun / Fatwa / Pratik Gautam / Shraddha Bhagat / Sanjeev- Darshan / Abhay Jodhpurkar|Blue Line Films
+mr|Payee Fufata - Lyrical Song / lagan लगन / Ajay Gogavle - Vijay Gavande / Guru Thakur / Arjun Gujar|Gujar Brothers Entertainment official
+mr|Bhannat Porgi|Kunal Ganjawala, Sonali Sonawane
+mr|Isaq Jhala Ra (feat. Vishal Phale & Sampurna Sarkar)|Priyanka Barve, Sujit Daki
+mr|Hurpari|Prashant Nakti, Harshavardhan Wavare, Sonali Sonawane
+mr|Roop Sajar|Pravin Koli, Harshvardhan Bavre
+mr|Majhyavar Marshil Ka (feat. Prashant Nakti & Sonali Sonawane)|Rishabh Sathe
+mr|Tujha Laal Dupatta|Prashant Nakti, Nakash Aziz, Sonali Sonawane
+mr|Mi Udanchhoo / Vishal Phale / Priyanka Naidu / Javed Ali / Sonali Sonawane / Prashant Nakti|Prashant Nakti Official
+mr|Fitoor|Adarsh Shinde
+mr|Jara Jara|Hrishikesh Ranade
+mr|Jeevacha Raan|Mayuri Nimonkar Feat. Veeru Vajrawad, Harshavardhan Wavare
+mr|Haravali Pakhare Song From BP ( Balak-Palak ) By Shekhar Ravjiani [HD]|Rajshri Marathi
+mr|Olya Sanjveli - Premachi Goshta / Marathi Love Songs / Atul Kulkarni, Sagarika Ghatge|Everest Marathi
+mr|Adhir Man Zale, Madhur Ghan Aale Full HD Song - Nilkanth Master|Akshar Entertainment
+mr|Sur Niragas Ho|Shankar Mahadevan, Aanandi Joshi
+mr|Sakhe Tuj Nav (feat. Veeru Vajrawad)|Diksha Jagannath, Ravindra Khomne
+mr|Rakhumai Rakhumai with Lyrics - Poshter Girl / Vitthal Rukmini Marathi Songs / Sonalee / Amitraj|Everest Marathi
+mr|Dur Dur - Full Video Song - Mitwaa Marathi Movie - Bela Shende, Swapnil Bandodkar, Amit Raj|Rajshri Marathi
+mr|Gorya Gorya Galavar|Gourav Bhange
+mr|Labad Landga Dhong लबाड लांडग ढोंग करतंय  / Makdacha Davakhana / JingleToons Famous Marathi Songs|Jingletoons Marathi
+mr|Gharapudhe Thambla Tanga / Superhit Marathi Balgeet / Kids Songs by Jingle Toons|Jingletoons Marathi
+mr|Jau De Na Va - Lyrical / Naal / Jayas Kumar / AV Prafullachandra / Nagraj Popatrao Manjule|Zee Music Marathi
+mr|Adhir Man full song Nilkanth Master / Pooja Sawant|Akshar Entertainment
+mr|Sasa To Sasa Ki Kapus Jasa - Marathi Balgeet For Kids with english subtitles|Kids Planet
+mr|Ya Re Ya - Ventilator / Presented By Priyanka Chopra / Dir. By Rajesh Mapuskar / Rohan Rohan|Zee Music Marathi
+mr|Apsara Aali|Atul Gogavale
+mr|Kelewali / Pandu / Sonalee Kulkarni & Bhau Kadam / Avadhoot Gupte & Sampada Mane / Viju Mane|Zee Music Marathi
+mr|Bol Main Halgi Bajau Kya - Official Video - बोल मैं हलगी बजावू क्या - Marathi Lokgeet - Sumeet Music|Sumeet Music
+mr|Lahan Mazi Bahuli Animated Video Song / Best Marathi Balgeet & Badbad Geete|Kids Planet
+mr|Ghadyalat Vajle Ek / Marathi Rhymes For Children / मराठी बालगीत / Baby Rhymes Marathi / Action Songs|Pebbles live
+mr|Chiv Chiv Chimani / Latest Animated Marathi Balgeet Songs and Bad Bad Geete|Kids Planet
+mr|Limbonich Limbu - Uttara Kelkar - लिंबोणीचं लिंबू Marathi Nisarga Song - Official Video Sumeet Music|Sumeet Music
+mr|Mala Pawasat Jau De / आई मला पावसात जाऊ दे / Marathi Rain Song Jingle Toons|Jingletoons Marathi
+mr|Ararara|Adarsh Shinde
+mr|Gondhal|Ajay Gogavale
+mr|Fandry Song - Ajay Atul|Navalakha Arts
+mr|Dolby Walya|Earl Edgar
+mr|Morya Re|Jasraj Joshi
+mr|Wajle Ki Bara|Bela Shende
+mr|Aatach Baya Ka Baavarla|Shreya Ghoshal
+mr|Deh Vitthal (Song) / देह विठ्ठल / Avadhoot Gandhi, Prasad Prabhakar Shinde / WARI - वारी 2024|Panorama Music Marathi
+mr|Bud Bud Ghagri/बुड बुड घागरी /Raja Bhikari - Popular Marathi Story's  in Animation by Jingle Toons|Jingletoons Marathi
+mr|Bring It On / Jaundya Na Balasaheb / Ajay-Atul / Bhau Kadam & Saie Tamhankar|Zee Music Marathi
+mr|Chimani mazi Udun geli / चिमणी माझी उडून गेली / Original video song /Trending Song / Akash Shinde|Prakash Dhindale Official Video
+mr|Video Song ❤️ / झापुक झुपुक वाजत राहतय ग / Zapuk Zupuk Vajat Rahtay G - Akshay Garadkar Yogesh YB|OCTOPAD BANJO MUSICIAN.
+mr|Ye Chandrala (feat. Abhijit Amkar & Pranali Bhalerao)|Shruti Rane
+mr|Shitti Vajali 🔥 Superhit Marathi Dance Song / Rege Movie / Anand Shinde / Avdhoot Gupte|Rajshri Marathi
+mr|Kaakan|Shankar Mahadevan
+mr|Pappi De Parula - Official Video Song - Smita Gondkar - Superhit - Marathi song - Sumeet Music|Sumeet Music
+mr|Bai Wadyavar Ya / Jalsa / Manasi Naik, Ashutosh S Raaj & Nikhil Wairagar|Zee Music Marathi
+mr|Krushna Murari|Gayatri shelar
+mr|Yad Lagla|Ajay Gogavale
+mr|Navin Popat Ha|Anand Shinde
+mr|Adhir Man Jhale / Lyrical Video / Nilkanth Master / Shreya Ghoshal / Ajay-Atul|Rajshri Marathi
+mr|Balasaheb Thakre New Song 2|Rudrakash Wakode
+mr|Gau Nako Kisna -Marathi Song / Maharashtra Shaheer / Ajay-Atul, Guru T, Jayesh / Ankush, Sana / Paul|Everest Marathi
+mr|Khel Mandala Full Song / Natarang / Ajay-Atul / Atul Kulkarni / Marathi Songs|Zee Music Marathi
+mr|Madanmanjiri (Hindi)|Sakshi Marathe
+mr|मला पिरतिच्या झुल्यात झुलवा - मराठी लावणी गीत // MALA PIRTICHYA - AIYAA  SUPERHIT Lyrical LAVNI SONG|T-Series Marathi
+mr|Koliwada Jhingla|Siddhi Ture
+mr|Popat Pisaatla|Anand Shinde, Kavita Nikam
+mr|Dilachi Rani|Prashant Nakti, Sonali Sonawane
+mr|Patlancha Bailgada|Swapnil Gaikwad, Radha Khude
+mr|Majha Pillu|Pravin Koli, Sneha Mahadik, Yogita Koli
+mr|Ved Lavlay|Vishal Dadlani, Ajay Gogavale
+mr|नाच गं घुमा|Vaishali Samant, Avadhoot Gupte
+mr|Taambdi Chaamdi|Shreyas, Kratex
+mr|Pehli Baar / Dhadak / Ishaan & Janhvi / Ajay Gogavale / Ajay-Atul / Amitabh Bhattacharya|Ajay Gogavale
+mr|Jau De Na Va|Jayas Kumar, AV Prafullchandra
+mr|Aali Thumkat Naar|Wagya, Aadarsh Shinde
+mr|Disu Lagalis Tu|Ashwin Bhandare
+mr|Ved Tujha|Ajay-Atul, Ajay Gogavale
+mr|Phullwanti - Title Track|Aarya Ambekar, Avinash Vishwajeet
+mr|Ruperi Valut|Abhijeet Sawant, Vijay Bhate, Vishwaja Jadhav, Shantaram Nandgaonkar
+mr|Mi Naadkhula|Prashant Nakti, Adarsh Shinde, Sonali Sonawane
+mr|Adhir Man Jhale|Shreya Ghoshal
+mr|Bayo / Coke Studio Bharat (feat. Curtain Blue & Girgaon Dhwajapathak)|Cyli Khare, Srushti Tawade, Komorebi
+mr|Kevadyacha Paan Tu|Ajay Gogavale, Aarya Ambekar
+mr|Iskoot Zaala|Onkarswaroop Bagde
+mr|Naulakha Haar|Ashish Kulkarni, Prashant Nakti, Sonali Sonawane
+mr|Once More Laav|Adarsh Shinde
+mr|Vaat Pahe Shambhuraya (Marathi)|Shreya Ghoshal, Dr.Prasad Biware
+mr|Chal Jau Date Var|Avadhoot Gupte, Vaishali Samant, Avinash Vishwajeet
+mr|Karaar Premache|Neha Kakkar
+mr|He Wed Aahes Tu|Harshavardhan Waavare, Apeksha Dandekar
+mr|Saaj Sonyacha|Pallavi Kelkar
+mr|Roj Roj Navyane|Amitraj, Kshitij Patwardhan, Sonu Nigam, Shreya Ghoshal
+mr|Houn Jau Dya|Shreya Ghoshal, Sadhana Sargam, Shaan
+mr|Tula Japnar Aahe|Ronkini Gupta
+gu|Rona Ser Ma|Geeta Rabari
+gu|#Skd Raj & #Shilpi Raj / हमरा मजनूआ पर लईकीन के भीड़ बा / Humra Majanua Par Laikin Ke Bhid Ba ,#Video|Kinjal Dave
+gu|#Video_Song / #Pawan Singh / छोटी रे मोटी निमया गछिया I Choti Moti Nimiya Gachiya / Bhojpuri Bhakti|Rajal Barot
+gu|Bewafa Tune Mujko Pagal Kar Diya|Kajal Maheriya
+gu|#VIDEO / छठ घाटे चली / #Khesari Lal Yadav , #Antra Singh Priyanka / Bhojpuri Chhath Song 2020|Mayur Nadiya, Manu Rabari, Parth, Deepak Purohit
+gu|Maa Tara Ashirvad|Geeta Rabari
+gu|Baby Ne Bournvita Pivdavu / New GUJARATI SUPERHIT SONG 2019 / Raghav Digital / Umesh Barot|Umesh Barot, Dhaval Kapadiya
+gu|Dhol Nagada|Geeta Rabari
+gu|Malya Maa Na Aashirvad|Kajal Maheriya
+gu|#Video // #Khesari Lal Yadav / अपना छोटकी बहिन से हामर सेट करदS / Bhojpuri Super Hit Song|Parth Chaudhary
+gu|Tali Padoto Mara Shyam Ni|Kinjal Dave
+gu|Leri Lala|Kinjal Dave
+gu|'Laadki' - Sachin-Jigar, Taniskha S, Kirtidan G, Rekha B - Coke Studio@MTV Season 4|Coke Studio India
+gu|Bewafa Tane Dur Thi Salam|Jignesh Barot
+gu|Bhagvan Pan Bhulo Padyo|Divya Chaudhary, Vinay Nayak
+gu|Naikhe Jaat Ta Ka Kari|Rakesh Barot
+gu|Mahadev|Geeta Rabari
+gu|Aaje Taro Samay Kale Maro Aavse|Vijay Suvada
+gu|#VIDEO / #Arvind Akela Kallu / शाली जी साहारा करो / #Antra Singh / Bhojpuri Hit Video Song 2020|Kinjal Dave
+gu|RADHA NE SHYAM MALI JASHE / Sachin-Jigar/ Sachin Sanghvi/ Shruti Pathak/Aadil Khan/Simran Natekar|Sachin-Jigar
+gu|Le Kachuko|Rakesh Barot
+gu|EKALDI PARNAI //RAKESH BAROT // GUJARATI SONG 2018 //FULL HD VIDEO|Rakesh Barot
+gu|पवन सिंह का सुपरहिट देवीगीत - बेटा के घरे कब आइबू ऐ माई Beta ke Ghare Kab Aibu Ae Mai - Pawan Singh|Vanita Patel
+gu|O Re Matlabi|Jignesh Barot
+gu|Jay Ambe Bolo Bolvana Paisa Nathi|Rakesh Barot
+gu|Ram Jane|Rakesh Barot
+gu|Lakh Rupiya No Ghaghro|Dev Pagli
+gu|Udi Patang|Jignesh Barot
+gu|Koni Pade Entry|Geeta Rabari
+gu|Maa Baap Thi Motu Koi Nathi|Jignesh Barot
+gu|Gaman Santhal - Gokul Na Girdhari Ghare Avo Ne - ગોકુળ ના ગીરઘારી ઘરે આવો ને - Full Audio Song|Gaman Santhal
+gu|વિજય સુંવાળા / લાગો જબરા / LAGO JABRA / Vijay Suvada / Latest LOVE SONG@StudioSaraswati|Vijay Suvada
+gu|Vijay Suvada - Jigar Jaan / New Video Song / Raghav Digital|Vijay Suvada
+gu|GAMAN SANTHAL - KYARE MALISHU / ક્યારે મળીશું / New Gujarati Bewafa Hit Song 2018@StudioSaraswati|Gaman Santhal
+gu|#VIDEO // रतियो में रोईला // Gunjan Singh // Sad Song // Bhojpuri Hit Sad Songs 2020|Geeta Rabari
+gu|Ganesha|Kinjal Dave
+gu|Nasha - Amar Jalal Group & Faridkot / Equals Sessions - Episode 4|Anahad Foundation
+gu|Dhimo Dhimo Vayro|Rakesh Barot
+gu|Kyare Malisu Have|Gaman Santhal
+gu|Gori Radha Ne Kado Kaan - 1|Kirtidan Gadhvi
+gu|Vhalam Aavo Ne|Jigrra, Sachin-Jigar, Niren Bhatt
+gu|Pa Pa Pagli|Sonu Nigam
+gu|#Video // #Khesari Lal Yadav l Zupee पे गेम खेला // #खेसारी लाल यादव // Bhojpuri Song 2023|Geeta Rabari
+gu|Mohabbat Khape|Vijay Suvada
+gu|Tara Roop Ni Vato|Pankaj Mistry
+gu|Gujarati No Craze|Rajal Barot
+gu|Tik Tok Ni Diwani|Jignesh Barot
+gu|VIJAY SUVADA / Duniya Dole Chhe / Full HD Video Song 2018 / NEW ATTITUDE LOVE SONG@StudioSaraswati|Vijay Suvada
+gu|Rangeela Raja|Gaman Santhal
+gu|Bareli Ke Bajar|Kinjal Dave
+gu|GORI RADHA NE KALO KAAN - WRONG SIDE RAJU - NAVRATRI SPECIAL GARBO BY KIRTIDAN GADHVI|kavi raj
+gu|Mogal Maadi|Aishwarya Majmudar
+gu|Maaru Man / Aishwarya Majmudar / Rendition ♥️|Aishwarya Majmudar
+gu|Satrangi Re - Wrong Side Raju / Pratik Gandhi, Kimberley Louisa McBeath / Arijit Singh /Sachin-Jigar|Zee Music Gujarati
+gu|Kath Ke Karejwa|Geeta Rabari
+gu|Nayan Ne Bandh Rakhine|Sachin Sanghvi
+gu|Taari Aankh No Afini Revisited / Aishwarya Majmudar|Aishwarya Majmudar
+gu|Soni Gujarat Ni / Golkeri / Mika Singh / Parthiv Gohil / Malhar / Manasi / New Gujarati Song|Zen Music Gujarati
+gu|Pankhi Re SONG / Sharato Lagu GUJARATI FILM / Malhar Thakar (Chhello Divas) & Deeksha Joshi|Shemaroo Gujarati
+gu|Dhun Laagi / Full Audio Song / Love Ni Bhavai / Sachin-Jigar / Siddharth Amit Bhavsar|Akshar Communications
+gu|Athdaya Kare Chhe / Full Audio Song / Love Ni Bhavai / Sachin-Jigar / Punit Gandhi & Smita Jain|Akshar Communications
+gu|Mara Mandana Meet Best Gujrati love Song / Love Dayri 2017 / Part 19|LoveDayri
+gu|Preet|Divya Kumar
+gu|Bey Yaar Title Song / Sad / Tara Vina|CineMan Productions: Ads and Commercial Work
+gu|Kehvu Ghanu Ghanu Che / Chhello Divas / Movie Song / Gujarati Movie|Chhello Divas
+gu|Unchi Talavadi / A Gujarati Song /Revisited by Suman/ Love Dayri 2017 / Part 30|LoveDayri
+gu|Tu Maaro Shwaas Chhe|Mitali Mahant
+gu|KAALJA NO KATKO WITH LYRICS / SACHIN JIGAR / ALKA YAGNIK, OSMAN MIR AND TANISHKA SANGHAVI|DIKU NO DAYRO
+gu|Raas Garba Hits 2017 by JANKEE Feat  Arpan Mahida / Navratri Special|JANKEEMUSICWORKS
+gu|Manngamtu|Armaan Malik, Aishwarya Majmudar
+gu|જાદૂગરી Jaadugari / Superstar / Dhruvin Shah & Rashami Desai / Armaan Malik|Zee Music Gujarati
+gu|Ibaadat|Shekhar Ravjiani, Aishwarya Majmudar
+gu|Phoolon Ne Rang Malya // Duniyadari (2017) // Monty Sharma// Aishwarya Majmudaar //Parthiv Gohil|KAMAL AMROHI MUSIC
+gu|Aasmani / Full HD Video Song / Parthiv Gohil / Malhar Thakar / Maulik Chauhan / Thai Jashe|Krup Music
+gu|Pehla Prem Ni|Dhvanit, Prachi Shah
+gu|Udi Udi Udi Jasu|Ash King
+gu|Bhinjaaun / Full HD Video Song / Jonita Gandhi / Malhar Thakar / Mijaaj / મિજાજ / Krup Music|Krup Music
+gu|Gujarati Romantic Song / Gujarati Video Songs / Gujarati Hits / Love Songs / Romantic Songs Gujarat|Gujarati Romantic Songs
+gu|Kahi De, Bas Kahi De|Keval Shah
+gu|Saibo Best Gujrati love Song / Love Dayri 2017 / Part 27|LoveDayri
+gu|Love Song / Official Music Video / Pappa Tamne Nahi Samjaay / Mirande Shah / Bhavya Gandhi /Shraddha|Red Ribbon Musik
+gu|Kon Halave Limbdi|Dhaval Kothari
+gu|Jode Rejo Raj / Singer : Suman & Harshh|my Aashiqui
+gu|Mann Lagtu Nathi - Gujarati Song / Yuvraj Gadhvi / Vruti Thakkar|IMSTAR Competition
+gu|O Preet|HK Vaishnav
+gu|Apna Malak Na|Meghdhanush
+gu|Pankhi Re Full Audio Song / Sharato Lagu / Aditya Gadhavi|Gujju Bablo Entertainment
+gu|Tara Naam Ni Chundadi Odhi|Harsh Patel
+gu|Gujarati Folk Fusion|Santvani Trivedi
+gu|Dariyo|Sachin-Jigar
+gu|Rang Dariyo (Lyrical) / Montu Ni Bittu / Mehul Surti / Aishwarya Majmudar / Vijaygiri Bava|Vijaygiri FilmOs
+gu|Kaho Poonam Na|Simaran Chaudhari, Dhaval Kothari
+gu|Odhaji|Jigrra
+gu|Radha Khovaai / Meet Jain / Shraddha Dangar / Bhargav Purohit / Pritesh Agrawal / Navratri 2019|Meet Jain
+gu|Mele Thi|Priya Saraiya
+gu|Half Ticket FULL MOVIE / New Gujarati Film / Nayan Shukla, Toral Trivedi|Shemaroo Gujarati
+gu|Tari Mari Vato / Order Order Out Of Order / Gaurav Paswala, Raunaq Kamdar, Jhinal Belani|Navjeet
+gu|Humsafar / Order Order Out Of Order / Rahul Munjariya / Jigrra / Bhargav Purohit|Zee Music Gujarati
+gu|Radio City Joke Studio Week 74 Kishore Kaka|Radio City India
+gu|Aavi Jaane / Jigardan Gadhavi / Shraddha Dangar / Jagjeetsinh Vadher / New Gujarati Song / 2020|Melisma Music
+gu|Taari Duniya Maari Duniya / Sachin Jigar/Siddharth Amit Bhavsar/ Gujarati Song/Black Coffee Music|Black Coffee Music
+gu|Dhanya Dhanya Guru Ugaram Ne II ધન્ય ધન્ય ગુરુ ઉગારામ ને રે  II  Hemant Chauhan|Hemant Chauhan
+gu|Mane Tu Mali Gai|Jigrra
+gu|Bol Valam Na|Ishani Dave
+gu|Raja Ne Rani @ParthivGohil@Soulsutra.Productions/ Gujarati Love - Romantic Song@GujaratiJalso​|Gujarati Jalso
+gu|Vela Milan Ni|Jigrra
+gu|Pritam Pardesi (feat. Bhoomi Trivedi)|Jigrra
+gu|Gori Tame Manda Lidha Mohi Raj|Umesh Barot,Ishani Dave
+gu|Kana Mane Dwarika Dekhad|Kairavi Buch
+gu|"Nathni "|Aishwarya Majmudar
+gu|Vagheshwari|Rajesh Ahir, Aniruddh Ahir
+gu|Mahahetvali / Folk Box Ft. Aditya Gadhvi / Kavi Shri Dalpatram|Aditya Gadhvi
+gu|Bhada Na Makan Ma / Ventilator 2018 / Aditya Gadhavi / Parth B Thakkar / Niren Bhatt / Parthiv Gohil|Gujju Bablo Entertainment
+gu|Saibo Tu Meghaliyo / Vatsal Goswami / Viraj Vaghela / Ft. Jatan P & Uren K / Gujarati Love Song 2021|Gujju Bablo Entertainment
+gu|Rang Bhini Radha|Aditya Gadhvi
+gu|Ochintu Koi Mane Raste Male - Kem Che Ft. Pooja Kalyani / New Gujarati Viral Song / Dhruv Bhatt|Gujarati Jalso
+gu|Saaybo Maro Gulab No Chhod / Aditya Gadhvi|Aditya Gadhvi
+gu|Vaarta - વાર્તા (Live) /  the unHERd by Mukt|Mukt
+gu|Ke Saibo Maaro Gulab No Chod|Ashutosh Patel
+gu|Saawariyo (feat. Aditya Gadhvi)|Atmanam
+gu|સાયબો મારો ગુલાબનો છોડ / Saybo Maro / Singer: Urvish Mehta, Vaishali Mehta / Gujarati Song / Poem|Urmish Mehta, Vaishali Mehta
+gu|Faganiyo Song - Kaashi Raaghav / Umesh Barot / Isha Nair / Jayesh More / Deeksha Joshi /3rd January|Dhanpal Films & Insurance
+gu|Panbai - Jay Kubavat Ft. Vijay Chudasama / Gangasati Vaani / Gujrati Folk|Jay Kubavat
+gu|Kanudo Shu Jane / Official Music Video / Shivam Barot /  Kaviyitri Shree "Mirabai"|Shivam Barot
+gu|Dakla (Mixed)|Bandish Projekt, Aishwarya Joshi
+gu|Moti Veraana|Amit Trivedi, Osman Mir
+gu|Gangubai Kathiawadi / Dholida / Sanjay Leela Bhansali / Alia Bhatt / Official Video / Ajay Devgn|Sanjay Leela Bhansali
+gu|Mor Bani Thanghat Kare - Full Audio Song / Goliyon Ki Raasleela Ram-Leela|Sony Music India
+gu|Vaagyo Re Dhol|Bhoomi Trivedi
+gu|Garbe Ki Raat|Rahul Vaidya, Bhoomi Trivedi
+gu|Nagada Sang Dhol Baaje -  Full Audio Song / Ram-leela / Sanjay Leela Bhansali|Sony Music India
+gu|Chogada|Darshan Raval
+gu|Shubhaarambh|Amit Trivedi, Divya Kumar, Shruti Pathak
+gu|KESARIYO / AISHWARYA MAJMUDAR / POWER GARBA FITNESS / GARBA SONG|POWER GARBA FITNESS
+gu|"Indhana Vinvaa Gayi Thi More Saiyan"- Falguni Pathak / Famous Navratri Song 2017|Gujarati Jalso
+gu|Zulan Morali Vagi Re|Aditya Gadhvi, Abhita Patel, Pamela Jain, Jigrra
+gu|Halaji Tar Hath Vakhanu|Aditya Gadhvi, Abhita Patel, Pamela Jain, Jigrra
+gu|Maar To Mele|Ishani Dave
+gu|Odhani|Darshan Raval
+gu|Sanedo - Made In China / Rajkummar & Mouni / Mika Singh, Nikhita Gandhi, Benny Dayal / Sachin-Jigar|Sony Music India
+gu|Tame Mane Gamo Cho|Kajal Maheriya
+gu|Kajal Na Dil Ma Rehjo|Kajal Maheriya
+gu|Maiyar Javu Mara Raj|Rakesh Barot
+gu|Maru Aa Dil Tara Baap Ni Jagir Nathi|Jignesh Barot
+gu|Radshe Ankh Tari|Rakesh Barot
+gu|Dard|Rakesh Barot
+gu|Melo Rihona|Rakesh Barot
+gu|Kajal Maheriya / Dard / દર્દ / Latest Gujarati Bewafa Song 2022 / ગુજરાતી બેવફા ગીત 2022|Kajal Maheriya
+gu|Tame Bov Jabara|Kajal Maheriya
+gu|Sayaba Tamane Ek Vaat Kevi|Kajal Maheriya, Rakesh Barot
+gu|Tame Lajavab Cho|Kajal Maheriya
+gu|Kamma Mara Veera|Devika Rabari, Rakesh Barot
+gu|Pen Padi Paper Fail|Rakesh Barot
+gu|Hachha Premna Parkhaa|Kajal Maheriya
+gu|Gondi Tane Gomade Thi Gotava Aayo|Rakesh Barot
+gu|Nafrat Kare To Yaad Rakhje|Rakesh Barot
+gu|Desi Gomadiyo|Rakesh Barot
+gu|Mane Piyariyu Sambhare|Rakesh Barot
+gu|Tara Vagar Kai Nahi Game|Rakesh Barot
+gu|Jiv Thi Vaali Jaanu|Rakesh Barot
+gu|Dariya Jevu Dil Maru|Rakesh Barot
+gu|Prem Kyare Karwana|Rakesh Barot
+gu|Kona Re Bharose|Rakesh Barot
+gu|Janu Maro Jiv Lai Gayi|Rakesh Barot
+gu|Mata Taro Vishwas|Jignesh Barot
+gu|Dago|Kajal Maheriya
+gu|Vivah|Rakesh Barot
+gu|Piyu Padamani|Tejal Thakor, Rakesh Barot
+gu|Ek Pal Ni Mulakat|Kajal Maheriya
+gu|He Godi Mari|Rakesh Barot
+gu|Sasu Na Pade Kanuda Na Dade|Kinjal Rabari, Rakesh Barot
+gu|Kone Karu Fariyad|Kajal Maheriya
+gu|Pyaar Maro Malyo Bewafa|Jignesh Barot
+gu|Dodhi Najare Jovanu Bhulta Na|Jignesh Barot
+gu|Bodhavi Love Story Che|Rakesh Barot
+gu|Boli Ne Kem Tu Fari Gai|Rakesh Barot
+gu|Nafrat|Kajal Maheriya
+gu|Pendaliyu|Rakesh Barot
+gu|Rom Rakhe Ene Kon Chakhe|Kajal Maheriya
+gu|Dil Gayu Tuti|Jignesh Barot
+gu|Mahelo Ni Rani|Rakesh Barot
+gu|Ghanu Jivo Re Valamji|Kajal Maheriya
+gu|Kajal Maheriya / Have Malvani Aasha Na Rakho / હવે મળવાની આશા ના રાખો / Latest Gujarati Song 2022|Saregama Gujarati
+gu|Tari Raah Jou Chu|Rakesh Barot
+gu|Jaanu Aave Che Lagan Ma|Rakesh Barot
+gu|Odhni Odu|Alka Yagnik, Praful Dave, Vikas Ambore, Aishwarya Majmudar
+gu|એક આંખે સાવન બીજી આંખે ભાદરવો|Rakesh Barot
+gu|Badlaya Tame Ne Amane Kaho Cho|Naresh Thakor
+gu|Hu Sita Ne Tu Raam|Kajal Maheriya
+gu|Piyu Maano Maru|Kajal Maheriya, Gopal Bharwad
+gu|Bangadi|Rakesh Barot
+gu|Aave Tari Yaad|Rakesh Barot
+gu|Nai Bane Tare Mare|Rakesh Barot
+gu|જુઠ્ઠો જીતી જાય સાયા નું મોત થાય|Rakesh Barot
+gu|Chiya Te Gaam Na Gori|Rakesh Barot
+gu|Jiv Jata Jata Rokai Jay|Mahesh Vanzara
+gu|Bhavai|RJ Rocky Boy
+gu|Dil Nu Aa Dard|Rakesh Barot
+gu|Ajnabi|Naresh Thakor
+gu|Man Bhari Vat Karu|Kajal Maheriya
+gu|Hu Mojili Matavali|Kajal Maheriya
+gu|Prem Nathi Juttho|Kajal Maheriya
+gu|Prem Me Pan Karyo Tane|Naresh Thakor
+gu|Daladu Maru Gothyu Na Gothe|Dipesh Chavda, Ramesh Vachiya, Mahesh Vanzara
+gu|Seen Sapata Mari Amane Halavaya|Gopal Bharwad
+gu|Mane Lakho Ma Ek Tu Game|Kajal Maheriya
+gu|તારા કરતાં મારૂ બૈરુ ફાઈન છે|Mahesh Vanzara
+gu|Aakho Bhijayne Dil Rade Che|Vishal Hapor
+gu|Char Dada Ni Chandani|Kajal Maheriya
+gu|Lagi Prem Ni Lagan|Kajal Maheriya
+gu|O Mere Babu Sona|Vijay Suvada
+gu|Paheli Mausam No Varsad|Kajal Maheriya
+gu|Paheli Mulakat|Dipesh Chavda, Kandhal Odedara, Gopal Bharwad
+gu|Varsad Na Chota Aayya|Rakesh Barot
+gu|Rakesh Barot / એક આંખે  સાવન બીજી આંખે  ભાદરવો - Audio / Gujarati New Bewafa Song 2024|Rakesh Barot
+gu|Chitada No Chor Savriyo|Rutvij Joshi, Santvani Trivedi
+gu|આથમ આવી ધુનકડી|Rakesh Barot, Kajal Maheriya
+gu|Tame Bija Na Thaya|Rakesh Barot
+gu|Best of Kajal Maheriya / કાજલ મહેરીયા / તમે મને ગમો છો / કાજલ ના દિલ મા રેજો / ગુજરાતી ગીત 2024|Kajal Maheriya
+gu|Sona Roopani Bhammar Vehl|Rakesh Barot, Reshma Thakor
+gu|Kaan Tari Moraldi|Rajesh Ahir, Gaurang Pala, Gaurang Vyas
+gu|Have Pacha Vado / હવે પાછા વળો / Gopal Bharwad / ગોપાલ ભરવાડ / નવું ગુજરાતી પ્રેમ ગીત 2024|Gopal Bharwad
+gu|કાજલ મહેરીયા / ગરબા ની રાત કાના તારો સાથ / Kajal Maheriya / Nonstop Garba Raas 2024/ નવો ગુજરાતી ગીત|Kajal Maheriya
+gu|Baapu|Meet Jain
+gu|Matlab Ni Chahat|Rakesh Barot
+gu|Tirsi Najar Thi Take Che|Rakesh Barot, Jitu Prajapati
+gu|Cha Nato Pito Pito Kariyo Daru|Mahesh Vanzara
+gu|Janu Mari Mirchi Dori Rangavi Lavi Dilthi|Mahesh Vanzara
+gu|Tara Dil Ma Rehva Magu|Kajal Maheriya
+gu|Aaj Ni Raat / Aaj Ki Raat - Gujarati / Aishwarya Majmudar / Stree 2 / Tamannaah Bhatia|Ishan Mitra, Ujjaini Mukherjee
+gu|Daaru Song (Drink Away Lie) - Lalit Starr [ Lyrical Music Video ] Hindi - Gujarati Rap Song 2019|Lalit StarR
+gu|Jio Hajaro Saal|Jignesh Barot
+gu|Kale jati hoy to aje jaa - Lalit Starr / new gujarati song 2022 / desi dhol titoda|Maa Harsidhhi Digital
+gu|DESKARII ❤ દેશી ઢોલ - Lalit Starr ( Official Audio ) NEW GUJARATI SONG 2023 / new desi dhol #deskari|Maa Harsidhhi Digital
+gu|Hove Hove Desi Dhol - Lalit Starr ( Official Song ) / હોવે હોવે Desi Dhol Gujarati Song New 🔥|Maa Harsidhhi Digital
+gu|માંડવો રે આયો ભુક્કા બોલાવો 🔥 Desi Dhol // Mondvo re Ayo Bhukka Bolavo // New Gujarati દેશી ઢોલ Song|Maa Harsidhhi Digital
+gu|Jaanudi Maari ❤🔥 Bhaska Bhidoom New Desi Dhol Gujarati Song 2025 / દેશી ઢોલ New Song #desidhol|Maa Harsidhhi Digital
+gu|દૂધ લેવા ગયતી મોરી સૈયા - Dudh Leva Gayi Ti Mori Saiya // New Gujarati Song Desi Dhol|Maa Harsidhhi Digital
+gu|Chana Jorr Garm - Laleet Starr New Desi Dhol Gujarati Song / ચણા ગરમા ગરમ new દેશી ઢોલ|Maa Harsidhhi Digital
+gu|Bhaska Bhidoom 3 Zali Le New Desi Dhol Song / Gujarati Desi Dhol new Tranding 🔥|Maa Harsidhhi Digital
+gu|Bhaska bhidoom 4 💥 New Desi Dhol Song 2026 / new gujarati song દેશી ઢોલ Trending Song #desidhol|Maa Harsidhhi Digital
+gu|Khalasi / Coke Studio Bharat|Aditya Gadhvi, Achint
+gu|Udi Udi|Aneesh, Sarkar, Hruday
+gu|Pyar Karvano Koi Mane Pan Sokh Nathi|Kajal Maheriya
+gu|Kudrat|Jignesh Barot
+gu|Rota Meli Ne Tame Chalya Re Gaya|Kajal Maheriya
+gu|Umer 18 Ni|Rakesh Barot
+gu|Dwarika Darbaar|Parthiv Gohil, Parth Tarpara
+gu|Prem Thai Chhe Ekj Vaar|Kajal Maheriya
+gu|Makeup Wala Mukhda|DevPagli, Jigar Thakor
+gu|Jivi le|Kinjal Dave
+gu|Ghoomariya|Aneesh, Gamak Sinha, Kunnu
+gu|Meetha Khaara / Coke Studio Bharat|Aditya Gadhvi, Siddharth Amit Bhavsar, Madhubanti Bagchi, Thanu Khan
+gu|Char Char Bangdi Vali|Kinjal Dave
+gu|Ek Mulakat|Kishan Raval
+gu|Pith Pachal Te Gha Karya|Jignesh Barot
+gu|Jode Rejo Raj|ADITYA GADHVI, Farida Mir
+gu|VIJAY SUVADA - Lago Jabra / New Gujarati Love Song / Full Video / Latest Gujarati Song|Vijay Suvada
+gu|Has Mat Pagli Pyar Ho Jayega|Kamlesh Barot
+gu|Lombero Ghughto|Dev Pagli
+kn|Anisuthide|Sonu Nigam
+kn|Mungaru Male / Kunidu Kunidu Baare / Kannada Video Song / Golden * Ganesh / Pooja Gandhi /Manomurthy|Udit Narayan
+kn|Ninnindale|Sonu Nigam
+kn|Thithli Thithli|V. Harikrishna, Tippu, K. Kalyan, Sangeetha Ravindranath
+kn|Muddagi Neenu|Sonu Nigam
+kn|Sadha Ninna Kannali|Jayanth Kaikini, V. Harikrishna, Shreya Ghoshal, Sonu Nigam
+kn|I Love You|Sonu Nigam
+kn|Kan Kanna Salige|Sonu Nigam
+kn|Ninna Danigaagi Video Song / Savaari 2 / Latest Kannada Songs / Karan Rao,Madurima / Jayanth Kaikini|Lahari Music Kannada
+kn|Gaalipata // Minchagi Neenu // Kannada HD Video Song // Sonu Nigam // Ganesh // Yogaraj Bhat|Anand Audio
+kn|Suvvi Suvalli|Hemanth
+kn|Milana / Male Ninthu Hoda Mele / Power Star Puneeth Rajkumar / Parvathi Menon / Manomurthy / Prakash|Anupama, MD.Anand
+kn|Onde Ondu Saari|Kunal Ganjawala
+kn|Bombe Adsonu Video Song / Drama / Rebel Star Ambrish/ RockingStar Yash/ RadhikaPandith / YogarajBhat|Anand Audio
+kn|Kivi Mathondu|Kunal Ganjawala
+kn|Ninthe Ninthe|Vijay Prakash
+kn|Sri Krishna|Anuradha Bhat
+kn|Hello Hello|V. Harikrishna, Kaviraj, Vijay Prakash
+kn|Ellavannu Heluvaase|Rangayana Raghu, Sonu Nigam
+kn|Baanu Kempadanthe|Sunitha Gopuraju
+kn|Nadheem Dheem Video Song / Gaalipata / Rajesh Krishnan / Bhavana Rao / K.S.Chitra /|Anand Audio
+kn|khuShiyaagide yeko - Taj Mahal Kannada Film|Mahantesh Kabadagi
+kn|Hrudayave Bayaside Ninnane|Sonu Nigam, Vidyasri
+kn|Radhe Radhe (ರಾಧೆ ರಾಧೆ) - Charminar - Movie / Hari / Prem Kumar , Meghana Gaonkar / Jhankar Music|Jhankar Music
+kn|Ningende Visheshavada / Prithvi / Video Song / Puneeth Rajkumar / Parvathi Menon / Manikanth Kadri|Manikanth Kadri
+kn|Fair & Lovely - Ringaagide Full Song Video / Prem / Shwetha Srivastav / V Harikrishna /|V. Nagendra Prasad, L. N. Shastri
+kn|Tara Tara / Kempegowda / Vijay Prakash / Shreya Ghoshal / Sudeep / Ragini Dwivedi / Arjun Janya|Vijay Prakash
+kn|Yarivanu Yarivanu song -Yaare Koogadali|ReelBoxTV
+kn|Abhi Kannada Movie Songs / Sum Sumne Video Song / Puneeth Rajkumar / Ramya / Vega Music|Vega Music
+kn|Birugaali  / Madura Pisumaatige / Chetan / Sithara / A. Harsha / Arjun Janya / Kannada New Love Song|Anand Audio
+kn|Jagadalliro|V. Harikrishna, Sonu Nigam, Kaviraj
+kn|Yeno Onthara|Shaan
+kn|Nee Amrithadhare|Harish Raghavendra
+kn|Moggina Manasu / Moggina Manasali / Yash, Radhika Pandith / Shreya Goshal / Kannada Songs|Anand Audio
+kn|Jaaji Mallige Node - Divya Spadana - Kannada Love Songs|Shemaroo Kannada
+kn|O Sona O Sona - Sudeep - Vaali - Evergreen Romantic Kannada Songs|Shemaroo Kannada
+kn|Thangali Ellinda - Heart Beats (2003) - Kannada|eChandanavana
+kn|Mynaa Mynaa|Sonu Nigam
+kn|Ninna Nodo|V. Harikrishna, Kaviraj, Sonu Nigam
+kn|Kaddu Kaddu|Suresh Peters
+kn|Kanna Minche-Solo|Sonu Nigam
+kn|Haage Summane Title Track / HD Video Song / Kiran / Suhasi / Preetham Gubbi / Jayant Kaikini|Anand Audio
+kn|Cindrella Video Song / Addhuri / Action Prince DHRUVA SARJA / Radhika Pandit / V.Harikrishna|Anand Audio
+kn|Thananam Thananam - Rasika (1994) - Kannada|KaamanaBillu
+kn|Stylo Stylo|Eorge Peetor
+kn|Kannada Siri|V. Harikrishna, Shankar Mahadevan, Shreya Ghoshal, K. Kalyan
+kn|Baanali Badalago|Siddu Kodipura, Sonu Nigam
+kn|Chalisuva Cheluve / Video Song / Ullasa Utsaha / Golden Star Ganesh / Yami Gautam / Sonu Nigam|Anand Audio
+kn|Free Iddeera|V. Harikrishna, Nanditha, Yogaraj Bhat, Sonu Nigam
+kn|Nallane Savi Mathonda nudiveya|Manju Gowda
+kn|Male Baruva Hagide|Shreya Ghoshal
+kn|Cindrella Cindrella|Lokesh Krishna, Tippu, Hari, R. Shivmurthy
+kn|Sarasakke Baare Sarala|L.R.Ramanujam
+kn|Ee nanna kannane (Abhi)|bsbdsp
+kn|Dilwala Latest Kannada Movie / Full Video  Song Heng Hengo HD / Sumanth, Radhika Pandit|THINK MUSIC ENTERTAINMENT
+kn|Chendutiya Pakkadali Video Song / Yash / Radhika Pandith / Sonu Nigam / Yogaraj Bhat / Love Song|Anand Audio
+kn|Neeralli Sana - Sonu Nigam.wmv|Anand Audio
+kn|Karagida Baaninalli|Sowmya Raoh, Prakash Srinivas
+kn|Kannali Kannidu|Sonu Nigam
+kn|Nee Chandane|Kumar Sanu
+kn|Geleyane|Lakshmi Manomohan, Naresh Iyer
+kn|Arare Ararare|Saindhavi, Vijay Prakash
+kn|Ommomme Heegu|Alisha Chinai
+kn|Yaaru Kooda - Love Guru (2009) - Kannada|eChandanavana
+kn|Neene Kanne|Tippu
+kn|Ale Ale|Karan Kashyap
+kn|Ee touchali - Dhum HD sound.mpeg|Raviraj Rampur
+kn|Ellinda arambavo kannada appu movie song|shankarg10
+kn|Savi Savi / Chanda / HD Video Song / Duniya Vijay Kumar / Shubha Poonja / S.Narayan|Anand Audio
+kn|Yenagali - Mussanje Maatu - ಮುಸ್ಸಂಜೆ ಮಾತು / Sridhar/ Kiccha Sudeep, Ramya/ Sonu Nigam/ Jhankar Music|Jhankar Music
+kn|Thangali Thandeyaa, Love Guru|viv20976
+kn|Rara (Apthamitra)|bsbdsp
+kn|Manase Manase Song  / Amrutha Varshini Kannada Movie Songs / Ramesh Aravind,Suhasini / Deva|Lahari Music Kannada
+kn|Modala Maleyanthe-Male|Sonu Nigam
+kn|Smile Iruvanthe Sarasari|Priyanka
+kn|PATRA BAREYALA / ARAMANE / GANESH / MUKS / KANNADA|Mukunda GJ
+kn|Nooru Janmaku nooraru America America Google Chrome|venki920
+kn|Are Jogi JOGI|Girish Iyer
+kn|Aishwarya- Hudugi Hudugi|bsbdsp
+kn|Hudugaata Aadi - Love Guru (2009) - Kannada|eChandanavana
+kn|Aa Chigurina|Kunal Ganjawala, Mahesh Jeeva
+kn|Ranadheera - Preethi Maadabaradu|prash142
+kn|America America - Kannada Song|muralimohanb2003
+kn|Jothe Jotheyali - Vamshi -HQ HD|dare2vin
+kn|musanje veleli song from adduri upload by nandish|nanda nandu
+kn|O Maahiyave|Sonu Nigam
+kn|Geethanjali Pushpanjali Video Song / C.B.I.Shankar Kannada Movie Songs /Shankar Nag,Suman Ranganath|Lahari Music Kannada
+kn|Ganesh - Ramya - Chinna Hele Hegiruve - Bombaat.mp4|Shwetha krish
+kn|ee sanje yaakagidhe|antonyrajiyer
+kn|Nanagu Ninagu Kannalle Parichaya - Aramane|ahhacom123
+kn|Kannina Notagalu / Amrutha Varshini Kannada Movie Songs / Ramesh Aravind,Suhasini / Deva|Lahari Music Kannada
+kn|Premaloka - Premalokadinda banda (title song)|prash142
+kn|Kannada - Manasaare - Ello Maleyaagideyendu|geddethimma
+kn|Nodi swamy naavirodu heege(Shankar Nag) HD|Vijay Kumar
+kn|Maathu thappada maga - Entha soundarya nodu|kannadamuttu
+kn|Gandhada gudi - Naavaaduva nudiye kannada nudi|kannadamuttu
+kn|Krishna Calling|Tippu
+kn|JOTHE JOTHEYALI|27harish
+kn|HALE PATRE KABBINA-VIJAY|Manja009
+kn|Sanje Mele|Vijay Prakash
+kn|Best of SANJITH HEGDE / KANNADA SELECTED AUDIO SONGS 2018 / Aananda Audio Video|Sanjith Hegde
+kn|Abhinava Bhargava Dr.Vishnuvardhan Hits - 2016 / Sahasa Simha Vishnuvardhan Kannada Top Hits 2016|Rajesh Krishnan
+kn|Love Songs Top 10 Vol 2 / Juke Box / Super Hit Love Songs / New Kannada|Anand Audio
+kn|Swaravijayi Vijay Prakash Kannada New Songs / Kannada Selected Audio Songs 2018 / Kannada Hits|Anand Audio
+kn|Top To Bottom|Chandan Shetty
+kn|V. Harikrishna Evergreen Hits Vol-3 / Audio Juke Box / Super Hit Kannad Songs / Anand Audio|Anand Audio
+kn|Anna Thangiyara Anubhanda / Raksha Bandhan Kannada Seleted Songs / Kannada Seleted Hits|Madhu Balakrishnan
+kn|Rocky Bhai Yash & Radhika Pandith Movie songs / Super Hit Songs From Kannada films / @AnandAudio|Anand Audio
+kn|Ever Green Hits Of Ilaiyaraja / Ilaiyaraja Kannada Hits 2016 / Ilaiyaraja Kannada Melodies|Ileyaraja,Nanditha
+kn|Best Of 2014 / Juke Box / Super Hit Love Songs / New Kannada|Anand Audio
+kn|Best Of Love Songs / Kannada Romantic Selected Hit Audio Songs 2018 / Kannada Songs|Sonu Nigam
+kn|Kotigobba 2|Vijay Prakash
+kn|V. Harikrishna Evergreen Hits Vol-2 / Audio Juke Box / Super Hit Kannad Songs|Anand Audio
+kn|V. Harikrishna Evergreen Hits Vol-1 / Audio Juke Box / Super Hit Kannad Songs|Anand Audio
+kn|Voice of Kichcha Sudeep Hits / Kannada Selected Songs 2017 / Aananda Audio Video|Kiccha Sudeep,Chorus
+kn|S P Balasubrahmanyam kannada songs / Legendary Voice S. P. Balasubrahmanyam / S.P.B Kannada Hits|SP Balasubrahmanyam
+kn|Musical Maestro Ilayaraja's Kannada Super hit Songs / Audio Juke Box / Anand Audio / Kannada Songs|Anand Audio
+kn|Jai Hind Jai Hind / Kannada Patriotic Songs 2016 / New Kannada Hit Songs|Anuradha Bhat, Harsha, Vardhan, Chaitra HG
+kn|Arjun Janya Hits Volume 03 / Arjun Janya Kannada Selected Songs / Anand Audio|Anand Audio
+kn|Kichcha Sudeep Best Songs / Juke Box / Super Hit songs / New Kannada|Anand Audio
+kn|Hits of Karthik  / Audio Juke Box / Super Hit Songs /|Anand Audio
+kn|Vande Mataram|Tippu
+kn|Hits Of Shamitha Malnad / New Kannada Hit Songs / Audio Juke Box / Shamitha Malnad|Shamitha malnad, Sudeep
+kn|Andagathi|Hariharan,Chorus
+kn|Weekend With Ramesh Aravind / Kannada Selected Songs From Pushpaka Vimana Ramesh Aravind Films|Rajesh Krishnan
+kn|Aliside Usiagide|Vijay Raghavendra
+kn|Arjun Janya Hits Volume 02 / Arjun Janya Kannada Selected Songs / Anand Audio|Anand Audio
+kn|Voice Of Guru Kiran Vol  01 / Kannada Selected Songs 2017 / Aananda Audio Video|Gurukiran
+kn|Kannada|Raghu Dixth
+kn|M D Pallavi Super Hit Songs / Kannada Songs / #kannada  #mdpallavi|Anand Audio
+kn|Masth Malaika|Nakash Aziz, Sanvi Sudeep, B. Ajaneesh Loknath, Anup Bhandari
+kn|Dwapara|Jaskaran Singh
+kn|Don't Worry Baby Chinnamma|Gana Muthu
+kn|Chinnamma Chinnamma|Kailash Kher, Indu Nagaraj
+kn|Pushpa Pushpa|Vijay Prakash
+kn|Bad Boys|Rahul Dit-O, MC Bijju
+kn|Pushpavati|V. Harikrishna, Aishwarya Rangarajan
+kn|Singara Siriye|Nagraj Panar Valtur, B. Ajaneesh Loknath, Vijay Prakash, Ananya Bhat
+kn|The Monster Song - KGF Chapter 2 / Adithi Sagar / Ravi Basrur / Yash / Sanjay Dutt / Prashanth Neel|Hombale Films
+kn|Sojugada Soojumallige Lyrical Video - GGVV I Midhun Mukundan I Chaithra J Achar|Lighter Buddha Films
+kn|Demon in Me Video - Garuda Gamana Vrishabha Vahana / Raj B Shetty / Rishab Shetty I Midhun Mukundan|Lighter Buddha Films
+kn|Karabuu|Chandan Shetty
+kn|Maadeva|Sanjith Hegde, Hanumankind
+kn|Avane Srimannarayana (Kannada) - Hands UP / Rakshit Shetty / Pushkar Films / B. Ajaneesh Loknath|Rohan K M
+kn|Marethuhoyithe|Sanjith Hegde
+kn|Basanni|V. Harikrishna, Yogaraj Bhat, Varsha B Suresh
+kn|Ninna Gungalli (feat. Puja Purad)|Adhvik
+kn|KGF:Dheera Dheera Song with Lyrics / KGF Kannada Movie / Yash / Prashanth Neel / Hombale / Kgf Songs|Lahari Music
+kn|KGF: Sidila Bharava Song with Lyrics / KGF Kannada / Yash / Prashanth Neel / Hombale / kgf songs|Lahari Music
+kn|Orange - Brotheru Brotheru (Video Song) / Golden Star Ganesh, Priya Anand / SS Thaman / Prashant Raj|Fortune A\V
+kn|KGF: Garbadhi Song with Lyrics / KGF Kannada Movie / Yash / Prashanth Neel / Hombale Films/Kgf Songs|Relax Abhi
+kn|KGF: Salaam Rocky Bhai Song with Lyrics / KGF Kannada / Yash / Prashanth Neel / Hombale / Kgf Songs|Lahari Music
+kn|Orangeu Orangeu / Orange Title Song / Golden Star Ganesh, Priya Anand / SS Thaman / Prashant Raj|Fortune A\V
+kn|Sukumari My Sukumari|Sanjana Kalmanje, Vijay Prakash
+kn|Yaakinge|ALL OK
+kn|Yenammi Yenammi|Vijay Prakash,Palak Muchhal
+kn|FIRE - Kannada Rap - Lyrical Video - Kannada Rapper Chandan Shetty|Chandan Shetty
+kn|Shaakuntle Sikkalu|Sanjith Hegde
+kn|Yavva Yavva|Chorus, Vijay Prakash
+kn|Tagaru - Yaare Nee Chathure (Video Song) / Bhavana / Manvitha Harish / Varijashree / Charanraj|PRK Audio
+kn|Raambo 2 / Chuttu Chuttu / 4K Video Song / Sharan / Ashika / Arjun Janya / Anil Kumar / @AnandAudio|Anand Audio
+kn|Tagaru - Mental Ho Jawa (Video Song) / Shiva Rajkumar, Dhananjay, Manvitha / Charanraj|PRK Audio
+kn|Tagaru - Badukina Bannave (Video Song) / Shiva Rajkumar, Dhananjay / Bhavana, Manvitha / Charanraj|PRK Audio
+kn|Enne Namdu Oota Nimdu / KANAKA HD Video Song 2018 / Duniya Vijay / Naveen Sajju / #duniyavijay|Anand Audio
+kn|Balma|Jayanth Kaikini, Charanraj MR, Siddhartha Belmannu
+kn|Nee Nanna Olavu (Video Song) - Chamak / Suni / Golden Star Ganesh / Rashmika Mandanna|Crystal Music
+kn|Anjaniputhraa - Chanda Chanda (Video Song) / Puneeth Rajkumar, Rashmika Mandanna / Ravi Basrur|PRK Audio
+kn|Tagaru Banthu Tagaru|V. Nagendra Prasad
+kn|TEQUILA  - Kannada Rapper Chandan Shetty ft. Shalni Gowda. [ORIGINAL VIDEO]|Chandan Shetty
+kn|Chamak - Kush Kush (Video Song) / Golden Star Ganesh / Rashmika Mandanna / Suni / Judah Sandhy|Vallavan
+kn|Ondu Malebillu|Armaan Malik,Shreya Ghoshal
+kn|Chakravarthy /Matthe Maleyagide / Darshan / Sonu Nigam / Shreya Ghoshal / Arjun Janya/ @AnandAudio|Sonu Nigam
+kn|Chocolate Girl (feat. Neha Shetty)|Chandan Shetty
+kn|Hebbuli Title Song - Full Video / Kiccha Sudeep, Amala Paul & Ravichandran|Siddharth Basrur
+kn|Usire Usire / Hebbuli /Kiccha Sudeep, Amala Paul, Ravichandran / Shaan, Shreya Ghoshal /Kannada Song|Zee Music South
+kn|Yennenu Soda|Rajesh Krishnan
+kn|Appa I Love You|Anuradha Bhat
+kn|Bombe Helutaithe|V. Harikrishna, Santhosh Ananddram, Vijay Prakash
+kn|Alladsu Alladsu|Vijay Prakash
+kn|Kaagadada Doniyalli - Video Song / Kirik Party / Rakshit Shetty / Jayanth Kaikini / Ajaneesh Loknath|Paramvah Music
+kn|Belageddu - Kirik Party / Rakshit Shetty / Rashmika Mandanna / Vijay Prakash / B Ajaneesh Lokanath|Paramvah Music
+kn|Santhu Straight Forward Songs/Self Made Shehzaada Full Video Song/Yash,Radhika Pandit/V. Harikrishna|Sarath Santosh
+kn|Mukunda Murari - Mukunda Murari Title Track Video Song / Real Star Upendra / Kichcha Sudeepa|DBeatsMusicWorld
+kn|Koodi Itta|Sunitha, Sonu Nigam
+kn|Thraas Aakkathi|V. Harikrishna, Yogaraj Bhat, Indu Nagaraj
+kn|Abhimanigale|V. Harikrishna, Puneeth Rajkumar, Dr. Rajkumar, Yogaraj Bhat
+kn|Saaluthillave|Shreya Ghoshal, Vijay Prakash
+kn|Sariyaagi|Armaan Malik, Jayanth Kaikini
+kn|Gamanisu|Jayanth Kaikini, Sonu Nigam
+kn|Onte Song|Armaan Malik, Shreya Ghoshal, Swaroop Khan
+kn|Kanasalu|Arjun Janya, Shreya Ghoshal, Shashank
+kn|Neenu Irade|Armaan Malik, Anuradha Bhat, Kaviraj
+kn|Ding Dong Bell|Vijay Prakash
+kn|Hare Rama|Raghu Dixit
+kn|3 PEG|Chandan Shetty
+kn|Chakravyuha / Ninthali Nillalaare / Dr.Puneeth Rajkumar / Rachitha Ram / S.S.Thaman musical|Megha
+kn|Raja Di Raja|Prashant Raj, Puneeth Rajkumar, Thaman S
+kn|Jai Maruthi 800 / Rajasthani Pungi / Full HD Video / Sharan / Shruthi Hariharan / Shubha Punja|Anand Audio
+kn|Yetthakond Hogu Ma|Vijay Prakash
+kn|Akira / Kanna Sanneyindalene / Puneeth Rajkumar / Anish / Aditi / Krishi / B Ajaneesh Lokanath /|Tippu
+kn|Yenaithu|Puneeth Rajkumar,Kajal Aggarwal
+kn|O Baby|Tippu,Anuradha Bhat
+kn|Krishna Rukku / Helilla Yaarallu Naanu / Ajai Rao / Amulya / V.Sridhar / Sonu Nigam / Shreya Ghoshal|Anuradha Bhat, Karthik
+kn|Masterpiece - Annange Love Aagidhe Video Song / Yash / Shanvi / V Harikrishna / Manju Mandavya|DBeatsMusicWorld
+kn|KD No 1|V. Harikrishna, Sangeetha Ravindranath, Manju Mandavya
+kn|Masterpiece - I Cant Wait Baby/ Video Song/ RockingStar Yash / Shanvi/ V Harikrishna/ Manju Mandavya|DBeatsMusicWorld
+kn|Rathaavara - Hudugi Kannu / Official Full HD Video Song / Srii Murali, Rachita Ram / New Kannada|THINK MUSIC ENTERTAINMENT
+kn|Taaramaya - Aatagara Full song official HD|SounDesigns
+kn|Thunta Thatakiye|V. Harikrishna, Yogaraj Bhat
+kn|Kendasampige - Kanasali Nadesu Full Song Video / Vikky, Manvitha Harish / V Harikrishna|DBeatsMusicWorld
+kn|Nenape Nithya Mallige|Jayanth Kaikini, V. Harikrishna
+kn|Sunday Bantu Full Video Song / Plus / New Kannada Movie 2017 / Shruthi Hariharan, Rithesh|THINK MUSIC ENTERTAINMENT
+kn|Usire|Santosh
+kn|No Problem|Dhanush
+kn|Ranna - Babber Sher Making Video / Kichcha Sudeep / V Harikrishna|Purandara Daasaru, Vani Harikrishna, V. Harikrishna
+kn|Sesamma|Mamta Sharma
+kn|Mr & Mrs Ramachari - Yaralli Video Song / Yash / Radhika Pandit / V Harikrishna|V. Harikrishna, Santhosh Ananddram, Yogaraj Bhat
+kn|Banda Banda|Prems
+kn|Pesal Man|Puneeth Rajkumar
+kn|Upavasa|V. Harikrishna, Ghouse Peer, Shreya Ghoshal, Sonu Nigam
+kn|Yenappa|V. Harikrishna, Ghouse Peer, Tippu
+kn|Simply Met Her|V. Harikrishna, Yogaraj Bhat
+kn|Mr. and Mrs. Ramachari|Tippu, A.P. Arjun
+kn|Besara Kaatara|V. Harikrishna, Yogaraj Bhat, Sonu Nigam
+kn|Adhyaksha - Phonu Illa Full Video Song / Sharan / Arjun Janya / Nanda Kishore|V. Harikrishna, Yogaraj Bhat
+kn|Are Arre|Anuradha Bhat, Anup Rubens
+kn|Guruvara|Puneeth Rajkumar
+kn|Dham Powere|Renjith Unni, Chandan, Nivas, Yazin Nizar
+kn|Pakka Local nanu single -Namasthe madam / official Video song 1080p /Staring Ragini Dwivedi|namasthe madam
+kn|ಏರುಪೇರು ಹೃದಯ|Ninaada Nayak
+kn|Baanali Jaarida Video Song / Premada Oorali / Shreeraam, Thapaswini / Sunaad Gowtham / Manoj Kumar|Vanilla Entertainments
+kn|Puttamalli|Sanjith Hegde
+kn|Benki|Kapil Kapilan, Airaa Udupi, Poornachandra Tejaswi SV
+kn|Tulasi|Sumedh K
+kn|Yaaro Kannalli - Video Song / Orata I Love You - Movie /Prashanth, Soumya /Rajesh Krishnan, Nanditha|Naagachandrika Bhat, Shabbir Dange
+kn|Psycho Saithan|Vijay Prakash, B. Ajaneesh Loknath, Aniruddha Sastry
+kn|Bangari Yare Nee Bul Bul|Nadeera Banu
+kn|Alakh Niranjan|Keerthan Holla, Vijayakumar, Malavalli M Mahadeva Swamy
+kn|Romanchaka|Sanjith Hegde, Harshika Devanath
+kn|Nuggi Hodi|Shankar Mahadevan
+kn|Ningavva Ningavva|Vijay Prakash, Ananya Bhat, Yogaraj Bhat, B. Ajaneesh Loknath
+kn|Muddu Gumma|Sid Sriram
+kn|Pala Pala Holeyuva - Video Song / Manasella Neene - Movie / Nagendra Prasad, Gayathri Raghuram (feat. Nagendra Prasad, Prabhudeva & Gayathir Raghuram)|K.S.Chithra,Raviraj,Nagathihalli Chandrashekar
+kn|Kandamma Kandamma|Sanjith Hegde
+kn|Come On Kaali|Anthony Daasan
+kn|Maharani Nanna Maharani|Balu Belagundi
+kn|Manasenga Banta Bitt Hogalak|Music Mailari
+kn|Radha Radha|Sid Sriram, Chinmayi
+kn|Hudugi Nii Mallige Huva|Veeru Jamakandi Singer, Maruti Music
+kn|Danaku Dana|Hemanth
+kn|Annthamma Jodetthu Kano|Prem's
+kn|Soukarti O Soukarti|Benki Basanna
+kn|Incharave Incharave|K. Kalyan, Rajesh Ramanath, K.S. Chithra
+kn|Kaaya Vaacha|L N Sastry, Shreya Ghoshal
+kn|Kaveri Ninna Madilalli|Huccha Venkat
+kn|Muddu Bangara|Rajesh Krishnan, Surabhi Baradwaj
+kn|Iva Yaava Seeme Gandu|Vani Jairam, S. P. Balasubrahmanyam
+kn|Neene Neenene Nannella Aase|Nakul Abhyankar
+kn|Muddu Magale|Vijay Prakash
+kn|Aa Jaatreda Kande|Vishnu Raman
+ml|Be Free|Vidya Vox
+ml|Illuminati|Dabzee
+ml|Aru Paranju Myavu From (“Kathu 1”)|Bharath M Arjun, Aparna Menon, Nanda Harikumar, Ronn Ronnie
+ml|Minnalvala|Sid Sriram, Sithara Krishnakumar
+ml|Darshana|Hesham Abdul Wahab, Darshana Rajendran
+ml|Neela Nilave|Hesham Abdul Wahab
+ml|Pala Palli Thiruppalli Promo Song / Kaduva / Jakes Bejoy / Shaji Kailas / Prithviraj Sukumaran|Magic Frames Music
+ml|Ollulleru|Praseetha Chalakudy
+ml|Premam Malare Video Song / Rajesh Murugesan / Vijay Yesudas / Nivin Pauly / Sai Pallavi|Anwar Rasheed Entertainment Official
+ml|Pullikkaran Staraa / Tapp Tapp / Mammootty / Sreya Jayadeep / M Jayachandran / Santhosh Varma|Masala Coffee
+ml|Manavaalan Thug - From "Thallumaala"|Dabzee, SA
+ml|Kalapakkaara|Jakes Bejoy
+ml|Armadham|Pranavam Sasi
+ml|Entammede Jimikki Kammal Video Song / Velipadinte Pusthakam / Mohanlal / Lal Jose / Shaan Rahman|Sony Music Malayalam
+ml|Oru Adaar Love / Manikya Malaraya Poovi / Omar Lulu, Vineeth Sreenivasan, Shaan Rahman, PMA Jabbar|Muzik247
+ml|Theevandi / Jeevamshamayi / Video Song / August Cinema / Kailas Menon / Shreya Ghoshal / Harisankar|Kailas Menon, Aavani Malhar
+ml|PANIPAALI|NJ
+ml|Jil Jil Jil|MU.R
+ml|I Love You Mummy|Shweta Mohan, Devika Deepak Dev
+ml|Pularikalo|Shakthisree Gopalan, Mohammed Maqbool Mansoor, Gopi Sundar, Rafeeq Ahammed
+ml|Kudukku|Vineeth Srinivasan
+ml|Angu Vaana Konilu|Vaikom Vijayalakshmi
+ml|Eyy Banane|Electronic kili
+ml|ഉയിരിൽ തൊടും Uyiril Thodum - Kumbalangi Nights Official Video Song / Sooraj Santhosh / Anne Amie|Sushin Shyam
+ml|Arikil Pathiye Video Song / Oru Murai Vanthu Paarthaya / Unni Mukundan / Vinu Thomas /Sajan K Mathew|Sony Music Malayalam
+ml|Haalaake Marunne|Vishnu Vijay, Pushpavathy Poyppadathu, Ahi Ajayan
+ml|Aaradhike Video Song / Soubin Shahir / E4 Entertainment / Johnpaul George|Madhuvanthi Narayan, Sooraj Santhosh
+ml|Athmaavile Aanandhame / Maya Kinavil Mazhayakumo Nee/ Sajeer koppam / Sibu sukumaran /Shafi eppikkad|Sajeer Koppam
+ml|Minungum Minnaminuge Video Song / Oppam / Mohanlal / Priyadarshan /  M G Sreekumar / Shreya Jayadeep|Sony Music Malayalam
+ml|Ethra Naal|Vishnu Vijay
+ml|Moha Mundiri - Full Video / Madhuraraja / Mammootty / Sunny Leone / Gopi Sundar / Malayalam Song|Zee Music South
+ml|Olam Up|Fathima Jahaan, Dabzee, shmr music
+ml|Pavizha Mazha|K. S. Harisankar
+ml|Kalakkatha Sandana Meram  /Ayyappanum Koshiyum /Prithviraj/Biju Menon / Sachy/ Nanjamma /Jakes Bejoy|Manorama Music Songs
+ml|My Big Father - Nirathingale Song|API Malayalam Songs
+ml|KALYANI (with Shreya Ghoshal) OFFICIAL MUSIC VIDEO / ARJN / KDS / FIFTY4 / RONN / SHREYA GHOSHAL /|MONEY VERSE RECORDS
+ml|Kaathu Mela|Paal Dabba
+ml|Kiliye Kiliye|S. Janaki, The Independeners
+ml|Love Again|MIRA
+ml|Kiliye|Dhibu Ninan Thomas, K. S. Harisankar, Anila Rajeev
+ml|Pikley Pom|Vishal Mishra
+ml|Onam Mood|Fejo
+ml|KALYANI|ARJN, KDS, FIFTY4, Ronn
+ml|Ballaatha Jaathi (feat. Rzee)|NJ, BABY JEAN, Dabzee
+ml|Vatteppam|Dabzee
+ml|K For Kabaradakkam / Guruvayoorambala Nadayil / Asal Kolaar / Prithviraj / Basil / Ankit Menon|Guruvayoorambala Nadayil / Official Playlist / Prithviraj / Basil / Anaswara / Ankit Menon
+ml|Ada Bomale|Rzee
+ml|Ring Ring|MIRA
+ml|Telangana Bommalu Video Song / Premalu / Naslen / Mamitha / Girish AD / Vishnu Vijay / Suhail Koya|BHAVANA STUDIOS
+ml|Peelings|Pranavam Sasi, Sithara Krishnakumar
+ml|Khalbinte Theerath|Sajeer Koppam, Shabnam Rafeeque
+ml|Pacha Parishkari - Music Video / ThirumaLi X Jay Stellar / Merin Philip / NYX Lopez|Saregama Malayalam
+ml|Shaadi Masti|Hanan Shaah, Dhaliya navas, Sreehari K, Sharfu
+ml|Panjara Punch / Alappuzha Gymkhana/ Khalid Rahman/ Naslen,Anagha/ Vishnu Vijay / Suhail Koya|Think Music India
+ml|Jaada|Sreenath Bhasi
+ml|Habibi Drip / Nivin Pauly / Ribin Richard / Dabzee / Kuttu Sivanandan /Shahin Rahman /Nikhil /Richa|Pauly Jr. Pictures
+ml|Aarambham Thulumbum Video Song / Bad Boyz / Omar Lulu / Vineeth Sreenivasan / Rahman / Bibin George|New Releases ❤️
+ml|Ladida|MIRA
+ml|Mazhavillile / Falimy / Basil Joseph / Nithish Sahadev / Vishnu Vijay / Mu.Ri /Cheers Entertainments|Think Music India
+ml|Hope Song|Kapil Kapilan
+ml|Kande Njaan Aakashathoru|Hesham Abdul Wahab, Nadhir Shah, Muhammed Anas
+ml|Thumbi|Malu Nipanal Singer, Manikandan Ayyappa
+ml|Duro|MIRA
+ml|Parudeesa Video Song / Bheeshma Parvam / Mammootty / Amal Neerad / Sushin Shyam / Sreenath Bhasi|123Musix
+ml|Kamini|K. S. Harisankar
+ml|ഒരു ദിനം / Big Brother / Oru Dinam / Video Song / Mohanlal / Siddique / Deepak Dev|Anand Bhaskar
+ml|Parayuvaan|Jakes Bejoy, Sid Sriram, Neha Nair
+ml|നീ ഹിമമഴയായ് / Nee Himamazhayayi VideoSong/Edakkad Battalion 06/Tovino/KailasMenon/Harisankar/Nithya|Millennium Audios
+ml|Thaniye|Sooraj Santosh
+ml|Oru Kaattu Moolanu / Chekkan Song / Oru Paattu Moolanu / Shafi Eppikkad / Manikandan Perumpadappu|One2One Media
+ml|Never Fall|The 046
+ml|Adam Joan / Ee Kaattu Song Video / Prithviraj Sukumaran / Karthik / Deepak Dev / Harinarayanan BK|Muzik247
+ml|Lucifer Video Song / Raftaara / Mohanlal / Prithviraj / Deepak Dev / Jyotsna / Waluscha De Sousa|GOODWILL ENTERTAINMENTS
+ml|Ashubha Mangalakaari|J'mymah
+ml|Aadana kandaalum Video Song / Vedikkettu Movie Song / Vishnu Unnikrishnan / Bibin George /|Shibu Pularkazhcha
+ml|Mazha Paadum Video Song / Sunday Holiday / Asif Ali / Aparna Balamurali / Deepak|Sony Music Malayalam
+ml|Maruvaarthai - Video Song / Enai Noki Paayum Thota / Dhanush / Darbuka Siva / Gautham Menon|Ondraga Entertainment
+ml|Pottu Thotta Pournami|Hesham Abdul Wahab, Megha Josekutty, Sachin Balu
+ml|Onakka Munthiri|Hesham Abdul Wahab, Divya Vineeth
+ml|Bad Booty|MIRA
+ml|Sakhiyeee Video Song / Thrissur Pooram Movie / Jayasurya / Ratheesh Vega / Haricharan/ December 20th|Friday Music Company
+ml|Theerame|Sushin Shyam, K.S. Chithra, Sooraj Santhosh
+ml|Neeyilla Neram (Duet)|Sooraj S Kurup, Harinarayanan BK
+ml|Pandu Paadavarambathiloode Karoake|Ranjin Raj, K.Bhagyaraj
+ml|Chalakudi Chanthakkupokumbol|R. L. V. Ramakrishnan
+ml|Alare|Nithya Mammen, Ayraan
+ml|Mandarappoove|Jakes Bejoy
+ml|Full Video: Mehabooba (Malayalam) - KGF Chapter 2 / RockingStar Yash / Prashanth Neel / Ravi Basrur|Ananya Bhat
+ml|Come With Me|MIRA
+ml|Akale Malayalam")|Shaan Rahman, B.K. Harinarayanan, Harib Hussain, Anne Amie
+ml|Madhu Pole Video Song / Dear Comrade Malayalam / Vijay Deverakonda, Rashmika Bharat|T-Series Malayalam
+ml|Marakkudayaal Video Song / Manasinakkare / Jayaram / Mamukkoya / Ilaiyaraaja / M G Sreekumar|Sony Music Malayalam
+ml|Rasathi|Liya Verghese, Vineeth Sreenivasan
+ml|Etho Mazhayil|Vijay Yesudas, Prince George
+ml|Aalolam|Gowry Lekshmi, K. S. Harisankar
+ml|Nazarethin|Merin Gregory, Crossroads Acapella Band, Rahul Raj, Baby Niya Charly
+ml|Aarum Kaanaathinnen|Vineeth Srinivasan
+ml|Kadha Thudarum|Hariharan, Gokul Gopakumar
+ml|Two Feet|TOESUP, Smiley
+ml|Paazha - Video Song / Vaazha 2 / Muthu / Ankit Menon / Vipin Das / Savin Sa / Hashir|Advaith R Rajesh, Muthu
+ml|Ajjappamada|Gopi Sundar, Hanan Shah, Badusha BM, Salman SV
+ml|Local Sigma Boys|Anand Sreeraj, Ayraan, Bibin Ashok
+ml|Aliyarude Omana Beevi|Amal Antony
+ml|Onnanam Nallorilam|Durga Viswanath
+ml|Saiyaara|Shreya Ghoshal, Arslan Nizami, Irshad Kamil
+ml|Thalapathy Kacheri|Anirudh Ravichander
+ml|Tum Ho Toh|Vishal Mishra, Hansika Pareek, Raj Shekhar
+ml|Oh Mama! Tetema|Shreya Ghoshal
+ml|Mafia|Honey Singh
+ml|Barbaad|Jubin Nautiyal, The Rish
+ml|Dhurandhar - Title Track / Ranveer Singh, Shashwat Sachdev, Hanumankind, Jasmine Sandlas,Aditya Dhar|Saregama Music
+ml|Tum Mere Na Huye (Video) Thamma / Ayushmann K, Rashmika M / Sachin-Jigar, Madhubanti B, Amitabh B|Universal Music India
+ml|June Video Song / Minni Minni / Ifthi / Amritha Suresh / Rajisha Vijayan / Friday Film House|Friday Music Company
+ml|Hey Madhuchandrike|Harinarayanan BK, Gopi Sundar, Vijay Yesudas
+ml|Ennodu Para I Love You Ennu / Allah Avalente Pennakane Official Video Song / Vineeth Sreenivasan|Sumesh Parameshwar, Arjun V Akshaya, Vineeth Srinivasan
+ml|Athippoovin|Karthik
+ml|Aval|Arun Muraleedharan, K. S. Harisankar
+ml|Madhu Pole Lyrical Song / Dear Comrade Malayalam / Vijay Deverakonda, Rashmika Bharat|T-Series Malayalam
+ml|Aarum Kaanaathe|Adheef Muhamed
+ml|Munnottitha Title Song / Manoharam / Vineeth Sreenivasan / Anvar Sadik / Sanjeev T / Joe Paul|GOODWILL ENTERTAINMENTS
+ml|June Video Song / Aadyam Thammil / Ifthi / Sooraj Santhosh / Anne Amie / Rajisha Vijayan|Friday Music Company
+ml|Ore Kannal|Sooraj S Kurup, Nandhagopan V, Anju Joseph, Manu Manjith
+ml|Kanda Kanda Video Song / Valiyaperunnal / Shane / Himika / Rex / Gowry Lekshmi / Srinda / Bhasi|123Musix
+ml|June Video Song / Maane / Ifthi / Arjun Ashokan / Rajisha Vijayan / Ahammed Khabeer / Vijay Babu|Friday Music Company
+ml|Njanakum Poovin / Official Video Song / Happy Sardar/ Gopi Sundar / Kalidas Jayaram|Manorama Music Songs
+ml|Jaathikkathottam Video Song / Thanneer Mathan Dinangal / Anaswara Rajan / Vineeth Sreenivasan|Sony Music Malayalam
+ml|Thanananana Penne|Sruthy Sivadas, Sooraj Santosh
+ml|Aattuthottil|Jayachandran
+ml|Kannil Kannil|Sruthy Sasidharan, Najeem Arshad
+ml|Ishqu Kondu Video Song / Neeyum Njanum / Sharafudheen/ Anu Sithara/ Najim Arshad/ Vinu Thomas|Sony Music Malayalam
+ml|Jeevante Jeevanay Video Song / Sameer Malayalam Movie / Anand Roshan / Anagha Sajeev/Karthik/Sithara|Beyond The Reels Productions
+ml|Maahiya|Hesham Abdul Wahab, Jeenu Nazeer
+ml|Cherathukal / ചെരാതുകൾ / Kumbalangi Nights Official Video Song|BHAVANA STUDIOS
+ml|Kungumanira Sooryan Video Song / Neeyum Njanum / Sharafudheen / Anu Sithara / Siju Wilson / Vinu|Sony Music Malayalam
+ml|Vanil Chandrika|Sooraj S Kurup, Arvind Venugopal, Zia Ul Haq, Shabareesh Varma
+ml|Arike Naam|Sachin Warrier, Yakzan Gary Pereira, Remya Nambeesan, Neha Nair
+ml|Sathyam Paranja Viswasikkuvo Video Song / Illikoodinullil / Shaan Rahman / Biju Menon / Samvritha|GOODWILL ENTERTAINMENTS
+ml|Nee Mukilo|Sithara Krishnakumar, Vijay Yesudas
+ml|Oru Yamandan Premakadha / Kanno Nilakayal Video Song / Dulquer Salman / Nadirsha / Najim Arshad|Anto Joseph Film Company
+ml|Pathivo Maarum Video Song/Kettiyolaanu Ente Malakha/Asif Ali/ William Francis /Veena / Magic Frames|Magic Frames Music
+ml|Neela Malaakhe Video Song / Porinju Mariyam Jose/ Joshiy / Joju George/ Nyla Usha / Jakes Bejoy|Sony Music Malayalam
+ml|Kaattil Poomkattil|Vineeth Sreenivasan
+ml|Kaattil Veezha / UYARE / Official Video Song / Tovino Thomas / Parvathy Thiruvothu / Gopi Sundar|Manorama Music Songs
+ml|Munnale Ponaale|Haricharan
+ml|Theeram Thedum|Manikandan Ayyappa, Karthik
+ml|Athmavin Akasathil /  Video Song / Njan Prakashan / Sathyan Anthikad / Fahad Faasil / Shaan Rahman|Yadhu S. Marar
+ml|Neerolam Mele Moodum Video Song / Dear Comrade / Vijay Deverakonda, Rashmika, Bharat|Gowtham Bharadwaj, Justin Prabhakaran
+ml|Meene Chembulli / Thottappan / Vinayakan / Nikhil Mathew / P S Rafeek / Leela L Girish Kuttan|Thiruvizha Jayashankar
+ml|Mazhamegham Video Song / Dear Comrade Malayalam/ Vijay Deverakonda / Bharat Kamma|Sooraj Santosh
+ml|Kaathu Kaathe|Sithara Krishnakumar, Harinarayanan BK, Gopi Sundar
+ml|Koodu Vittu|Bindu Anirudhan, Ifthi
+ml|Mathivaraathe/ Stand Up Film Song/ Vidhu Vincent/ Rajisha Vijayan/ Venki/ Anne Amie & Rithu/ Varkey|Anto Joseph Film Company
+ml|Evidey Malayalam Movie / Aaroral Video Song / Ouseppachan / Harisankar / Bobby & Sanjay / KK Rajeev|GOODWILL ENTERTAINMENTS
+ml|Shilayude|Vipin Lal
+ml|Arike Vaa / PS Jayhari ft Anne Amie / Music video / Karikku Tuned|Karikku Tuned
+ml|18am Padi Video Song / Thoomanju / Vijay Yesudas / Prasanth Prabhakar / Lawrence Fernandez|GOODWILL ENTERTAINMENTS
+ml|Odeda|Gopi Sundar, Sannidhanandhan
+ml|Forever Friend|Sachin Warrier
+ml|Vennilavin Thaliralle Video Song / Neermathalam Poothakalam / Haricharan / Sheron Roy Gomez|Sony Music Malayalam
+ml|Kavarathi|Anjaly Anand, Global Public School Chorus Group
+ml|Chenthamara Poovin Official Video Song 2K / Neermathalam Poothakalam / New Malayalam Movie|Sony Music Malayalam
+ml|Aaraaro Ardhramayi / Irupathiyonnaam Noottaandu / Pranav Mohanlal / Arun Gopy / Mulakuppadam Films|Mulakuppadam Films
+ml|Ee Kathayo Video Song - Dear Comrade Malayalam / Vijay Deverakonda / Rashmika / Bharat Kamma|Sathyaprakash, Chinmayi
+ml|Onnum Mindathe|Shashaa Tirupati
+ml|Anivaga Poothoren Official Video Song 2K / Neermathalam Pootha Kaalam / New Malayalam Movie|Sony Music Malayalam
+ml|Paadi Njan Video Song / Thamaasha Movie / Ashraf Hamza / Shahabaz Aman / Rex Vijayan / Muhsin Parari|Happy Hours Entertainments
+ml|Uyarum|Gowry Lekshmi, Ifthi
+ml|Kaanumbol Ninne Video Song / Thamaasha Movie / Ashraf Hamza / Sameer Thahir|Happy Hours Entertainments
+ml|Mera Naam Shaji / Manasukulla Video Song / Shreya Ghoshal / Ranjith / Emil Muhammed / Nadirshah|Shreya Ghoshal, Emil Mohammed
+ml|Kandille Kandille|Gopi Sundar
+ml|Kakshi Amminippilla Video Song / Uyyaram Payyaram / Asif Ali / Samuel Aby / Zia Ul Haq / Zarah Films|GOODWILL ENTERTAINMENTS
+ml|June Video Song / Then kiliye / Ifthi / Vineeth Sreenivasan  / Rajisha Vijayan / Vinayak Sasikumar|Friday Music Company
+ml|Thiri Thiri Full Video Song / Dear Comrade Malayalam / Vijay Deverakonda / Rashmika / Bharat Kamma|Gowtham Bharadwaj, Yamini Ghantasala
+ml|Kando Kando|Vijayalakshmi, Mohanlal, Deepak Dev
+ml|Kinavo|Shweta Mohan, Sanjeev T
+ml|Pularum vare|K. S. Harisankar
+ml|Malabari Penne|Vineeth Srinivasan
+ml|Undh Undh Undh|Zia Ul Haq, Deepak Dev
+ml|Evidey Video Song /  Vellimukil / Bobby-Sanjay / Ouseppachan / K K Rajeev|GOODWILL ENTERTAINMENTS
+ml|Vaanavillen|K. S. Harisankar
+ml|Enthanee Mounam|Karthik, Sharon Joseph, Prince George
+ml|Mizhi Randilum|K. S. Harisankar, Ahmed Midhlaj, Anne Amie
+ml|Pattabhiraman / Unni Ganapathiye / Jayaram / M Jayachandran / M G Sreekumar / Kannan Thamarakkulam|M. G. Sreekumar
+ml|18am Padi Video Song / Aganaga / A H Kaashif / Haricharan Seshadri / Suryansh Jain|GOODWILL ENTERTAINMENTS
+ml|Then Panimathiye|K. S. Harisankar
+ml|Ezhutha Kadha - എഴുതാകഥ / Kumbalangi Nights Official Video Song|BHAVANA STUDIOS
+ml|Babuvetta|Sithara Krishnakumar
+ml|Pakalaay Video Song / Vijay Superum Pournamiyum / Asif Ali / Aishwarya/ Jis Joy / Prince George|GOODWILL ENTERTAINMENTS
+ml|Oru Thuruthin|Job Kurian
+ml|Athmavil Peyyum / Video/ An International Local Story / Shweta Mohan / Gopi Sundar / K S Harisankar|Manorama Music Songs
+ml|Azhakiyee / Music Video  / New Romantic Album Song|Moon Lite Media
+ml|Indindirangal / Irupathiyonnaam Noottaandu / Pranav Mohanlal / Arun Gopy / Mulakuppadam Films|Mulakuppadam Films
+ml|Novinte|Sithara Krishnakumar, Gopi Sundar
+ml|Snehapoompadathe Full HD Video Song/ NCNA / Bhagath, Athira / Vijay Yesudas|Vijay Jesudas,Akhila Anand
+ml|Childrens Park Video Song / Enthoram / Arun Raj / Najim Arshad / Shafi|GOODWILL ENTERTAINMENTS
+ml|Muhabathin Kunjabdulla / Pakalanthi Njan Kinavu Kandu / Shanu Samad / Shahabaz Aman|Millennium Audios
+ml|Udalodu Uyirupol|Anand Madhusoodanan
+ml|Melle Melle|Rayshad Rauf, Bindu Anirudhan, Ifthi
+ml|Puthu Mazha|Shakthisree Gopalan, Justin Prabhakaran, Manu Manjith
+ml|Vellarathaaram|Vineeth Sreenivasan, Justin Prabhakaran, Manu Manjith
+ml|Chiri Thottu|Justin Prabhakaran, Chinmayi, Manu Manjith
+ml|Anjanamani|Vaikom Vijayalakshmi
+ml|Vazhikatti (Kizhakku Suryan)|Fejo
+ml|Premavathi|Sid Sriram, Bibin Ashok, Heykarthii
+ml|Neeye Punchiri /  / Lokah / Hanan Sha / Reyan / Jakes Bejoy / Kalyani / Naslen / Dominic / Nimish|Jakes Bejoy, Reyan, Hanan Shaah, Suhail Koya
+ml|Kaakum Vadivel / Official Video Song / Vaaheesan / Dharan Kumar / Kripakarjay J|Brand Blitz Entertainment
+ml|Duppattawaali|Sanjith Hegde, Anila Rajeev
+ml|Venmathi Video Song - Hridayapoorvam / Mohanlal / Sathyan Anthikad / Sid Sriram / Justin Prabhakaran|Aashirvad Cinemas
+ml|Ilakozhiye|Rakhooo, Isai, Muthu, electronic Kili
+ml|Kokkedelic|The Imbachi
+ml|Santhatha Sakhiye|K. S. Harisankar
+ml|Kanmanipoove|M. G. Sreekumar
+ml|മനസ്സും ഹൃദയവും കവർന്ന പ്രിയഗാനങ്ങൾ 🎧💖 / MALAYALAM MELODY SONGS|Movie World Music Box
+ml|കേൾക്കാം മനസ്സ് നിറയ്ക്കുന്ന എവർഗ്രീൻ ഗാനങ്ങൾ🌸💎 / MALAYALAM EVERGREEN HITS|Movie World Music Box
+ml|Minnayam Minnum Katte 4K Video Song / Anandabhadram / Kavya Madhavan / Prithviraj / KS Chithra|Movie World Music Box
+ml|മലയാളികൾ നെഞ്ചിലേറ്റിയ  എസ് പി വെങ്കിടേഷ് ക്ലാസിക്സ് 🎧✨/ S P VENKATESH EVERGREEN HITS|Movie World Music Box
+ml|ദാസേട്ടന്റെ ഓരോ പാട്ടും ഹൃദയം തൊടും💖💎 / KJ YESUDAS EVERGREEN HITS / @MovieWorldMusicbox|Movie World Music Box
+ml|കേൾക്കാം ഒരുപിടി പഴയ ഹിറ്റ് മെലഡി ഗാനങ്ങൾ✨🍃/ EVERGREEN NOSTALGIC SONGS|Movie World Music Box
+ml|Ennum Ninne Poojikkam 4K Video Song✨/ Aniyathipravu / Kunchacko Boban / Shalini / Evergreen Hits|Movie World Music Box
+ml|ഈ പാട്ടുകൾ എത്ര കേട്ടാലും കൊതി തീരില്ല ✨🎧/ BEST EVERGREEN SONGS MALAYALAM|Movie World Music Box
+ml|Rathinkal Poothali 4K Video Song✨/ Ee Puzhayum Kadannu / K.J Yesudas / Gireesh Puthenchery / Johnson|Movie World Music Box
+ml|Themma Themma Themmadikkatte 4K Video Song✨/Rain Rain Come Again /Jassie Gift/ Jyotsna Radhakrishnan|Movie World Music Box
+ml|മനസ്സിൽ കുളിർമഴ പെയ്യുന്ന ഒരുപിടി നല്ല ഗാനങ്ങൾ 🌸💎/ EVERGREEN SONGS MALAYALAM @MovieWorldMusicbox|Movie World Music Box
+ml|Thaaram Valkannadi Nokki 4K Video Song ✨ / Keli / Jayaram / Charmila / Bharathan / K.S Chithra|Movie World Music Box
+ml|Ramayanakkatte 4K Video Song✨/ Abhimanyu / Mohanlal /KS Chithra /MG Sreekumar @MovieWorldMusicbox|Movie World Music Box
+ml|ലാലേട്ടന്റെ എവർഗ്രീൻ ഹിറ്റുകൾ 💕 / MOHANLAL HIT SONGS MALAYALAM @MovieWorldMusicbox|Movie World Music Box
+ml|മനസ്സിൽ നിന്നും  മായാത്ത പ്രിയഗാനങ്ങൾ 🍃❤️ / EVERGREEN SONGS MALAYALAM|Movie World Music Box
+ml|മഴ🌧️ പെയ്യുമ്പോൾ കേൾക്കാൻ ഇതിലും നല്ല പാട്ടുകൾ വേറെയുണ്ടോ❤️🎧/ RAIN MELODIES MALAYALAM|Movie World Music Box
+ml|മലയാളികൾ നെഞ്ചേറ്റിയ എക്കാലത്തെയും മികച്ച ജനപ്രിയ ഹിറ്റുകൾ 🎵💖 / POPULAR SONGS MALAYALAM|Movie World Music Box
+ml|Oru Rajamalli 4K Video Song ✨ / Aniyathipravu / Ouseppachan / MG Sreekumar /Kunchacko Boban /Shalini|Movie World Music Box
+ml|മനസ്സിൽ പതിഞ്ഞ ചിത്രഗീതങ്ങൾ 🍃❤️ / KS CHITHRA MELODY SONGS MALAYALAM|Movie World Music Box
+ml|Ninakente Manasile Video Song💙/ Gramaphone / Vidyasagar / KJ Yesudas & Sujatha Mohan / Dileep|Movie World Music Box
+ml|മനസ്സിൽ മഴവില്ല് തീർക്കുന്ന മനോഹര മെലഡികൾ🍃❣️ / EVERGREEN HITS MALAYALAM @MovieWorldMusicbox|Movie World Music Box
+ml|ഈ പാട്ടുകൾ കേൾക്കുമ്പോൾ മനസ്സ് നിറയും🍃 ❤️ / BEST MELODIES MALAYALAM @MovieWorldMusicbox|Movie World Music Box
+ml|രാത്രിയിൽ തനിച്ചിരുന്നു കേൾക്കാൻ ഇതിലും നല്ല പാട്ടുകൾ വേറെയുണ്ടോ!🌙🎵 / NIGHT MELODIES MALAYALAM|Movie World Music Box
+ml|90s മെലഡി മാജിക്✨മലയാളികൾ നെഞ്ചോട് ചേർക്കുന്ന വിസ്മയ ഗാനങ്ങൾ💖90s HITS MALAYALAM|Movie World Music Box
+ml|ഓർമ്മകളുടെ വസന്തം തീർക്കുന്ന നോസ്റ്റാൾജിക് മെലഡികൾ🍃✨/ NOSTALGIC MELODIES @MovieWorldMusicbox|Movie World Music Box
+ml|ഹൃദയത്തോട് ചേർത്തുവെച്ച ഒരുപിടി നല്ല ഗാനങ്ങൾ 🍃❤️ / Best Melody Hits @MovieWorldMusicbox|Movie World Music Box
+ml|❤️തൊണ്ണൂറുകളിലെ ഹൃദയം കവർന്ന ഹിറ്റ് പ്രണയ ഗാനങ്ങൾ ❤️ ROMANTIC SONGS MALAYALAM @MovieWorldMusicbox|Movie World Music Box
+ml|ഹൃദയം കവർന്ന ഒരു പിടി സിനിമാഗാനങ്ങൾ 💖 / EVERGREEN FILM SONGS MALAYALAM @MovieWorldMusicbox|Movie World Music Box
+ml|ബസ് യാത്രയിൽ കേൾക്കാനിഷ്ടമുള്ള സൂപ്പർഹിറ്റ് മെലഡി ഗാനങ്ങൾ❤️  / Evergreen Malayalam Songs|Movie World Music Box
+ml|മലയാളികൾ നെഞ്ചോട് ചേർത്തുവെച്ച തൊണ്ണൂറുകളിലെ മനം കവരും ഗാനങ്ങൾ❤️ 90s SONGS @MovieWorldMusicbox|Movie World Music Box
+ml|തൊണ്ണൂറുകളിലെ ഹൃദയം കവർന്ന മെലഡി ഗാനങ്ങൾ❤️ / 90s MELODY SONGS MALAYALAM|Movie World Music Box
+ml|Manju Manjeera Shinchithamode / Aagneyam (1993) / Kaithapram /  MD Rajendran / Johnson / KJ Yesudas|Movie World Music Box
+ml|Athira Varavayi Video Song / Thudarkadha (1991) / SP Venkitesh / KS Chithra, MG Sreekumar|Movie World Music Box
+ml|മലയാളികളുടെ മനസ്സിൽ ചേക്കേറിയ ഒരു പിടി നല്ല ഗാനങ്ങൾ  / MOHANLAL & MAMMOOTTY HITS MALAYALAM|Movie World Music Box
+ml|Iniyenth Padendu Njan Video Song / Udayapuram Sulthan / Kaithapram / K J Yesudas / Dileep|Movie World Music Box
+ml|മലയാളികൾക്ക് പ്രിയമുള്ള സിനിമാഗാനങ്ങൾ / EVERGREEN MELODY SONGS / MOST FAVOURITE SONGS|Movie World Music Box
+ml|Nillu Nillu Ente Neelakuyile Video Song / Rain Rain Come Again / Kaithapram / Jassie Gift Hit Songs|Movie World Music Box
+ml|Themma Themma Themmadikkatte Video Song / Rain Rain Come Again / Jassie Gift / Jyotsna Radhakrishnan|Movie World Music Box
+ml|Aakashadeepamennum / Kshanakathu / Kaithapram / Sharreth / KJ Yesudas / KS Chithra / Evergreen Hits|Movie World Music Box
+ml|Hara Hara Hara Sankara|Vidyasagar, Dinesh, Roji Varghese, Savitha Moorthy
+ml|Oh Sainaba / Amrutham /Video Song/ K J Yesudas / K S Chithra / Kaithapram / M Jayachandran / Jayaram|K.S. Chithra, K.J. Yesudas
+ml|Thakilu Pukilu|M. G. Sreekumar, Mohanlal, Prabhakaran, Radhika Thilak
+ml|Karale Karalinte|Deepak Dev, Vineeth Sreenivasan, Rimi Tomy
+ml|Velippenninu Thaalikku|Suresh Peters, Srinivas, Sujatha Mohan, S. Ramesan Nair
+ml|Onnaam Mala Keri|Berny-Ignatius, Dileep, Lal, Lalu Alex
+ml|Dinkiri Pattalam|Vidyasagar, Kalyani
+ml|Kanakkannil|Chitra, Balu
+ml|Chitti Kurunnu kuruvi Full Video Song HD /  Mullavalliyum Thenmavum Movie Song /  REMASTERED AUDIO /|Sujatha, Unnimenon, Ousepachan
+ne|KUTU MA KUTU (Movie Song) Rajanraj Shiwakoti / DUI RUPAIYAN / Asif Shah, Nischal, Swastima, Buddhi|HighlightsNepal
+ne|Rukum Maikot|Kendra Motion Pictures, SD Yogi, Shanti Shree Pariyar
+ne|DUSMAN HEREKO HERAI|Durgesh Thapa
+ne|Lov X - Chadera ft. Bishesh|Lov X
+ne|Meow Meow Biralo - Myau Myau Biralo / Nani and Babu Nepali Rhymes / लोक प्रिय नेपाली बाल गीत|Nani & Babu™
+ne|Maya Luki Luki|Tika Prasai
+ne|Sali Mann Paryo|Asmita Adhikari, Kali Prasad Baskota
+ne|Dubo Phulyo // KABADDI KABADDI KABADDI - Movie Song // Dayahang Rai, Upasana Singh, Karma, Wilson|OSR Digital
+ne|Bardali|Sushant KC, Indrakala Rai
+ne|KASARI KASARI 2 / Tanka Budathoki / Melina Rai / Official Song 2019 TIK TOK MA DEKHEKO|TANKA BUDATHOKI
+ne|Ma Ta Dhale Dhale|Shanta Rani Pariyar
+ne|"Pirim Nalaune"- New Nepali Song // Aashish Sachin, Melina Rai // Ft. Barsha Raut, Aashish Sachin|OSR Digital
+ne|Areli Kadaile Malai Chwassai|Shanti Shree Pariyar
+ne|MAYA BIRANI / Mahesh Kafle ft. Melina Rai / Najir Husen / Aanchal Sharma|G21 Digital
+ne|Kasmire Pachhyauri|Babu Krishna Pariyar, Nischal Dawadi, Deepika Bayambu Magar
+ne|New Nepali Lok Dohori Song 2075 / सालको पातको टपरी Salko patko / Kulendra Bishwakarma & Bishnu Majhi|Basanta Thapa
+ne|PHOOL HOINA - "ROSE" Movie Song // Pradeep Khadka, Miruna Magar // Pratap Das, Prabisha Adhikari|OSR Digital
+ne|Gojima Daam Chaina - "CHANGAA CHAIT" Movie Song // Priyanka, Ayushman,Paramita // Rajan Raj Siwakoti|OSR Digital
+ne|Sasto Mutu|Sajjan Raj Vaidya
+ne|Gorkhe Khukuri • गोर्खे खुकुरी - Nischal Dawadi • Shanti Shree Pariyar • New Nepali Song 2080|Lomash Sharma
+ne|Sarangi|Sushant KC
+ne|NACHA FIRIRI // Mahesh Kafle Ft. Melina Rai // Nischal Basnet // Swastima Khadka // Kristal Klaws|Melina Rai, Alif Khan
+ne|YO KURA GOPYA (यो कुरा गोप्य) // Pramod Kharel // ft.Najir Husen & Alisha Rai // OFFICIAL VIDEO|Pramod Kharel
+ne|KASARI KASARI / TANKA BUDATHOKI / MELINA RAI OFFICIAL  NEPALI SONG|TANKA BUDATHOKI
+ne|MAYA BIRANI-2 : TAATO GOLI ► Mahesh Kafle Ft. Melina Rai / Nischal Basnet, Swastima Khadka|G21 Digital
+ne|Nai Malai Thaha Chhaina|Sanjib Parajuli
+ne|Kasari Bhanu (feat. Rohit John Chettri)|Swoopna Suman
+ne|Lajalu Mayalu|Annu Chaudhary, Urgen Dong
+ne|Chitthi Bhitra|Sajjan Raj Vaidya
+ne|Dada Ghare Saili by Swaroopraj Acharya & Laxmi Malla / Ft. Prakash, Shilpa, Karishma / New Song|Aafno Maan
+ne|Maya|Ashutosh KC
+ne|Batash|Shashwot Khadka
+ne|Parkha Parkha Mayalu by Krishna Kafle / Nepali Movie MANGALAM Song Ft. Shilpa Pokharel, Puspa Khadka|HighlightsNepal
+ne|Je Chhau Timi|Swoopna Suman, Samir Shrestha
+ne|Kasari|Yabesh Thapa
+ne|Sakambari (feat. Barta Gandharbha)|Prakash Saput
+ne|Bhikhaari|Oasis Thapa
+ne|Bola Maya|Shanti Shree Pariyar, Prakash Saput, Narayan Rayamajhi
+ne|PARAANA -A MERO HAJUR 3 - Ashish Aviral, Anju Panta / New Nepali Movie Song / Anmol KC, Suhana Thapa|Budha Subba Digital
+ne|Rang|Brijesh Shrestha, Nikhita Thapa
+ne|Purba Pashchim Rail|Anju Panta, Rajan Raj Siwakoti
+ne|Oe Kajal (ओय काजल)/ // Suprem Malla ft. Suzaan & Avelina/ Nepali - Doteli Song Of- MV|NepMelo
+ne|Janam Janam Jiula Sangai|Ananda Karki, Milan Newar
+ne|RATO TIKA NIDHAR MA - Movie Title Song // Pramod Kharel, Melina Rai // Ankit Sharma, Samragyee Shah|OSR Digital
+ne|KALE  DAI - Movie Song /  Parva /  Nischal Basnet , Mala Limbu|Subas Entertainment Pvt. Ltd.
+ne|KARKE NAJAR / Sanjib Parajuli and Tika Prasain / Rahul Shah and Alisha Sharma / Vibe and Wave|Sanjib Parajuli
+ne|PAISA - Seven Hundred Fifty- kushal pokhrel|Pokhrel kushal
+ne|Machhile Khane Kholi Ko Leu|Saroj Oli, Melina Rai
+ne|Tali Bajou ताली बजाउ|Nani & Babu
+ne|Surke Thaili Khai|Rajan raj Siwakoti,Anju Panta,Raju Bishowkarma
+ne|Maya Pirati - Sagar Lamsal / Aanchal Sharma / Sushil Tamang / Tilak Basnet / Molisha Ale Magar|8K Everest Motion Pictures
+ne|Kale Keta Le / AINCHO PAINCHO Nepali Movie Official Song / Swastima, Barsha, Alex / Ashish, Asmita|OSR Digital
+ne|Dhairya|Sajjan Raj Vaidya
+ne|Pahilo Number Maa / CHHAKKA PANJA 3 Song / Deepak, Deepika, Deepa, Priyanka, Kedar, Jeetu, Buddhi|HighlightsNepal
+ne|Balakhaima Dil Basyo Gauthali - New Nepali Child Song 2020 // Rupesh Chand // Milan B.K., Puja Gaha|OSR Digital
+ne|Sushant KC - Jhyal Bata|Sushant KC
+ne|Prabesh Kumar Shrestha - Aau Timi Prod. Foeseal|Prabesh Kumar Shrestha
+ne|Naganya Maya|Sajjan Raj Vaidya
+ne|Siraima Sirbandi|Melina Rai
+ne|Saathi|Yama Buddha
+ne|DARSHAN SALAM / CHHAKKA PANJA 4 Movie Song / Deepak Raj, Kedar, Buddhi, Dipaa, Nirmal, Swastima, Raj|OSR Digital
+ne|Yatra|VTEN
+ne|RAIYA CHANDIKO - Purna Bahadur Ko Sarangi - New Dohori Movie Song / Ft. Bijay Baral, Anjana Baraili|7seas Cinema
+ne|VIRAL BHAIDIYO / Beest Production / @ManasRaj&@sabinbeest|Beest Productions
+ne|5:55 - Budi|Chirag Khadka (5:55)
+ne|चरी जेलैमा / Bishnu Majhi New Nepali Teej Song 2078/2021 / CHARI JELAIMA/ Putaliko Bhatti - 17 / 4k|Sapana Music Industries
+ne|Rimai|Melina Rai, Prakash Dutraj
+ne|Sathi|Sushant KC
+ne|Maya Lai Panko Pat - Khem Century / Deepika Bayambu Magar / Paul Shah / Anjana Pun / New Nepali Song|Paul Shah Official
+ne|Ek Kaan Dui Kaan Maidaan|Aashish Sachin, Melina Rai
+ne|Dhokebaj Hau Timi- Eleena Chauhan. Karki Ji. Badal -Juni bhari lai ruwai gayau timi|NAMASTE PLUS
+ne|Risaune Bhaye|Sushant KC
+ne|Bikki Gurung - Mari Jau [ OFFICIAL MV ]|Bikki Gurung
+ne|💔 Breakup Song 💔 CHHAKKA PANJA 5 - Nepali Movie Official Song 2024 / Kedar, Deepak, Deepa, Barsha|OSR Digital
+ne|Funtastic Choreography / Beest Production / Cartoonz Crew|Beest Productions
+ne|Godawari Banaima - Janma Rai Ft. STRUKPOP / Dance Crew / New Nepali Pop Song 2017|Janma Rai
+ne|Saili / Hemant Rana / Official Music Video / Nepali Song / Feat. Gaurav Pahari & Menuka Pradhan|GH Entertainment Nepal
+ne|Sparsha Sangeet|Purna Rai
+ne|Jhim Jhimaune Aankha|Ekdev Limbu
+ne|Ajambary Laula Pirati|Kali Prasad Baskota
+ne|Dhangadhi Ko Bus Ma / Govinda bhattarai /Samikshya Adhikari / Amrit Sapkota / Kamala  / /Ayusma|Bishal Entertainment
+ne|THAMEL BAZAR (Full Video Song) // LOOT 2 / Alisha Rai, Dayahang Rai, Saugat Malla / Nischal Basnet|HighlightsNepal
+ne|Chauka Dau चौका दाउ by Bijaya Chand Darpan, Shanti Shree Pariyar & Babu Krishna /New Lok Dohori Song|Bijaya Chand Darpan
+ne|Man Magan – Deepak Bajracharya / New Nepali Song / Official Music Video|Deepak Bajracharya
+ne|"OYEE" Rahul Shah ft.Sunil Chhetri / Alisha Sharma (official Music Video ) Nabin / Anjila / Badal|iPlayNepal
+ne|Meow Meow Biralo - Myau Myau Biralo / म्याऊँ म्याऊँ बिरालो / Nepali Rhymes for Children|Nani & Babu
+ne|Aakhako Bato|B-8eight
+ne|Bandipuraima|Shanti Shree Pariyar, Prem Raja Mahat
+ne|Ghar Kata Ho Bainiko|Shanti Shree Pariyar, Prakash Dutraj
+ne|Kahako Saino|Bimal Pariyar, Shanti Shree Pariyar
+ne|Cartoonz Crew Jr / Jokhau Maya / Melina Rai & Vishnu Ghimire / Official MV|The Cartoonz Crew
+ne|Maya Lai K Diu Ma Baina / LALIBAZAR Movie Song / Swastima Khadka / Khem Century|Shatkon Arts
+ne|DOKO BUNNE|Kehar Sing Limbu, Kendra Motion Pictures
+ne|Chameli|Ekdev Limbu
+ne|Rani|Lov X
+ne|NYAULI BANAIMA|Shanti Shree Pariyar, Prashant Siwakoti
+ne|Kafle [काफ्ले] Movie Song [ऊनको स्वीटर] Jhuma Limbu / Sujan Chapagain / In Cinemas Baisakh 26/May 09|ARTMANDU
+ne|Dukha Sukha Jindagani // PARAL KO AAGO Movie Song 2026 // Suhana Thapa, Prakash Saput, Shanti Shree|OSR Digital
+ne|Chainejo Jindaganima / Movie Song [ऊनको स्वीटर] Sujan Chapagain / Salina B.K / Alex & Parikshya|ARTMANDU
+ne|Chhaina Ra Maya|Melina Rai, Prakash Dutraj
+ne|Radha|Swoopna Suman, Abhigya Ghimire
+ne|Aau Na|Lov X, Bishesh Shrestha
+ne|Makhamali|ARTMANDU
+ne|Furfuri|Kuma Sagar
+ne|Ma Tira Farki Herana|Karan Bhatta, Anup Kunwar
+ne|Maya Marideu|ShreeGo
+ne|Mann Ka Bhawana (feat. Shaktay)|Apurva Tamang
+ne|Jhariracha Pani|Lov X
+ne|Saiyaa|Urgen Dong, Annu Chaudhary
+ne|Chhamak Chhamak|Santosh Sunar
+ne|Kaha Paryo Ghara (feat. Sashikala Moktan)|Bishwo Dong
+ne|Kalo Keshma Reli Mai|Dinesh Dhakal
+ne|Bacha|Karan Bhatta
+ne|Junkeri|Bipul Chettri
+ne|Behos (feat. The Bangers)|Sushant KC
+ne|Ek Mauka|Karan Bhatta
+ne|Pinjada|satish
+ne|Syndicate|Bipul Chettri
+ne|Timi Bhayera|Akash Khadka, Samir Shrestha
+ne|LAJAYERA|Sujan Chapagain
+ne|Timilai K Bhanu|Lov X
+ne|Aau Timi|Prabesh Kumar Shrestha
+ne|Timi Lai Samjhera 2|Kehar Singh Limbu, Kendra Motion Pictures
+ne|Timi ra ma (feat. Deeya Gurung)|Salin Magar
+ne|Sapana Ko Mayalu|ELEMENTS
+ne|Manamaya|Melina Rai, Prakash Dutraj
+ne|Sarara Sarara|Kehar Limbu
+ne|Jun Na Heri|Wangden Sherpa, Sushant Ghimire
+ne|Sailo Ma Charghare|Bishwo Dong, Sumina Lo
+ne|Hawa Jastai (Raw)|John Rai
+ne|Udaayo Mann / BEHULI from MEGHAULI Nepali Movie Official Song / Swastima Khadka / Simran Khadka|OSR Digital
+ne|Pareli Jhim Jhim bho by Hemant Sharma & Asmita Adhikari Ft.Sunil & Aashma - New Nepali Song|Hemant Sharma
+ne|Parkha Na (feat. Jhuma Limbu)|Sushant KC
+ne|Najar Ma Najar (feat. Prashamsa Shrestha)|Nima Raya
+ne|OMG|Nawaj Ansari, OMG SPARK
+ne|Kehar Limbu - TIMI LAI SAMJHERA 2 Official MV ft.Arun Pun Magar , GIta Dhungana & Milan Khatri|Kendra Motion Pictures
+ne|Tanatan Hanahan Syauli Bajarma - Bishal Sony / Shanta Rani Pariyar / Paul Shah / Komal Nepali / Song|Komal Nepali
+ne|Thamana Haat|Samir Shrestha
+ne|Teenpatey - Dekhera Timi Lai / Official Lyrical Video / Sujan Chapagain & Bidhya Tiwari|ARTMANDU
+ne|Muskurayera|Sushant KC
+ne|Gala Pukka|Sujan Chapagain
+ne|Ma Mare Pani|Swapnil Sharma, Swar, Rohit Shakya
+ne|Akkha Cha|Mr. D
+ne|Suna Suna Sundari|Anju Panta, SD Yogi
+ne|A Mai Re|Kuma Sagar
+ne|Aparibhasit|Swapnil Sharma, Swar, Rohit Shakya
+ne|Chaubandi Choli|1974 Ad
+ne|Hyatteri|Sajjan Raj Vaidya
+ne|Aunty Lover - Ashish Aviral / Kala Lamsal / Badri Prasad Tiwari / New Nepali Song 2025|Kala Lamsal
+ne|Fijeko Kesh|Ekdev Limbu
+ne|Putali - Ashish Aviral / Eleena Chauhan / Pradeep Lama / Juna Sundas / New Nepali Song 2025|AP Chalchitra Production
+ne|Kaha Hola Ghar Bara|Karma Band
+ne|SIRUPATE JUNGAMA / CHHAKKA PANJA 4 / Deepak Raj Giri, Benisha Hamal, Raj Acharya, Dipaa / Babul Giri|OSR Digital
+ne|Dejavu|Lov X
+ne|Dame Tu Cosita Challenge by Aashma Biswokarma (250k plus subscriber special)|The Cartoonz Crew
+ne|Timi Sangai|Apurva Tamang
+ne|Makai Bari Daryam Daryam - Bishal Sony / Sushma Shahi Thakuri / Alina Rayamajhi / New Song (feat. Alina Rayamajhi)|Bishal Sony, Sandeep Century, Sushma Shahi Thakuri
+ne|Timro Pratiksa|Shallum Lama
+ne|Timi Nacha Na|Wangden Sherpa
+ne|Haalkhabar|VTEN
+ne|Bujhina Maile - BOKSI KO GHAR Nepali Movie Song / Prakash Saput, Keki, Samikshya, Sulakshyan, Rama|OSR Digital
+ne|AAYO TEEJAKO LAHAR / Official Teej Song 2021/ Melina Rai Ft.Prisma & Princy Khatiwada (Twinny Girls)|Kendra Motion Pictures
+ne|New Nepali lok dohori song 2075 / सल्ला धुपैले by Ganesh Gurung & Bishnumaya Gurung|Bishnumaya Gurung
+ne|Kholai Khola|Neetesh Jung Kunwar
+ne|Suna Kaanchi|Sajjan Raj Vaidya
+ne|Jaalma (RESHAM FILILI) The Next Choreography|The Next Team
+ne|Kura Bujhna Parcha|Shanti Shree Pariyar, Prakash Saput, Samikshya Adhikari
+ne|Ma Bachekai|Pramod Kharel
+ne|Maya Ma|Sushant KC
+ne|Sometimes|AUR
+ne|Parkhaai|Sajjan Raj Vaidya
+ne|Harayeko Maya|ShreeGo
+ne|Bhawana - Apurva Tamang (Feat. TWK) / Official Video /|Apurva Tamang
+ne|Baacha Bhayo -  (Our Wedding Song) - Jyotsna & Swoopna|Swoopna Suman
+ne|Aakhale (feat. twk)|Yabesh Thapa
+ne|Lai Bari Lai|Vek
+ne|Rahar|Oshin Karki
+ne|Kina|Waiba Buddha, Priya Basnet
+ne|Earth|Lil Dicky
+ne|"SAHARA" Tribal Rain sikkim Lt Rahul Rai oct14|Tribal Rain
+ne|Akash Khadka - Suna Meri Juna Prod. esther rijan|Akash Khadka
+ne|Gajalu|Sushant KC
+ne|Ranga|Rockheads
+ne|Chaand|Brave Wrld
+ne|Timiley|Samir Shrestha
+ne|Khoj|ShreeGo
+ne|No way to nowhere|AUR
+ne|Lajawab|Taimour Baig, Maxx Muzic, Real Sheikh
+ne|NEPALI SPEED UP SONG ( Hami- Prajina × Regan)|rosierred._
+ne|Mantramugdha|Satish
+ne|Nepali speed up + lyrics (Timro pratiksha shallum lama)|rosierred._
+ne|KO HAW TIMI /  PRASHANT EZEKIEL RAI /  OFFICIAL VIDEO|Prashant Ezekiel Rai
+ne|Tara Bolna Mann Lagcha (KHOLA PAARI) [Speed Up] - @Aayush_yonjan0|AV Records
+ne|sajha ko pacha ma asthaune ghama. (sped up) @prajina|Ashish D Tmg
+ne|TARA BOLNA MANN LAGCHA (KHOLA PAARI) - AAYUSH YONJAN // OFFICIAL MUSIC VIDEO // Prod. ABINASH|AV Records
+ne|Dev Nagri / DAKAIT x Aniket Raturi x Sez on the Beat / Official Music Video|Team Evolution India
+ne|Loh Path Gamini|Ishpreet Singh, Nyn Music, Prarthana Hira
+ne|Kitse|Mohito, Nyn Music
+ne|Samir Shrestha - Thamana Haat / Ruslan Studio|Ruslan Studio
+ne|Khusi|The Dreamcatchers Official
+ne|Oh Na Na|Karl Wine, John Roa
+ne|Kamana|Yabesh Thapa
+ne|Alapatra|Yabesh Thapa
+ne|India|LIL NORZZA, ST Man, YUNG 22
+ne|Ek Safar|SONO LEM
+ne|Feri Jaalma (feat. Somiya Baraili)|Kali Prasad Baskota
+ne|Swami Pardesh|DeRAWAT, Manju Nautiyal, Sirazee, Uday Singh Rawat
+ka|შენ რა იცი ძვირფასო|ჭოხოები, ლუკა ჭოხონელიძე
+ka|Megi Gogitidze / მეგი გოგიტიძე - Недостаточно|MegiGogitidze
+ka|ლელა წურწუმია & კოსტა სანიკიძე - ვერ აგისრულე რასაც დაგპირდი / Lela Tsurtsumia & Kosta Sanikidze|Kosta Sanikidze, Lela Tsurtsumia
+ka|Es Ra Lamazi Tvalebi Gakvs|Lela Tsurtsumia
+ka|Nino Chkheidze “bute bute” ნინო ჩხეიძე “ ბუტე ბუტე “|Nino Chkheidze
+ka|Megi gogitidze - Sulis saxli / მეგი გოგიტიძე - სულის სახლი|megi gogitidze
+ka|Ramdens|Mebo Renard
+ka|Stephane ft Sundro 08' Chemze aris es simgera|Stephane Mgebrishvili
+ka|აჩი ალავიძე - ე წყალსამც გაჰყვებოდეს / Achi Alavidze - E Wyalsamc Gahyvebodes|Achi Alavidze
+ka|Mikvarxar Metki|megi gogitidze
+ka|Dueti LeoNiii - ღრუბლებში დავფრინავ / დუეტი ლეონიი - Grublebshi davfrinav / ლევანი&ნინი❤️❤️|Dueti LeoNiii
+ka|Sapexurebi|megi gogitidze
+ka|MIKI MO & SALY BETLI - შენ რომ ცხოვრობდე ზღვასთან|BabiloniStudio
+ka|Ucnobi   Kundzuli   უცნობი   კუნძული|Ziba
+ka|Nini Karseladze - Chemi qalaqi|Alex
+ka|Ar Uyuro Dros (feat. Natia Dumbadze)|Masteri
+ka|Sakhe - Chemo Tbilis Qalaqo / სახე - ჩემო თბილის ქალაქო|Dato Khujadze
+ka|Ghamis Sichume Gafante|Lela Tsurtsumia
+ka|Chemi dairari|Giorgi Gogolauri
+ka|Love Again|MIRA
+ka|ლაშა ღლონტი - “მომხვიე ხელები” Lasha Glonti - "Momkhvie Khelebi"|lasha glonti
+ka|დამიბრუნდი|სტეფანე
+ka|მინდა იყო ჩემი მზე|გიორგი დათიაშვილი • Giorgi Datiashvili
+ka|ბებერო გადია -  katherinaG|katherina G
+ka|Shors Khar|Lela Tsurtsumia
+ka|ლელა წურწუმია - აღარ მინდიხარ / Lela Tsurtsumia - Agar Mindikhar|Lela Tsurtsumia
+ka|Vikhseneb Kvelafers Tavidan|Lela Tsurtsumia
+ka|მოსვლა დავაგვიანე|Zura Beniaidze
+ka|Dabi Dubi (feat. Paata Guliashvili)|Dueti LeoNiii
+ka|Ring Ring|MIRA
+ka|მიყვარხარ|Christine Imedadze
+ka|Agar Mokhvide|Zviad Bekauri
+ka|Tetri Karavani|Lela Tsurtsumia
+ka|Am Ghames|Zviad Bekauri
+ka|Vici daggale|megi gogitidze
+ka|Nino Chkheidze “Cxovrrbas ras gaugeb” ნინო ჩხეიძე “ცხოვრებას რას გაუგებ”|Nino Chkheidze
+ka|SOSO TOLORAIA  and Marika Txelidze (AIRIA-DAIRIA) სოსო თოლორაია|SToloraia
+ka|Dro Gavida|Nino Chkheidze
+ka|Nu Geshinia|megi gogitidze
+ka|Damsina|Masteri
+ka|მგზავრები - ცრემლებს ტუჩებზე|giorgikala
+ka|გია ყანჩელი - საით მიდიხარ|Irakli Jokhadze
+ka|Ra Azri Akvs Lodins|Anri Jokhadze
+ka|The Bausa – Magnetic|The Bausa
+ka|მამუკა ჩარკვიანი - ჩემი აღარა ხარ მორჩა|lasha 11
+ka|Nino Chkheidze Gakotso|Nino Chkheidze
+ka|Megi Gogitidze - ვერ შევეგუები/Ver Sheveguebi|megi gogitidze
+ka|IV დასი (VACHE) ft LEBO - ALIANCE|IV დასი
+ka|IV დასი (Saba) ft. Revanshi (Ako) - პირდაპირი მზერები|IV დასი
+ka|Tigina -  Mere Ramoxda|Tigina
+ka|Jc Bellz - Freestyle / [OTR Freestyle] #otr|OFF THE RECORD TV #OTR
+ka|IV დასი (VACHE) – CORRIDA|IV დასი
+ka|დილიხორი|Boris M
+ka|Suspect - Pistoleta (Prod By Caebi)|Suspectt
+ka|Zagazillions- Fyn Lady (official visual)|Zagazillions
+ka|Sio|East Duo
+ka|Qucha Gairinda|Tigina
+ka|Sean Quiz - wisdom [official music video]|Sean Quiz
+ka|შაირები (ხალხური)|საყვირელა
+ka|Suspect - Casteta (feat. Kooshy, Jao2500)|Suspectt
+ka|Boris M - ნუშისფერი თვალები / ტყვე ვარ მაგ მზერის|Boris M
+ka|Arami Do Sharika|Martokatsi, kordz
+ka|RiotFromKilly - Step [OTR Freestyle] #otr|OFF THE RECORD TV #OTR
+ka|Kay G - Demons (Music Video)|Kay G
+ka|IV დასი (VACHE) ft. TEN TEN – განგაში|IV დასი
+ka|Suspect - A class|Suspectt
+ka|Jolie|Amaza
+ka|Sim & Tedia - სულ შენ!|Sim
+ka|Shentvis|Tigina
+ka|B4Del - Dance|B4Del
+ka|Gamachume|DillaNext, Tamada
+ka|JIKKS - SUMMER #3 (OFFICIAL MUSIC VIDEO)|JIKKS
+ka|Xvale / ხვალე ft. ზურა სალუქვაძე - რა არ იყიდება|ხვალე xvale
+ka|Mamu - ძველი|Mamu
+ka|GAME OF THRONES|afrosao
+ka|Nar-Nar Khar|Tamada
+ka|Ritmebi|Maliibu
+ka|Chumi|East Duo
+ka|მიყვარხარ და მიხარია — Boris M / Miyvarxar da Mixaria|Boris M
+ka|Chemi Kvekana|Mgzavrebi
+ka|ქართული ხმები და ქეთი გაბისიანი  - ,,ბოქლომი" / Georgian Voices & Keti Gabisiani|ანსამბლი “ქართული ხმები”
+ka|Mamu - GO GO|Mamu
+ka|IV დასი (Petto) X Lava - ემოციები ნიღაბთა...|IV დასი
+ka|KADI feat. Miyagi - Treasure|Hajime
+ka|IV დასი (Petto) X ლუკა აბუსერიძე - შენს თავს...|IV დასი
+ka|IV დასი (TOPS) -  ძლევაი საკვირველი...|IV დასი
+ka|ИДЕЯ|TumaniYO
+ka|GULI MOMEC GULI|Revaz pipia
+ka|IV დასი (Saba) - 8266|IV დასი
+ka|Высота|Эндшпиль  , HLOY
+ka|Miyagi feat. Ollane - Весна|Hajime
+ka|ბარიერი|Mamu
+ka|Shen|Maliibu
+ka|Xvale / ხვალე - გემშვიდობები (გიორგი მაქაძე)|ხვალე xvale
+ka|Max.95 - Pedals|LTFR
+ka|გოგა მესხი - დაგთმე / Goga Meskhi - Dagtme [Sonic Reconstruction 2026]|Goga Meskhi
+ka|Lexseni Ft Nata - Usasrulod / ლექსსენი და ნატა - უსასრულოდ|Lexseniofficial
+ka|Gismen|Nini Iris
+ka|Lexseni - Ego / ლექსსენი - ეგო|Lex-Seni
+ka|გათხოვდი|Boris M
+ka|JIKKS - TURN OFF (OFFICIAL MUSIC VIDEO)|JIKKS
+ka|ქართული ხმები - ,,ყირამალა დუქანაო"  / Georgian Voices - Kiramala Dukanao|ანსამბლი “ქართული ხმები”
+ka|ურსა - სიყვარულის განდაგანა (Live - ფილარმონია)|ჯგუფი ურსა / Ursa band official
+ka|Nini Iris - I'M THE ONE (Lyric Video)|Nini Iris
+ka|Shades of Grey|NATiYA
+ka|ურსა - ხანდახან ზამთარიც კი გაზაფხულია /URSA - khandakhan zamtaric ki gazapkhulia #ursaband|ჯგუფი ურსა / Ursa band official
+ka|ახალი ქართული სიმღერა 2026 -  დაგელოდები / axali qartuli simgera 2026 - dagelodebi|ქართული სიმღერები / G-Studio
+ka|ვინ დამწყევლა - იეთიმ გურჯი|ფლეილისტი
+ka|ქართული ხმები - აჭარული/Georgian Voices - Acharuli|ანსამბლი “ქართული ხმები”
+ka|JIKKS - J I K K S (OFFICIAL MUSIC VIDEO)|JIKKS
+ka|Boris M - იანვრის თოვლი(RMX) (Ianvris tovli) / New Georgian Music 2026 / საუკეთესო ქართული სიმღერები|Boris M
+ka|ქართული ხმები - გული მღერის, სული მღერის (გოგლაურა) /Georgian Voices - Guli Mgeris (Goglarua)|ანსამბლი “ქართული ხმები”
+ka|თეონა / teona|ქართული სიმღერები / G-Studio
+ka|მთავრდება წელი|Boris M
+ka|მერაბ კაშია მე რომ მენატრება ქართული სიმღერები / merab kashia me rom menatreba qartuli simgerebi|ქართული სიმღერები / G-Studio
+ka|Max.95 - არაფერი არი მზის ქვეშ ახალი|LTFR
+ka|🎤 გოგა მესხი & ქეთი ჭანტურიძე – დავბრუნდები / კარაოკე ვერსია|Goga Meskhi
+ka|NATIYA - Теплий сніг|NATiYA
+ka|ქართული ხმები - ,,გარეკახური საჭიდაო" /Georgian Voices - Garekakhuri Sachidao|Georgian Voices / ქართული ხმები
+ka|რა უცნაური გოგო ხარ / Music art Geo|MUSIC ART GEO
+ka|ლოდინის გზაზე ♫ Geo TV ♥️ lodinis gzaze|Geo TV
+ka|Gudanis jvari (Remake)|აფროდიტი
+ka|ურსა - დრო/Ursa - Dro|ჯგუფი ურსა / Ursa band official
+ka|GZEBIA SHORI (feat. Thamliani)|Revaz pipia
+ka|მაგარი ახალი წელი გელოდებათ👌|Lela Tsurtsumia Official
+ka|ავადა ვარ, ავადა|ანსამბლი "ქართული ხმები"
+ka|U CAN'T CONTROL ME|Nini Iris
+ka|Kargi iko ar gametsan (Baiati)|ანდამატი
+ka|ნოე - შენზე თქვეს გაგითხოვდაო /// Noe - shenze tkves gagitxovdao|KARTVELI
+ka|რა უცნაური გოგო ხარ|ქართული სიმღერები85
+ka|Max.95 - Jet Fuel|LTFR
+ka|Menatreba|Nini Badurashvili
+ka|ლელა წურწუმია - სადა ხარ / Lela Tsurtsumia - Sada Khar|Lela Tsurtsumia
+ka|Vazi|Mgzavrebi
+ka|Nami Vels|33A, Niaz Diasamidze
+ka|Mtvare|Mgzavrebi
+ka|Ai Mtazeda|Reggaeon, 33A, Niaz Diasamidze
+ka|Nini Badurashvili - chumad minatre|90s TM
+ka|Mgzvarebi Cremlebs Tuchebze|mariambelqania
+ka|KayaKata - Polo Palace [prod.Sabanadze]|LTFR
+ka|Suleli Tsvima|Lela Tsurtsumia
+ka|Gandagana|Basiani Ensemble
+ka|Shen Wamodi|Masteri
+ka|Siyvaruls Ver Gagatan|Masteri
+ka|Idumali Ghame|Lela Tsurtsumia
+ka|Kagaldis Gemi|Irakli Charkviani
+ka|Nino Katamadze-Once in the street|Hasul Karina
+ka|KayaKata - Kaya Mango|LTFR
+ka|Megi Gogitidze- Ertad Viarot მეგი გოგიტიძე -ერთად ვიაროთ|TBT's Channel
+ka|მგზავრები - ისევ და ისევ / Mgzavrebi - Isev da Isev|Alexander Ghughunishvili
+ka|Mjera Tsa Kavkasionis|33A, Niaz Diasamidze
+ka|Irakli Charkviani - Menatreba|Dato Kalandadze
+ka|Gala|Mgzavrebi
+ka|ai dunia / აი დუნია / REGGAEon /|KACHO
+ka|Mikvarxar Tavadvickebit|Nino Chkheidze
+ka|Nino Chkheidze Dardimandi Kharo|Nino Chkheidze
+ka|Song Of A Laz Girl|Lela Tsurtsumia
+ka|Katie Melua - Satrpialo - live from Admiralspalast, Berlin|convar HUN
+ka|Tchuta Tchani|Lela Tsurtsumia
+ka|ირაკლი ჩარკვიანი - მე მინდა შენთან / irakli charkviani - me minda shentan|Georgian Music
+ka|Tsisperi Trio - Sakartvelo Lamazo|Gvantsa Todua
+ka|გაზაფხული შემოსულა ლეეეენ  spring comes,len|cici2288
+ka|ცისფერი ტრიო   გადამრიე|Giorgi Samkharadze
+ka|"Mkhiaruli romani"  - Imghere rame იმღერე რამე|BravaEncore
+ka|Trio Simi - Cisferi Kesanebi|AmiranTs
+ka|Jansug Kakhidze The Moon over Mtatsminda/მთაწმინდის მთვარე|ditogam
+ka|Eka Mamaladze - Gogov gogov shavtvala|bacho0000
+ka|Datuna Sirbiladze-Tu Sibere|chagelag
+ka|ეკა გამცემლიძე  - счастья нет, нет, нет|eka gamtsemlidze
+ka|ისევ შენ, და ისევ შენ/You and you ones again - Vano Saradjishvili|ditogam
+ka|Tamta Tskhvitava|Lasha Demetrashvili
+ka|დები იშხნელები - არ დაიჯერებ|Christine Robakidze
+ka|იშხნელები - ციცინათელა Ishkhnelebi - Cicinatela|Ana Goguadze
+ka|დები იშხნელები ყოველ სნეულებაზე / Debi Ishkhnelebi - Kovel Sneulebaze|Achiko Kinkladze
+ka|გოგი დოლიძე გავა დრო და მოვუყვებით შვილებს|nino axalkatsi
+ka|დავით არჩვაძე & ნეკა სებისკვერაძე - "ყელსაბამი" Davit Archvadze & Neka Sebiskveradze - "Kelsabami"|Sofia Nioradze
+ka|კარგი იყო არ მენახე თავიდან.|david zurabishvili
+ka|ჩემი ქუთაისი|Fox
+ka|მანანა მენაბდე და სოლომონ გორთამაშვილი საპოვნელა Sapovnela Georgian Romance|Achiko Kinkladze
+ka|Gogi Dolidze - Rac Am Qveynad Siyvaruli Mepobs|giusha86
+ka|nugzar apkhaidze - racha monatreba|ikamegrela
+ka|გოგიტა ჭყონია|kaki33a
+ka|მიშიკო შენგელია & ზაურ ბოლქვაძე / ქალაქური მელოდიები / ფონდი "იავნანა"|Teo Jorbenadze
+ka|ინოლა გურგულია - ადამიანი|begiroquai
+ka|ინოლა გურგულია ზღვას აწვიმს|Paata Nikuradze
+ka|ლიზა ბაგრატიონი - დაღამებას სევდა მოაქვს|Niniko
+ka|გია ყანჩელი - Gia Kancheli -  "როცა აყვავდა ნუში"|ქართველი კომპოზიტორები
+ka|Manana Menabde - White Roses/ მანანა მენაბდე - თეთრი ვარდები|Ana Goguadze
+ka|Guram tamazashvili - Vardebi ar arian|Rezi Headson
+ka|#აკუსტიკა Salio & The Quintessence - რომანსი კინოფილმიდან „დღე უკანასკნელი, დღე პირველი“|აკუსტიკა • Akustika • 1TV
+ka|მუსიკა ფილმიდან "პასპორტი" / музыка из к/ф "Паспорт"|ნიკა ტურაბელიძე
+ka|მარიამ ქირია - ინათებს მალე|Mariam Kiria
+ka|ინოლა გურგულია - რწმენა/ Inola Gurgulia - Belief|Tamar Mamardashvili
+ka|Inola Gurgulia - Pipkebi|Ethnik jr
+ka|ინოლა გურგულია - საქანელა|krrgnn
+ka|ინოლა გურგულია ძეგლად გადმომეფარე|Data Tsintsadze
+ka|რად გინდა? - ინოლა გურგულია •  Why Do You Need It? - Inola Gurgulia|Anamaria __
+ka|გია ყანჩელი - ,,ყვითელი ფოთლები''|Irakli Tcheishvili
+ka|ინოლა გურგულია - მოვალ / Inola Gurgulia - Moval|Aljaž Ciber
+ka|ცისფერი ტრიო / ოთხი სიმღერა|EZ ART
+ka|რევაზ ლაღიძე - გულს რად მიკლავ [1957]|Lasha Gabunia
+ka|Revaz Lagidze - წუთისოფელი|Lord George
+ka|[MyMus.Ge] მუსიკა კინოფილმიდან ''სხვისი შვილები'' / Musika kinofilmidan "Sxvisi Shvilebi"|MyMus•Ge Official
+ka|ოთარ რამიშვილი - ფული|Saba Zamtaradze
+ka|ოთარ რამიშვილი. ფეხსაცმელი გამიცვდა...|Dali Ebralidze
+ka|ფუტკრის პროდუქტები - Otar Ramishvili - Futkari|13Mrbee
+ka|იასამანს დაეკარგა ფერი💜💜iasamans daekarga feri💜💜|ქართული სიმღერები
+ka|ჯემალ ღაღანიძე და კარლო პაპა "იასამანს დაეკარგა ფერი"|Ivane Ivanishvili
+ka|გადაცემა სალონი.  მედეა კარტოზია, ორი სიმღერა. 2000 წ   .ოპ. გია  კაიშაური.|გადაცემა სალონი
+ka|ზაურ ბოლქვაძე და ქართული ხმები - სიყვარულის გამხელა|ანსამბლი “ქართული ხმები”
+ka|Tamta Tkhvitava - Moval|Zurab Tsertsvadze
+ka|Tamta Tskhvitava = Shenamde|BRAVORECORDSMUSICTV
+ka|ტრიო სიმი - ქუთაისო ჩემო / Trio Simi|MakoMako4848
+ka|იაგუნდი - მარიამ ქირია Yagundi - Mariam Kiria|Mariam Kiria
+ka|მარიმ ქირია - ანგელოზად მოხვალ|Mariam Kiria
+ka|მარიამ ქირია - Თოლია "თოჯინები იცინიან"|Mariam Kiria
+ka|მარიამ ქირია - მელიქიშვილის გამზირი|Mariam Kiria
+ka|მარიამ ქირია - ლურჯი იები|Mariam Kiria
+ka|მარიამ ქირია - მრუდე თუ გაქვს ხელი - Take Five|Mariam Kiria
+ka|მარიამ ქირია - ჩემო კარგო ქვეყანავ|Mariam Kiria
+ka|მარიამ ქირია - გაზაფხულის ბრალია|Mariam Kiria
+ka|Ia Shugliashvili ია შუღლიაშვილი - ძეგლად გადმომეფარე (რა კარგი ხარ რა კარგი)|Zaza Barvaza
+ka|ალუბლები შესულიყვნენ მწიფობაში|Lado Bichashvili
+ka|უკანასკნელი მეფაიტონე (feat. ბუბა კიკაბიძე)|გოგი ცაბაძე
+ka|მდინარე|maikeru
+ka|მე ვიცი|maikeru
+ka|17 ნომერ სახლში|maikeru
+ka|just like you|maikeru
+ka|ვარსკვლავების ჯემი|maikeru
+ka|07:25|maikeru
+ka|dress|maikeru
+ka|თმაში ჭაღარა შემერია / My Hair Has Gone Gray - ჯ. კახიძე, ნ. ბრეგვაძე, ც. საყვარელიძე / J. Kakhidze (feat. ნინო საყვარელიძე & Nani Bregvadze)|Jansug Kakhidze
+ka|საბუდარელი ჭაბუკი / A Fellow from "Sabudara" - Various Artists (feat. ეკა მამალაძე, გოგი დოლიძე, Vakhtang Kakhidze & Nani Bregvadze)|Jansug Kakhidze
+ka|ქარი მღერის - ქართული კინომუსიკა|Efemia Chavchanidze
+ka|კარგი ხარ გოგოვ|ანსამბლი “ქართული ხმები”
+ka|#აკუსტიკა SALIO- ყვითელი ფოთლები / SALIO - Kviteli Potlebi (Yellow Leaves)|აკუსტიკა • Akustika • 1TV
+ka|Teatraluris kvarteti - ra gindoda|Keti Berdzenishvili
+ka|გიგა ჯალაღონია, მამუკა ხუციშვილი, თათია დარსანია & ნატალია ივანიშვილი - შენზე ნაზი ოცნება|აკუსტიკა • Akustika • 1TV
+ka|საზამთრო / Watermelon - ჯანსუღ კახიძე & გოგი დოლიძე / Jansugh Kakhidze & Gogi Dolidze (feat. გოგი დოლიძე)|Jansug Kakhidze
+ka|#აკუსტიკა 🎼 თათია დარსანია და ონისე კახნიაშვილი - ციცინათელები|აკუსტიკა • Akustika • 1TV
+ka|Teona Qumsiashvili Xma ucnauri sidzvele ucoz net|goga gvamberidze
+ka|Shvidkaca - Racha Chemi Siyvaruli|welcome georgia
+ka|თუ ასე ტურფა იყავი.ჰამლეტ გონაშვილი|Geoika
+ka|ყვავილი თოვლზე (feat. თამრიკო ჭოხონელიძე)|რევაზ ლაღიძე
+ka|რევაზ ლაღიძე - კარკუჩით ჩამაიყვანეს|David Danelia
+ka|ქარი კვლავ არხევს ნაცნობ ლელიანს - ინოლა გურგულია - კინოფილმიდან „დღე უკანასკნელი, დღე პირველი''|S U
+ka|ფოსტალიონის სიმღერა - დავით თორაძე|G
+ka|შემოდგომის ნისლია|temo berishvili
+ka|dagedzeb da ver gpoulob|Anton Shaduri
+ka|ჩემო ჩიტუნია|david zurabishvili
+ka|ვოკალურ ინსტრუმენტული ტრიო "შაშვები" - ჩემო ჩიტუნია|ქართული მუსიკა ვინილზე / Georgian Music On Vinyl
+ka|Shentan|Inola Gurgulia
+ka|Ana Uznadze/ანა უზნაძე - ,,დიპლიპიტო" გადაცემა ,,მელორამა".|Ana Uznadze
+ka|დათო არჩვაძე და თეატრალურის კვარტეტი ფარვანა|DardiMandi TV
+ka|ვაშლის გამყიდველო|ZumbaLand
+ka|Zumba Da 33A (feat. Zumba)|Niaz Diasamidze, 33A
+ka|Stefane & Tamuna Amonashvili (Mova)|xoxobi
+ka|MAMUKA ONASHVILI- IS SXVA|Kartul Sulovani official channel
+ka|02 Quchis Bichebi-Mihvarhar.mpg|wishnya100
+ka|Quchis Bichebi - ertaderti xar (Street Boyz - you are the one)|Zura Khachidze
+gw|Nagani Bazar [Full Song] Taka Chhan Ta Tak Taka|Chhotu Chaliya, Narendra Singh Negi
+gw|अभी बुनाई 100 क्यू नोट # Abhi Bunai 100 Ku Note # Uttrakhandi Garhwali # Narendra Singh Negi|Rama Cassettes
+gw|टिहरी डूबन लग्यू चा # Tihri Duban Lagu Cha# Garhwali Uttrakhandi # Basant Aege # Narendra Singh Negi|Rama Cassettes
+gw|Garhwali geet ।। खुदेड़ गीत' बास बास घुगूती ।। स्वर और रचना शकुन्तला कैन्तुरा नेगी ।।|Shakuntala Production
+gw|Ghagri Ka Ghera|Anuradha Nirala, Narendra Singh Negi
+gw|चांदी बटना भैजी # Chandi Batna Bhaiji # Uttrakhandi Garhwali # Meri Bhanuli # Rohit Chuhan # Kalpana|Rama Cassettes
+gw|इख मा छूई उख मा छूई # Ikh Ma Chui Ukh Ma Chui # Uttarakhandi Garhwali # Chuyal # Narendra Singh Negi|Rama Cassettes
+gw|Khudeni Na Rayee|Vinod Sirola
+gw|Baramasa|Vishal Sharma, Meena Rana
+gw|Ghughuti (Video Song) / Kishan Mahipal / Latest Uttarakhandi (Garhwali) Song / Himalayan Films|Himalayan Films
+gw|के माना बोलेया भैजू ,जानानी कू # Ke Mana Boleya Bhaiju # Uttrakhandi Garhwali # Narendra Singh Negi|Rama Cassettes
+gw|Oye Lachhi Ghour|Chhotu Chaliya, Narendar Singh Negi
+gw|पल्या गो की सुरजा # Palya Gaon Ki Surja # Uttrakhandi # गढ़वाली # Garhwali # Virender Rajput # Meena|Rama Cassettes
+gw|Shyali Gayo Launu Aeja [Full Song] Bedu Pako Barahmasa|Manglesh Dangwal
+gw|Yo Macho Ka Bana (Aankhu Ki Tis)|Rajju Visst, Meena Rana
+gw|Meri Bijora|DR Pritam Bhartwan, Meena Rana
+gw|Ghar Bati Chitthi Aegyayee|Narendra Singh Negi
+gw|के का मनै की के ने नी जानी # Ke Ka Manai Ki Ke Ne Ni # Garhwali # Basant Aege # Narendra Singh Negi|Rama Cassettes
+gw|Tyara Roop Ki Jhol Ma (Bhurans)|Narendra Singh Negi
+gw|Ghuguti Ghuron Laigi|Narendra Singh Negi
+gw|Danda Dharu Ma (Rumuk)|Narinder Singh Negi
+gw|Maalu Gauralu Ka Beech|Rajendra Prasanna / K.K.Singh
+gw|Geet Lana Taandi Bal|Narendra Singh Negi
+gw|Tibari Maa (Takk)|DR Pritam Bhartwan
+gw|#VIDEO Garhwali Song / मेला खोलौ मा / Narendra Singh Negi / न्यू गढ़वाली सांग / Mela Kholo Ma  NEELAM|Neelam Uttrakhandi
+gw|Otuwa Belena|Rajendra Prasanna / K.K.Singh
+gw|Tonsa Boo [Full Song] Saruli|Rajendra Prasanna / K.K.Singh
+gw|Teelu Bakhri [Full Song] Syani|Narendra Singh Negi
+gw|Ranikheta Ramdhola / Kishan Mahipal / रानीखेत रामढोला / Uttarakhandi(Garhwali) Song / HimalayanFilms|Himalayan Films
+gw|Himala Haaun Kauta Video Song Garhwali - Narendra Singh Negi, Anuradha Nirala|Anuradha Nirala, Narendar Singh Negi
+gw|Rami Bourani Part 3 (Visit GarhwaliTube.tk)|Garhwali Tube
+gw|Teri Ankhiyon Ka Sawaal|Meena Rana, Narendar Singh Negi
+gw|Le Pothuli Ko Maas (Lokgeet)|Rajendra Prasanna / K.K.Singh
+gw|Ghut Ghut Baduli Lagi Ch [Full Song] Tumari Khud|Kumar Vishu
+gw|"ब्वारी देखण" डुटीयाळों क यख //पार्ट -1 उत्तराखंडी सुपरहिट पारिवारिक फिल्म। // Garhwali Film//|Uttarakhandi Kalakaar UK13
+gw|बंगाण की संस्कृति भाग-2/Video-Om Badhani|Om Badhani Official
+gw|आपके ईंधन की गुणवत्ता और मात्रा की जांच कैसे करे?|Indian Oil Corporation Limited
+gw|घास काटी घासिलो मेरी भाना प्यारी # Ghas Kati Ghasilo # Uttarakhandi Garhwali # Pritam # Meena|DR Pritam Bhartwan
+gw|Selku Melu / Pratham Singh Chauhan & Manju Nautiyal / Maa Sherawali Films / Sameshwar Devta|Maa Sherawali Films
+gw|मन भरमैगै / Lata Mangeskar / Superhit Garhwali Song/ Man Bharmege / Garhwali Song / Himalayan Films|Himalayan Films
+gw|Mera Danda Nagraj by Manoj Mandrwal // Devotional  Latest HD Video Garhwali Song /|Himalayan Films
+gw|Tehri Bazar Garhwali song by Kishan Mahipal and Meena Rana / Alok Kothiyal & Nidhi Thapliyal|Himalayan Films
+gw|MUKHJATRA KE AULU - Jitendra Panwar / From Yaad Aali Tehri Film / Garhwali Song|Himalayan Films
+gw|hori ku khillaya - Narendra singh Negi Holi Celebration Garhwali song - Live|Himalayan Films
+gw|Hori hai Garhwali Song - Narendra Singh Negi at his house|Himalayan Films
+gw|YE MAULYAR YE MAINA / Jitendra Panwar / Poonam Negi / Garhwali Romantic Song|Himalayan Films
+gw|Jhumki / Priyanka Meher / New Kumaoni Song 2024 / Shweta Mahara & Shub Chandra / New Pahadi Song|Mashakbeen
+gw|NANDNA / नंदना / LATEST UTTRAKHANDI SONG 2024 / DARSHAN FARSWAN / DEEPA NAGARKOTI|Himadri Films
+gw|Teri Swani Mukhadi / New Garhwali Song 2024 / Virendra Rajput / Akash Negi Bunty & Ishika Bisht|BlueRed Production
+gw|Thumka Nonstop New Pahari Song 2024 / Ajay Chauhan (Natti Star)/ Music Rohit Modka|Natti Star
+gw|Makhu Janu|Keshar Panwar
+gw|Baleno / New Kumauni Song 2024 / Inder Arya / Bhawana Kandpal & Pawan Pahadi|BlueRed Production
+gw|Mai Chu Beautiful / New Kumauni Song 2024 / Nand Kishor Pandey & Mamta Arya / New Garhwali Song|Mashakbeen
+gw|Bhabar Ni Jaunla|Narendra Singh Negi
+gw|चिट रुमाल 2 ( Malumati ) Gajendra Rana / Neeru Bora & Rahul Sharma / New Garhwali Song|Chanda Pahadi
+gw|Hawaldaar Bhina / Lalit Gityar & Mamta Arya/ Ajay S, Bhawana K & Ruchi R/ New Kumauni Song 2024|Gaura Music Production - Uttarakhand
+gw|Surma Bindi / Keshar Panwar / Anisha Ranghar / Garhwali Song 2024 / Pahad Soundbox|Pahad Soundbox
+gw|Hathyon Dhaguli / New Garhwali song 2024 / Ne-Yo Pharswan / Neeru / Riya / Uttarakhand Folk Song|Dindyali
+gw|Tamasu|Manju Nautiyal
+gw|JAANU /Sandeep Sonu /New Kumaoni Song 2024/ Nitesh Bisht / Ajay Solanki & Neeru Bora /Sohan Chauhan/|Mannmalang Uttarakhand Films
+gw|Cinema Hall I New Garhwali Song 2024 I Rohit Chauhan & Meena Rana I Akash negi & Diksha bhadoni|PR Films Production
+gw|रूपसी - Rupsi / Sahab Singh Ramola & Akanksha Ramola / New Garhwali Song 2024|Gaura Music Production - Uttarakhand
+gw|NEW KUMAONI SONG 2024 // MERI PARULI, SINGER-JAGDISH KANDPAL / SANJU SILODI / BHAWANA KANDPAL|MPH-Manikarnika Productions house
+gw|Gussa Na Kar / New Garhwali Song 2024 / Ruhan Bhardwaj & Karishma Shah / Bhawana Kandpal Ankit Kumar|Mashakbeen
+gw|Gauchar Ka Saina / गौचर का सैंणा / New Garhwali Song 2024 / Sandeep Dhoundiyal & Rachna Bhandari /|Mashakbeen
+gw|Hoshiyar Bwari|Mamta Arya
+gw|Teri Maya Ku Rogi / New Garhwali Song 2024 / Vivek Nautiyal & Anjali Khare / Nishu Upreti & Nuts|U K Films Studio
+gw|Halke Mai|Anita R panwar, Mahesh Kumar
+gw|BAJILA /  SAURAV / AMIT / ANJALI / PRATIKSHA / AJAY / AKASH / PRACHI / AARU / UTTARAKHANDI SONG|RS Rising
+gw|Thumka Landi Thum Thum /Latest Garhwali song 2024 / Dhanraj Saurya / Dotiyal Music Production|Dotiyal Music Production
+gw|Nauni Uttrakhand Ki / नौनी  उत्तराखंड की / New Garhwali Song 2024 / Garhwali Song / SNN Films|SNN Films
+hr|Coco Cola (Lyrical Video) Ruchika Jangid / Kay D / New Haryanvi Songs Haryanavi 2021 / Nav Haryanvi|Manisha Sharma
+hr|Kale Kagaz Amanraj Gill / Pranjal Dahiya / Shiva Choudhary / New Haryanvi Song 2023|Nav Haryanvi
+hr|Kale Kagaz|Shiva Choudhary, Amanraj Gill
+hr|Dug Dug|Raj Mawar, Ashu Twinkle
+hr|Hopeless|Amanraj Gill, AJ Fakira, Prem Lata
+hr|Gunehgar|Raju Punjabi, Kd Desirock
+hr|Kaise Ho|Bintu Pabra, Shiva Choudhary
+hr|Circle|Amanraj Gill, Manisha Sharma
+hr|Toom|Surender Romio, Mukesh Jaji, Ak Jatti
+hr|Rao Sahab Drill|Sdee, Vkey
+hr|Byah Di Anpadh Hali Se|Raj Mawar
+hr|Bullet Pe Gediyan|Ashu Twinkle, Fiza Choudhary
+hr|Bhaga Aale|Amanraj Gill, Sushila Takhar, Pranjal Dahiya
+hr|Lehanga|Sushila Nagar Takhar, Raju Punjabi
+hr|Bhabhi Levan Aaye|Surender Romio, Pranjal Dahiya, Ruchika Jangid
+hr|Dada Ravan|Gulzaar Chhaniwala
+hr|Bau Ji|Mohit Ladhotiya
+hr|Susre Ki Choudhar|Manisha Sharma
+hr|Balam Alto|Vandana Jangir
+hr|Bye Darling|Kd Desirock, Ghanu Music
+hr|2 Kilo Perfume|Komal Chaudhary, Sandeep Surila, Ajay Hooda
+hr|Saadi Bholi|Preeti Choudhary, Amanraj Gill, AJ Fakira
+hr|Beedi|RB Gujjar, Kd Desirock
+hr|Ghunghat|Somvir Kathurwal
+hr|Lanka Lutegi|Surender Romio, Renuka Panwar
+hr|Paranda|Renuka Panwar
+hr|Baithungi Piya Bolero Mein|Amit Dhull, Ak Jatti
+hr|Gulabi Suit|Ajay Bhagta, Ghanu Music
+hr|Kaun Marvana|Amar Karnawal, Priyam, Masoom Sharma
+hr|Jat Jatni 2|Sukh Deswal
+hr|Birthday|Bintu Pabra, Komal Chaudhary
+hr|Naagni|Gulzaar Chhaniwala
+hr|Protocol|Amanraj Gill, Rashmi Nishad
+hr|Shock|Amanraj Gill, Jaya Rohilla
+hr|Khauf|Manisha Sharma, Masoom Sharma
+hr|Shok Albadi|Masoom Sharma
+hr|Button|Manisha Sharma
+hr|Gundagarh : Sukh Deswal Shiva Choudhary / Bintu Pabra / New Haryanvi Song 2026|Adit Muxic, Shiva Choudhary, Sukh Deswal, Bintu Pabra
+hr|Aaiye Re Kabootri|Surender Romio, Nonu Rana
+hr|Hathkadiyan|Gauhar Dhillon, Amanraj Gill
+hr|Desi|Khasa Aala Chahar, Kd Desirock, Ghanu Music
+hr|Jaata Ki Baraat|Balraj Nain
+hr|Baaz|Masoom Sharma
+hr|Nishana|Devender Ahlawat
+hr|Kurto Pajamo|Ruchika Jangid
+hr|Jat Jatni|Sukh Deswal
+hr|Maai|Khasa Aala Chahar
+hr|Salam|Bintu Pabra
+hr|Gift Me Gun Karde|Ruchika Jangid, Masoom Sharma
+hr|Confuse Darling|Swara Verma, Masoom Sharma
+hr|Rainbow|Khasa Aala Chahar, Ghanu Music
+hr|Haske Gayi|Raj Mawar
+hr|Dhunge Mare Se Kati Bairan Bhar Bhar Ke / Raju Punjabi, DK / New Haryanvi Songs Haryanavi 2021|Sushila Thakar, Raju Punjabi
+hr|2 Hansa Ka Joda|Manisha Sharma, Mohit Majreya, Raju Gudha, Vishvajeet Choudhary
+hr|Hodd|Devender Ahlawat
+hr|50 Kg Girl|Ajay Hooda, Bali Sharma, Its Harrish
+hr|Plazzo|Kd Desirock, Ghanu Music
+hr|Teri Bhaan Ka Rola / Uttar Kumar, Raju Punjabi / Latest Haryanvi Songs Haryanavi 2019 / Nav Haryanvi|Ghulam Abbas
+hr|Gangwar|Krishan Madha, Ashu Twinkle
+hr|Parichay|Amanraj Gill, Gauhar Dhillon, Mackey Muzic
+hr|Jutti Tilledar|Surender Romio, Renuka Panwar
+hr|Peele Peele|Khasa Aala Chahar
+hr|Hurr Hurr|RP Singh
+hr|Maa Ki Su|Ajay Bhagta, Ghanu Music
+hr|Hooke Aala Jaat|Raju Punjabi
+hr|Jale 2|Shiva Choudhary, Sapna Choudhary
+hr|Matak Chalungi|Raj Mawar, Manisha Sharma
+hr|Fouji Fojan 2|Aamin Barodi, Sapna Choudhary, Mahi Panchal
+hr|Cheli|Harry Lather, Yashika Sharma
+hr|KD DESIROCK : Meri Family Ne Chahiye Clean Save Banda / Pranjal Dahiya / Haryanvi Song 2024 (feat. Pranjal Dahiya)|Komal Chaudhary
+hr|Bahu Chaudhariya ki (feat. Aman Jaji & Pranjal Dhahiya)|Raj Mawar, Anjali 99
+hr|Lofar|Masoom Sharma, Swara Verma
+hr|Byah Ke Lavange (feat. Sachin Jaat)|Masoom Sharma, Ashu Twinkle
+hr|Iski Bhen Ki Maje Maje (feat. Nisha Bhatt)|Preet Sandhu, Crowny
+hr|Russian Bandana|Dhanda Nyoliwala
+hr|Gaadi Kaali Song / Neha Kakkar / Rohanpreet Singh / Raees / Saga Sounds / Punjabi Song|YRF
+hr|Saiyaan Ki Bandook (feat. Pranjal Dahiya & Nawazuddin Siddiqui)|Jaani, Sonu Thukral, Renuka Panwar
+hr|Ego Killer|Dhanda Nyoliwala
+hr|Dar Ka Naam|Shrikant kasana, Tushar Payla, Gyanender Shardhana
+hr|Chambal K Dakku (feat. Ruba Khan)|Masoom Sharma, Rahul Muana, Swara Verma
+hr|Defender|Mankirt Aulakh, Renuka Panwar
+hr|Daur|Gulzaar Chhaniwala
+hr|About Me|ADDI KALYAN
+hr|Block|Dhanda Nyoliwala
+hr|Mote Peg 2 (feat. Alankrita Sahai)|Sumit Parta, Shine
+hr|Morni (feat. Bhumika Sharma)|Raftaar, Sukh-E Muzical Doctorz
+hr|Warning|Addi Kalyan
+hr|Chilam Ke Sutte|Harsh Gahlot, Raj Mawar, Aman Jaji
+hr|Chacha Tau Ke / Masoom Sharma, Ashu T / Khushi Baliyan, Manjeet Mor / New Haryanvi Song 2023|GSC MUSIC
+hr|Sector 15|Khasa Aala Chahar, Ghanu Music
+hr|Rayfal|Saurav U
+hr|Nanhe Nanhe Ghungroo|Manish Tyagi KTC, Varunesh Baisla
+hr|Banno|Renuka Panwar
+hr|Rao Sahab Rollin' (feat. Elvish Yadav)|Vkey, SDEE
+hr|Attitude|Raj Mawar
+hr|Thaari Bhabhi|Sumit Parta
+hr|SHEESHA|Swara Verma, Mitta Ror
+hr|Why Parta?|Sumit Parta
+hr|Jaat Intro|Ajay Bhagta, Manisha Sharma
+hr|Tauba Tauba|Khasa Aala Chahar, Ghanu Music
+hr|Petrol|Bintu Pabra
+hr|Financer|Bintu Pabra, Shiva Choudhary, Bamboo Beats
+hr|32 Kille (Lyrical Video) / Mohit Takhar & Manish Dathak / New Haryanvi Song 2026|TrackLyn
+hr|Chori College Aali Mangali Aala Deep / Bali Sharma/Lakshay Dahiya/New Haryanvi Song|Pure Desi Music
+hr|Total|Rawme Hooda, Nishael
+hr|Sexy Pose Billa Sonipat Ala / Lakshay Malik / New Haryanvi Songs 2025|Billa Sonipat Ala
+hr|R MAAN : KATAARI / (OFFICIAL MUSIC VIDEO) / NEW HARYANVI SONGS HARYANVI 2025|R Maan
+hr|Rola Choudhar Ka Full Video Song / Khasa Aala Chahar Ditto Music / New Haryanvi Songs Haryanvi|Single Track Haryanvi
+hr|Raat Ke Shikari|Masoom Sharma
+hr|Kamar Kamar Billa Sonipat Ala / Lakshay Malik / New Haryanvi Songs 2025|All Good Music
+hr|Bhartar|Sumit Parta
+hr|Aangli Hawa Me Ashu Twinkle/ Manish Sonipat Aala / New Haryanvi song Haryanvi 2024|Manish Sonipat Aala, Ashu Twinkle
+hr|Report Okay /Fiza Choudhary, Mohit Takhar Mangali Aala Deep/ New Haryanvi Song 2025|TrackLyn
+hr|Ghane Gande|Sumit Parta
+hr|4 Aadmi|Sumit Parta, Mr. Maxxx
+hr|Control - Sintaa / Muskan Thakur / Riyaazi / MP Sega/Latest Haryanvi Songs|Prime Time Originals
+hr|Tagde Karam|Sumit Parta, Xtacy
+hr|Mahila Mittar (feat. Khushi Baliyan)|Kulbir Ahlawat, Masoom Sharma, Komal Chaudhary
+hr|Current|Amanraj Gill
+hr|Nazra Ke Teer|Vikram Sarkar, Guri Nimana
+hr|Mia Cara|Dhanda Nyoliwala
+hr|BLACK RIDE|Dhanda Nyoliwala, Hammy Muzic
+hr|Bolero (feat. Pranjal Dahiya)|Prince Narula, Komal Chaudhary, Jaymeet, Raees
+hr|Raja Ka Chora|Masoom Sharma
+hr|Blender (feat. Dev Chouhan & Pooja Saxena)|Masoom Sharma, Swara Verma
+hr|Beretta|Amanraj Gill, Jaya Rohilla
+hr|Seet Lehar|Filmy, Riyaazi
+hr|Not Guilty|Dhanda Nyoliwala
+hr|Green Flag|Vikram Sarkar
+hr|Tag Awara Ke|Amanraj Gill, Shiva Choudhary
+hr|Yaari|Masoom Sharma, Rohit Lamba
+hr|Naam Chale|Vikram Sarkar
+hr|Knife Brows|Dhanda Nyoliwala
+hr|Bairan|Banjaare
+hr|Kaali Gaadi|Amit Saini Rohtakiya
+hr|Naina Te War (feat. Riya Baliyan)|Lakshay Dahiya, Bali Sharma, Vampire
+hr|Mard|Amar Karnawal, Pinna Music, Masoom Sharma
+hr|32 ke Fire|Masoom Sharma, Ashu Twinkle
+hr|Mithi Bole Bangro|Masoom Sharma
+hr|2 Numbari|Manisha Sharma, Masoom Sharma
+hr|Sharp Shooter Masoom Sharma / Kay D / Jatin / Ruba/New Haryanvi Song/@GoldenTunes1|Ruba Khan, Ashu Twinkle, Masoom Sharma
+hr|Mard official song|Masoom Sharma
+hr|Khatole 2 (feat. Manjeet Mor, Chahal Saab & Vikash Rajana)|Masoom Sharma
+hr|Pistol Bole Gi (feat. Aarohi Raghav & Kay D)|Sheenam Katholic, Masoom Sharma
+hr|Syahi|Khasa Aala Chahar
+hr|Jija Ji - New Haryanvi D.j Song / Meeta Baroda New Song / Anshu Choudhary - New Haryanvi Song 2024|Milan Records
+hr|Pataka Bol Ja|Rk Crew, Rahul Puthi, Ashu Twinkle
+hr|Haryanvi Song|Diler Kharkiya, Shiva Choudhary
+hr|Moto|Ajay Hooda, Harjeet Deewana
+hr|Baba Ji (feat. Sapna Choudhary)|Vishu Puthi
+hr|Jogi Bangya Re|UK Haryanvi
+hr|लिख देगा के JAANI 2 (Female Reply) (feat. Mahi Dhaka & Sintaa)|Heer, Samvee
+hr|Bhirad Lad gi|Masoom Sharma, Ashu Twinkle
+hr|Tabizi - Shiva Choudhary, Feat.Vivek Raghav / New Haryanvi Haryanavi Songs 2025 / T-Series Haryanvi|T-SERIES HARYANVI
+hr|Nagan Si Lugai (feat. Manish Tyagi Ktc, Hema Chaudhary & RAHUL MULHEDA)|Farman, Farmani Naaz
+hr|Raakshas|Gulzaar Chhaniwala, Shine
+hr|Sheeshe Wali Chunni|Yo Yo Honey Singh
+hr|Aankhya Te Maregi (feat. Khushi Baliyan & Vivek Raghav)|Abhi Saini
+hr|Yanta (feat. Nawazuddin Siddiqui)|Raja, Renuka Panwar
+hr|Kabootri|Diler Kharkiya
+hr|काकी|Harjeet Deewana, Komal Choudhary
+hr|Bhole Tere Pyaar Me|Amar Karnawal, Pinna Music, Masoom Sharma
+hr|2 Dada|Ashu Twinkle, Masoom Sharma
+hr|World War|Saaaj Tomar, Chaahat, VJ Paul
+hr|Jalebi Sa Juda|Amit Saini Rohtakiya
+hr|Padosan|Raj Mawar, Ruchika Jangid
+hr|Rahul Puthi "JOGI" Gori Nagori / Vivek Raghav / New Haryanvi Video Songs 2023|T-SERIES HARYANVI
+hr|Khadi Matke (feat. Punit Choudhary)|Raj Mawar, Ashu Twinkle, Sapna Choudhary
+hr|Kangan Bholi Ke / Vishu Puthi / Ashu Twinkle / Divyanka Sirohi / Haryanvi Song 2023 / Official Video|Venga Haryanvi
+hr|Moti Chain|We Are One, Sukki, DC
+hr|Desi Chhora|Harjeet Deewana, Ruchika Jangid, Dhanesh Raj, Jitendra Raghuvanshi
+hr|Bhola Bhi Nachega|Harry Lather, Ashu Twinkle, Pinna Music, Masoom Sharma
+hr|Weapon|KD Desi Rock, Komal Chaudhary
+hr|Kallo|Komal Choudhary, Harjeet Deewana
+hr|Yadav Brand 2 (feat. Elvish Yadav)|Sunny Yaduvanshi, AK Rok, Nitesh Ujoli
+hr|Bhai Thanedaar (feat. Aman Jaji)|Manisha Sharma, Raj Mawar
+hr|Rubber|Khasa Aala Chahar
+hr|Daaku Daaku|Ashu Twinkle, Masoom Sharma
+hr|Halwa Sharir|RK Crew, Ruchika Jangid, Sumit Kaushik
+hr|Likh Dega Ke Jaani / Gold E Gill / Addi Kalyan / Raveena / Haryanvi Songs / Chora tha shida shada|Samvee, Gold E Gill
+hr|Haryana Hood Irshad Khan / Desi Balak Gama Ke / New Haryanvi Songs Haryanavi 2023|Irshad Khan
+hr|Desi Chori|Ruchika Jangid, Riyaazi
+hr|Barat|RK Crew, Ruchika Jangid
+hr|Babu|Khasa Aala Chahar
+hr|Chawal|Sumit Parta, Ashu Twinkle, Jaizeey, Khushi Verma
+hr|Khule Khule Baal|Gulshan Music, Masoom Sharma
+hr|Salute|Raj Mawar
+hr|Kaleshi Chori|VYRL Haryanvi
+hr|420 - Lambe Lambe Baal / Masoom Sharma, Ashu / Fiza Choudhary, Dev Chouhan / New Haryanvi Song 2023|GSC MUSIC
+hr|Carry Ankh|Sammi Nagra
+hr|Jale|Shiva Choudhary
+hr|Itna Bata De (feat. Pranjal Dahiya)|Gurlez Akhtar
+hr|System Pe System|R Maan
+hr|Court Me Goli|Rahul Puthi, Ashu Twinkal
+hr|GULLAK FOD KE|Rahul MULHEDA, Farmani Naaz
+hr|Kaliya Murad (feat. Ruba Khan)|Ajay Hooda, Sandeep Surila, Komal Chaudhary
+hr|Tuition Badmashi Kaa|Ajay Dhankhar, Manisha Sharma, Masoom Sharma
+hr|Pani Chhalke / Sapna Choudhary Dance Performance / New Haryanvi Songs Haryanavi 2022|Desi Geet
+hr|Khinch De Kaale (feat. Tina Singh & Sintaa)|Amit Dhull
+hr|Yai Re|Yo Yo Honey Singh
+hr|Gaam Ki Bahu / Renuka Panwar / Sapna Choudhary / Gaon Ki Bahu / New Haryanvi Song Haryanavi 2022|The Prince Yadav
+hr|Nache Darling|RK Crew, Narender Bagana
+hr|Aashiq|Billa Sonipat Ala
+hr|Kya Baat Hai|Manisha Sharma, Bintu Pabra, Sihag Muzik
+hr|Filam|Duryodhan Rana, Jaiveer Thakur, Prodbysoundscape
+hr|NO SNITCHING|Vin WRLD, Harshit Rao
+hr|Wake Up|Krish Rao
+hr|Banjaara Mai Tera|Banjaare, Roni
+hr|Barsaat|Banjaare, Roni
+hr|Fortuner|Raj Mawar, Ruchika Jangid
+hr|Bairi|Virat, Pradeep Solanki, Heena
+hr|Boom Shaka|KR$NA, Dhanda Nyoliwala
+hr|Kabze|Bintu Pabra, Shiva Choudhary
+hr|Aakh Ye Taalibaani (feat. Bali Sharma)|Manish Sonipat Aala
+hr|80 Lakh|D Naveen, Shiva Choudhary
+hr|Mithe Tere Bol Gora|Masoom Sharma
+hr|No Favours|Dhanda Nyoliwala
+hr|LANGUAGE PYAR KI [Tu Machli Me Pani Barga] Sandeep Surila / Arvind Jangid / Sakshi / Haryanvi Song|Sandeep Surila
+hr|KITAB (feat. Vipin Foji)|Mr Dutt
+hr|Old Money|Manya Yadav, Khasa Aala Chahar
+hr|Jadugarni|Riyaazi, Sintaa
+hr|Dhanda Nyoliwala - Do Numbari / Mirzapur The Movie / In Cinemas 4 Sep 2026|Dhanda Nyoliwala
+hr|Madam Ji|Amar Karnawal, Rekha Goswami, Masoom Sharma
+hr|Zigane|Shevv, Dhanda Nyoliwala
+hr|BEER KI BOTTLE|Sandeep Surila
+hr|Chill (feat. Shivani Yadav)|Shiva Choudhary, Kamal Digiya, Bintu Pabra
+hr|Licence Ka Asla|Masoom Sharma
+hr|Champ|Vikram Sarkar
+hr|Tough|Krish Rao
+hr|KAHA SE (feat. Shivani Yadav)|Shiva Choudhary, Kamal Digiya, Bintu Pabra
+hr|Bolero Badmashan Ki Gadi (feat. Vikash Rajana & Khushi Baliyan)|Srishati Sharma, Amar Karnawal, Masoom Sharma
+hr|Dil De Baithi|Shevv, Dhanda Nyoliwala
+hr|Falani|Vikram Sarkar, Guri Nimana
+hr|Kishor Avastha|Vjay Kharb, Shiva Choudhary
+hr|COMPETITION|Gr Music, Ashu Twinkle, Masoom Sharma
+hr|KASHT|Amanraj Gill, Preeti Choudhary
+hr|Big Plans|Dhanda Nyoliwala, Romeoz
+hr|Sarpanch|Masoom Sharma, Shiva Choudhary, Mr Boota
+hr|Tateeree Phir Se|Badshah, Simran Jaglan, Hiten
+hr|Gaddafi|Shevv, Dhanda Nyoliwala
+hr|Haaye Re|Banjaare, Swati Shukla, Maxxturnn
+hr|Gundey Dore Pe|Sachin Jaat, Masoom Sharma, Swara Verma
+hr|Ram Bachaye|Shiva Choudhary, Sompal Assaniya, Arvind Beniwal
+hr|Aaja Meri Gaadi Mein|Kehar Kharkiya, Shiqaari, Rajbala
+hr|Paradox|Dhanda Nyoliwala
+hr|Choti Advance|Raj Mawar, Aman Jaji
+hr|Tatvdarshi|Harry Lather, Masoom Sharma, Thinker
+hr|Main Vohe|Amar Karnawal, Masoom Sharma
+hr|60 Lakh (feat. Manjeet Mor & Vaishali Choudhary)|Masoom Sharma, Swara Verma, DK Sharma Buvana, Nitish Moudgil
+hr|Deadly Zone|Dhanda Nyoliwala
+hr|Padhne Ne Aai (Tera Aashiqui Me Dhyaan)|Kehar Kharkiya, Shiqaari, Basant Mundi
+hr|Full Set|Dhanda Nyoliwala, Xvir Grewal
+hr|KOOD KOOD NACHIYE|Masoom Sharma, Manisha Sharma
+hr|Tedi Medi|Sumit Parta
+hr|Bahu Vs Chhori (Kanyakuwari) Sapna Choudhary / Renuka Panwar / Swara Verma / New Haryanvi Song 2026|Renuka Panwar, Swara Verma
+hr|Ji Laage Babya Mai (feat. Aman Jaji & Sant Amardas)|Raj Mawar
+hr|Bhole Ka Hero Honda (feat. Punit Choudhary)|Khushi Baliyan, Ashu Twinkle, Raj Mawar
+hr|Chanda Me Tero Face|Kabir Singhora, Sarita Yadav Feat. Annu Chauhan
+hr|Pump Up|Rawme Hooda
+hr|Kaalo Chasmo (feat. Gulshan Music)|Sandeep Surila, Ruchika Jangid

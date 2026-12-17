@@ -3730,3 +3730,2672 @@ hr|Lal Chunariya|Sapna Choudhary
 hr|Sherni|Sapna Choudhary
 hr|Daaru Badnaam|Sapna Choudhary
 gw|Ghuggi Ghurongi|Narendra Singh Negi
+# ---- round 4: real songs for languages under 100 ----
+mr|Navri Aali|Ajay Gogavale
+mr|Mi Houn Ja Rajkumar|Avadhoot Gupte
+mr|Khel Mandla|Ajay-Atul
+mr|Jeev Rangla|Ajay-Atul
+mr|Natrang Ubha|Ajay-Atul
+mr|Wajle Ki Bara|Ajay-Atul
+mr|Ghe Ghe Ghe|Ajay-Atul
+mr|Mauli Mauli|Ajay Gogavale
+mr|Kuni Yenar Ga|Hrishikesh Ranade
+mr|Dev Dev|Ajay-Atul
+mr|Ga Ga Ganpati|Ajay-Atul
+mr|Zinga Zinga|Ajay-Atul
+mr|Vithu Mauli|Ajay-Atul
+mr|Dada Re|Ajay-Atul
+mr|Gulabi Sadi|Sanju Rathod
+mr|Lagnachi Vardi|Ajay-Atul
+mr|Mala Jau Dya Na Ghari|Shankar Mahadevan
+mr|Tujhya Majhya Premachi Goshta|Hariharan
+mr|Mi Marathi|Shankar Mahadevan
+mr|Ye Re Ye Re Paisa|Adarsh Shinde
+mr|Bhirbhira|Adarsh Shinde
+mr|Mi Raja|Ajay-Atul
+mr|Shrimant Damodar Pant|Ajay-Atul
+mr|Ekach Raja|Adarsh Shinde
+mr|Raja Rani Che Ga|Ajay-Atul
+mr|Ya Ya Ya|Ajay-Atul
+mr|Tu Hi Re|Aarya Ambekar
+mr|Aathva Rang|Ajay-Atul
+mr|Vajle Ki Baara|Rohan Rohan
+mr|Tula Pahate Re|Sonu Nigam
+mr|Kombdi Pala|Ajay-Atul
+mr|Tu Mala Mi Tula|Shankar Mahadevan
+mr|Bhimacha Boll|Shakti Kapoor
+mr|Majha Ganpati|Shankar Mahadevan
+mr|Mana Sajana|Ajay-Atul
+mr|Ganpati Aala|Ajay-Atul
+mr|Suno Ganpati|Ajay-Atul
+mr|Mauli Majha|Ajay-Atul
+mr|Ganpati Bappa Morya|Ajay-Atul
+mr|Mala Ved Lagale|Ajay-Atul
+mr|Premachi Goshta|Ajay-Atul
+mr|Ghungroo Toot Gaye|Ajay-Atul
+gu|Khelaiya|Kinjal Dave
+gu|Chogada Tara|Darshan Raval
+gu|Gori Radha|Geeta Rabari
+gu|Kamariya|Aditya Gadhvi
+gu|Khalasi|Aditya Gadhvi
+kn|Ninnindale|Sonu Nigam
+kn|Ondu Malebillu|Sonu Nigam
+kn|Anisuthide|Sonu Nigam
+kn|Karabuu|Vijay Prakash
+kn|Jai Karnataka|Dr. Rajkumar
+kn|Huttidare Kannada|Dr. Rajkumar
+kn|Naadu Nudi|Dr. Rajkumar
+kn|Baaro Krishnayya|Rajkumar Bharathi
+ml|Aaromal Chekavare|Vijay Yesudas
+ml|Neelakkadambu|K. S. Chithra
+ml|Darshana|Hesham Abdul Wahab
+ml|Kalippu|Rajesh Murugesan
+ml|Aluva Puzha|Rajesh Murugesan
+ne|Gorkhali|Bipul Chhetri
+ne|Jhyaure|Bipul Chhetri
+ne|Himalaya|Nepathya
+ne|Bhedako Oon Jasto|Nepathya
+ka|Mtatsmindis Nakhvi|Rustavi
+ru|Moskovskie Okna|Ruki Vverh
+ru|Ya Tebya Ne Otdam|Elena Vaenga
+ru|Belaya Beresa|Dima Bilan
+ta|Vaa Vaathi|Anirudh Ravichander
+ta|Selfie Pulla|Vijay
+ta|Ennama Kannu|Vijay
+ta|Arjunar Villu|Vijay
+ta|Kaavaalaa|Rajinikanth
+ta|Hukum|Rajinikanth
+ta|Manasilaayo|Rajinikanth
+ta|Singari Sarakku|Rajinikanth
+ta|Kannukulle|A. R. Rahman
+ta|Hamma Hamma|A. R. Rahman
+ta|Mannipaaya|A. R. Rahman
+ta|Nenjukulle|A. R. Rahman
+ta|Poongatrae|A. R. Rahman
+ta|Chikku Bukku Rayile|A. R. Rahman
+te|Bhaje Vaayu Vegam|Thaman
+te|Kurchi Madathapetti|Thaman
+te|Seeti Maar|Devi Sri Prasad
+te|Rangamma Mangamma|Devi Sri Prasad
+te|Jigelu Rani|Devi Sri Prasad
+te|Rowdy Baby|Devi Sri Prasad
+te|Daakko Daakko Meka|Devi Sri Prasad
+te|Chuttamalle|Anirudh Ravichander
+te|Ee Raathale|Armaan Malik
+te|Saahore Baahubali|Armaan Malik
+te|Dandaalayyaa|Armaan Malik
+te|Pacha Bottesina|Armaan Malik
+te|Manohari|Armaan Malik
+th|Sayonara|Bodyslam
+# ---- round 5: YouTube Music country charts (tools/charts_to_list.py) ----
+tr|Umrumdışı|Mabel Matiz
+tr|Kayıp Kalp|BLOK3
+tr|Kırgınım|BLOK3
+tr|TRALALA|manifest
+tr|Çok Güzel Gülüyorsun|BLOK3, Poizi
+tr|Sebebi Yar|BLOK3
+tr|Kralın Kızı|Ahiyan
+tr|2036|AURA
+tr|Değiştiremezsin Yazılmışsa|BLOK3
+tr|Şahidim|Eypio
+tr|Sebebi Yar(Live)|BLOK3
+tr|Oy Dedim|Onur Atmaca
+tr|Yüreğime mi Sorsam?|Aykut Aksöz
+tr|Toz Pembe|manifest
+tr|Garson|Burak Bulut, İrem Derici
+tr|Bu Bir Vedaymış|Ebru Yaşar, Shawty
+tr|Gamsız Hayat|Candan Erçetin
+tr|Kalpsizsin|Nebi Demir
+tr|Bu Aşk|Sıla Şahin, Samet Kardeşler
+tr|Hileli|manifest, Ajda Pekkan
+tr|Ah Be Manolya|Burak Bulut
+tr|Eller Üzer|Serkan Nişancı
+tr|Yangınlara Doğdu Güneş|Emre Fel
+tr|Gözlerin Yabancı|Semicenk
+tr|Benim Olsana|CRUSH
+tr|Geçmiş Geçmişte|Emir Can İğrek
+tr|Ara Beni|Hadise
+tr|Başımda Belalar|Poizi
+tr|İyiyim Diyelim|Ahiyan
+tr|Olurmusun?|MERO, Poizi
+tr|Sana Tutuluyorum|Hasan Gözetlik
+tr|KIYAMAM|Sibel Can, Eypio
+tr|Kan Çiçekleri|Özlem Özdil
+tr|Sana Güvenmiyorum (Dedub Sessions)|Dedublüman, Aleyna Tilki
+tr|Bana Ne Bu Sevdalardan|Ezhel
+tr|Daha İyi|Hande Ünsal
+tr|Sakin Ol Champ|BLOK3
+tr|Gidişat (Live)|Tan Taşçı
+tr|Allah Allah ?|Blok3
+tr|TRALALA (Live)|manifest
+tr|Gonca Mualla|Başar Keklik
+tr|Sürün|Tekir
+tr|Bir Güldün (feat. Funktakl)|Emre Fel
+tr|UYUYAMADIN DİMİ?|Poizi
+tr|Gel Dedim Geldin|Candemirtheater
+tr|Kırktan Sonra|İsmail Türüt
+tr|Geri Ver|Wegh
+tr|Yemin Olsun|Ceren Sagu
+tr|Unutacağım|Serkan Nişancı
+tr|Acı Bal|Dedublüman, SILA
+tr|CRUSH!|CRUSH
+tr|Döndüm|Bora Duran
+tr|İki Yüzlü|KARM6
+tr|Savunmasızım|Mehmet Elmas, EFO
+tr|hola hola|ASLAR, Lessio, Astral
+tr|Düşer Aklıma|Semicenk
+tr|Ha Leylim|Mabel Matiz
+tr|Gün Ağardı|Murat Boz, Ebru Gündeş
+tr|Gücüm Kalmadı|Burak Bulut, Merve Özbey
+tr|Korkuyorum [Official Video / 4K] - Gökhan Türkmen "Denk"|Gökhan Türkmen
+tr|Mert Demir - İkimize Birden (Live At Zorlu)|Mert Demir
+tr|Sana da Aşk Olsun|Hirai Zerdüş
+tr|Sönen Sigaralar|Ati242
+tr|Belki Bir Gün Özlersin (Akustik)|Zeynep Bastık, Emre Aydın
+tr|en baba rüzgarda yanar ateş (GODBLESS)|Yung Ouzo, Tanerman
+tr|Boş Bardak|Fettah Can
+tr|Sezen Aksu - Zalim (Lyrics / Şarkı Sözleri)|Sezen Aksu
+tr|118 80 (FREESTYLE)|KAVAK, Bakan
+tr|Öykü Gürman - Söyle / Yanıyor Ömrüm / Prod. Burako Beats|Burako Beats
+tr|Bir Ay Doğar İlk Akşamdan Geceden|Cengiz Özkan
+tr|SÖYLE YARİM SÖYLE (ACOUSTIC)|Fadıl Aydın
+tr|Sevecek Sandım (Remix)|Emirhan Turan
+tr|AYRILIYORUZ|Zeki Arkun
+tr|Eyvallahım Olmaz Sana (Ne Sor Beni Nede Ara)|ÖZGÜR ATA
+tr|Aşka|Berksan
+tr|Doldur Yüreğimi|Funda Arar
+tr|Seni Dert Etmeler|Madrigal
+tr|Melih Görgün - 14 Bahar (Orijinal HD Versiyon)|Melih Görgün
+tr|Ayçin Asan - Unutamam Seni|Ayçin Asan
+tr|Akşam Oldu Sokaklar Yine Tenha|Sadece Celal
+tr|Bul Beni|Emre Aydın
+tr|Bir İhtimal Biliyorum|Gülşen
+tr|Öyle Hatırla|Gökhan Namlı
+tr|kozzy (remix) (feat. Wegh)|Murda
+tr|Yak Gel|Funda Arar
+tr|Geçmişi Araladım|Gökhan Namlı, Bilal Sonses
+tr|Aşk Bir Mevsim|Pinhani
+tr|Avare|Emre Fel
+tr|Daha Senden Gayrı Aşık Mı Yoktur|Ender Balkır
+tr|Kömür|Mabel Matiz
+tr|Yürü Ya Kulum|Salih Bademci
+tr|NASIL|Ceren Sagu
+tr|Yağmurum Ol|Irmak Arıcı
+tr|Gidişat (Version 2.0 Remix)|Tan Taşçı, Ferhat Hakan, Kobra Murat
+tr|İlk Göz Ağrım|Fundyy
+tr|Sev Yeter (Akustik)|Kamuran Akkor
+tr|Yalan|Eypio
+tr|İçime sevda kaçar - HiraiZerdüş|Hirai Zerdüş
+tr|En Büyük Aşkım (Bir deli yürek acısındayım)|Nebi Demir
+tr|Elsen Pro - Esmerim|Elsen Pro
+tr|Yıkamazlar Beni|Seda Sayan, Tekir
+tr|W&W - OIIA OIIA (Spinning Cat)|W&W
+tr|Daha İyi|manifest
+tr|Ayay|Samet Kardeşler, Sıla Şahin
+tr|pVg (manifest live remix)|manifest, Motive, Pango
+tr|ŞU DAĞLARDA KAR OLSAYDIM|TÜRKÜ AİLESİ
+tr|İstesen de Sevemezsin (Akustik)|Zeynep Bastık, Nova Norda
+tr|ÖMERHAYYAM|Wegh
+tr|Affedersin|Atakan Çelik
+tr|İhtimal|KARM6
+tr|Bir Evren Gibi|Tefo, Seko
+tr|Fundyy - İlk Göz Ağrım (ft. Kadir Mihran) (Official Audio)|Fundyy
+tr|AĞLAR GEÇER HALİME|ALANÇA MUSIC
+tr|Gidecek Yerim Mi Var|Kibariye
+tr|TAMPONTAMPONA|Ati242
+tr|Kibariye - Ey Aşk (Gassal 4. Sezon Soundtrack)|Kibariye
+tr|Yanar (Dedub Sessions II)|Dedublüman, Aleyna Tilki
+tr|Hırsız|UZI
+tr|ALO|Wegh
+tr|Bir Dakika Dur|Sinan Akçıl, Büken, Sevgim Yılmaz
+tr|BEGE (feat. Aleina) – Medcezir (Official Lyric Video)|BEGE
+tr|Timsahlar|UZI, Muti
+tr|BİR AY DOĞAR İLK AKŞAMDAN GECEDEN 🔥 / Duygusal Anadolu Türküsü / Anadolu Vurgusu|Anadolu Vurgusu
+tr|Hileli (Live)|manifest, Ajda Pekkan
+tr|Aşkın Sardı (Live)|Mevlan Kurtishi
+tr|Seninle Başlar|Sıla Şahin
+tr|Lafı Mı Olur (Eda & Metin Özülkü Şarkıları)|Enis Arıkan, Eda Özülkü, Metin Özülkü
+tr|Aylin Demir - Edalı da Modalı Yar - 2026 Oyun Havası|Aylin Demir
+tr|Geçen Yıllarım Hani - Şu Tepe Pullu Tepe Uyarlaması / Anatolofi (Lyric Video)|Anatolofi
+ru|DEMON'S SHOT (feat. DEMONDICE)|Aiobahn
+ru|Папайя|Ленинград
+ru|Chupa Chupsim|Xamdam Sobirov
+ru|ДИНАСТИЯ|madk1d, VILLIAN
+ru|Пешта|Xamdam Sobirov
+ru|Yoring Bölay (Live)|G'aybulla Tursunov
+ru|След|Baby Cute
+ru|It Works No More|The Chalkeaters
+ru|Счастье вокруг|Руслан Добрый
+ru|ЭКСПОНАТ|MIA BOYKA
+ru|Ферзь|Госпожа Эвелин
+ru|Demon's Shot|riguruma
+ru|USTIM ESKI AMMO YUZIM YORUG‘|BOBO UZSHANSON
+ru|Lord|YASMI, OBLADAET
+ru|Arshavir Martirosyan|Arshavir Martirosyan
+ru|Эй, нигоҳинг жоним аро|NavoTim
+ru|Вот и всё|Амишка
+ru|Буш|Scally Milano, Big Baby Tape
+ru|Kayıp Kalp|BLOK3
+ru|Вот такой|Амишка
+ru|ГЕРОСТРАТЫ 21 ВЕКА: Кто они на самом деле? / Дед Архимед|Дед Архимед
+ru|Земляк|ПЛУТТО, Koss
+ru|Kırgınım|BLOK3
+ru|Flower In A Hurricane (feat. Tame Impala, SZA & King Lizard Wizard)|Justice
+ru|One life|DjElynzoo
+ru|КИС Ю|NEXTIME, Даник
+ru|Sebebi Yar|BLOK3
+ru|Очень грустно....(diss instasamka)|HOFMANNITA
+ru|Доча|Jah Khalib
+ru|MONTAGEM DOMER (Ultra Slowed)|Paizo, DJ FallThox, DJ LXILL
+ru|Yurakda Sevgi|Mirjalol Nematov, Dilnoz
+ru|Ghost Train|Hatsune Miku, 重音テト, TRAP CHICK
+ru|I'm Sorry (Remix)|Afro Sense
+ru|Будь или не будь|Алла Пугачёва, Maxim Galkin
+ru|Как же ждал тебя|Gharib
+ru|My life, My rules|DjElynzoo
+ru|Yoring bo'lay|G'aybulla Tursunov
+ru|Не виновен|Icegergert, A-THIS 52
+ru|Моя Ревнивая (Remix)|Elyxo
+ru|Лампочки|Artik & Asti
+ru|BAD TIMES (feat. Cali Bee)|Imael Angel
+ru|Adolar Etma|Munisa Rizayeva
+ru|Снегурочки (feat. Вау Вероника)|Марьяна Локель, SteshOK, Анджилиша, Badabum
+ru|Божья коровка|Husky
+ru|Мальборо|SAYAN
+ru|Shurter|OKSII
+ru|ПОЕЗД-ПРИЗРАК (Cover)|riguruma
+ru|ДА или НЕТ|Sofi Shine, Милана Шайн
+ru|FIRESTARTER (feat. MIYEON, 소연 (SOYEON), Sophie Powers & Mimi Webb)|K/DA
+ru|Düşer Aklıma|Semicenk
+ru|Rise Slow|Kimo Sounds
+ru|Chpanda|Gulinur
+ru|Pulse|AiRushV
+ru|МЕДИНА (Deep House Remix 2026) / Восточные мотивы в стиле Deep|AKJO
+ru|бу шахарда мендан ёмонроги топилмайди|Dilnoza Akbarova
+ru|Новогодняя|Дискотека Авария
+ru|Mi Chico|DJ Goja, Jason Derulo, Melody
+ru|DANSÖZ|Serdar Ortaç
+ru|Весь этот мир|Дорогой Дневник, NEMIGA
+ru|Снег идёт|Glukoza
+ru|Herhlaup|VYRMA
+ru|Франклин|Jambul
+ru|Harugatomori|Kenshi Yonezu
+ru|No Effort (Slowed) - Svantesson, Olsson|Svantesson, Olsson
+ru|Чёрная любовь|ELMAN, MONA
+ru|На белом покрывале января|Сергей Васюта, Группа Сладкий Сон
+ru|Мне с тобой легко|Амишка
+ru|Летний бал|Ленинград
+ru|Esena Mono 2.0|Red Deep
+ru|Ketaman (Remix)|DJ TAB
+ru|It's my life (Live)|Dr. Alban
+ru|One More|Ahmed Abdurahimli
+ru|Ninao|AfroxHouse
+ru|Звезда по имени Солнце|Kino
+ru|Gule Gule|Lorin
+ru|REVENGE ( Super Slowed ) -1HXSX,wnorg17 / Most Viral Phonk Songs 2026 / AURA FARMING PHONK|1HXSX
+ru|Алая|Jaman T
+ru|Don Dale|Don Omar, HilalDeep
+ru|Hamdami Dil (feat. Umedjoni Burhon)|Shabnam Surayo
+ru|Traag (Remix)|DJ Samarbek
+ru|WILD DRIVE (REMIX)|AKJO
+ru|Xcho & timmate & Пабло - Нарекай (Official Audio)|Xcho
+ru|Değiştiremezsin Yazılmışsa|BLOK3
+ru|Yog'ganda qor|Shohrux Ummon, Jasur, Zohid
+ru|Светлое чувство (acoustic live)|SETTLERS
+ru|Самурай|Miyagi
+ru|Savunmasızım|Mehmet Elmas, EFO
+ru|ПАРАЛЕЛЬНІ|DOROFEEVA, Vladimir Dantes
+ru|Тает Лёд|Грибы
+ru|Адик Жумабеков - Эзилем|Adik Jumabekov
+ru|Ай, доченька!|DJ Benny Music
+ru|Всё будет good|EdisonFit, Barvee
+ru|IVL|MACAN, SCIRENA
+ru|Фея (Slowed+Reverb)|SHAMI
+ru|Creative Control|ItAllCanWait, SMG4
+ru|Collama|Mzade
+ru|Ошол күнү|FREEMAN 996, Begish
+ru|Kalinka|Elsen Pro
+ru|Give It To Me (Sped Up)|Matt Sassari
+ru|git|Blok3
+ru|Freaky Holidays (Goon God)|Horror Skunx
+ru|Zatoichi (feat. Papillon)|Miyagi & Andy Panda
+ru|Ты не бойся ночи|ENZRO
+ru|Трилогия|Ваня Дмитриенко, BUSHIDO ZHO
+ru|FIRE IN MY SOUL|EdisonFit
+ru|Minor|Miyagi & Andy Panda
+ru|KINGDOM OF ILLUSIONS|Wicsur
+ru|Стать светом (feat. Val Gaina)|Вася Обломов, Shura Би-2
+ru|Ohne Sex|TILL LINDEMANN
+ru|napıyosun mesela ?|Blok3
+ru|KUSURA BAKMA|BLOK3
+ru|OR WHAT|YASMI
+ru|Çok Güzel Gülüyorsun|BLOK3, Poizi
+ru|Ты не бойся ночи 2|ENZRO
+ru|You Are With Us (Cover)|AiRushV, Ай, гитарист!
+ru|SEVMEYİ DENEMEDİN|BLOK3
+ru|Baby погоди|AIMOROZ X
+ru|Шу юрта вог1у со|Kariarde
+ru|Yanshishma.|AY YOLA, Lizwi
+ru|Last Christmas|Wham!
+ru|Du hast (Live)|Rammstein
+ru|Te quiero puta! (Live)|Rammstein
+ru|Chocolate|Gazan, Ульянка
+ru|Я ТЕБЯ МОГНУ (feat. Вирсавия, Милана Некрасова, LIZOGUB & Давид Туров)|ЦУЕФА
+ru|Претендент На Убийство|Aarne, VILLIAN
+ru|(Music Video) NO LOVE, NO RULES 🎬 #hiphop #music|ZGR MUSIC
+ru|好きな隙間 - My Lovely Nook|AnythingBecomeMoe, Una Otomachi
+ru|No No No|Mr Salama
+ru|Чёрный Русский|MORGENSHTERN
+ru|Заново|JANAGA
+ru|Я буду|5sta Family
+ru|Мало тебя|Serebro
+ru|Sebebi Yar(Live)|BLOK3
+ru|Erkam|Jaloliddin Ahmadaliyev
+ru|Над небесами|ENZRO
+ru|Өзгерген адам 2 / Мощный терме / Jasandy Ander|Jasandy Ander
+ru|Kuydirma jonim mani|Jaloliddin Ahmadaliyev
+ar|يا حبيبنا|Red Bull Sika, Hakim, Houda
+ar|طب ب بحبك|Hamo El Morshedy
+ar|حقي بجيبو لو فين|Karim Cristiano, مصطفي الجن و هادي الصغير - تيم الابداع
+ar|مفيش شبهك|Hamza Namira
+ar|متحصن|الخال El Khal, HAMO ELGALAD
+ar|طب ب بحبك ( العيون الحلوه دي - مش لاقي حاجه ف الوجود )|حمو المرشدي
+ar|Rohi Feeha|Hamza Namira
+ar|حبيبي انا من غيرك|Mohamed Ramadan
+ar|لولا البنات|Amr Diab, Orange
+ar|Shoft Kalam|Marwan Pablo, Lege-Cy, Hatem
+ar|أخوك واجهة|Mohamed Ramadan, عصام صاصا
+ar|لو تعرف|Ramy Sabry
+ar|الغابة ليها بابا ( هو الديب لما يغيب )|مصطفي الجن وهادي الصغير - تيم الابداع
+ar|هيفرد جناحو هقصقصه|Hamo El Morshedy
+ar|اخوك جايبها م الصفر|Hamo El Morshedy
+ar|Arkab Eldababa|Hamo El Morshedy
+ar|Ghazali|Elyanna
+ar|Garee2a Awy|TUL8TE
+ar|كان جمبي ناس|عصام صاصا
+ar|الغشاش|Aysel Khaled
+ar|ع الثبات|Hamza Namira
+ar|العركة بدأت تاك تاك|Eslam Kabonga
+ar|كوكب النسيان|Hamo El Morshedy
+ar|كلها مستنظره عيزني ارجع ورا|عصام صاصا
+ar|الشيلة وقعت (Live)|Rahma Mohsen
+ar|Nano|Saint Levant, TUL8TE
+ar|Eja el Lei|Al Shami
+ar|انا مش بتنسي علي فكرة ( الجيها كلها بتجدع )|مصطفي الجن وهادي الصغير - تيم الابداع
+ar|Tayeh Fel Amaken|Nabil
+ar|DO YOU LOVE ME? / سنيورة|Saint Levant, Fares Sokar - فارس سكر
+ar|نبح الصوت (مالك ومالى يا دنيا)|Rahma Mohsen
+ar|Ramy Gamal - Dawara Awi El Ayam (Lyrics Video) / رامي جمال - دواره اوي الايام|Ramy Gamal
+ar|ايه يا حلوة (feat. Muslim)|Coolpix
+ar|جت سليمة يا قلبي|Hamza Namira
+ar|خيبت توقعاتك|Houda
+ar|Ana Wenta|Hamza Namira
+ar|عيال جديده لانج|Hamo El Morshedy
+ar|When She Was a Liar (Your Return is a Celebration)|عصام صاصا
+ar|اشاور تجيلي (مشاغب وراعب)|اسلام كابونجا - الدبابه
+ar|M3a Nafsi|Ramy Sabry
+ar|ياجدع ياجدع ياجدع (دا انا كنت بعملك البدع بردان اغطيك)|الخال بيكاسو
+ar|قلبي قلبي قلبي|Mohamed Ramadan
+ar|Al Shami - Leilakom [Official Lyric Video] (2026) / الشامي - ليلكم|Al Shami
+ar|Ya Jereh|Al Shami
+ar|ساعات|Almas
+ar|ركبت الخصومة|حمو المرشدي
+ar|القلب مات|Houda
+ar|Ya Majnou|Al Shami
+ar|الحصان الاسود|Hamo El Morshedy
+ar|Al Shami - Fik Madfoun [Official Lyric Video] (2026) / الشامي - فيك مدفون|Al Shami
+ar|استراحة محارب ورجعت ( كلها عادي بتقوم و بتقع )|عصام صاصا
+ar|شقاوة ف شقاوة|Aysel Khaled
+ar|آه من عيونه|Mohamed Ramadan, Houda
+ar|Men Gheir Kalam|TUL8TE
+ar|متلونه الوشوش (feat. Anas Abu Sneineh)|Resha Costa
+ar|الجدعنه ودتني جوه حديد حطتني|Mostafa Elgen, هادى الصغير
+ar|مش عايزك تطلع شبهي|Amin Khattab
+ar|Awakher Al Shita|Elissa
+ar|بخ انا جيتلك فينك بقا|Eslam Kabonga
+ar|Wala Ash Wala Kan|TUL8TE
+ar|وصل الغول|Karizma Production
+ar|هيرجعلي|Houda
+ar|قلبي هش|Hamza Namira
+ar|كليب سيلفي ايه|Karim Cristiano, Mostafa Elgen, هادى الصغير
+ar|مع نفسي|Ramy Sabry
+ar|Ana Habetek We Garahteeny|Hamo Bika, Mody Amin, Nour el Tot
+ar|عركة|Hamza Namira
+ar|خسارة تعبي في المجال|Eslam Kabonga
+ar|حرامي|ZIAD ZAZA
+ar|Karef|Husayn
+ar|رضا البحراوي جديد - اغنيه ( ياهوا ) جديد HIGH MUSIC|Reda El Bahrawy
+ar|الكارت هنا واحد ( كل الحصنه دكت )|مصطفي الجن وهادي الصغير - تيم الابداع, موزه الجارح
+ar|اشتري مني|Hamza Namira
+ar|جنة العشاق|Ramy Gamal
+ar|في مجالي انا القائد ( مهارتي علي الصداره - مصراوي دمي حامي ) انا اسوقها علي العوج - حمو المرشدي|Hamo El Morshedy
+ar|أغنية " ماشية شمال " غناء "إبراهيم الحكمي|EAG Music
+ar|شارع و واخد فيه وضعي ( الوزن في الاسم ) مصطفي الجن و هادي الصغير - توزيع دولسي برودكشن|هادي الصغير - Hady Elsogher
+ar|Nizar Harak - Eminem × Shafika × IDK — WELCOME (ريمكس)  شفيقة وامنيم كاملة|Nizar Harak
+ar|اسمي في الصداره راعب الحضاره|Mohamed El Bosely
+ar|Tata Tata|Cairokee
+ar|Wallah Zaman|Ahmed Saad
+ar|يا بابا (feat. Aysel Khaled)|Alhassan Adel
+ar|What did you gain from your pride?|عصام صاصا
+ar|Aktablk Tahod|Angham
+ar|انا واخد سيطي باحترام ( سبتلكو الدايره اشبعو )|احمد موزة, Mostafa El Gen, Hady Elsoghier
+ar|انا بنسي نفسي معاك ( حبك مكفيني - انا كلي ملك ايديك ) امينه 2026 / توزيع اشرف البرنس 2026|الأسطورة للإنتاج الفني
+ar|كرهوك|Muslim
+ar|ولا في مني ولا ف سني|Hamo El Morshedy
+ar|بشتاق لنفسي|Rudi
+ar|أنا مسامحك|Ramy Gamal
+ar|ازاي دماغ متكلفه|Omar Hefzy, Osha El Soghayar
+ar|تايه في الأماكن|Nabil
+ar|حاكي ع الكرير|Hamo El Morshedy
+ar|اخويا الشق|Aysel Khaled
+ar|Taa|Al Shami
+ar|بتقي شرك|Houda
+ar|اسمع القصه|احمد عادل كروان الصعيد
+ar|أسد الشوارع|Eslam Kabonga, Nour El Tot
+ar|3la Bali|Sherine
+ar|Mohamed Hamaki   We Aftakrt  HD محمد حماقى   وإفتكرت|Mohamed Hamaki
+ar|Tiba Tani La2 (feat. Karim Mahmoud Abdelaziz)|Ahmed Saad
+ar|Mesh Habibi bs|Angham
+ar|تباعاً تباعاً|Sherine
+ar|سر وجعنا (feat. NORDO)|Rahma Mohsen
+ar|AL9ERCH|Ramoon, Wegz
+ar|يمكن|ADAM
+ar|انتا جاي في ايه يا شيخنا (انا مش عامل فيها مولانا 2)|السلطان, Yassin Mohsen
+ar|شيطاني تايب بس مماتش|الخال حجاج
+ar|تروح لمين|Lege-Cy
+ar|كرستيانو|Hamo El Morshedy
+ar|Eb2y Eftekreny|MUSliM
+ar|لعبت الكبار (مجري الحصنة - تعرفوا تلاعبوا تعرفوا تصرفوا)|Hamo El Morshedy
+ar|يا حبيبي خليك / عمرو مصطفى وحمو المرشدي ووزة منتصر / ريد بُل مزيكا صالونات|يا حبيبي
+ar|Kashf El Hisab|Elissa
+ar|اسد هيموتو علي وقعتي|مصطفي الجن وهادي الصغير - تيم الابداع
+ar|Ma Tlaenash|Elissa
+ar|Love Is Scary|George Wassouf
+ar|غلبان|عصام صاصا
+ar|Mahragan Al Habs Wa3er|حمو الطيخا
+ar|AMARA (Live)|Lege-Cy
+ar|سامع اللك ياما عني|Hamo El Morshedy
+ar|اشتري صحبه قديمه للبيع|الخال El Khal, HAMO ELGALAD, كرز Karaz
+ar|إنت تقول و تمشي (عيون القلب)|Africa Cassette
+ar|لسا عشريناتى|Hamo El Morshedy
+ar|Eid Melady|Samara Now, Resha Costa, كزبرة
+ar|انا مش عايز كلام كتير بليز|Eslam Kabonga
+ar|قلبي شايل|Essam Sasa, Kimo Eldeeb
+ar|ولا فكك _ اي الي جابك ( معاكو حمو حارق دمو  _ ما بحودشي مابهربشي ) حمو المرشدي _ توزيع احمد النص|Karizma Production
+ar|أحلام ما تحققتش|Maha Ftouni
+ar|شوفت يا قلبي اختياراتنا|السلطان, Yassin Mo
+ar|HASESS BIK|Zaid Khaled, Nasser
+ar|الأندومي|Aysel Khaled
+ar|العيون الساهرة|Bandar Bin Oweer
+ar|Ma Tehzni|Aseel Hameem, Ali Hameem
+ar|تشبهني|Khalid Alhanen, Louay Nana
+ar|Kabous|نسرين ايمن, حمدين
+ar|لـك أمـانـي|BDR
+ar|Mannek Meshta2a|Mouslem Adam
+ar|يا صغير|احمد ال شملان Ahmad Al Shamlan I
+ar|Tala'et Abeh|Ayed
+ar|احلي قرار|Amr Gaber
+ar|تاتا تاتا|Ahmed Nabil
+ar|انا لي (feat. Turky Al Abdullah & Abood Alsalem)|DJMubarak
+ar|سرمد الليل|Sultan Khalifa
+ar|الجفراني 2026 - النجاة النجاة // مهيوبات - رجل الاعمال مشعل بن جدعان الزيادي|Al Jafrani
+ar|Sakn Einy|Oumaima Taleb
+ar|كافي تعال|رعد وميثاق
+ar|كرمال عيونك ( بحبك قد الدني والله )|عبود الملك - Aboud Almlk
+ar|الشمس غابت|خالد ال بريك
+ar|أوعدك|Ayed
+ar|هذا وطنا|إم برودكشن
+ar|يا حلاها|Saif Amer
+ar|Fady Nafsk|Oumaima Taleb
+ar|باعونا|Yaser Abdulwahab
+ar|Akhedni Maak|Fadel Shaker, يارا
+ar|Dai Dai|Shakira, Burna Boy
+ar|اريدك|لؤي عدنان
+ar|Habetak|Fadel Chaker
+ar|Areb Layi|Mahmoud Moghrabi
+ar|Hawdi Ouyoun|Nassif Zeytoun
+ar|اضرب الحوثي|Majed Alraslani
+ar|ليوا (feat. Kla Kla & DEE PRODUCTION)|74 Original Suppa
+ar|لك اماني (Remix)|Darky, BDR
+ar|Bardan|Sultan Al Murshed
+ar|تبت يداه|Al Jafrani
+ar|عادةً للدواسر|Al Jafrani
+ar|ابوس ايدك|Qaed Helmy
+ar|أين العيد / كليب العيد ( Official Music Video ) 2026|dratef
+ar|اذا بتروح|وعبدالله سالم, Abdulaziz Louis
+ar|أهلاً بالعيد|Zain Group
+ar|اخر ظهور|Aseel Hameem
+ar|خط يدمه (feat. Fahid Al-Natifat)|Mubarak Aldosari
+ar|شدو بدو قلبي|ناصر الزبني
+ar|سنجاب|قمر الزمان
+ar|لا ترجع بقرارك|Jaafar Al Ghazal
+ar|ستين مخطي|Oumaima Taleb
+ar|غار القمر (من مسلسل وننسى اللي كان)|Ramy Sabry
+ar|بس إنت براسي|Ahmed Al Maslawi
+ar|Gad Huzenik|Ayed
+ar|علموه وعلموه|Al Jafrani
+ar|عذبه|Sabah Mahmoud
+ar|زحمة الذكريات|أحمد وفهد الأسلمي
+ar|Tu Mil Jaaye|Arijit Singh, Madhubanti Bagchi, Sachin-Jigar, Kumaar
+ar|Akendni Maak|Fadel Chaker
+ar|متقوليش  - اشرقت احمد - Ashrqat Ahmed - MatQolesh - Official Music viedo 2026|اشرقت احمد
+ar|Enta Kolshay|Aseel Hameem
+ar|ضجه|SOLO سولو
+ar|تعال (Live)|Majid Al Mohandis
+ar|اوف منه قلبي|مامون النطاح و همام ابراهيم
+ar|عمو الحرامي|Doma Al King
+ar|Assala|Assala Nasri
+ar|Kelma|Ramy Sabry
+ar|Fe Al Mwagef|Sultan Khalifa
+ar|لا تجيني|Yaser Abdulwahab
+ar|سويلي موعد|Majid Al Mohandis
+ar|وائل جسار - بتوحشيني / Wael Jassar - Betew7ashini|Wael Jassar
+ar|احمد جواد - بالقلب يتعبك (فيديو كليب) / 2014|Music Al Haneen / ميوزك الحنين
+ar|أنا بعشقك (Remix)|Africa Cassette
+ar|جرب انته مره|مامون النطاح واسامة ناجي
+ar|كثروا كركديه|Al Jafrani
+ar|انا يندم علي|Abdul Majeed Abdullah
+ar|Casa Tupka Anthemo (feat. Priyanshi Srivastava)|Yo Yo Honey Singh
+ar|شبح بيشه|عبدالرحمن بن هادي
+ar|سرى محبينه|احمد ال شملان Ahmad Al Shamlan I
+ar|عمري الباقي|Fadel Chaker
+ar|تائه|Dyler Sound
+ar|المسافة|Ayed
+ar|عيوني|Al Walid Hallani
+ar|ليه لا|Bandar Bin Oweer
+ar|سيبي نفسك|Amr Gaber
+ar|منتهى الرقة (Live)|Rabeh Saqer
+ar|المغرب مغربنا|dounia batma
+ar|La Toathrebni|Oumaima Taleb
+ar|Muhammad Abdul Jabbar / محمد عبد الجبار - تعالو وشوفو يا ناس|mohamed abd aljabar
+ar|ساعة لقاك|Sultan Al Murshed
+ar|مش مغرورة|Ruby
+ar|قلي لحالي|Oumaima Taleb
+ar|فجوج الخلا|Al Jafrani
+ar|Mi Chico|DJ Goja, Jason Derulo, Melody
+ar|بيحوني وحللوني|SULTAN ALBRAIKI
+ar|Veezha Veera|Tippu, Sai Abhyankkar
+ar|Maai|Khesari Lal Yadav
+ar|KALYANI (Remix) (feat. Shreya Ghoshal)|ARJN, KDS, FIFTY4, RONN
+ar|Dilruba Dilnasheen|Rito Riba
+ar|NOKKANDA|ARJN, KDS, FIFTY4, Karan Kanchan
+ar|Aeroplane|Paal Dabba
+ar|Ithinno Aadame|Manikandan Ayyappa, Noushad Thrissur, Himna Hilari, Hinitha Hilary
+ar|فوق نجم الثريا|Hussain Al Jassmi
+ar|Daddy Cool - KING Version (Promo)|Boney M., Sachin-Jigar
+ar|Pesamale|Siri Xander
+ar|Jaiye Sajana|Jasmine Sandlas
+ar|Rathinamo|Tanisha Gnanavel
+ar|Alaakaa Loova|Sai Abhyankkar, Kumaar, Romy
+ar|Aeroplane|Gana Bala, Sushin Shyam, Rajpriyan
+ar|Punchiri|Eechuu, Suhas, Chris Wayne
+ar|Nenchaadiye|Divo Music
+ar|Chirakukale|Benny Dayal, Ahi Ajayan, Christo Xavier, Vinayak Sasikumar
+ar|Radhimaa|Sai Abhyankkar, Nargis Teji, Asma Teji, Sai Smriti
+ar|FA FA FA|Sai Abhyankkar, Thamizh Aadhavan
+ar|Guzarish|Satinder Sartaaj, Goldie Sohel
+ar|زعيم المدار|Hussain Al Jassmi
+ar|Pavazha Malli|Sai Abhyankkar, Shruti Haasan
+ar|Jawani Pa|Pramod Premi Yadav
+ar|Babydoll|Jamie Miller
+ar|Luxury|Cheema Y, Gur Sidhu
+ar|Asalayavale|Sid Sriram, Mohammed Maqbool Mansoor
+ar|Ashke|Karan Aujla, Mxrci
+ar|Nach Dekh Ke|Khesari Lal Yadav
+ar|Senjudare|Sai Abhyankkar
+ar|Kiliye Kiliye|S. Janaki, The Independeners
+ar|Vaari Jaavan|Jyoti Nooran
+ar|Sundara Ravanan|M. G. Sreekumar, Anila Rajeev, Jakes Bejoy, B.K. Harinarayanan
+ar|Aathi Iva Yarraa|Sony Music South
+ar|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+ar|تحت راية محمد|Hussain Al Jassmi
+ar|Tera Mera Rishta|Saaj Bhatt, Subodhh Sharma, Pritam, Mustafa Zahid
+ar|Love Birds|Hiphop Tamizha, Shashaa Tirupati, P. Susheela, M. S. Viswanathan
+ar|STT|Navaan Sandhu, Bajwa
+ar|Magale|Sai Abhyankkar, Harini, Karthik Netha
+ar|Tere Sang Yaara|Atif Aslam
+ar|Periyavane|Vijay Yesudas, Sanjith Salam
+ar|Alfaaz|Hamza Malik, Zain Zohaib
+ar|Awara Hoon|Elsen Pro
+ar|Mathara|Shreya Ghoshal, K C Balasarangan
+ar|LAAVAN|Jasmine Sandlas, Mofusion
+ar|انا الإماراتي|Hamad Al Ameri
+ar|Mohabbat Si Zamana Si (Female Version) [Cover]|zunro studio
+ar|Saiyaara x Barbaad (Mashup)|Vdj Soul Karan
+ar|NO SNITCHING|Vin WRLD, Harshit Rao
+ar|Pataka|Kulwinder Sohi, Husan Galwatti, Gaiphy
+ar|Asku Laska|Vijay Prakash, Chinmayi, Suvi
+ar|Bro life|Victory Venkatesh
+ar|IK DIN (feat. Jasmeen Akhtar)|Sabba, Meavin
+ar|Nenchaadiye (From "Prempaatta")|Suhail Koya, Nihal Sadiq, Ankit Menon
+ar|POLICE|Shree Brar, Gurlez Akhtar
+ar|Sakalaka Boom Boom / Khem Century / Deepika Bayambu / Anjali Adhikari / New Nepali Song 2083/2026|Deepika Bayambu Magar
+ar|Bum Baa Diga Diga|Anirudh Ravichander, Vedan, Heisenberg
+ar|Tera Mera Rishta - New Version (From "Awarapan 2")|Sayeed Quadri, Mustafa Zahid, Mithoon, Saaj Bhatt
+ar|Kaho Na Kaho - 8K/4K Music Video / Emraan Hashmi, Mallika Sherawat / Amir Jamal / Anu Malik / Murder|MALLIKA SHERAWAT, Amir Jamal
+ar|Never Left|Shubh
+ar|Barsaat|Banjaare, Roni
+ar|Vailiyaan de Sardaar (feat. Jasmine Sandlas, Token & Ellisar)|Shashwat Sachdev
+ar|Mi Gente|J Balvin, Willy William
+ar|POKITO|Daddy Yankee, Diljit Dosanjh
+ar|Suniyan Suniyan|Juss, MixSingh
+ar|Ishq Mubarak|Ankit Tiwari
+ar|Chand Sifarish|Shaan, Kailash Kher
+ar|Annakiliye - Music Video / Smith Asher / Viky Pup / Dheekshitha / Albuquerque Records / Anirudh|Anirudh Ravichander
+ar|Pal Pal|Afusic, AliSoomroMusic
+ar|Mayile|A. R. Rahman, Double J The Rapper
+ar|القلايد|Mohammed Al Ahmad
+ar|حامي الدار|Hussain Al Jassmi
+ar|راس المعزة|عيضه المنهالي
+ar|Mirch Masala|Shreya Ghoshal, Madhura Datar, Ajay Gogavale, Amitabh Bhattacharya
+ar|Dil Ka Kya Kare 2.0|Audrey Piano, Kavita Krishnamurthy, BLUK, Sid Paul
+ar|Louie V|Cheema Y, Gur Sidhu, Gurlez Akhtar
+ar|Baba Marley|Cheema Y, Gur Sidhu
+ar|मोर करेजा हो|Pawan Singh, Brijmohan Singh
+ar|On The Floor (Official Music Video)|Jennifer Lopez, Pitbull
+ar|सटत नईख राजा|Khesari Lal Yadav, Shilpi Raj
+ar|غزال العين - الحربية الرسمية لإحتفال عيد الإتحاد 53 / 2024|Studio Alwatan l ستوديو الوطن
+ar|Leeli Feeli|Pardeep Sran
+ar|लासा हो जा|Goldi Yadav
+ar|Albi El Ghali|وائل كفورى
+ar|Senjudare (From "O.M: Operation Mole")|Sai Abhyankkar, Harini, Adesh Krishna
+ar|Taqabbalallah|Hanan Shaah, Bibin Ashok, Umbachy
+ar|See You Again (feat. Charlie Puth)|Wiz Khalifa
+ar|Mahiya|Badshah, Shreya Ghoshal
+ar|Ji Ji Re Ji (From "Eetha")|Shreya Ghoshal, Ajay Gogavale
+ar|عز ومهابة|Eidha Al-Menhali
+ar|Hawa|Amjad Jomaa
+ar|Customs|Cheema Y, Gur Sidhu
+ar|Kamar Ke Napi|Neelkamal Singh, Adr Anand, Pancham Sinha
+ar|Dhoore|Vedan, H3M
+ar|Closer (feat. Halsey)|The Chainsmokers
+zh|Harugatomori|Kenshi Yonezu
+zh|DEMON'S SHOT (feat. DEMONDICE)|Aiobahn
+zh|JOLIN 蔡依林 X JJ LIN 林俊傑｜修煉愛情 Practice Love Official Live Video|Jolin Tsai
+zh|女也 2：Herstory 2 with Mayday｜A-Lin [ 後來的我們 Here, After, Us ] Official Music Video（特別演出：陽光女子合唱團）|相信音樂BinMusic
+zh|王菲 Faye Wong《是名王菲》｜2026 全新EP|Faye Wong
+zh|甲乙丙丁Strangers (伴奏)|Jia Wei Li
+zh|女也 2：Herstory 2 with Mayday｜告五人犬青 Accusefive Quan Qing [ 入陣曲 Song of battle ] Official Music Video|相信音樂BinMusic
+zh|K21 Cypher: 饒舌歌|DJ MR.GIN, Softlipa, Miss Ko 葛仲珊, Leo Wang
+zh|Love Options|BESTie
+zh|徐暐翔Vash Hsu - '淚海 Sea of Tears' Official Live Music Video|徐暐翔Vash Hsu
+zh|DIOR大穎 & 郭家瑋TREVOR - 我以為我們會結婚 - （Official MV）|DIOR 大穎
+zh|可是 I miss you|陳華
+zh|一個人|A-Lin+
+zh|我不該動情|老板
+zh|You’re Under Arrest|ILLIT
+zh|左轉燈 (1000 Times+1) (feat. mac ova seas)|Patrick Brasca
+zh|BAD|ATEEZ
+zh|DIOR大穎 - 欲落未落 Almost,But Still Here - (Official MV）|DIOR 大穎
+zh|一見鍾情|林琇琪, 翁立友
+zh|幸福在歌唱 - Happiness Is Singing|A-Lin
+zh|IRIS OUT (Cover)|Tokoyami Towa, La+ Darknesss
+zh|我的貓會後空翻|陳華
+zh|Joysaaaa - 討厭遠距離『我討厭遠距離 更討厭無能為力，討厭隔著千里 討厭屏幕裡的你。』【高音質HD/動態歌詞Lyrics】♫|4K Music
+zh|沒有人像我|Cosmos People
+zh|Drip|ATEEZ
+zh|GiiiRIP|BIGBANG
+zh|연애의 조건|BESTie
+zh|기립 (GiiiRIP)|BIGBANG
+zh|繞路|A-Lin+
+zh|CHOOM|BABYMONSTER
+zh|值得紀念的垃圾|Hebe Tien
+zh|It's Me|ILLIT
+zh|10,000 Heartbreaks|韦礼安
+zh|퇴사할게여 (Narr. 기안84)|소연 (SOYEON)
+zh|Heavy Serenade|NMIXX
+zh|愛著愛著就永遠|Hebe Tien
+zh|【MV首播】唐儷 vs 柯俊傑 - 忘了吧 (官方完整版MV)【三立『戲說台灣』片尾曲 】|豪記唱片 HCM Music
+zh|說好的幸福呢|Jay Chou
+zh|王澤科 - 願某人『願某人你要幸福，當你有了真正的歸宿 我一定把你埋在心底不哭。』【高音質/動態歌詞Lyrics】♫|4K Music
+zh|陪你到這|陳華
+zh|人的這一生|DIOR 大穎
+zh|LEMONADE|aespa
+zh|過渡期|Xiao Yu
+zh|RUDE!|Hearts2Hearts
+zh|妙莎 Miusa【我見過你愛我的樣子】Official MV|MRM 樂子中心 Music Room 
+zh|別戀|Patrick Brasca
+zh|最後一次|OSN
+zh|如詩一般的形容妳|曹楊
+zh|💔 藍沐 Blue Mu《他不愛你又何必》放手吧，也放過痛苦裡等的人 #動態歌詞 #深夜歌單 #2026最新虐心心碎情歌|蓝沐 Blue Mu
+zh|谢谢你来过我的生命|沈川 SC
+zh|蔡依林 Jolin Tsai X 田馥甄 Hebe《刻在我心底的名字 Your Name Engraved Herein》Official Live Music Video|Jolin Tsai
+zh|Hello & Goodbye|閻奕格
+zh|We Go as Far as Here|黃奇斌
+zh|棠棣賦 (電視劇《兩京十五日》主題曲/片頭曲)|Wu-Yue-Tian-A-Xin
+zh|Hong Kong (feat. 王菲季候風)|The Weeknd
+zh|だって僕は - Because I Am...|Hoshimachi Suisei
+zh|FIRESTARTER (feat. MIYEON, 소연 (SOYEON), Sophie Powers & Mimi Webb)|K/DA
+zh|外人|Xiao Bing Chih
+zh|痴情玫瑰花|我们只是见过
+zh|邱鋒澤 Feng Ze、艾薇 Ivy【 一起寂寞 Lonely Duet 】Official MV|Feng Ze邱鋒澤
+zh|我好像在哪见过你|薛之谦
+zh|孤独的我|沈川 SC
+zh|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+zh|聲音的隱喻|Lala Hsu
+zh|好不容易 (《華燈初上》片尾曲)|告五人
+zh|不是所有誤會，都值得解釋｜沈川 SC《看懂以後，就不想解釋了》｜🎧高質雙語動態歌詞|沈川 SC
+zh|ビビデバ|Hoshimachi Suisei
+zh|DESERVE|BABYMONSTER
+zh|動力火車 Power Station【以身試愛 All in Love (影集「有愛我們床上談」片尾曲)】Official Music Video|華研國際
+zh|任賢齊 Richie Jen [ 將要離開你（2026）] Official Music Video｜電影《高寮大劫》主題曲|相信音樂BinMusic
+zh|無人知曉的我 - The Unknown Me|Eric Chou
+zh|一夜情緣|蕭玉芬, 吳勇濱
+zh|乾淨的房間|Hebe Tien
+zh|三生有幸|陳隨意, 謝宜君
+zh|Stay With Me|CHANYEOL, Punch
+zh|愛 請問怎麼走|A-Lin+
+zh|任天堂 - Play On|G.E.M.
+zh|愛遍體鱗傷｜Love Left Me Bruised 💔｜藍沐 Blue Mu｜一聽就愛上的中文歌曲|蓝沐 Blue Mu
+zh|NEON|A2O, A2O LITE
+zh|【纯享版】张碧晨侯明昊老友重逢却唱尽痛心！演绎李佳薇新歌《甲乙丙丁》 深情对唱层层递进 将遗憾与不舍唱到极致 #天赐的声音7 EP11 20260821|天赐的声音
+zh|Public Figure|Lil Tjay
+zh|愿你听懂走过风雨后，才懂得靠自己。半生风雪一场梦，回首已是陌路人 / #云听尘歌 #人生感悟|云听尘歌
+zh|Ghost|Justin Bieber
+zh|重逢|林琇琪
+zh|Looks Can Kill|IVE
+zh|人這一生，到底在追什麼？｜《紅塵客》｜空山和尚|空山和尚
+zh|Unspecial|TAEYEON
+zh|Treat You Better|Shawn Mendes
+zh|匆匆那年|Faye Wong
+zh|KISS N TELL|aespa
+zh|玖壹壹(Nine one one)-下輩子 官方MV首播|Nine one one
+zh|指望|郁可唯
+zh|【MV首播】七郎 vs 陳思安 - 心回航 (官方完整版MV)|豪記唱片 HCM Music
+zh|明天會更好|Tsai Chin, 王夢麟, 娃娃, 段鍾潭
+zh|長恨曲|翁立友
+zh|語音鈴聲|韋德WADE, 齊翔 XIANG
+zh|A2O LITE 'NEON' Official Video|A2O WORLD
+zh|兄弟|Wu Bai & China Blue
+zh|👉 【岚音 Lanyin】《爱被你一点点耗尽》(伤感情歌/细腻女声) │ 不是我突然不想再爱你，是一次次失望攒够了委屈💔|岚音
+zh|我不認識那個沈伯洋|台台唱片
+zh|你那麼愛她｜R&B × Emo 改編｜為什麼不把她留下｜深夜別一個人聽|像素世界
+zh|亞細亞的完美人生|Easy Weeds
+zh|The Lost Seasons|Minami
+zh|Christmas Came Early|LISA
+zh|2.0|BTS
+zh|Initial D「Rage Your Dream」Epic Nostalgic Piano Cover！🛣️m.o.v.e🚗 Ru's Piano|Ru's Piano
+zh|Be your wings|Ricky Hsiao
+zh|不過失去了一點點|Tseng Pei Tsz
+zh|湘女多情|Jay Chou
+zh|Renegade|PUBG, IVE, THE SQUAD
+zh|《趁早》 - 張惠妹｜Cover by Sasa Myung（莎莎）｜Pop-Rock × Memory-Chamber 雙版本|Sasa Myung
+zh|【手牽手向前行】龍千玉、翁立友、林姍、楊哲、向蕙玲、七郎、林琇琪、吳勇濱、陳淑萍、鄔兆邦、林良歡、唐儷、謝金晶、廖婉君、陳隨意、蕭玉芬、吳俊宏、楊靜、沈建豪、談詩玲、陳思安、劉信明、謝宜君、柯俊傑|豪記唱片 HCM Music
+zh|偏爱（R&B版）｜蓝琳 Ling｜爱上你 我不撤退｜原唱：张芸京｜仙剑奇侠传三OST|藍琳Ling
+zh|Good Goodbye|HWASA
+zh|SaWaDiKa|LISA
+zh|KILLA|YOASOBI
+zh|在這裡等你|告五人
+zh|キャンディ・ヤマグチ「Maetel Was Metal」グラビア・リリックビデオ｜FOLO|FOLO
+zh|プアプア - Poor Poor (feat. 重音テト)|Tokyo Manaka
+zh|王忻辰/蘇星婕 - 就當愛死了『我想要一遍一遍清空把你忘記，可是我一次一次流淚還是想你。』【高音質/動態歌詞Lyrics】♫|4K Music
+zh|What is Love?|TWICE
+zh|NORMAL|BTS
+zh|halfway|Gareth.T
+zh|三萬英尺 feat. 迪克牛仔|迪克牛仔, 耿斯漢
+zh|我不難過 - I Am Fine|Yanzi Sun
+zh|粉紅超跑|林姍
+zh|BTS (방탄소년단) 'MIC Drop (Steve Aoki Remix)' Official MV|BTS
+zh|不在乎|icyball 冰球樂團
+zh|動物寶寶在哪裡 🐶 快來找找牠們吧！/ 觀察力訓練 / 動物認知啟蒙 / 趣味探索動畫 / 寶貝多米|宝贝多米儿歌
+zh|雲|Hebe Tien
+zh|再见以后不再见 (After Goodbye, We Never Meet Again) 💔｜催泪伤感情歌｜听哭了的分手情歌｜Chinese Sad Love Song 2026|Quietora Music
+zh|就让这个人来替我照顾你 (feat. 小寸)|音你而唱AI
+zh|WE GO UP|BABYMONSTER
+zh|夢醒時分|Sarah Chen
+zh|容祖兒 Joey Yung《BOOM BOOM BAK》[Official MV]|Joey Yung
+zh|有一位懂我 - My Exclusive|MC Cheung Tinfu
+zh|勁金K歌|Leo Ku
+zh|陳奕迅FEAR AND DREAMS 香港演唱會｜第一場 9 DEC ENCORE ｜《遊離份子》|Eason Chan
+zh|我看见今夜的月色很美，你呢？|Goodnight, Lillie
+zh|男人怎可以|MC Cheung Tinfu
+zh|到底發生過什麼事 (Live) - What Happened|Dear Jane
+zh|岑寧兒 Yoyo Sham-還在 官方MV|Yoyo Sham
+zh|遊離份子 - You Li Fen Zi|Eason Chan
+zh|古淖文 - 還想我嗎 Official Music Video 4K|TVB Music Group
+zh|抱擁這分鐘 - Bao Yong Zhe Fen Chong|Eason Chan
+zh|Algorhythm|Zpecial
+zh|LAVA (LIVE)|MIRROR
+zh|我年輕過 - 劉德華|Andy Lau
+zh|黃淑蔓 Feanna Wong - 蔓中無一美少女 SMR (Official Music Video)|Feanna Wong
+zh|Rax 王鄭浚仁 - 靈魂覺醒 (劇集《警是個大佬》主題曲)|TVB Music Group
+zh|Monsoon|Faye Wong
+zh|一场误会|Janice Vidal
+zh|林子祥 George Lam -敢愛敢做 Official MV|Timeless Music Hong Kong天碟
+zh|RubberBand - 理想的下午 MV|RubberBand
+zh|MIRROR "12 AS 1" LIVE 2026｜12 DEC 彩蛋 ｜Anson Lo 盧瀚霆 《Gimme Gimme 》/《Megahit》|MIRROR
+zh|Vincy 泳兒 x Gin Lee 李幸倪 《季候風》|Vincy Chan
+zh|在搖搖板上相對的我們 - Seesaw of Us|Gigi Yim
+zh|張與辰 - 冰天雪地 (劇集《逐玉》主題曲)|TVB Music Group
+zh|K歌之王 - King of Karaoke|Eason Chan
+zh|至少相擁沒錯 - At Least A Hug|MC Cheung Tinfu
+zh|Rotten|MC Cheung Tinfu
+zh|Mike 曾比特《也許撐不下去》(Can I Go On) [Official MV]|Mike Tsang
+zh|玻璃|Gareth.T
+zh|Not Perfect|Kiri T
+zh|Anson Lo 盧瀚霆 《午夜場》（Midnight Escape）Official Music Video|MIRROR
+zh|你好就夠 - Good Enough|Jeffrey 魏浚笙, Nancy Kwai
+zh|淚光萬歲|Jacky Fan 范卓賢
+zh|Anson Lo 盧瀚霆 《goofy》Official Music Video|MIRROR
+zh|pale pink|Gareth.T
+zh|男人怎可以 (Live)|MC Cheung Tinfu
+zh|Winka 陳泳伽 《無情力》（Heartless）Official Music Video|COLLAR
+zh|現實太少偶像劇 - Reality Over Drama|Dear Jane
+zh|Last Christmas|Wham!
+zh|周太初 - 白日梦醒『若是我 等等等继续等 盼盼盼你转身，不愿白日梦醒 可会再走近。』『动态歌词MV』|忆曲music
+zh|蒲公英的約定|Jay Chou
+zh|陽光普照|Joey Yung
+zh|On The Rocks|TVB Music Group
+zh|Romantoxic|張與辰
+zh|SNOWMAN|林家謙
+zh|IVE 아이브 'BANG BANG' l Spotify DIVE ACADEMY Live Performance Video|IVE
+zh|Whatever|MC Cheung Tinfu
+zh|時也命也|揽佬SKAI ISYOURGOD, Novel Fergus
+zh|IdG Bubbles, IdG Sundae, IdG 2% - Magic For You / Official Music Video|IdG Bubbles
+zh|第三人稱|Arvin曾傲棐
+zh|陳健安 On Chan - 天下無敵 Tenkamuteki (Official Music Video)|On Chan
+zh|Save Your Tears|The Weeknd
+zh|Ian Chan 陳卓賢《在遠方的你》Official Music Video|MIRROR
+zh|不在場 - Alibi|Jay Fung
+zh|(特別演出: 派偉俊)【告白氣球 Love Confession】|Jay Chou
+zh|Lester Lam 藍奕持 - 講不出的原因 Beyond Words (Official Music Video)|寰亞音樂 Media Asia Music Official Channel
+zh|无言的结局|李茂山, 林淑容
+zh|呂喬恩 Quinn - 時光密碼 Official Music Video 4K|TVB Music Group
+zh|Un-remember|Zpecial
+zh|如愿|Faye Wong
+zh|靈魂相願|Hins Cheung
+zh|谷婭溦《每一個晚上》・ 再唱一次・廣東歌傳承計劃 Vol.04|Vivian Koo
+zh|讓愛高飛 (劇集《多功能老婆》片尾曲)|周柏豪
+zh|Flower In A Hurricane (feat. Tame Impala, SZA & King Lizard Wizard)|Justice
+zh|老虎歌皇《到底發生過什麼事》Acoustic Cover|Lofugorwong
+zh|張敬軒 Hins Cheung《放棄的界限》(Eight Days Of Silence) [Official MV]|Hins Cheung
+zh|衛蘭OUT OF FRAME世界巡迴演唱會 - 香港站 DAY 4｜《K歌之王》 [嘉賓：陳奕迅]|Janice Vidal
+zh|已出之物|Jeffrey 魏浚笙
+zh|演唱會|Eason Chan
+zh|甘心替代你 / #今日香港昔日的歌 #集體回憶|郑伊健
+zh|你怎麼說 (Official Music Video)|Teresa Teng
+zh|Ditto|NewJeans
+zh|挑戰智商底線！一人一個聽過最蠢嘅問題！｜陳柏宇：太聰明有時真係好辛苦｜吳肇軒爆料：原來自命聰明靚仔嘅陳柏宇都問過蠢問題？｜世上冇蠢問題 只有蠢人？陳柏宇爆笑分析網民最無厘頭問題｜#陳柏宇 #廣偉論|陳柏宇 Jason Chan
+zh|To the one I've been missing|Zpecial, Gigi Cheung
+zh|ZPOT 特別企劃：七代同堂 EP05（嘉賓 - MIRROR：姜濤）|ZPOT
+zh|留下來的人 (Acoustic Version)|C AllStar
+zh|Ivy 蘇雅琳《葬花辭（feat. 謝安琪）》（The Flower Elegy（feat. Kay Tse）） Lyrics Video|COLLAR
+zh|The End Of The World|SIENNA SPIRO
+zh|在錯誤的宇宙尋找愛 - Looking For Love In The Wrong Places|On Chan
+zh|ROSÉ - two years (official lyric video)|ROSÉ
+zh|Candy 王家晴 《連名字你都說錯》（You Don’t Even Remember My Name）Official Music Video|COLLAR
+zh|一首歌換一頓飯！一首《愛如潮水》，現場氛圍堪稱演唱會！【cover.大勝歌歌】|大胜歌歌
+zh|未深入但了解 - How Deep Is Your…|MC Cheung Tinfu
+zh|無人駕駛|Cass Phang
+zh|命硬 (2022 Live)|側田
+zh|I Found My Way|張與辰
+zh|尾班車|Freeeboyzzzz
+zh|BiiiG|BIGBANG
+zh|【LIVE現場版】粵語經典《倩影》《舊夢不須記》｜陳佳2025個人巡回演唱會佛山順德站|陈佳
+zh|古巨基 Leo Ku - 凌晨摸上方宅  接送小方出戰環島游|古巨基 Leo Ku
+zh|Ghost Train|Hatsune Miku, 重音テト, TRAP CHICK
+zh|Snowman|Sia
+zh|盛夏的舞 - Sum-Day We Dance (feat. Jill Vidal)|Heyo
+zh|三尖八角|Jacky Fan 范卓賢
+zh|【LIVE】粵語經典《上海灘》陳佳2025巡回演唱會現場|陈佳
+th|GAVIN:D x Violette Wautier - อย่ามากกว่าฉันก็พอ [IN MY ROOM SESSION] (feat. MAIYARAP)|GAVIND
+th|เด๋อ - โจอี้ ภูวศิษฐ์ (JOEY PHUWASIT)「Official MV」|JOEY PHUWASIT
+th|โนราห์พลัดถิ่น (feat. กล้วย แสตมป์)|แน๊ท ราเชนทร์
+th|ไม่ได้เลวขนาดนั้น|PORZAX
+th|คั่นแม่นยังบ่ลืม|ธีร์ ทีเร็กซ์ OFFICIAL
+th|ทุง ทุง|Bie The Ska
+th|เพลงรักที่เธอไม่ฟัง|fellow fellow, Kakagoesbackhome
+th|ยิ้มอันตราย|PORZAX
+th|เขียว เหลือง แดง (Get high)|THE TOYS, PUN
+th|ไปต่อไหว ไปต่อไหม (GO ON) (feat. HYE)|BENZKHAOKHWAN
+th|Airdrop|BLVCKHEART
+th|ดีใจที่ตรงนั้นไม่ใช่เรา - Only Monday [Official MV]|Only Monday
+th|DICEBLUE 'รอ SIS (TER)' OFFICIAL MV|DICEBLUE, DICE
+th|เก็บทรง|FULL
+th|close friend.|MAIYARAP
+th|เด๋อ - โจอี้ ภูวศิษฐ์ [Orchestra Live Session]|JOEY PHUWASIT
+th|บ้านเธอบ้านฉัน|เบิ้ล ยุทธพล
+th|Waiting for|BADMIXY
+th|ความฝันหน้าชั้นเรียน|Beer Prompong
+th|เมื่อไหร่จะมี (มีใจให้กัน)|BLVCKHEART
+th|ได้แค่เดินมาส่ง (The Last Walk) (feat. BLVCKHEART)|GAVIND
+th|นาฬิกาทราย (sign)|BOWKYLION
+th|ใจลอย (Join a line) (Live Session)|NONT TANONT, PUN
+th|เพราะพี่รักจริง (Live Session)|หนึ่ง บีเคแบนด์
+th|ไม่อยากจะเลว (Not Bad)|Z9
+th|ขึ้นใจ (3am call) (feat. BLVCKHEART)|Mirrr
+th|มาเฟียบ้านนอก|บุ๊ค ศุภกาญจน์
+th|แค่เธอแค่เธอ|YOUNGOHM, KT KRATAE
+th|เผื่อเราไม่ต้องลาจากกัน (Crossroads)|SERIOUS BACON, PURPEECH
+th|หม้อหุงข้าว (feat. Punch Vorakan)|JOEY PHUWASIT
+th|TEMPLE-BOY X STS73 - ຢາກເວົ້າສູ່ຟັງ (อยากเว้าสู่ฟัง) / OFFICIAL MV|TEMPLE-BOY
+th|คะนึงนิด (MISSING)|ป๊อบ ปองกูล, โอ๊ต ปราโมทย์
+th|ดอกกระเจียวบาน|ก้อง ห้วยไร่
+th|กลางมหาสมุทร - เล็ก รัชเมศฐ์「Official MV」|Lek Ratchamet
+th|เมื่อถูกค้นพบ (Finally She Found.)|FREEHAND
+th|ถ้าเจอกันอีกครั้ง (feat. BLVCKHEART & 2T FLOW)|K6Y
+th|ดาราภา (feat. N/A & KyutaeOppa)|NutTWist
+th|#มาแรงในTikTok ( โนราห์พลัดถิ่น - แน๊ท ราเชนทร์ ft. กล้วย แสตมป์ ) V.แดนซ์บัสเทคมันๆ Pao Remix|Djpaoremix
+th|ทิ้งไว้ในใจ|Genierock
+th|ETC ชวนมาแจม "เกิดมาแค่รักกัน" : Dax Rock Rider|TheETCband
+th|ยังไงก็ไม่เลิกกัน - Three Man Down /Official MV/|BRIDGE Management
+th|ปาณิศา (feat. N/A)|KRK
+th|บ่มีสิทธิ์ - ธีร์ ทีเร็กซ์ x หยุด สาละวัน  : เซิ้ง/Music 【Official MV】|SERNG MUSiC OFFICIAL
+th|ขึ้นใจ (Final Call)|MILLI, Mirrr
+th|เขาแค่..บ่เปิดโต (feat. THEE TREX)|Lumplend Wongsakorn
+th|ไม่รักดีกว่า|Z9
+th|KRYPTONITE|PUN
+th|ถอนคำสาบาน|อะตอม ตาปีมิวสิคกรุ๊ป
+th|นวลนวลเอย|ยุ้ย มานะศักดิ์
+th|คนมีเจ้าของ (Reproduced)|บังนัส ฟิวเจอร์แบนด์, Am Seatwo
+th|HPNY (Live session)|NONT TANONT, PUN
+th|ไม่ได้เลวขนาดนั้น x ยิ้มอันตราย - Only Monday [Mashup Version] / Original by PORZAX|Only Monday
+th|YOUNGOHM - Benz ดำ (Official Lyric Video)|YOUNGOHM
+th|ที่ผ่านมาขอบใจจริงๆ|LITTLE JOHN
+th|HPNY|PUN
+th|ข้ามวันข้ามปี (With You) - GOODMOOD「Official MV」|Genierock
+th|คนกระจอก|บุ๊ค ศุภกาญจน์
+th|อย่ามากกว่าฉันก็พอ (Jealous)|GAVIND
+th|ดึงดัน|COCKTAIL, Tuk Siriporn
+th|Pae Kwam Orn Air|Silly Fools
+th|Tau Rai Mai Jum|Potato
+th|ฉันมันจน|แบงค์ PowerBank
+th|ฝากจุ๊บ (Goodnight Kiss) / ฮุคบ่ลืม / Official MV|ฮุคบ่ลืม
+th|ใจลอย (Join a line)|NONT TANONT
+th|โคตรหนาว -  ดิด คิตตี้ / OFFICIAL MV|DID KITTY
+th|รักไม่ไหวแล้วโว้ย - โจอี้ ภูวศิษฐ์ (JOEY PHUWASIT)「Official MV」|JOEY PHUWASIT
+th|บันทึกไว้ในความทรงจำ - ไทยตรง (Official MV)|THAITONG MUSIC
+th|Christmas Came Early|LISA
+th|Sing Tee Chan Pen|Ebola
+th|ไม่สมศักดิ์ศรี|Genierock
+th|คนใช่ที่ใกล้กัน - เสถียร ทำมือ【OFFICIAL MV】|Sateean Tummeu
+th|ที่ชอบที่ชอบ (Grief Eaters)|Jeff Satur
+th|ไม่ถึงตาย|เสือสองเล
+th|สำนึก - คณะเอวีรูม (Live session) / Original : มาลีฮวนน่า 4K|พ็อก บิ๊กอายส์, โดม วงริสแบนด์
+th|คำลาแฟนเก่า|SAN SANSIN
+th|วาสนา (feat. SPRITE, The BESTS & K6Y)|1ST
+th|Dome Jaruwat - ปีชงคนอ้วน (BMI) Ft. Ballchon & Pine / Official MV|Dome Jaruwat
+th|คืนที่หมาเต็มวัด (Temple Dogs) (feat. Singto Numchok)|NONT TANONT
+th|กอดกัน - K6Y ft.LAZYLOXY, JAYRUN (Official Lyric Video) (feat. Jayrun & LAZYLOXY)|K6Y
+th|รักแท้มีแค่ครั้งเดียว - อินคา / Cover by Palm|Palm Nantawat
+th|ปลายความฝัน (This Far)|SLAPKISS
+th|ลองฟังแล|โต๋เหน่อ
+th|ก่อนลา|วสันต์17
+th|ดาวหางฮัลเลย์|fellow fellow
+th|ปากดี x ใจเรายังตรงกันอยู่ไหม x ใจน้อย x หนาว|genie records
+th|ใจฉันตามเธอไป|YOUNGOHM
+th|บุษบา|เมนทอล
+th|นะหน้าทอง|JOEY PHUWASIT
+th|วาสนา (feat. SPRITE, K6Y & The BESTS)|1ST
+th|อกหักดีกว่าฮักบ่เป็น : ก้อง ห้วยไร่ ( OFFICAIL MV 4K )|Gong Huayrai
+th|จำบ่เป็น|ธีร์ ทีเร็กซ์ OFFICIAL
+th|Hong Kong (feat. 王菲季候風)|The Weeknd
+th|เพื่อนสนิทคิดไม่ซื่อ|Ice Sarunyu
+th|คืนคำ|guncharlie, INK WARUNTORN
+th|คึดฮอดกอดบ่ได้ - ดอกอ้อ ทุ่งทอง X กิ๊ก ไอรดา【OFFICIAL MV】|Dokor Thoongthong, GIG IRADA
+th|ดอกไม้กับหัวใจ|I-Zax
+th|โจทย์รัก|Mirrr
+th|คืนที่หมาเต็มวัด (Temple Dogs) ft.Singto Numchok|Singto Numchok, NONT TANONT
+th|ทน - Papa Jackie / เพลงเพื่อชีวิต คนสู้ชีวิต / Official Music Video / BETA MUSIC|Papa Jackie
+th|อะไรก็ยอม|Loso
+th|เกิดมาแค่รักกัน|Genierock
+th|เสียดาย|Bodyslam
+th|ภวังค์จิต|ปราง ปรางทิพย์
+th|วันครบรอบ-ฐา ขนิษ  Official MV|Gong Huayrai
+th|ไม่คิดนอกใจ|Loso
+th|Reborn - Atom ชนกันต์ [OFFICIAL MV]|Atom Chanakan
+th|เพลงเก็บตะวัน Cover [ หนึ่ง จักรวาล X พลพล X โดม จารุวัฒน์ ]|หนึ่ง จักรวาล 1Jakkawal
+th|พอได้เสียว (Live Session)|DID KITTY, ก้อย ชาลินี
+th|จะกอดเธอไว้ (ไม่ปล่อยให้หายไปอีกเลย)|Sayamo, No One Else
+th|Fan Krai Pa Ka (Final Call)|PP KRIT, Girly Berry
+th|สองรัก|Zeal
+th|รอ SIS (TER)|DICEBLUE, DICE
+th|ความลับในใจ|Siplor
+th|ลมเปลี่ยนทิศ - BIG ASS「Official MV」|Jeng Big Ass
+th|อากาศ|Pang Nakarin
+th|อย่าเสียเวลา / อย่าพิสูจน์ตัวเองให้ใครดู - ดาม่วน Music l Adio Music|ดาม่วน Music
+th|Suk San Wan Pee Kao (happy new tears)|BOWKYLION
+th|รักครึ่งนึง อดทนครึ่งนึง|bodyslam
+th|ส่งท้ายคนเก่าต้อนรับคนใหม่|Big Ass
+th|ขี้หึง|Silly Fools
+vi|Tình Xa Ngàn Lối (Disco Beat Tone Nữ)|Ánh Như
+vi|TRÁI TIM NÀY CŨNG ĐÃ LÀNH VẾT THƯƠNG - MAD LONG / Ca Sĩ Mặt Nạ - The Masked Singer Vietnam 2026|Vie Channel - MUSIC
+vi|ĐA TẠ / (MV 4K) Ca Nhạc BOLERO Tuyết Mai 🎶 MỘT CHẤT GIỌNG ĐÁNG GIÁ NGÀN LỜI KHEN|Bolero Phòng Trà VIP
+vi|CÓ DUYÊN KHÔNG NỢ 3 - SÁNG TÁC MỚI - ANH BA TRỨNG - BẢN BOLERO BUỒN CÓ MỘT KHÔNG HAI|Anh Ba Trứng
+vi|Như Một Người Rưng|Osad, Hà An Huy
+vi|Dangrangto - 'để dành cho em' (Visualizer)|Dangrangto
+vi|Hai Chữ Tiền Tình|Anh Ba Trứng
+vi|NGƯỜI DƯNG|Jack - J97
+vi|HOA MƯỜI GIỜ / GIỌNG CA NGHE MỘT LẦN LÀ MÊ ► Trúc Linh BOLERO (Official MV 4K)|Trúc Linh Bolero
+vi|Thành Đô - GUrbane / Official MV Lyrics|ZuongZero Entertainment
+vi|SUPERCAR|Sơn Tùng M-TP
+vi|LƯU NIÊN|Jack - J97
+vi|MASHUP 500K NHẠC HIT DC TÂM - NHẠC CỔ REMIX SIÊU CUỐN ♫ NHẠC REMIX LỘN XỘN HAY NHẤT HIỆN NAY 2026|SS Remix
+vi|Kẻ Say Tình 3 (Ngày Gió Giông)|Quốc Thiên
+vi|xương rồng (intro)|Dangrangto, DONAL
+vi|gái tây gốc Việt / Nicole Nguyễn ft Tommy Tèo, Billy100 / OFFICIAL MV|Grammy Music Vietnam
+vi|Tuyệt Phẩm Bolero SIÊU NGỌT NGÀO Làm Cả Xóm Phê - Lk Nhạc Vàng Trữ Tình Mới Đét 2026 CỰC ÊM TAI|Bolero Nhạc Vàng Thư Giãn
+vi|Chuyện Hoa Sim / Nghe Hay Lịm Tim / Không Chê Vào Đâu Được / Thanh Tú [Phố Nhạc Việt]|Phố Nhạc Việt
+vi|Ngày Em Đẹp Nhất - Tama x CaoTri / Official Lofi Lyrics|CaoTri
+vi|Mashup Nhạc Lộn Xộn 3IN1 SIÊU PEAK: Thương Nhau Đến Thế x Mưa Đợi Chờ x Chấp Niệm Trong Em|Tunak Remix
+vi|ĐỂ TRẢ LỜI MỘT CÂU HỎI ► Trúc Linh BOLERO (MV 4K) / CÓ MỘT GIỌNG HÁT, NGHE LÀ NHỚ ĐỜI|Trúc Linh Bolero
+vi|Chuyện Tình Tứ Cứ Từ Từ Tính|MIN, Trúc Nhân
+vi|Giá Như Anh Là Em|LE QUYEN
+vi|chờ chút...|TINH HÀ "SAY HI"
+vi|(BẢN HOT) Thấm Thoát Cha Cha Cha - Khả Hiệp|Khả Hiệp
+vi|Mình Là Người Yêu Cũ|Beta Music, Khả Hiệp
+vi|Hoa Nở Sai Mùa|Thiên Tú
+vi|KHI|Hà Nhi
+vi|Mashup 3in1 Từ Cửu Môn Hồi Ức ( 辞九门回忆 ) x Mạc Vấn Quy Kỳ ( 莫问归期 ) x Thanh Tị ( 青絲 ) - Kasber Remix|Kasber Remix, 2 0 2 1
+vi|Người Im Lặng Gặp Người Hay Nói|HIEUTHUHAI
+vi|Nhạc Chillout / NGƯỜI TÌNH MÙA ĐÔNG / Nhạc Hoa Lời Việt 8x9x Hoài Niệm Cho Những Đêm Không Ngủ|MABU CHILLIN'
+vi|HẠNH PHÚC NÀO CŨNG ĐẸP - TRỊNH ĐÌNH QUANG / Lead By Le Cuong ACV , 89G Team / Official MV Lyrics|Trịnh Đình Quang
+vi|CẢ HỘI CHỢ XÚC ĐỘNG KHI NGHE BÀ LÃO ĂN XIN HÁT CA KHÚC NÀY - NỖI ĐAU NGƯỜI SA CƠ - MỸ NHUNG AI|Mỹ Nhung
+vi|KHI KHÔNG🎵 Nhạc Sống Thôn Quê Remix Sôi Động - Nhạc Trữ Tình  BASS CĂNG MỞ  LÊN AI NGHE CŨNG NHẢY|Nhạc Sống Bolero 68
+vi|BÉ CHƠI NHÀ CHÒI REMIX 🌟 BÉ BẢO VY 🌟 Ca Nhạc Thiếu Nhi Mầm Chồi Lá Vui Nhộn Sôi Động|Mầm Chồi Lá
+vi|PHƯƠNG MỸ CHI x DTAP / 'THIÊN ĐƯỜNG VỚI NGƯỜI THƯƠNG' / OFFICIAL MUSIC VIDEO|Phương Mỹ Chi
+vi|Nhìn Em Lần Cuối (Remix)|Yuki Huy Nam
+vi|Vạn Sự Như Ý|Trúc Nhân
+vi|Cứ Đi Rồi Sẽ Đến / Long Họ Huỳnh / Trên một chiếc xe máy có em ngồi đằng sau.....|Long Họ Huỳnh
+vi|Hoa Nở Sai Mùa REMIX CHA CHA CHA - Nhạc Trending Tiktok - Tình Mình Nhạt Phai Nhìn Em Bước Cùng Ai|Đỉnh Cao Cha Cha Cha
+vi|3 Phải 6 Đừng|Quân A.P
+vi|Chữ Tình Chữ Yêu Remix (Bản TikTok) - Hương Ly x Phương Anh Remix / Nghĩ Thôi Cũng Thấy Nhức Đầu...|Phương Anh Remix
+vi|Karaoke Trách Ai Vô Tình Tone Nữ Nhạc Sống Phối Mới|Nhạc sống Nguyễn Linh
+vi|DUY MẠNH / ĐOÁ TƯỜNG VI VẪN NỞ (OST TRẠI GIAM HẠNH PHÚC) / OFFICIAL MUSIC VIDEO|Duy Mạnh
+vi|LK BOLERO Trữ Tình Mới ĐÉT 2026 - Nhạc Vàng Xưa Tuyển Chọn NGHE NGỦ CỰC NGON - Phối Mới TOÀN BÀI HAY|Hồng Nhung Bolero Miền Trung
+vi|Bằng Lăng Kỷ Niệm – Thảo Vy / Khúc Tình Buồn Dưới Mùa Hoa Bằng Lăng Tím Đẫm Lệ / Giọng Ca Tỏa Sáng|Giọng Ca Tỏa Sáng
+vi|Ngày Còn Đôi Mươi|Chú Út Lông Bông, Tiểu Mỹ
+vi|Không Môn Đăng Hộ Đối|Nguyễn Vĩ
+vi|Thanh Tân|VƯƠNG BÌNH, Thùy Chi
+vi|CỎ DẠI VÀ HOA DÀNH DÀNH / ĐẶNG THANH TUYỀN / OFFICIAL MUSIC VIDEO (Version Nam)|CCAP Entertainment
+vi|LẠI NÓI VỚI EM|TeuYungBoy, Dangrangto, BigDaddy  
+vi|chờ chút... CONGB / TINH HÀ SAY HI / OFFICIAL VISUALIZER|Vie Channel - MUSIC
+vi|HET THUONG CAN NHO|Đức Phúc
+vi|Anh Vui (Remix)|Phạm Kỳ
+vi|Lời Hứa Năm 18|Jaysonlei
+vi|Ác Mộng Đẹp - Đạt G / Chapter 3: Đẹp / Album "Ác Mộng Đẹp"|Dat G
+vi|Nhạc Tết 2027 Remix 🧧 Mở To Cả Năm Phát Tài - Top 15 Bản Nhạc Xuân EDM Hay Nhất Chào Xuân Đinh Mùi|Nhạc Tết Xưa
+vi|Đi Về Nhà|JustaTee
+vi|Quán Nửa Khuya - Khánh Ngân / Vừa Cất Tiếng Hát Cả Khán Phòng Chìm Trong Nước Mắt Vì Quá Cảm Xúc|Phòng Trà Hoài Cổ
+vi|MRT|TINH HÀ "SAY HI"
+vi|50 Năm Về Sau|Đặng Thanh Tuyền
+vi|Sương Trắng Miền Quê Ngoại - Hoài An / Giọng Ca Này Khiến Triệu Người Phải Mê Mẩn Vì Quá Ngọt|Phòng Trà Hoài Cổ
+vi|Mai Xa Nhau Rồi|Ánh Như, Xuân Diễm
+vi|bình yên - Vũ. (feat. Binz)|Vũ., Binz
+vi|Vì Anh Quá Đẹp Trai|Wren Evans, Trúc Nhân
+vi|Anh Vẫn Ở Đây - Quang Đăng Trần x ViAM - Official Music Video|Quang Dang Tran, ViAM
+vi|CỨ THẾ|Orange, Hoang Dung
+vi|có hẹn với thanh xuân - MONSTAR / official music video|ST.319 Entertainment
+vi|Nhạc Deep Chillout / DĨ VÃNG CUỘC TÌNH - Duy Mạnh / List Nhạc Huyền Thoại 8x9x Nghe Là Nhớ|MABU CHILLIN'
+vi|CODY NAM VÕ / CHỈ EM CÓ THỂ / OFFICIAL MUSIC VIDEO|CODYNAMVO
+vi|Đồi Hoa Mặt Trời (Bản Full Chill TikTok) - Dewar x Nguyễn Văn Chung / Giữa Mênh Mông Hoa Mặt Trời|Nguyen Van Chung
+vi|Nếu Em Là Giai Nhân|Trúc Linh Bolero
+vi|ex's hate me, Pt.2|AMEE
+vi|Thở|Da LAB, Juky San
+vi|SECRET|TINH HÀ "SAY HI"
+vi|thế giới của anh|Dangrangto, DONAL
+vi|Thay Tôi Yêu Cô Ấy|Thanh Hưng
+vi|LAVIEM|Quang Hùng MasterD
+vi|Thư Tình Em Gái|Thu Hương
+vi|ANH MÀ THƯƠNG EM - QUÁCH TUẤN DU & HỒNG LOAN / Sáng Tác Cao Minh Thu / Music Video|Quách Tuấn Du
+vi|COOLKID - QUÁ ĐỦ RỒI (OFFICIAL VISUALIZER)|CoolKid
+vi|Bảo Anh - THẾ NÀO LÀ ĐÚNG? (OST CHỊ CHỊ EM EM 3) / MV LYRIC - gift from Bảo Anh|Bảo Anh 
+vi|😂 GIẬN VỢ ĐUỔI VỊT – KHỔ MỘT ĐỜI VÌ YÊU! 🤣 / MV HÀI NHẠC VUI / ANH BA TRỨNG AI|Anh Ba Trứng
+vi|Bâng Khuâng|JustaTee
+vi|Mùa Thu Và Lời Xin Lỗi (Ness x Quốc Khánh Remix)|Nguyễn Quốc Khánh
+vi|Nơi Ấy Mẹ Mong - Randy & Bảo Nam / Nhạc Xuân Hát Về Mẹ Cảm Động|Randy
+vi|[CD109] Lời Tình Viết Vội ➤ Nhạc Vàng Xưa Trước 1975 Đặc Sắc – Tuyển Tập Bất Hủ Càng Nghe Càng Say|Shop Nhạc Vàng
+vi|500K NHẠC LỘN XỘN SIÊU PEAK: Thương Nhau Đến Thế x Mưa Đợi Chờ x Chấp Niệm Trong Em ♫ Mike Remix|Mike Remix
+vi|LẶNG NHÌN LÁ RƠI / DATKAA x PROD. QT BEATZ / OFFICIAL MUSIC VIDEO|DatKaa
+vi|Xuân Thì|Phan Mạnh Quỳnh  
+vi|Cò Ơi Sao Mày Quên Mẹ – Ai Không Còn Mẹ Nghe Bài Này Khó Mà Cầm Nước Mắt / Thảo My Con Út|Thảo My
+vi|' CHẲNG CẦN BÌNH YÊN /|Hà An Huy
+vi|500K NHẠC LỘN XỘN SIÊU PEAK: Lo Người Ướt Áo x Vở Kịch Của Em x Nhìn Em Lần Cuối ♫ Việt Mino Remix|Việt Mino
+vi|KHÔNG CẦN PHẢI HỨA ĐÂU EM - CA SĨ GIẤU MẶT / "Đường Em Đi Hôm Nay... Sẽ Vắng Bóng Anh Đi Cùng"|Beta Music
+vi|Đồi Thông Hai Mộ - Hoài An / Nghẹn Ngào Cảm Xúc Chỉ Muốn Bật Khóc Khi Nghe Giọng Ca Này Cất Lên|Phòng Trà Hoài Cổ
+vi|Không Qua Được Vòng Luân Hồi (渡不了轮回) x Em Hát Ai Nghe x Đáy Biển (海底) - Draynz Remix / Nhạc Cực Suy|Draynz Remix, 2 0 2 1
+vi|Khóc Thầm|Quốc Thiên
+vi|Ngọc Nữ Hát Bolero Khiến Cả Quán Cafe Khen Nức Nở│Tương Tư Nàng Ca Sĩ - Minh An|GCV Bolero
+vi|Tuyệt Phẩm Tàu Đêm Năm Cũ (Trúc Phương) / Bản Phối Đỉnh Cao / Thanh Tú [Phố Nhạc Việt]|Phố Nhạc Việt
+vi|DỨT NỢ DỪNG YÊU – Khi Hết Duyên, Xin Đừng Níu Kéo! / Kha Mộc Lan|Kha Mộc Lan
+vi|Bến Hẹn Chiều mưa_ Anh Ơi Phố Thị Phồ Hoa Anh Nhớ Gì Quê Mình Không Anh/ Cherry Music|Cherry Music
+vi|Người Tình Mùa Đông (Hot TikTok) - Nhạc Trẻ Chillout 8x 9x Hay Nhất Hot TikTok 2026 / Tiệm Chillout|Tiệm Chillout
+vi|Mashup 500k LỘN XỘN: Sự Thật Đã Bỏ Quên x Vở Kịch Của Em x Nhìn Em Lần Cuối x Quên Người Đã Quá Yêu|Việt Mino
+vi|dự báo thời tiết hôm nay mưa|ST.319 Entertainment
+vi|XUÂN NÀY CON VỀ MẸ Ở ĐÂU - QUỲNH NGÂN / Khóc Nghẹn Với Nhạc Xuân Phối Mới lấy Đi Nước Mắt Người Nghe|Quỳnh Ngân Bolero
+vi|Bài Hát Khiến Bạn Ngẩn Ngơ Vì Tiếc Nuối Mối Tình Đầu / Trúc Đào - Thanh Tú [Phố Nhạc Việt]|Phố Nhạc Việt
+vi|Hoa Trinh Nữ - Quế Anh│Siêu Lòng Trước Tiếng Hát Bolero Ngọt Ngào Của Em Gái|Quế Anh
+vi|Chiều Sân Ga / Bản Phối Mới Buồn Đến Lặng Người / Hạ Vy AI Bolero|Ha Vy AI Bolero
+vi|Sóng Gió|K-ICM, Jack - J97
+vi|Đôi Mắt Người Xưa - Siêu Phẩm Song Ca Mới Nhất 2026 - Giọng  Ca Cực Ngọt Nghe Là Nghiện|Bolero Đắm Say
+vi|Come My Way|Sơn Tùng M-TP, Tyga
+vi|E Là Không Thể x Anh Đã Lừa Dối Em Rồi (Mashup 2n1) / Nhạc Trẻ Remix TikTok Hot Nhất 2026|Orinn
+vi|THẾ GIỚI CỦA ANH|TINH HÀ "SAY HI"
+vi|Em Thua Cô Ta Remix (Chuẩn PEAK TikTok) - Min Quỳnh Anh x MVS Remix /Em Thấy Anh Bên Cô Ta TikTok|Hân Hân Remix
+vi|Đường Tím Bằng Lăng - Tuyệt Phẩm Bolero 5.0 SIÊU NGỌT NGÀO Hay Nhất Hiện Nay - Nhạc vàng Chọn Lọc|Thiên Thần Bolero
+vi|Anh Trai Say Hi, Sơn Tùng M-TP - Sớm Muộn Thì x Nơi Này Có Anh (Pizuh Mashup) [LYRIC VIDEO]|Pizuh
+vi|Thành Đô Drill ( Young Tachi ) GUrbane - Ngày Nào Mà Còn Thiếu Vắng Bóng Em Thì Ngày Còn Dài Như Đêm|H2O Drill
+vi|[R&B Remake] Đã Biết Sẽ Có Ngày Hôm Qua (Trịnh Thăng Bình) /  by MarchGMusic - MGM #mgm|MarchGMusic
+vi|NUỐI TIẾC TÌNH ĐẦU - ANH BA TRỨNG  - SÁNG TÁC MỚI  - KHÓC HẾT NƯỚC MẮT KHI NGHE|Anh Ba Trứng
+vi|XUÂN THA HƯƠNG - HÀ MY│XA QUÊ THÌ ĐỪNG NGHE KẺO LẠI KHÓC|Sến Hoài Niệm
+vi|Hai Người Hai Hướng (Remix)|Giang Jolee
+vi|500K NHẠC LỘN XỘN SIÊU PEAK: Trả Cho Anh x Anh Vội Quên ♫ Đoạn "Hớ" Remix Hay Nhất Lịch Sử Tik Tok|Việt Mino
+vi|BỞI DUYÊN EM BẠC PHẦN – CHỜ ANH CẢ MỘT ĐỜI, ĐẾN KHI ANH CÓ VỢ VẪN CHƯA HẾT YÊU! / Kha Mộc Lan|Kha Mộc Lan
+vi|RAP VỀ TIKTOKER ĐAN THY - MẠNH HAKYNO #manhhakyno #danthy|Mạnh Hakyno
+vi|GÕ CỬA TRÁI TIM –  Phối Mới Saxophone Sâu Lắng, Nghe Một Lần Nhớ Mãi [Yến Nhi Bolero Official 4K]|Yến Nhi
+vi|Vầng trăng cô đơn - GREY D / live at AS•MĐ concert|ST.319 Entertainment
+vi|Cũng Bởi Do Nghèo (Vọng Kim Lang)|Tín Mixer
+vi|MƯA TUYẾT - PHƯƠNG PHƯƠNG THẢO live at #Lululola|Lululola Show
+vi|QUANG ĐĂNG TRẦN - MỘT MÀU CÔ ĐƠN / MV OFFICIAL / PHUC NAM|Quang Dang Tran
+vi|Khi Yêu Nào Đâu Ai Muốn (Remix)|Trịnh Thiên Ân
+vi|Cứ Đi Rồi Sẽ Đến / Long Họ Huỳnh / Version 2 / MV (Lyrics) / Em ơi ta giống như là đôi chim.....|Long Họ Huỳnh
+vi|TRỄ GIỜ CƠM - Quang Hùng MasterD, WEAN, Sơn.K, XUÂN ĐỊNH KY / TINH HÀ SAY HI [PERFORMANCE]|Vie Channel - MUSIC
+vi|CÓ CHỒNG NHƯ KHÔNG / Ối giời ơi! Có Chồng Mà Cũng Như Không / Xẩm Hài Hước / Quý Cô Vui Vẻ|Mai Lacoste
+vi|ĐA ĐOAN - MAD LONG / Ca Sĩ Mặt Nạ - The Masked Singer Vietnam 2026 [Performance]|Vie Channel - MUSIC
+vi|Tìm Em (feat. Bảo Anh )|Hngle
+vi|Đi Đêm Có Ngày Gặp Em|Trúc Nhân
+vi|THIỆP HỒNG ANH VIẾT TÊN EM – QUÁCH TUẤN ft THIÊNG NGÂN / Song Ca Bolero Ngọt Lịm, Nghe Mà Xót Xa|Quách Tuấn Du
+vi|Mashup 2IN1 Lộn Xộn SIÊU PEAK: Thanh Xuân Không Đợi x Mở Lòng Vì Ai ♫ Em Chẳng Dám Mở Lòng|Việt Mino
+vi|KHÔNG SAO ĐÂU EM ĐỪNG BUỒN - THÁI HỌC // MUSIC VIDEO // là anh sẽ bước đến bên em …|Thái Học
+vi|Đã Lỡ Yêu Em Nhiều|JustaTee
+vi|CHẲNG AI HIỂU VỀ TÌNH YÊU - VŨ DUY KHÁNH 2025 / OFFICIAL MV 4K|Vũ Duy Khánh Official
+vi|Ngân Hàng Nỗi Nhớ|Dat G
+vi|Noisestorm - Crab Rave (Official Music Video)|Noisestorm
+vi|CHIM VÀ BƯỚM Chim Đồng Bóp Cái Chết Ngay / Hài Hước Bản Chuẩn / Mai Lacoste|Mai Lacoste
+vi|Trăm Năm Chỉ Một Người – Một Đời Chỉ Yêu Một Người / Hoàng K Official|Hoàng K Official
+ms|Selesa|Hael Husaini
+ms|【2027羊年新年歌】1119 - 《回家真好》OFFICIAL MUSIC VIDEO|1119
+ms|Teh Hijau|Tulus
+ms|Great Expectation|SIENNA SPIRO
+ms|Hong Kong (feat. 王菲季候風)|The Weeknd
+ms|Iqro'|Raim laode
+ms|Die With A Smile|Lady Gaga, Bruno Mars
+ms|YOUNG起來|Jaspers Lai, 薛家燕, 3P
+ms|Sayang Orang Sama|Sayang Orang Sama
+ms|木制沙发|Steady Gang
+ms|Kita Lewati Berdua|Overnight
+ms|Percaya Padaku|Ungu
+ms|Adek Saye Abe Sore|Adek Saye Abe Sore
+ms|Annakiliye - Music Video / Smith Asher / Viky Pup / Dheekshitha / Albuquerque Records / Anirudh|Anirudh Ravichander
+ms|Dunia Yang Nanti|Raim laode
+ms|Terbang (Original Soundtrack From Tarung: Unforgiven)|Noh Salleh
+ms|Menjaga Jodoh Orang Lain (Live Version)|Ara Johari
+ms|Aku Yang Tersakiti|Judika
+ms|Treat You Better|Shawn Mendes
+ms|Aeroplane|Paal Dabba
+ms|Tiger Siva (From "Meesaya Murukku 2")|Hiphop Tamizha
+ms|MMG (My Mine Gueh)|Naykilla
+ms|Garam & Madu (Sakit Dadaku)|Tenxi, Jemsii, Naykilla
+ms|Night Changes|One Direction
+ms|Stop The Wedding!|Ashe
+ms|Bukan Lagi Kita|Nadeera
+ms|Jodoh Lebaran|Aisha Retno
+ms|DIOR大穎 & 郭家瑋TREVOR - 我以為我們會結婚 - （Official MV）|DIOR 大穎
+ms|See You Again (feat. Charlie Puth)|Wiz Khalifa
+ms|Bellestrelle & Aina - Salah Di Mata Mereka [Official Music Video]|Rusa Music
+ms|2.0|BTS
+ms|Cintamu Mekar Di Hati|May
+ms|Masing Masing (Official Music Video)|Ade Govinda, Ernie Zakri
+ms|Alaakaa Loova|Sai Abhyankkar, Kumaar, Romy
+ms|kota ini tak sama tanpamu|Nadhif Basalamah
+ms|BIRDS OF A FEATHER|Billie Eilish
+ms|UNETHICAL|Faouzia
+ms|Ku Yang Berjuang|Danial Kifli
+ms|Mencari Alasan|Exists
+ms|Hari Ini|Hael Husaini, Dayang Nurfaizah
+ms|Let Me Love You (feat. Justin Bieber)|DJ Snake
+ms|Rathinamo|Tanisha Gnanavel
+ms|Menunggumu|Noah
+ms|Tak Segampang Itu|Anggi Marito
+ms|Veezha Veera|Tippu, Sai Abhyankkar
+ms|Kehilanganmu Berat Bagiku|Kangen Band
+ms|Aeroplane|Gana Bala, Sushin Shyam, Rajpriyan
+ms|Love The Way You Lie (feat. Rihanna)|Eminem
+ms|Dirantai Digelangi Rindu|Ezad
+ms|Cuba Jadi Aku|Nadeera
+ms|Keranamu Kekasih - Illa Sabry (Lagu Nostalgia) - Viral|One Stop Music Malaysia
+ms|Eenie Meenie|Sean Kingston, Justin Bieber
+ms|Kerana Terluka|Nurul
+ms|Radja - Takkan Melupakanmu|Radja
+ms|Mekar Di Jiwa|X-Ray
+ms|Ghost|Justin Bieber
+ms|Boy With Luv (feat. Halsey)|BTS
+ms|yung kai - blue (official music video)|yung kai
+ms|新年好Young (feat. 彭义竣, 刘凯乐, 娃娃 & Joanne Fu)|Stella Chung, 钟盛忠
+ms|We Don't Talk Anymore (feat. Selena Gomez)|Charlie Puth
+ms|Deixa Eu Te Chamar De Meu Amor|Yasmin Sensação
+ms|Hael Husaini & Dayang Nurfaizah - Haram [Official Music Video]|Rocketfuel Network
+ms|BTS (방탄소년단) 'MIC Drop (Steve Aoki Remix)' Official MV|BTS
+ms|Lagu Slow Rock Terbaru / Arief - Rembulan Malam / Official Music Video|Man Production Studio
+ms|Hilang|Irfan Haris
+ms|Bahagia Lagi|Piche Kota
+ms|Sakit|IamNeeta
+ms|Salah Apa Aku|Fajar Noor
+ms|Rude|MAGIC!
+ms|Haram|Hael Husaini, Dayang Nurfaizah
+ms|The End Of The World|SIENNA SPIRO
+ms|Closer (feat. Halsey)|The Chainsmokers
+ms|You’re Under Arrest|ILLIT
+ms|Qiara - Hanya Padamu / Lirik|Life Chanel
+ms|Kasih Orang Muda|Fahrenheit
+ms|Counting Stars|OneRepublic
+ms|Love Options|BESTie
+ms|Rindiani|Slam
+ms|AKU DAH LUPA|MikkyZia, F4dli
+ms|Better|Khalid
+ms|《GOAT力HUAT起来！》【2027最够力的新年歌】(Official MV) - MaqLai, Ashley, SamLiew, Edmund, Belle, Suzanne (feat. Suzanne Lay, Sam Liew, Edmund Seow & Ashley LimJinq)|Maq Lai
+ms|Astaga Bercanda|Akbar Chalay, Mingse
+ms|Ngapil Baru / Rickie Andrewson / Official Music Video|ANP Music Production Official
+ms|Terbelah Jadi Dua|Jeyma Monica
+ms|過了幾天|DIOR 大穎, 郭家瑋
+ms|Training Season (Live)|Dua Lipa
+ms|Percuma|Mahalini
+ms|Radhimaa|Sai Abhyankkar, Nargis Teji, Asma Teji, Sai Smriti
+ms|SAH|Sarah Suhairi, Alfie Zumi
+ms|Training Season|Dua Lipa
+ms|Just A Dream|Nelly
+ms|Drip|ATEEZ
+ms|Kisah Ku Inginkan (feat. Judika)|Dato' Sri Siti Nurhaliza
+ms|penjaga hati|Nadhif Basalamah
+ms|NONA KAKA SAYANG|IKI DANO
+ms|Blank Space|Taylor Swift
+ms|DIOR大穎 - 欲落未落 Almost,But Still Here - (Official MV）|DIOR 大穎
+ms|Dynamite|BTS
+ms|Dari Bawah|EzHaRHaNzE
+ms|A2O LITE 'NEON' Official Video|A2O WORLD
+ms|Hingga Tua Bersama|Rizky Febian
+ms|Just Give Me A Reason (feat. Nate Ruess)|P!nk
+ms|Bring Me To Life|Evanescence
+ms|Sisa Rasa|Mahalini
+ms|Dai Dai|Shakira, Burna Boy
+ms|Shape Of My Heart|Backstreet Boys
+ms|Tinggi|Kmy Kmo, Luca Sickta, Niken Salindry
+ms|2027新年歌【年味】Nick钟盛忠 Stella钟晓玉 Joanne Miko Official 4K MV|钟盛忠
+ms|Kasih Tercipta|Faizal Tahir
+ms|GiiiRIP|BIGBANG
+ms|One More Night|Maroon 5
+ms|기립 (GiiiRIP)|BIGBANG
+ms|ST12 - P.U.S.P.A / Official 4K Music Video|Setia Band
+ms|Christmas Came Early|LISA
+ms|In the End|Linkin Park
+ms|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+ms|Cantik Molek|Arul Rasheed, Kekanda, Aiman Sidek, Syahmie
+ms|Sudah Ku Tahu|Projector Band
+ms|Terbelah Jadi Dua|Gloria Jessica, Ade Govinda
+ms|Pesamale|Siri Xander
+ms|Aura 10/10|Hiphop Tamizha
+ms|Jiwa Yang Mengalah|Bellestrelle
+ms|So Far Away|Avenged Sevenfold
+ms|MERAMPAU - ALEX WAN ( OFFICIAL MUSIC VIDEO )|Twin Tone Production Sdn Bhd
+ms|好运样样来 (feat. 谢昀赪, 萧洳晶, 陈政宏 & 娃娃)|Stella Chung, 钟盛忠
+ms|Numb|Linkin Park
+ms|Until I Found You|Stephen Sanchez
+ms|BAD|ATEEZ
+ms|Mockingbird|Eminem
+ms|Kok Masih Rindu?|Akbar Chalay, Mingse
+ms|Bungai Pinang / Rickie Andrewson ( OFFICIAL MV )|Assapai Entertainment
+ms|Dalam Kenangan|Exists
+ms|honeybee|Olivia Rodrigo
+ms|KITA AKAN DI JEMPUT|Saari Amri Official
+ms|Freaky Holidays (Goon God)|Horror Skunx
+id|Terbelah Jadi Dua|Jeyma Monica
+id|Dahlia|Denny Caknan
+id|Dunia Yang Nanti|Raim laode
+id|Negoro Angin|Denny Caknan
+id|Iqro'|Raim laode
+id|Pulung|Denny Caknan
+id|Terbelah Jadi Dua|Yeni Inka
+id|Teh Hijau|Tulus
+id|Kita Lewati Berdua|Overnight
+id|Cinta Dari Seberang (Live) (feat. Laila Ayu)|Maulana Ardiansyah
+id|Pundhutna Rembulan|Denny Caknan
+id|Mimpi Manis|Jeyma Monica
+id|Luruh Cintaku (feat. Laila Ayu)|Maulana Ardiansyah
+id|Hannah Montana|Rex Orange County
+id|What If I Call|Alex Crichton
+id|SALAH APA (feat. Jeyma Monica)|Dini Kurnia
+id|Laut Kidul (Live)|Jeyma Monica
+id|Jelita (feat. Brayo OG & YauwMepha)|Yaleee_Roel
+id|Amnesia|Ajeng Febria
+id|MUTIARA (Live)|Shinta Gisul
+id|DIRANTAI DIGELANGI RINDU (Live)|Jeyma Monica, Dini Kurnia
+id|Laut Kidul (feat. Hendra Kumbara)|Denny Caknan
+id|NEGORO ANGIN (Live)|Jeyma Monica
+id|Kangen|Dewa
+id|kota ini tak sama tanpamu|Nadhif Basalamah
+id|Jangan Paksa Rindu|Ifan Seventeen
+id|Bila Kau Tak Disampingku|Sheila On 7
+id|2001x|Adrian Khalif
+id|AKU IKHLAS (Live) (feat. Bebe syabella)|Rafiq Abdurahman, Aftershine
+id|Orang Bilang (Live) (feat. Laila Ayu)|Maulana Ardiansyah
+id|Lesung Pipi|Raim laode
+id|SIAPA MEREBUT SERI CINTA (Live) (feat. Ajeng Febria)|Maulana Ardiansyah
+id|Yang Terdalam|Noah
+id|Sesi Potret (feat. Ari Lesmana)|eńau
+id|DIRANTAI DIGELANGI RINDU (Live Dangdut Jamming Session) (feat. Maulana Ardiansyah)|Shinta Gisul
+id|Ini Abadi|Perunggu
+id|Selamat (Selamat Tinggal) (feat. Audy)|Virgoun
+id|Shape Of My Heart|Backstreet Boys
+id|TEWAS TERTIMBUN MASA LALU|Dike Sabrina
+id|NEGORO ANGIN|Niken Salindry
+id|MUTIARA|Ipank, Kintani
+id|Night Changes|One Direction
+id|To the Bone|Pamungkas
+id|MMG (My Mine Gueh)|Naykilla
+id|Laut Kidul / Crito Mustahil / Negoro Angin (feat. Rafiq)|Denny Caknan
+id|See You Again (feat. Charlie Puth)|Wiz Khalifa
+id|Ku Tak Bisa (Live) (feat. Laila Ayu)|Shinta Gisul
+id|Sekian, Terima Kasih|The Jeblogs, Lealona
+id|Negoro Angin|Silvy Kumalasari
+id|Stuck|LANY
+id|BIRDS OF A FEATHER|Billie Eilish
+id|Salah Apa (feat. Nabila Cahya)|Fira Cantika, Bajol Ndanu
+id|Die With A Smile|Lady Gaga, Bruno Mars
+id|Jatuh Suka|Tulus
+id|Masih Disini Masih Denganmu|Goliath
+id|Treat You Better|Shawn Mendes
+id|Great Expectation|SIENNA SPIRO
+id|Helikopter Turun Ke Padang (Live)|Jeyma Monica
+id|Laut Kidul (feat. Yesa Oktavia)|Yeni Inka
+id|Rei Naldy - Gladi Kasih (Official Visual)|Rei Naldy
+id|Dahlia (feat. Wanadwika)|Sadewok
+id|Pulung|Ajeng Febria
+id|Dahlia (feat. Sadewok)|Silvy Kumalasari
+id|Terbelah Jadi Dua|Gloria Jessica, Ade Govinda
+id|The Man Who Can’t Be Moved|The Script
+id|Stop The Wedding!|Ashe
+id|KOMANG - RAIM LAODE LYRIC OFFICIAL|Raim Laode
+id|Cincin|Hindia
+id|TERBELAH JADI DUA|Seto Rawon Gank, Mala Agatha, Desi Afrika, Alinda Ayu
+id|DAHLIA|AMBYAR EVERYWHERE
+id|TABAH (Live)|Tiara Amora, Simpatik Music
+id|Lagu Slow Rock Terbaru / Arief - Rembulan Malam / Official Music Video|Man Production Studio
+id|MUTIARA|Jeyma Monica, Dini Kurnia
+id|Tak Pernah Ternilai x Lagu Terakhir Untukmu|LAST CHILD
+id|Monolog|Pamungkas
+id|Deixa Eu Te Chamar De Meu Amor|Yasmin Sensação
+id|Hong Kong (feat. 王菲季候風)|The Weeknd
+id|Saktenane (feat. Destya Eka)|Vadesta
+id|Crito Mustahil (Cover)|Guyon Waton
+id|Percuma|Mahalini
+id|Mengapa|Rony Parulian
+id|Ndoro Ayu (feat. Pras)|Ajeng Febria
+id|world apart (Official Music Video)|Hudson Stone
+id|Bunga Maaf|The Lantis
+id|Goresan Luka (Live) (feat. Dike Sabrina)|Happy Asmara
+id|Denok (feat. Nabila Cahya)|Ochi Alvira
+id|WEYANGKARI|Ichad Bless, Chicco Lesomar, BRAMAZTA, HENDRIK D'JABRIK
+id|Garam & Madu (Sakit Dadaku)|Tenxi, Jemsii, Naykilla
+id|Kata Mereka Ini Berlebihan|Bernadya
+id|yung kai - blue (official music video)|yung kai
+id|Adakah Kau Setia Stings // Cover by  Els Warouw|Els Warouw
+id|SALAH APA (Live) (feat. Irwan Krisdiyanto)|Laila Ayu
+id|Rude|MAGIC!
+id|Let Me Love You (feat. Justin Bieber)|DJ Snake
+id|Rahasia Hati (Remastered 2023)|Element
+id|Mencari Alasan|Exists
+id|Gadis Manis Kalimantan|DUO ZIZI (Rizi & Zira)
+id|Dancing|Raim laode
+id|The End Of The World|SIENNA SPIRO
+id|drunk text|Henry Moodie
+id|Ditinggal Waktu Ditikam Rindu|No Revenge
+id|Iqro' (folk Version)|Raim laode
+id|Sinarengan|Rafiq, Cindy
+id|Sayang 2 (Live)|Diandra Ayu
+id|Lilakne Lungamu|Jeyma Monica
+id|DAHLIA (feat. Tiara Amora)|Simpatik Music, Laila Ayu
+id|Amnesia|Al Ghazali
+id|Dahlia|Yeni Inka, Yesa Oktavia
+id|Crito Mustahil|Denny Caknan
+id|Difarina Indra Adella (feat. Fendik Adella)|Difarina Indra Adella
+id|Goresan Luka|Shinta Gisul
+id|Salah Apa (feat. Laila Ayu)|Zinidin Zidan
+id|Ndoro Ayu (feat. Sadewok)|Silvy Kumalasari
+id|Ayah Tempat Pulang|Aishwa Nahla Official
+id|Ada Gajah Dibalik Batu (feat. Laila Ayu)|Shinta Gisul
+id|Dirantai Digelangi Rindu (feat. Yesa Oktavia)|Yeni Inka
+id|DEOS BELI BENSA|Lhya Lengo, Obeth Key
+id|Duka|Last Child
+id|Penyangkalan|for Revenge
+id|honeybee|Olivia Rodrigo
+id|Dahlia|Ajeng Febria
+id|the cure|Olivia Rodrigo
+id|Mimpi Manis|Laila Ayu
+id|TERBELAH JADI DUA (Live)|Ajeng Febria
+id|BIARLAH MERANA|Inul Daratista, sasya arkhisna
+id|VILLAGE KID|Yeni Inka, Yesa Oktavia
+id|Tak Kan Ada Cinta Yang Lain|Kanda Brothers
+id|Zhifanna ft Echa Putri  - Cilako Jalan Basimpang ( Official  Music Video)|SKY Musik Digital
+id|Tanpa Cinta (Video Clip)|Yovie & Nuno
+id|Ndoro Ayu (feat. Rafiq)|La Tasya
+tl|Alice|GDEE
+tl|ako ang bagyo|SHEAN
+tl|Baby 123|MADAM SAUCE, RAPROJECT SIX
+tl|Babydoll|Jamie Miller
+tl|Alabang|RAPROJECT SIX
+tl|Sulitin|Guddhist Gunatita
+tl|Since Day One (feat. Flow G)|Skusta Clee
+tl|Kalimutan Ka|Skusta Clee
+tl|Stop The Wedding!|Ashe
+tl|BUMPIN|SuaveRenzo
+tl|Lifetime (Reimagined)|Ben&Ben
+tl|Cool Lang (feat. Nik Makino)|Flow G
+tl|TMA|Primera, Tyler, ODP, groundZERO Records
+tl|Summer Crush|HELLMERRY
+tl|ANAK NG ETIVAC (feat. GMAC CROWN, Mobb & J-High)|Baloy, Uncle Dags, Mhot, Batang Kamagong
+tl|Panaginip - nicole (Lyrics)|Amazing Lyrics
+tl|HELLMERRY - My Day (Official Music Video)|Al James, HELLMERRY
+tl|GEHLEE - Closer (Official Music Video)|Universal Records Philippines
+tl|Rolex|Shanti Dope
+tl|Shuloks|RAPROJECT SIX
+tl|Angel (feat. Rayvon)|Shaggy
+tl|Tonight|FM Static
+tl|Upside Down|6cyclemind
+tl|Lego House (Live)|Ed Sheeran
+tl|Mahal Magmahal|Esremborak
+tl|Libu-Libong Buwan (Uuwian)|Kyle Raphael
+tl|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+tl|Sa Susunod Na Lang|Skusta Clee
+tl|December Avenue - Saksi Ang Langit (OFFICIAL LYRIC VIDEO)|December Avenue
+tl|Ikaw Lamang|Skusta Clee
+tl|'Til They Take My Heart Away|Clair Marlo
+tl|MATIKAS (feat. Smugglaz)|Gat Putch, Icetizy, Uncle Dags
+tl|Ebeb|Flow G
+tl|Noche Buena|Skusta Clee
+tl|SHEAN - Ako ang bagyo (Lyrics)|Finding Sounds
+tl|Chinay|La Mave
+tl|Treat You Better|Shawn Mendes
+tl|Do You Remember (feat. Sean Paul & Lil Jon)|Jay Sean
+tl|1990|Uncle Dags
+tl|Die With A Smile|Lady Gaga, Bruno Mars
+tl|Sana Ngayong Pasko|Ariel Rivera
+tl|Alam Ko Na (feat. Just Hush & Third Flo')|DENȲ
+tl|Jealous|Nick Jonas
+tl|Ayoko Maging Kaibigan|kiddotin
+tl|Na Para Bang|Mariah Deborah
+tl|I Live My Life for You|FireHouse
+tl|Ain't In LA|ADÉLA
+tl|Palaisipan|Arthur Nery, Loonie
+tl|Hong Kong (feat. 王菲季候風)|The Weeknd
+tl|What If I Call|Alex Crichton
+tl|Vurse - DINA ft. GDEE (Official Lyric Video) Prod by.   Lo fidel|Vurse
+tl|Dominga|La Mave
+tl|Tibok|Earl Agustin
+tl|Feliz Navidad|Boney M.
+tl|Eenie Meenie|Sean Kingston, Justin Bieber
+tl|Bakit Nga Ba Mahal Kita|The Version Sessions
+tl|Manchild|Sabrina Carpenter
+tl|Kalendaryo|nicole
+tl|Le John - Naiilang (Official Music Video)|Le John
+tl|Babydoll (feat. Antonio Cipriano)|Jamie Miller
+tl|Nothing's Gonna Stop Us Now|Starship
+tl|Statue (Slowed Down) (feat. LIL'EDDIE & Aston Merrygold)|Jay R, Frankie J
+tl|Marilag|Dionela
+tl|Oksihina|Dionela
+tl|Sakin ka|SUPAFLY
+tl|Kampana Ng Simbahan|Leo Valdez
+tl|Making Love Out of Nothing at All|Air Supply
+tl|I’ll Never Go - Erik Santos / Marky Golias Cover (Lyrics Video)|Marky Golias
+tl|PUTO BEMBANG - Toni Fowler (Lyrics) (feat. Uncle Dags)|Mellow Uploads
+tl|Iris|The Goo Goo Dolls
+tl|Last Christmas|Wham!
+tl|Family Affair|Mary J. Blige
+tl|Mistletoe (Official Music Video)|Justin Bieber
+tl|Line to Heaven|Introvoys
+tl|Only Remind Me Of You ( R&B Cover) / RNVL STUDIO|RNVL Studio
+tl|Alam Ko Na (feat. Third Flo' & Just Hush)|DENȲ
+tl|Ikaw Lang At Ako (Only You And Me Tagalog Version) /Donna Cruz|Ewen Ray Pagutayao
+tl|Vibrate|La Mave
+tl|Just the Way You Are|Musica Milagrosa
+tl|COUNT 2 10|HELLMERRY, gaspari
+tl|Maybe Tagalog Version/Neocolours|Ewen Ray Pagutayao
+tl|Rude|MAGIC!
+tl|Intentions (feat. Quavo)|Justin Bieber
+tl|I'm With You (Official Video)|Avril Lavigne
+tl|Nothing's Gonna Change My Love For You|Music Travel Love
+tl|Gayuma (feat. Thyro Alfaro)|Abra
+tl|Insomnia (Official Video)|Craig David
+tl|The Version Sessions – You Are My Song – (Timeless OPM Love Ballad)|The Version Sessions
+tl|The Fate of Ophelia|Taylor Swift
+tl|The End Of The World|SIENNA SPIRO
+tl|Kahit mali ang puso Lyrics / Rock Version / Sierrå|Sierrå
+tl|Ed Sheeran - Lego House (Lyrics)|Cakes & Eclairs
+tl|Viva La Raza (feat. THUGSTA)|Uncle Dags
+tl|Kung San Ka Masaya ( RnB Cover ) - Chico Studio|CHICO STUDIO
+tl|Passenger Seat|Stephen Speaks
+tl|Skusta Clee - Nasan Ka Na Ba / Saucy Island|Skusta Clee
+tl|Panaginip|nicole
+tl|Rapstar|Flow G
+tl|Shape Of My Heart|Backstreet Boys
+tl|Kabisado|IV OF SPADES
+tl|BIRDS OF A FEATHER|Billie Eilish
+tl|Ano Ba Talaga Tayo?|The Juans
+tl|Sabihin Mo Na (Cover)|Ray Etognal Muzic
+tl|Stuck|LANY
+tl|Zebbiana|Skusta Clee
+tl|Saranggola|Ben&Ben
+tl|FEED x CORTEZ|Flow G
+tl|FAMOUS RICH|THUGSTA, Uncle Dags
+tl|Wish You Were Here (Official Video)|Avril Lavigne
+tl|Always|Atlantic Starr
+tl|DON’T SAY GOODBYE – Eddie Peregrina / Female OPM Classic Version|Lorena Ray
+tl|Binhi|Arthur Nery
+tl|I'll Walk With You Lord|Elara Hope
+tl|Bakit Sinta (Cover)|Ray Etognal Muzic
+tl|Just Give Me a Reason (feat. Nate Ruess)|P!nk
+tl|Never Thought (That I Could Love)|Dan Hill
+tl|From the Start|Reverie Music
+tl|Flow G - GOTCHU (Official Music Video)|Flow G
+tl|YEAH WASAK|Uncle Dags, Paul N Ballin, Mark Beats
+tl|Risk It All|Bruno Mars
+tl|Ashe - Stop The Wedding! (Karaoke Version)|Sing King
+ko|[놀면 뭐하니?] 원곡자 이소라 앞에서 선보이는 ＜처음 느낌 그대로＞🎶 빠져들게 하는 김민석의 담백한 목소리, MBC 261205 방송|MBCentertainment
+ko|You’re Under Arrest|ILLIT
+ko|임창정 · 윤민수 · 조용필 · 이경영 · 정우성이 뭉쳤다🤪 먼데이 키즈X 곽범의 '너의 모든 순간' #성시경의고막남친 ㅣ KBS 261204 방송|KBS 한국방송
+ko|성대 관리 비법이 궁금합니다🧐 세월이 비껴간 목소리 #전인혁 #이미슬픈사랑 #진혼 #열린음악회 ㅣ KBS 261129 방송|KBS 한국방송
+ko|Love Options|BESTie
+ko|[우리들의 발라드] 김소연🎵살아야지_임재범｜'우리들의 발라드' 261207 10회|스브스 예능맛집
+ko|[우리들의 발라드] 박예승🎵하모니_제아&이영현｜'우리들의 발라드' 261207 10회|스브스 예능맛집
+ko|Things to do tomorrow|Sung Si Kyung
+ko|We Should've Been Friends|Gummy
+ko|NEON|A2O LITE, A2O
+ko|노래 장인 둘이서 완벽 듀엣 완성 👍🏻 효린X성시경 #친구라도될걸그랬어 #성시경의고막남친 ㅣ KBS 261204 방송|KBS 한국방송
+ko|LOVE ATTACK|RESCENE
+ko|박진영 (Park JinYoung) - 영원히 [더 시즌즈-성시경의 고막남친] / KBS 261030 방송|KBS Kpop
+ko|You’re Under Arrest (Live)|ILLIT
+ko|Every Moment of You|Sung Si Kyung
+ko|허채민, 폭발적인 강렬함으로 완벽하게 소화한 ＜엠씨더맥스 - 그대는 눈물겹다＞ 무대♬|SBS Entertainment
+ko|Baila (Live)|Lim Young Woong
+ko|Around Thirty (Live)|Sung Si Kyung
+ko|The More I Love|BOOHWAL
+ko|이런 남자|Monday Kiz
+ko|김소연, 자신의 세계를 노래로 투명하게 보여주는 ＜임재범 - 살아야지＞ 무대♫|SBS Entertainment
+ko|Moise (Live)|Lim Young Woong
+ko|If I have you only (My love X Nerd Connection)|Nerd Connection
+ko|눈이 오잖아 (feat. Heize)|LEE MU JIN
+ko|‘방송 최초 공개’ SMTR25, SM 연습생 25명의 특별한 ＜EXO - 으르렁＞ 커버 무대★|SBS Entertainment
+ko|[우리들의 발라드] 임바다🎵달팽이_패닉｜'우리들의 발라드' 261207 10회|스브스 예능맛집
+ko|나의사랑 천상에서도|Kim Kyung Ho
+ko|'COMEBACK' 소연 (SOYEON) - 퇴사할게여 (Narr. 기안84) #엠카운트다운 EP.945 / Mnet 260910 방송|Mnet K-POP
+ko|[#습집🗂] 드디어 결정된 우리들의 발라드 2 TOP 6 ✨ 꿈을 노래하듯 감성을 자극한 박예승X임바다X김소연🎶 / 우리들의 발라드 2 / SBS|SBS 
+ko|박예승, 낯선 서울에서 같은 꿈을 키워온 친구들에게 전하는 ＜제아×이영현 - 하모니＞♪|SBS Entertainment
+ko|GiiiRIP|BIGBANG
+ko|[리 미제라블] No.3 - 4달 동안 (Let the Sword Make This Man) / 2026 창팝 연말 콘서트 4K LIVE|슝좍1
+ko|신용재 (2F) - 이유 (드라마 ＜시크릿가든＞ OST) [더 시즌즈-성시경의 고막남친] / KBS 261127 방송|KBS Kpop
+ko|CrushX성시경 - 행복한 나를 [더 시즌즈-성시경의 고막남친] / KBS 260717 방송|KBS Kpop
+ko|DESERVE|BABYMONSTER
+ko|이무진X성시경 - 숙녀에게 [더 시즌즈-성시경의 고막남친] / KBS 260501 방송|KBS Kpop
+ko|[챔피언 후보] 성리 - Sad Rain l 트롯챔피언 l EP.98|트롯869
+ko|LIVE 최초공개💥 AKMU(악뮤) - 기쁨, 슬픔, 아름다운 마음  / 스페이스 공감, 갓 구운 라이브|스페이스 공감
+ko|Let's Say Goodbye|Parc Jae Jung
+ko|Love's Greetings|KBS Kpop
+ko|[라스 ONLY] 최재림 - 사랑한다는 흔한 말 LIVE 풀버전♬ #최재림|라디오스타
+ko|세상이 그대를 속일지라도|Kim Jang-Hoon
+ko|트로트 대부를 울린 30년 무명가수의 한! 나미애 / #다시보는_트로트엑스 / #트로트X / #옛날M|Mnet TV
+ko|[뮤직뱅크 월간 차트 TOP10] 2026년 11월 인기 무대 모음🪽 All Stages at Music Bank of KBS Kpop|BESTie
+ko|Good Goodbye|HWASA
+ko|짧은 치마 (Miniskirt) - fromis_9(프로미스나인) [2025 가요대축제 글로벌 페스티벌] / KBS 251219 방송|KBS Kpop
+ko|[우리들의 발라드] 박예승🎵나를 외치다_마야｜261012 2회|스브스 예능맛집
+ko|It's Me|ILLIT
+ko|[우리들의 발라드] 김소연🎵사랑 그 쓸쓸함에 대하여_양희은｜261005 1회|스브스 예능맛집
+ko|패자부활전의 기적! 박예승, '하모니' 열창으로 TOP 6 1위 등극 #우리들의_발라드2 #박예승|SBS Entertainment
+ko|박서진 - 흥타령 [열린 음악회/Open Concert] / KBS 261206 방송|KBS 레전드 케이팝
+ko|The Snowman|Jung Seung Hwan
+ko|초대가수 진성&이수연의 ‘소금꽃’ ♬ [아침마당] / KBS 261202 방송|에헤라 티비 : KBS LIFE
+ko|Don't You Know|DAVICHI
+ko|경찰을 쥐락펴락(?) 속사포 랩 쏟아내는 전설의 '아웃사이더'👌🏻 #외톨이 #연인과의거리 #열린음악회ㅣKBS 261025 방송|KBS 한국방송
+ko|[우리들의 발라드] 정다은🎵걱정말아요 그대_전인권｜'우리들의 발라드' 261207 10회|스브스 예능맛집
+ko|Beautiful|KBS Kpop
+ko|BANG BANG|IVE
+ko|With - RESCENE (리센느) [뮤직뱅크/Music Bank] / KBS 261106 방송|XIAOJUN
+ko|유세윤 - 가시 [더 시즌즈-성시경의 고막남친] / KBS 261204 방송|KBS Kpop
+ko|Heavenly fate|LEE CHANGSUB
+ko|WOODZ 'Drowning' Live Clip (2026 WOODZ WORLD TOUR Archive. 1 : Completed)|WOODZ
+ko|Funky Glitter Christmas (Band Ver.)|NMIXX
+ko|[우린 H.O.T.] ‘전사의 후예’ 라이브 실황 .. 살아있는 아이돌의 전설|한터
+ko|[레전드 SONG] 겨울 감성 제대로 채워주는❄️ 놀면 뭐하니 겨울 발라드 라이브 무대 모음 MBC210102방송|MBCentertainment
+ko|Wish|KIRARA
+ko|[고화질] 🔥애국심 불러일으키는 전설의 무대 모음🔥✨ 신문희 · 송소희 · 이선희 - 아름다운 나라 & 강산 / 2011 대구세계육상선수권대회 폐회식 KBS 2011.09.04|901K
+ko|IVY(아이비)X성시경 - 남과 여 [더 시즌즈-성시경의 고막남친] / KBS 261106 방송|Sung Si Kyung
+ko|Resignation|UJi(유지) (BESTie(베스티)), Lee Young Hyun
+ko|Come Back to Me|Byeon Jin Seob
+ko|[우리들의 발라드] 박진서🎵Good Bye Sadness, Hello Happiness_T(윤미래)｜261019 3회|스브스 예능맛집
+ko|[LIVE] 김경호, 권혁수(Kim Kyung Ho, Kwun Hyuk Soo) - 사랑했지만 (컬투쇼 ONLY Duet Ver.) / 두시탈출 컬투쇼|SBS Radio 에라오
+ko|Crush Live Medley / Crush DID THAT : OUR HOUR|Crush
+ko|[HOT DEBUT] A2O LITE - NEON  l Show Champion l EP.615 l 261021|ALL THE K-POP
+ko|[1HR LOOP🔥] BESTie - Love Options [Music Bank] / KBS WORLD TV 261113|KBS WORLD Latino
+ko|WHEN SPRING COMES (Prod. Roy Kim)|Roy Kim, Park Jongmin
+ko|“여기, 수갑 좀 주세요” 🚨 신곡 발표에 걸그룹 커버까지 완벽한 보컬 천재 신용재 261127 고막남친 신용재 형사 체포하겠어|KBS 한국방송
+ko|죠지(george) - LIVE with ©️TEKET|george
+ko|[4K직캠] 박예승🎧하모니｜'우리들의 발라드' 261207 10회|스브스 예능맛집
+ko|[우리들의 발라드] 이민우🎵가족사진_김진호｜'우리들의 발라드' 261207 10회|스브스 예능맛집
+ko|[#2026MAMA] CL X ALLDAY PROJECT - ‘STILL THE BADDEST’ / Mnet 261120 방송|KISS OF LIFE
+ko|[페이스캠4K] 베스티 해령 '연애의 조건' (BESTie Hae Ryeong 'Love Options' FaceCam) @SBS Inkigayo 261122|SBSKPOP ZOOM
+ko|한번 더 이별|Sung Si Kyung
+ko|When I stop thinking|Choi Yu Ree
+ko|송소희+포레스텔라 - 아름다운 나라 [열린 음악회/Open Concert] / KBS 230514 방송|KBS 레전드 케이팝
+ko|Hearts2Hearts - RUDE! / Show! MusicCore / aired on MBC260228 #Hearts2Hearts|MBC WORLD
+ko|이승철 - 그런 사람 또 없습니다 [2026 kbs 한가위 대기획 - 이승철] / KBS 260924 방송|KBS 레전드 케이팝
+ko|ATEEZ (에이티즈) - Drip / Show! MusicCore / MBC261031방송|RIIZE
+ko|ICONIC HEART|Hearts2Hearts
+ko|어떻게 이별까지 사랑하겠어, 널 사랑하는 거지|AKMU
+ko|박진서, 깊은 울림으로 탑백귀 눈물 보이게 만든 ＜윤미래 - Good Bye Sadness, Hello Happiness＞♪|SBS Entertainment
+ko|내 슬픔만큼 그대가 행복하길|The Classic
+ko|이승철 - 그 사람 [2026 kbs 한가위 대기획 - 이승철] / KBS 260924 방송|KBS 레전드 케이팝
+ko|Always love you|1theK Originals - 원더케이 오리지널
+ko|[입덕직캠] A2O LITE 아이찡 직캠 4K 'NEON' (A2O LITE AIJING FanCam) / @MCOUNTDOWN_2026.10.22|M2
+ko|노엘 - It's You LIVE at HIPHOPPLAYA FESTIVAL 2026|HIPHOPPLAYA
+ko|The Adult I Dreamed Of|MEOMURU
+ko|Ghost Train|Hatsune Miku, 重音テト, TRAP CHICK
+ko|DEMON'S SHOT (feat. DEMONDICE)|Aiobahn
+ko|Harugatomori|Kenshi Yonezu
+ko|꿈꾸던 어른이 되었나요? (Cover)|Park Da Hye
+ko|꿈꾸던 어른이 되었나요?|ChaeA
+ko|Love is Blind (feat. Jung Kook)|CODE KUNST
+ko|To To|Lim Young Woong
+ko|[MV] Kim Gun Mo(김건모) - Sol Fa Mi Re Do Si La Sol(솔파미레도시라솔)|MUSIC&NEW 뮤직앤뉴
+ko|Pastel|LEE MU JIN
+ko|With|RESCENE
+ko|퇴사할게여 (Narr. 기안84)|소연 (SOYEON)
+ko|Forest of the Heart|조선힙합
+ko|소리 없는 밤|Cha ga eul
+ko|Moise|Lim Young Woong
+ko|Bedgudeok|Crush
+ko|2026 DAY6(데이식스) Special Concert 'The Present' / Spot Video|DAY6
+ko|Please Be Happy|Lim Young-woong
+ko|[Visualizer] 브라운아이드소울(Brown Eyed Soul) - Better Together (O.S.R Ver.) (feat. ',  & )|Brown Eyed Soul
+ko|BAND (Live)|CHANGMO
+ko|The Guest|AKMU
+ko|채로|DK
+ko|Suddenly|I.O.I
+ko|NEON|A2O, A2O LITE
+ko|White Winter(2027)|Ashatree, YEOJEONHI
+ko|RUDE!|Hearts2Hearts
+ko|Unspecial|TAEYEON
+ko|Zoom|하데스(HADES)
+ko|N.Flying ‘SNOWBALL’ Special Clip|N.Flying (엔플라잉)
+ko|Pretty Girl|RESCENE
+ko|꿈꾸던 어른이 되었나요? (Cover)|ShE`s
+ko|Gongmudohaga|Lee Tzsche
+ko|You|Lee Sora
+ko|흰눈|SOONSOONHEE, Baek Yeseul
+ko|기립 (GiiiRIP)|BIGBANG
+ko|FIRESTARTER (feat. MIYEON, 소연 (SOYEON), Sophie Powers & Mimi Webb)|K/DA
+ko|Heavy Serenade|NMIXX
+ko|BAD|ATEEZ
+ko|만찬가|TAEYEON
+ko|연애의 조건|BESTie
+ko|SPARKLE (Cover)|QWER
+ko|三匹の悪魔|ByTheWay Sato, 重音テトSV
+ko|[MV] Lim Young Woong(임영웅) _ ToTo(또또)|Lim Young-woong
+ko|Mark Lee - “What’s your dream?”, “Don’t have one” (Official Music Video)|Mark Lee
+ko|Rain and You|LEE MU JIN
+ko|찻잔 (Cover)|Kang Jimin
+ko|White Memories|fromis_9
+ko|REDRED|CORTIS
+ko|KISS N TELL|aespa
+ko|Umbrella (feat. Younha)|Epik High
+ko|Parallel Night|Seo Youngju
+ko|IRIS OUT (Cover)|Tokoyami Towa, La+ Darknesss
+ko|Hot 'n Unbothered (SULLYOON, BAE)|NMIXX
+ko|이제, Colortones - 여우야(女雨夜) (Official MV) #coloring|Colortones
+ko|Drip|ATEEZ
+ko|Whenever, Wherever|Roy Kim
+ko|A Letter for You|Kim Na-young
+ko|내가 너를 사랑한다 I Love You|피아워십 F.I.A WORSHIP
+ko|To. X|TAEYEON
+ko|Mise en scène|Epik High, DAVICHI
+ko|E:COZ - Grown (Band Version) (feat. Caitlin) (Official Lyric Video)|E:COZ
+ko|Please Be Happy|Roy Kim
+ko|Looks Can Kill|IVE
+ko|오래된 노래|Monday Kiz, Onestar, Kim Hee Jae, LEE MU JIN
+ko|박지후가 부르는 이은미의 녹턴… 듣는 순간 마음이 무너집니다 / 미스포유|Park Ji Hu
+ko|☃️기억 속의 크리스마스 (Feat. essay) / MYND Lyric Video|MYND
+ko|好きな隙間 - My Lovely Nook|AnythingBecomeMoe, Una Otomachi
+ko|Cover / Lifetime - SUNGHO (원곡 : Justin Bieber)|BOYNEXTDOOR
+ko|새빛, colortones - 여우비(Sunshower) (Official MV) #PRISM|Colortones
+ko|𝙋𝙡𝙖𝙮𝙡𝙞𝙨𝙩✨낮게 속삭여 줘｜Brake ONE｜AI BL drama OST|Brake ONE
+ko|강남이 일본어로 부른다면? 소름 돋는 음색…｜꿈꾸던 어른이 되었나요 일본어 VER.｜강남 AI COVER|MEOMURU
+ko|Blue Valentine|NMIXX
+ko|김지웅 KIM JI WOONG - 'NOISE' MV|KIM JI WOONG
+ko|포레스텔라(FORESTELLA) 'This is our Christmas' M/V|Forestella
+ko|Darling|D.O.
+ko|On Rainy Days (2021)|Heize
+ko|어른인 척 하는 중|MEOMURU
+ko|Sakuranbo|YENA
+ko|Talk Love|K.Will
+ko|Last Christmas|Wham!
+ko|사랑했잖아 (feat. YECHAN)|HYUN SEO
+ko|Lowkey|PLAVE, RIIZE
+ko|Renegade|PUBG, IVE, THE SQUAD
+ko|Last Christmas (Instrumental)|Wham!
+ko|プアプア - Poor Poor (feat. 重音テト)|Tokyo Manaka
+ja|Yes! 東京 (Live)|EBiDAN Ebisu Gakuen Boys Club
+ja|ありふれた世界の果てに (feat. Awich, CHICO CARLITO, ONE OK ROCK & Paledusk)|YAO
+ja|「SAKANAQUARIUM2017 10th ANNIVERSARY Arena Session 6.1ch Sound Around」【期間限定公開12/5(土)〜12/19(土)】|サカナクション sakanaction
+ja|Love Me Madly (Live)|EBiDAN Ebisu Gakuen Boys Club
+ja|好きすぎて滅！(Live) - Sukisugite METSU! (Live)|M!LK
+ja|チラチLOVE|M!LK
+ja|Only You (Live)|MAZZEL
+ja|You’re Under Arrest (Live)|ILLIT
+ja|ALWAYS BE WITH YOU XD (Live)|Tatsuya Kitani
+ja|東京ゲゲゲイ - ゲゲゲイの鬼太郎 Live Remix （TOKYO GEGEGAY LIVE　ノリ）|TOKYO GEGEGAY
+ja|なごり雪 (ライブ) - Nagoriyuki (Live)|aimyon, Keisuke Kuwata
+ja|しわあわせ (Live)|Vaundy
+ja|爆裂愛してる (Live)|M!LK
+ja|Jolly Jolly (Live)|NiziU
+ja|結び - musubi|Ayumu Imazu
+ja|Lemon (Live)|Kenshi Yonezu
+ja|My Buddy|Chotokkyu
+ja|アイドルパワー - IDOLPOWER|M!LK
+ja|新宝島 - Shin Takarajima|sakanaction
+ja|Shiozaki Wonderland (Live)|M!LK, Daichi Shiozaki
+ja|IRIS OUT|Kenshi Yonezu
+ja|Fever|ONE OK ROCK
+ja|愛のかたまり (Live)|DOMOTO
+ja|HANA / ALL IN - Live at BMSG FES'26 -|HANA
+ja|ブルーアンバー (Live at NISSAN STADIUM, 2026) - Blue Amber (Live at NISSAN STADIUM, 2026)|back number
+ja|JACKPOT|Ae! group
+ja|華麗なるリベンジャ (Live)|Juice=Juice
+ja|It's Me|ILLIT
+ja|ダーリン - Darling|Mrs. GREEN APPLE
+ja|It's Me - ILLIT 아일릿 [Music Bank] / KBS WORLD TV 260529|KBS WORLD Latino
+ja|夢中 (Live) - Muchu (Live)|BE:FIRST
+ja|粉雪 (Live)|Remioromen
+ja|しわあわせ (DOME TOUR 2026 "SILENCE") - Shiwaawase (DOME TOUR 2026 "SILENCE")|Vaundy
+ja|水平線 (Live at NISSAN STADIUM, 2026) - Suiheisen (Live at NISSAN STADIUM, 2026)|back number
+ja|Braver (Live)|b&zai
+ja|ILLIT アイルリット 아일릿 - You’re Under Arrest [Music Bank] / KBS WORLD TV 261204|KBS WORLD TV
+ja|KILLA|YOASOBI
+ja|無限大(INFINITY) 2025 (JO1DER SHOW 2025 'WHEREVER WE ARE' IN TOKYO DOME)|JO1
+ja|아일릿(ILLIT) - It's Me #엠카운트다운 EP.930 / Mnet 260528 방송|Mnet K-POP
+ja|OKAXILE /  ライジング 岡村サン(from EXILE LIVE TOUR 2011 TOWER OF WISH ～願いの塔～)|avex
+ja|KITERETSU FIRE (Live)|Junior CHANNEL
+ja|テレパシー - Telepathy|M!LK
+ja|初恋サイダ (Live)|Buono!
+ja|NEON|A2O LITE, A2O
+ja|DESERVE|BABYMONSTER
+ja|クリスマスソング (Live) - Christmas Song (Live)|back number
+ja|キャラメルハート (Sped Up) - Caramel Heart (Sped Up)|Chotokkyu
+ja|Sweetie (Live)|ME:I
+ja|ほんまやで☆なんでやねん☆しらんけど - Honmayade Nandeyanen Shirankedo|MONAKI
+ja|天国|Mrs. GREEN APPLE
+ja|カラコンウインク - Colorcon Wink|AKB48
+ja|オーイシマサヨシ - ドラゴンエネルギー (Live from オーイシSSA Day1, 2025.9.27)|Masayoshi Oishi
+ja|jo0ji - 不屈に花 / Live at CENTRAL26|THE FIRST TAKE
+ja|Dance the Night Away|TWICE
+ja|クスシキ|Mrs. GREEN APPLE
+ja|奇跡の地球 (Live)|Keisuke Kuwata, Kazutoshi Sakurai
+ja|It’s not a bad life|BE:FIRST
+ja|BIGBANG - 声をきかせて (JAPAN DOME TOUR 2017 -LAST DANCE- : THE FINAL)|BIGBANG
+ja|真夜中のZOO (Live)|ACEes
+ja|名無しのシンデレラ - The Anonymous Cinderella|Not Equal Me
+ja|ヘビーローテーション - Heavy Rotation|AKB48
+ja|HANA - Slidin [Stage Mix]|Yuzuuu HNYs
+ja|聖なる夜に口笛吹いて - Christmas Time In Blue|Motoharu Sano
+ja|DEPENDS (Live)|XG
+ja|encore|Hey! Say! JUMP
+ja|愛のかたまり (Acoustic Version)|DOMOTO
+ja|Almond Chocolate|ILLIT
+ja|ツバサ - Tsubasa|UNDER GRAPH
+ja|BANG BANG|IVE
+ja|愛くださいませ - Ai Kudasai Mase|Not Equal Me
+ja|うたたね|Leina
+ja|アイドルライフメガパック - IDOL LiFE MEGA PACK|iLiFE!
+ja|BIGBANG - HaruHaru -Japanese Version-(BIGBANG JAPAN DOME TOUR 2014～2015  X )|avex
+ja|ちゃんみな (CHANMINA) - Never Grow Up (AREA OF DIAMOND FINAL @ Tokyo Dome)|Silent Drive
+ja|Prema (Live)|Fujii Kaze
+ja|やさしくなりたい - Yasashiku Naritai|Kazuyoshi Saito
+ja|SixTONES –「HANDS UP」from LIVE DVD/BD「MILESixTONES」(2026.3.26 YOKOHAMA ARENA)|SIXTONES
+ja|バッタマン (新世界 Live ver.) - Battaman (Shinsekai Live ver.)|Chotokkyu
+ja|Sunset Kiss (Live)|BABYMETAL, Polyphia
+ja|パラノイドランデブー (Short ver.) - Paranoid Rendezvous (Short ver.)|GNJB
+ja|今井美樹　PRIDE（Live at Cadogan Hall, London, 2016）|UNIVERSAL MUSIC JAPAN
+ja|【美声】ゴスペローズ/ぺろり【有吉の壁】|有吉の壁【公式】壁チャンネル
+ja|LOVEだね - That's LOVE, isn't it?|ICEx
+ja|つばきファクトリー『愛＝運+縁+恩』(CONCERT 2026 AUTUMN Bloomy Groovy Story 秋山眞緒 Final「花音 -はなおと-」)|TSUBAKI Factory
+ja|Resplandor|EBiDAN Ebisu Gakuen Boys Club
+ja|西野カナ『君って』 Live Performance-Kana Nishino “Kimitte”|Kana Nishino
+ja|ILLIT アイルリット 아일릿 - You’re Under Arrest [Music Bank] / KBS WORLD TV 261106|KBS WORLD TV
+ja|Love Like This|Fujii Kaze
+ja|Antenna|Mrs. GREEN APPLE
+ja|BPM (feat. KREVA)|Kvi Baba
+ja|T.M.Revolution - Meteor -ミーティア-｜Official Live Video (Exciting Match TNNK vs T.M.R. in HK 2026)|T.M. Revolution
+ja|銀河鉄道999 (English Version) (LIVE 1979)|Godiego
+ja|My Heart Will Go On (Taking Chances World Tour: The Concert)|Céline Dion
+ja|DEAR MY LOVER|Hey! Say! JUMP
+ja|W/X/Y (Live ver.) - Tani Yuuki Hall Tour 2024 “HOMETOWN”|Tani Yuuki
+ja|ONGAKU (feat. Taka Perry)|ODORI, Aile The Shota
+ja|Echoes|FANTASTICS from EXILE TRIBE
+ja|【LIVE】遊戯的反逆ノススメ / #原因は自分にある 。|GNJB
+ja|Mrs. GREEN APPLE – Feeling【LIVE from “Harmony”】|Mrs. GREEN APPLE
+ja|Harugatomori|Kenshi Yonezu
+ja|Special Dance Break|HANA
+ja|Yes! 東京|EBiDAN Ebisu Gakuen Boys Club
+ja|KEY TERUYA2 ～キテルヤツ～|KEY TO LIT
+ja|ザッツ！超常|M!LK
+ja|White Love|KO1KEYZ
+ja|DEMON'S SHOT (feat. DEMONDICE)|Aiobahn
+ja|Dance on Christmas|BE:FIRST
+ja|You’re Under Arrest|ILLIT
+ja|IRIS OUT (Cover)|Tokoyami Towa, La+ Darknesss
+ja|爆裂愛してる|M!LK
+ja|告白|Ayumu Imazu
+ja|Slidin|HANA
+ja|吉田仁人 - 東京 (from 2nd EP「東京」リリース記念パーティー)|M!LK
+ja|Afterglow|Hey! Say! JUMP, Ryosuke Yamada, JEONGHAN
+ja|BLACK FIRE (LIVE )|NEWS
+ja|I’MMA|SIXTONES
+ja|ビビデバ|Hoshimachi Suisei
+ja|ZENAKU|REAL-T
+ja|バディーズ - Buddies|SIXTONES
+ja|だって僕は - Because I Am...|Hoshimachi Suisei
+ja|時空超えてユニバース|M!LK
+ja|Love Reason (short ver.)|原因は自分にある。Official
+ja|Closer|SIXTONES
+ja|Brand New|Mrs. GREEN APPLE
+ja|本当のことを言うと|timelesz
+ja|メタモルフォーゼ - Metamorphose|Hatsuboshi Gakuen, Anna Takeuchi, Kanae Hiwatari
+ja|EGO|Travis Japan
+ja|Missing -from 読売テレビ|BE:FIRST
+ja|グッドバイ - Good-Bye|sakanaction
+ja|しわあわせ - Shiwaawase|Vaundy
+ja|好きすぎて滅！(Remix) - Sukisugite METSU! (Remix)|M!LK
+ja|白い恋人達 [2022 Remaster] - Shiroi Koibitotachi [2022 Remaster]|Keisuke Kuwata
+ja|lulu.|Mrs. GREEN APPLE
+ja|Five|ARASHI
+ja|共犯|Mrs. GREEN APPLE
+ja|ラブリーズン (Live) - Love Reason (Live)|GNJB
+ja|マイオンリー|SIXTONES
+ja|恋、はじめました。|=LOVE
+ja|銀河鉄道999|Godiego
+ja|【ジブリ風作曲】『神隠し｜川崎鷹也』feat. 優里 acoustic ver.|優里ちゃんねる【公式】
+ja|うららか - Uraraka|Da-iCE
+ja|ヒロイン (Live)|back number
+ja|ラブリーズン|GNJB
+ja|Ghost Train|Hatsune Miku, 重音テト, TRAP CHICK
+ja|罪と罰と雨とキス|M!LK
+ja|三匹の悪魔|ByTheWay Sato, 重音テトSV
+ja|Samba de Night Fever|ONE N' ONLY
+ja|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+ja|'MATCHA'|JO1
+ja|PARTY TIME|CUTIE STREET
+ja|silent (Live at PIA ARENA MM 2021.11.21 / *from the Tour 2021-2022「BLUE PLANET ORCHESTRA」) - silent (Live at PIA ARENA MM 2021.11.21 / *from the Tour 2021-2022 [BLUE PLANET ORCHESTRA])|SEKAI NO OWARI
+ja|多摩川で、恋...したい|Yuu Ichijo
+ja|1/6の夢旅人2002/樋口了一 / 角巻わため(Cover)|Tsunomaki Watame
+ja|ガチ夢中！ - GACHI MUCHU！|Chotokkyu
+ja|Kimi Ga Warau Made|Masaki Suda
+ja|KOWAIMONONASHI (feat. 3Li¥en)|Reichi
+ja|見知らぬ糸 - Unknown Thread|Spitz
+ja|川崎鷹也-なんてね【OFFICIAL MUSIC VIDEO】|Takaya Kawasaki
+ja|BABY DRIVER|-SKS- ZIGZAG
+ja|涙色 - Namidairo|coimo, Yudai Takenaka
+ja|モンキー・マジック|ORANGE RANGE
+ja|NOW U KNOW|BE:FIRST
+ja|GIFT|RUNE999
+ja|篩 - Sieve|TAKARA
+ja|会社、辞めます。|i-dle, Akira Kawashima
+ja|EXILE / Lovers Again|EXILE
+ja|Golden Sun|ONE N' ONLY
+ja|プアプア - Poor Poor (feat. 重音テト)|Tokyo Manaka
+ja|YOLO -You Only Live Once| Team C
+ja|Hachikō|Fujii Kaze
+ja|咲き誇れ - The Bloom|YOASOBI
+ja|Bubble|Chogakusei, Shikinagi Akira
+ja|Which One|JYT
+ja|海奏ララバイ - Ocean Lullaby|PIKASONIC, Hatsuboshi Gakuen, Misuzu Hataya
+ja|シンデレラ - Cinderella|Mrs. GREEN APPLE
+ja|『明日の明日はたぶん明後日』 - Aogumo|Aogumo
+ja|Celebrate|KO1KEYZ
+ja|中島美嘉「雪の華」Music Video|Mika Nakashima
+ja|僕がカワイくて君がカワイくて - Bokugakawaikute Kimigakawaikute|Naniwa Danshi
+ja|「車間取らないやつ」～前にも車おるやん～|ADトラックドライバー
+ja|プロジェクト4 - Project 4|Mrs. GREEN APPLE
+pt|Resenha 011 (feat. DLIMA7, Davi Motta, Iguzin & MC Davi)|DG e Batidão Stronda, MC Livinho, Mc Lele JP, MC Jvila
+pt|RESENHA 062 (Medley) [Live] (feat. Mc Dricka, Bruno & Denner, MC Davi & Vitti)|Humberto & Ronaldo, MC Livinho, MC MARI
+pt|Resenha dos Amigos e o Verão AgroPlay|DG e Batidão Stronda, Ana Castela, Léo & Raphael, Duda Bertelli
+pt|Pós (Ao Vivo)|Felipe e Rodrigo
+pt|Flash (Minha Mente) 💠|Hugo & Guilherme, Zé Vaqueiro
+pt|Mega Hair (Ao Vivo)|Netto Brito, Luan Pereira
+pt|BATE COXA|Pedro Sampaio, Mc Iguinho Ct, MC Marsha, GORDINHO BOLADO
+pt|Devagarinho (Live)|Wesley Safadão
+pt|Praia De Jacumã (Live)|Wesley Safadão
+pt|Pegada Bruta|CountryBeat, Mariana Fagundes
+pt|Postinho De Gasolina (Live)|João Gustavo e Murilo, Grelo
+pt|Peão Todo Tatuado (Live)|jeninho, Mariana Fagundes
+pt|Ai Bebê (feat. Aria Vega)|Zé Felipe, felipe amorim
+pt|Geme Baixo (feat. Galdino, Honaiser & DJ JOÃO PEREIRA)|G.A, Menor Mc, DJ Dael, MC Jvila
+pt|Aproveita Que Eu Tô Brigado (Live)|NATTAN, Zé Vaqueiro
+pt|Vai Matar Papai|Diovane Severo
+pt|Puxa o Lança (feat. Toledo, Stick, Nagalli & Honaiser)|MC Jvila, Veigh,  Kayblack, Vulgo FK
+pt|O Que Eu Faço Amanhã (Ao Vivo)|Ferrugem
+pt|Menina De Lua (Ao Vivo)|Zé Vaqueiro, felipe amorim
+pt|300 no 7|MC GP, MC Jvila, MC Luuky
+pt|Um Peão Desse (Live)|CountryBeat
+pt|Fala Pra Sua Saudade (Ao Vivo)|Felipe e Rodrigo
+pt|Não Me Deixe Esquecer|Julliany Souza, Valesca Mayssa
+pt|DESFILE BÉLICO|TOKIODK, Pietro Zucaratto
+pt|JETSKI|PEDRO SAMPAIO, Melody, MC MENO K
+pt|Oh, Quão Lindo Esse Nome É (Ao Vivo)|Bruna Karla
+pt|Ritmo do Encaixa (Live)|Wesley Safadão
+pt|A Cena (Live) (feat. Pablo)|Netto Brito
+pt|Gnarly (Clean Edit)|KATSEYE
+pt|Mentira ou Verdade (feat. DJ GB do Dick)|DJ Biel do Furduncinho, $CAM, DJ Dael, MC Jvila
+pt|Flash (Ao Vivo)|Hugo & Guilherme
+pt|Cara Bacana (Cool Guy)|Wesley Safadão
+pt|Dai Dai|Shakira, Burna Boy
+pt|Vai Toma|Wesley Safadão
+pt|AH, JESUS / CORAÇÃO IGUAL AO TEU|Julliany Souza
+pt|Carnívoro|Mc Jacaré, Mc Negão Original, Mc Lele JP, DJ Japa NK
+pt|Eu Me Rendo (Ao Vivo)|Felipe e Rodrigo
+pt|Além da Cama (Ao Vivo)|Ferrugem
+pt|Até Quando|Natanzinho Lima
+pt|Cuida do Pet|MC Negão Original, Aaron Modesto, MC Willian, Mc Iguinho Ct
+pt|Quem Ama Sempre Entende / Metade Da Estrada / Toda Vez Que Eu Te Beijar (Ao Vivo Em Brasília)|Henrique & Juliano
+pt|Cadeira Cativa (Live)|Zé Neto & Cristiano
+pt|MILKSHAKE|Emilly Vick, VOID
+pt|Na Ponta Ela Fica (Live)|Wesley Safadão
+pt|Super Herói (Ao Vivo)|Rey Vaqueiro
+pt|Debut|KATSEYE
+pt|Eu Não Sou Terapia (Ao Vivo)|Danilo e Davi
+pt|Oi, Tudo Bem? (Ao Vivo)|Zé Neto & Cristiano
+pt|Saudade do Carai|Natanzinho Lima, Mari Fernandez, Grelo
+pt|Você Me Vira A Cabeça (Me Tira do Sério) (Ao Vivo)|Ferrugem
+pt|1. Racionais MC's, Mano Brown - terradeninguem.com [Visualizer]|Racionais MC's
+pt|Plano C (Ao Vivo)|Zé Neto & Cristiano
+pt|RESENHA 031|Alexis R, MC Anjim, BRUNA L, Mc Gabzin
+pt|A Ele a Glória (Ao Vivo)|Felipe Rodrigues
+pt|Presentinho|MC GP, Oruam, MC MENO K, Fepache
+pt|Deixe-me Ir (Ao Vivo)|Natanzinho Lima
+pt|Príncipe Encantado (Ao Vivo)|Rey Vaqueiro, Joelma
+pt|Até Você Voltar / Alô Porteiro (Medley) [Live]|Bruno Rosa
+pt|Instinto (Ao Vivo)|Natanzinho Lima
+pt|Ela Me Ignora|Irmãs Pina
+pt|Você Vai Ver / Fui Fiel / O Cara Errado|Surra de Modão, Marlon, Junior Ferreira, Melão
+pt|Oh Galega da Porra / Meu Vício é Galega|Iguzin, DLIMA7
+pt|EXAGERADO|Mc Rodrigo do CN, MC MENO K, MC Jvila, DJ Glenner
+pt|HOLLYWOOD (Ao Vivo)|Luan Pereira, Heitor Santos
+pt|CAFETINAGEM COMPLETA|MC IG, DJ Glenner, Dj Daltin no beat, DJ MENOR PR
+pt|Vaqueiro Ferido|O Rei Vaqueiro, Guilherme Dantas
+pt|Fato Casual|Mc Ws da leste, DJ Win, Dj Gh Sheik
+pt|CURA-ME, SENHOR|Ministério da Presença
+pt|RESENHA 031|DJ Win, Delano, Mc L da vinte, Mc Ws da leste
+pt|POPSICLE|DENNIS, Luísa Sonza, Melody
+pt|Nada Pra Fazer (feat. Aaron Modesto & DJ Glenner)|MC GP, MC Negão Original, MC Ryan SP, MC IG
+pt|THE BOX MEDLEY FUNK 12 (feat. Mc Kaique SP, Neo Beats, MC Murilo MT & Victor WAO)|THE BOX, Mc Pelourinho, MC LUUKY, MC Leozinho ZS
+pt|Subidinha|Wesley Safadão
+pt|Guarda o Meu Lar Jesus|Ministério da Presença
+pt|REBOLA PRO TEU SOLDADO|EO LP, Eo Chapa, Mc Pyetrão, EO SM
+pt|2027|DJ Oreia, MC Tuto
+pt|O Céu Explica Tudo / Ele Quer Ser Eu / Tá Namorando E Me Querendo (Ao Vivo)|Henrique & Juliano
+pt|How He Loves|Get Worship, Get Records, Vinicius Cruz
+pt|PATRICINHA|Robson Abreu
+pt|Bicicletinha|Wesley Safadão
+pt|Faz Uma Loucura Por Mim (Ao Vivo)|Ferrugem
+pt|Espelho das Recordações (Ao Vivo)|Zezé Di Camargo
+pt|Mini Eu (Ao Vivo em Belém)|Zé Vaqueiro
+pt|Não Passa Vontade|Henrique & Juliano
+pt|Ligação Covarde / O Mundo Parou / Terminamos De Vez Outra Vez|Henrique & Juliano
+pt|Ar Condicionado no 15 / A Mala É Falsa / Sosseguei (Ao Vivo)|Surra de Modão, Marlon, Junior Ferreira, Melão
+pt|2. Racionais MC's, Edi Rock - Ilusão feat. Rashid, Luccas Carlos [Visualizer]|Racionais MC's
+pt|Racionais MC's, Mano Brown - O Chefe II (Se Eles Dizem) [Clipe Oficial]|Racionais MC's
+pt|Tô Bem (Ao Vivo)|Simaria
+pt|Deus Me Livre / Adoro Amar Você / Só Pro Meu Prazer (Ao Vivo)|Ícaro E Gilmar
+pt|Minha Terapia|Léo Santana
+pt|Meu Vício É Você (Ao Vivo)|Ferrugem
+pt|Te Louvarei (Ao Vivo )|Toque no Altar
+pt|Ice Blue (Fala)|Racionais MC's
+pt|Telefone Sem Fio (Ao Vivo)|Mari Fernandez
+pt|Traidor|Paula Fernandes, Zé Vaqueiro
+pt|Quase|anirap, Anny
+pt|Bandoleira (feat. MC Meno K, Mc Lele JP & Mc Jvila)|MC Ryan SP, Nego Trufa, DJ Glenner, Dj Daltin no Beat
+pt|Saudade (Ao Vivo)|Netto Brito, Rock Salles
+pt|Vai Matar Papai (feat. igor ferrari)|Diovane Severo
+pt|Cópia Proibida (Live)|Acertei, Léo Foguete
+pt|Apaga Apaga Apaga (Ao Vivo)|Danilo e Davi
+pt|Quase Foi (Ao Vivo)|Netto Brito, KAMISA 10
+pt|Ta Pedindo Toma|Mc Leozinho ZS
+pt|Eu Era (Ao Vivo)|Marcos & Belutti
+pt|Eu Era|Nadson O Ferinha
+pt|Destino (Ao Vivo)|Fernandinha, Wesley Safadão, Zé Vaqueiro
+pt|Tic Tac Coração Faz Tum Tum (Ao Vivo)|O Rei Vaqueiro
+pt|Cachorrão na Madrugada (Ao Vivo)|Wesley Safadão, Raí Saia Rodada
+pt|Meu Jeito de Amar|Theuzinho
+pt|Vuk Vuk na Novinha|MC Tairon, mc ws da leste, DJ Win
+pt|Briga Feia (Ao Vivo)|Henrique & Juliano
+pt|Body Splash (Ao Vivo)|Netto Brito
+pt|5 da Manhã (Ao Vivo)|Natanzinho Lima
+pt|Telefone Mudo / Boate Azul / Nuvem de Lágrimas (Ao Vivo)|Surra de Modão, Marlon, Junior Ferreira, Melão
+pt|Boy do Carrão|Wesley Safadão
+pt|Um Peão Desse|CountryBeat, Mari Fernandez
+pt|Leandro Cavichioli - Buteco do Pedreiro / O Defensor|Leandro O Pedreiro
+pt|5 Letras (Ao Vivo)|Kamisa 10
+pt|TU VAI DE QUEDA - MC WS da Leste, DJ GH Sheik (Official Music Video)|Mc Ws da leste
+pt|No Peito do Cara (Ao Vivo)|Hugo & Guilherme
+pt|Meia Noite|Zé Vaqueiro, Rey Vaqueiro, Nattan
+pt|Como Você Fazia (Ao Vivo)|Simaria
+pt|Contagem Regressiva 2 (feat. Dj TC, Mc Lele JP & Menó Prodígio)|Mc IG, MC Ryan SP, MC Jvila, MC Meno K
+pt|Ninguém Explica Deus (Ao Vivo) (feat. Gabriela Rocha)|Preto no Branco
+pt|Dia 1 Que Virou Todo Dia|Thiago Aquino
+pt|Ligacão Urbana|Bruno & Marrone
+es|BACKROOMS|Fede Vigevani, Club Misterio
+es|THE PERFECT NIGHT (Live)|Fuerza Regida
+es|Todo Lo Fue|Lenin Ramirez
+es|Tus Mentiras (En Vivo)|Moy Bobadilla, Grupo Firme, Hernan Sepulveda, Max Peraza
+es|ATRAVESAO|Rey Quinto, Peso Pluma
+es|Olympus|Neton Vega, Fuerza Regida
+es|Polvo Rosita|Lenin Ramirez
+es|OLIVIA LA FLAKA|Natanael Cano, Tito Double P, Victor Mendivil, Ovi
+es|Suzuki|Fuerza Regida
+es|Marlboro Rojo|Fuerza Regida
+es|Dr. Doctor|Emi Blue, Dani Flow
+es|Old-Fashioned Love|Grupo Firme, Herencia De Grandes
+es|RIKI|Neton Vega
+es|DEMENCIA|Junior H, Gael Valenzuela
+es|MAÑA|CLAVE ESPECIAL
+es|BECAUSE OF WOMEN LIKE YOU (Live)|Fuerza Regida
+es|SUPERHÉROE|Fede Vigevani, Ian Lucas
+es|Y LLORO|Junior H
+es|Se Fue (En Vivo)|Moy Bobadilla
+es|King of Watches|Omar Camacho
+es|Increible|Rey Quinto, Tito Double P
+es|Volveré a Amar|Valentín Elizalde
+es|LOBA|Emi Blue
+es|At the End of the Day|Grupo Firme
+es|BbY WOW|KAROL G, Judeline, rusowsky
+es|Y TODO PARA QUÉ (Live)|Fuerza Regida
+es|Dandy Hats|El Rabbanito
+es|Mar Azul|Natanael Cano
+es|¿Qué Dijimos?|Alfredo Olivas
+es|La Magia de Conectar (Live)|Eden Muñoz
+es|Mi Talismán|Moy Bobadilla
+es|Nalguita y Teta|Neton Vega
+es|BAILE INoLVIDABLE|Bad Bunny
+es|MATCHA|Los Dareyes De La Sierra
+es|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+es|El Baile De Santa Clos|Grupo Exterminador
+es|SENTIMENTAL (Live)|Fuerza Regida
+es|daño|Peso Pluma, Tito Double P
+es|SIN FIN DE LUCRO|LA DIFERENCIA
+es|YA ESTUVO BUENO|Calle 24
+es|Ebrio De Amor|Efecto Elegante
+es|Que Se Siente|Eley Romero, Adrian L Santos
+es|Vuelve|Anuel AA
+es|Doma|Jósean Log
+es|Beso Corazón|El Bogueto, Sonido La Changa, Dj Drewther
+es|⁠Noche Perfecta|Calle 24, Fuerza Regida
+es|Vete Ya (Chyron)|Valentín Elizalde
+es|Amigos? No.|Oscar Maydon, Neton Vega
+es|ALFA|Fede Vigevani, Club Misterio
+es|Para Qué Me Engaño|El Poder Del Norte
+es|TÓXICOS|Calle 24
+es|HE'S FROM TEXAS (Live)|Fuerza Regida
+es|Qué Onda Perdida|Grupo Firme, Gerardo Coronel
+es|COQUETA|Fuerza Regida, Grupo Frontera
+es|Amor Fugaz|Los Del Limit
+es|La Gata Bajo La Lluvia|DANNA
+es|Ella y Yo (feat. Don Omar)|Aventura
+es|PARA QUE REGRESES (Live)|Fuerza Regida
+es|Quién De Los Dos Será|Fuerza Regida
+es|Die With A Smile|Lady Gaga, Bruno Mars
+es|Ojitos Lindos (feat. Bomba Estéreo)|Bad Bunny
+es|Ando en la disco|50-50
+es|Hoja En Blanco|Monchy & Alexandra
+es|Lo Tienes Todo|Julión Álvarez y su Norteño Banda
+es|LA MAZACUATA|Rey Quinto, Omar Camacho
+es|POR EL CONTRARIO with Leonardo Aguilar & Ángela Aguilar (Perf...|Becky G, Leonardo Aguilar, Ángela Aguilar
+es|Hasta El Día De Hoy|Luis Angel "El Flaco"
+es|Gnarly (Clean Edit)|KATSEYE
+es|Para Que Regreses|El Chapo
+es|THINK OF ME (Live)|Fuerza Regida
+es|De Contrabando|Jenni Rivera
+es|Niña Mafia|Victor Mendivil
+es|Cereza|Victor Mendivil
+es|Los Sueños Se Trabajan|Juan Freer, Legion RG
+es|Corazón|Moy Bobadilla
+es|ENTRE TU Y YO|Tito Double P
+es|Navidad sin ti|Marco Antonio Solís
+es|Gramos|Jimmy Guzmán
+es|Kumbala|Maldita Vecindad
+es|Corazón de Acero|Yiyo Sarante
+es|NOT SO SAINTLY|EON, Neton Vega, De La Rose, L Prince
+es|LNMLDM|Hades66
+es|NOCHES FRÍAS|Jasiel Nuñez
+es|Carín León - Gracias Pero No [Official Video]|Carín León
+es|La Cita – Galy Galiano (Salsa Romántica Clásica) - Clásico de Todos los Tiempos|SONOLUX OFICIAL
+es|TU SANCHO|Fuerza Regida
+es|Grupo Sin Control - La Iguana (Video Oficial)|Grupo Sin Control
+es|Olimpo|Neton Vega, Fuerza Regida
+es|Pocos Años Mil Errores|Jaque Mate, Carlos Manjarrez, Kevin AMF
+es|Mas Alla Del Sol|Joan Sebastian
+es|FES|Omar Camacho, Victor Mendivil
+es|Te Amo|Los Mier
+es|Mejores Jordans|Oscar Maydon, Victor Mendivil
+es|Filoso (En Vivo)|Kane Rodriguez
+es|NEL|Fuerza Regida
+es|Gabriela|KATSEYE
+es|El Chico Del Apartamento 512|Selena
+es|Cheers|El Rabbanito, Codiciado
+es|Todavia|La Factoria
+es|caperuza|Fuerza Regida
+es|EL AMOR DE SU VIDA|Grupo Frontera, Grupo Firme
+es|Regalo De Dios|Julión Álvarez y su Norteño Banda
+es|Si Te Pudiera Mentir|Calibre 50
+es|Cero Empatía|Julión Álvarez y su Norteño Banda
+es|En Privado|Xavi, Manuel Turizo
+es|El Precio De La Soledad|Alfredo Olivas
+es|El Bogueto ❌ Anuel AA ❌ Yung Beef ❌ Fuerza Regida - Cuando No Era Cantante Remix , Official video|El Bogueto, Anuel AA, Fuerza Regida, Yung Beef
+es|QUE NO QUEDE HUELLA (Live)|Fuerza Regida
+es|Tu Boda|Oscar Maydon, Fuerza Regida
+es|Partido En Dos|Chuy Lizárraga y Su Banda Tierra Sinaloense
+es|TU ÚLTIMA CANCIÓN (Live)|Fuerza Regida
+es|Mi Gran Amor|Luis Miguel
+es|Fuerte No Soy|Intocable
+es|Tu Postura|Banda MS de Sergio Lizárraga
+es|I SWEAR I LOVE YOU (Live)|Fuerza Regida
+es|PERO NO TE ENAMORES|Fuerza Regida
+es|Y Hubo Alguien|Fidel Rueda
+es|Perlas Negras|Natanael Cano, Gabito Ballesteros
+es|Mis Sentimientos (Concierto Sinfónico Cumbia Fuzion) (feat. Ximena Sariñana)|Los Ángeles Azules
+es|La Vuelta|Grupo Samuray
+es|Ojos Marrones|Lasso
+es|Sin Llorar (Video Oficial)|Yuridia
+es|La Nena|Edén Muñoz, COSME TADEO
+es|Quién Es Usted|Sergio Vega "El Shaka"
+es|Malabares|Duelo
+es|Lo Que Tenías Conmigo (Live)|María José
+es|El Ruido de Tus Zapatos|Jorge Medina, Josi Cuen
+es|Dile|Don Omar
+es|pa ti toa <3|Ana Mena, Lola Indigo
+es|LA GRACIOSA (feat. Elvis Crespo)|Quevedo
+es|Aunque a veces duela|Rvfv
+es|Bonito, Bonito|Thiago Navarro Music
+es|Palillos y Panderos|Niña Pastori
+es|Dai Dai|Shakira, Burna Boy
+es|TE IMAGINO|Myke Towers
+es|Pa Mi|Morad
+es|En un Canasto|Así Canta Jerez, Luis de Perikin
+es|Malas Ideas|Ozuna, De La Rose
+es|Traigo|La Plazuela, DeLasRosas
+es|RETRICA|Lucho RK
+es|Neblina (feat. Ovy On The Drums)|Anuel AA
+es|Las Mas Bonitas Son P*tas|Anuel AA
+es|Instagram (feat. Blessd & Wisin)|Anuel AA
+es|Dichavate|Ya Ice Dilan, Rey Tony, Helabusador, JipMusic Global
+es|Los Diablos|Anuel AA, Cosculluela, Chris Jedi
+es|QUE PASA?|Así Canta Jerez, Luis de Perikin
+es|SOY MEJOR 2.0|Kristina, Quevedo, Came Beats
+es|De Lejitos (Remix)|Jay Wheeler, Omar Courtz
+es|Otro Hotel|mvrk, Quevedo
+es|Sexo Nama (feat. De La Rose)|Anuel AA
+es|El Burrito Sabanero|David Bisbal
+es|LOLA|Los Yakis
+es|Happy Monday (W Sound 10)|Hades66, W Sound, Ovy On The Drums
+es|AGUA|Maluma, Shakira
+es|Peli de terror|Køddy G, THE FAVORITES, Fharid On the Beat
+es|La Falda|Judeline
+es|Así Canta Jerez en Navidad - Tiene María|Así Canta Jerez, Luis de Perikin
+es|Sazón (feat. Zurdo Mc)|Dany Ome, Kevincito el 13
+es|Dardos|Romeo Santos, Prince Royce
+es|TRAMBOLIKEO|Danny Mads, SHARAPOVA
+es|MIL Y UNA NOCHES 2|Maki  , María Artés
+es|SE TOCO EL T*TITO CON MI GL*CK|Anuel AA
+es|Last Christmas|Wham!
+es|UNA BABY EN SANTIAGO|Lil Naay
+es|RIGHT NOW|Lucho RK
+es|After|Conep
+es|Todo Es Posible En Navidad|David Bisbal
+es|Pá Belén (Live)|Así Canta Jerez, Luis de Perikin
+es|La Perla (feat. Yahritza Y Su Esencia)|ROSALÍA
+es|LA VILLA|Ryan Castro, Kapo, Gangsta
+es|SUPERESTRELLA|Aitana
+es|Mi Chico|DJ Goja, Jason Derulo, Melody
+es|Odio Cuando Te Vas|Anuel AA
+es|Vamo a Vel|ROA, Anuel AA
+es|Jukiar|Clarent, Quevedo
+es|COMPA COLETO (uy_como)|Aria Vega
+es|SUMISA|Lucho RK
+es|EN NAVIDAD (Live)|Así Canta Jerez, Luis de Perikin
+es|Gonzy, Sech - Conquistador|Gonzy
+es|Tarde|Obed Hernández
+es|Runners (feat. Midas Alonso)|Arce
+es|La Boda|Haze, Team Mati, buby
+es|GUAPA|CocoJR, El Daddy, El Único, Makiki
+es|Randy Orton|Cyril Kamer
+es|Si Camelo|Angeliyo El Blanco
+es|Un Loco|Antonio Roma
+es|Rockin' Around The Christmas Tree|Brenda Lee
+es|CONTIGO|Lucho RK
+es|Tremendo Desastre|Myke Towers, Rauw Alejandro
+es|A LA HOJITA VERDE (Live)|Así Canta Jerez, Luis de Perikin
+es|Alma Rota|Dalvin La Melodia, El Blachy
+es|LOS AMORES|Canelita
+es|SORDO DE UN PIE (Interludio)|Lucho RK
+es|Los Perros (Video Oficial)|Arde Bogotá
+es|Donde Hubo Fuego Cenizas Quedan|Anuel AA
+es|Más Náh|SFDK
+es|Snowman|Sia
+es|Pijo de barrio|Gloosito
+es|Party En Mi Casa|Kreizy k, Yoan Retro, Alofoke Music
+es|LOKETO (feat. SIMAO)|Yapi, BANSLIDE
+es|CONEXIÓN PSÍQUICA|Aitana
+es|Mariposa Traicionera|Maná, Alejandro Fernández
+es|Lejos de Mi|Josue Rarujo
+es|Debut|KATSEYE
+es|Llegó la Navidad (feat. CHRISTIAN NIEVES)|Ozuna, Generacion Escogida
+es|DOGGY|La Pantera, Quevedo
+es|Bichote|Anuel AA
+es|SaWaDiKa|LISA
+es|Como Pablo Escobar|TarantoOficial
+es|Azura, khadiz & ZAMIRO - Chrome on the corner|Azura
+es|skokka (feat. Hunter 164)|Huan62
+es|Lágrimas De Alegría|Clarent
+es|Algo que sirva como luz|Viva Suecia
+es|SPICY|Fronti, Myke Towers, Brytiago
+es|Una locura|Ozuna, J Balvin, Chencho Corleone
+es|Bailando Bachata|Chayanne
+es|Modita Antigua|Ryan Castro, SOG
+es|Alas de Libertad|Canelita
+es|Not Giving Up On Us|Martin Garrix, Aitana
+es|Así Canta Jerez en Navidad - Hacia Belén|Así Canta Jerez, Luis de Perikin
+es|Tal Vez Un Ignorante Fui (feat. ROA)|Anuel AA
+es|GHETTO II|Skinny Flex
+es|Mi niño Tiene|Así Canta Jerez, Luis de Perikin
+es|GOLFAS DE VERDAD|l0rna
+es|Dime que me quieres|Los Niños Del Sur, Titi de Alicante
+es|CAPCANA COCOA|Blessd, Anuel AA
+es|PENSANDO EN TI|Los Yakis, Josue Rarujo, Obed Hernández
+es|Nuestro Secreto (feat. Juan de los Banis)|Ezequiel Amaya
+es|¿Qué Es La Felicidad?|Antoñito Molina
+es|Marc Anthony|Anuel AA
+es|QUITA EL HIPO|Israel Amador
+es|Así Canta Jerez en Navidad la la la (LIVE)|Así Canta Jerez, Luis de Perikin
+es|Sigue|Beny Jr, Morad, K y B
+fr|New Prime|Rohff
+fr|12|Mauvais djo
+fr|Dedans|L2B
+fr|Dai Dai|Shakira, Burna Boy
+fr|Yoroï (feat. Thomas Bangalter)|Orelsan
+fr|Roulette Russe|Lagui
+fr|J'assume|RnBoi
+fr|La Nocturne|Tiakola, Theodora
+fr|4|Mauvais djo
+fr|Mélo Décalé|Tiakola
+fr|Romanée-Conti|SCH
+fr|Maladie|Mauvais djo
+fr|Jet Lag|Tiakola, Jorja Smith
+fr|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+fr|Gandhi (feat. Lagui)|Mous-K
+fr|Pilé|Mauvais djo
+fr|Bodycount|Le Crime, TK
+fr|Fille à Papa (feat. La Rvfleuze)|Vacra
+fr|KARTEL|Ziak
+fr|Flower In A Hurricane (feat. Tame Impala, SZA & King Lizard Wizard)|Justice
+fr|Chambre d'hôtel|Rsko, Mauvais djo
+fr|Mi Chico|DJ Goja, Jason Derulo, Melody
+fr|Deliciosa|Josas
+fr|Himalaya (feat. GIMS)|Vacra
+fr|Nouméa (feat. Linema)|Jok'air
+fr|Pineapple|Leto
+fr|Kiffeuse (feat. Aya Nakamura)|Leto
+fr|Grands garçons|Zkr
+fr|Criminel (feat. SDM)|Mous-K
+fr|ÇA CHAUFFE|SDM
+fr|Besoin d'air|Paqueta
+fr|JuL x J Balvin - Ma préférée [ Clip Officiel ] 2026|Jul, J Balvin
+fr|Si j'pouvais|Sinik
+fr|Wagyu|Mauvais djo
+fr|Maniac|Bouss
+fr|Clic clic pan pan|Yanns
+fr|Uber (feat. Mauvais djo)|KeBlack, Franglish
+fr|Dégun|Lagui
+fr|Te rencontrer encore|ESTL
+fr|OCÉAN DE PROBLÈMES|Ninho
+fr|LONG LIVE THE MONEY (feat. Mauvais djo)|GIMS
+fr|Pow Pow / Allo Doudou (feat. Litleboy LSBeats767 & Miimii KDS)|Niska
+fr|Seminar|Bello&Dallas
+fr|Mosseba|Bouss
+fr|Olivia Valere|Lagui
+fr|Jean-Luc revient - Les Goguettes (en trio mais à quatre)|Les Goguettes (en trio mais à quatre)
+fr|PILIER|Ninho
+fr|Sexy Nana|Aya Nakamura, La Rvfleuze
+fr|Pink Shoes|TeddyBear
+fr|Scène de crime|Boubson, Guizmo , Heuss L'Enfoiré
+fr|CONTRADICTION|Khaly
+fr|AMOUR OUBLIÉ|LECYA
+fr|Cœur De Pirate|Tiakola
+fr|Nabghi Ngari Wankhaf|Farid Kalamity, Bouabdellah Himoun
+fr|Cuenta (feat. Meryl & Shay)|Ronisia
+fr|92|VEN1
+fr|CICCIOBELLO|Gambi
+fr|Don't Forget Where You Came From|Imagine Dragons, Lil Baby
+fr|Chaussures Roses|TeddyBear
+fr|Naomi Campbell|Bouss
+fr|Mode d'emploi|Jul
+fr|Babydoll|Jamie Miller
+fr|BANTU MENTALITÉ|SDM, Ninho
+fr|Babydoll (feat. Antonio Cipriano)|Jamie Miller
+fr|Virile|Suzane
+fr|Tout déballé|Bouss
+fr|Tout lewé|Bouss
+fr|Roses et dentelles|JECK
+fr|Cache-cache (feat. Aïcha Koné)|Wally B. Seck
+fr|Le Plus Beau|TeddyBear
+fr|BADDIES IN BELGICA|REDROW MUSIC
+fr|DEMON'S SHOT (feat. DEMONDICE)|Aiobahn
+fr|Valhalla Calling|Ragal Ironbull
+fr|Hushpuppi|Mous-K
+fr|TU N’ES PLUS LÀ|Doz
+fr|Malcolm|Ninho
+fr|Nikki|TKS 2G
+fr|UNETHICAL|Faouzia
+fr|BIR HAKEIM|Cherry Pie
+fr|Around The World (La La La La La)|Maddix, Olly James
+fr|Est-ce que t'es branché ? (feat. Mous-K)|Leto
+fr|Différent|Bouss
+fr|Snowman|Sia
+fr|Rise Slow|Kimo Sounds
+fr|Ensemble|GIMS
+fr|My Only Vice|The Weeknd, Michael McDonald, Justice
+fr|Flash|RDB
+fr|Starting From Zero (feat. Michael McDonald)|Justice, Grand Theft Auto VI
+fr|Ninao|AfroxHouse
+fr|BbY WOW|KAROL G, Judeline, rusowsky
+fr|Été avec toi|Adèle Castillon
+fr|Jeune Morty - Barbie (Official Video)|Jeune Morty
+fr|Bouss - Tout est bon (Audio officiel)|Bouss Officiel
+fr|Calabria (Remix)|Jilax
+fr|Rockin' Around The Christmas Tree|Brenda Lee
+fr|DIRECT|ZZ
+fr|FIRESTARTER (feat. MIYEON, 소연 (SOYEON), Sophie Powers & Mimi Webb)|K/DA
+fr|Sors de ma life|Warren Saada, JEUDI
+fr|PARISIENNE|GIMS, La Mano 1.9
+fr|On Verra|Angèle
+fr|Last Christmas|Wham!
+fr|One Feeling|Keblack
+fr|4 Kampé|Joé Dwet Filé
+fr|Balek (feat. Aya Nakamura)|TRIANGLE DES BERMUDES
+fr|Argent Sale|La Rvfleuze, COLORS
+fr|NO LOVE (feat. Gazo)|RK
+fr|Bébé Lion (feat. La b7)|Kaaris
+fr|Christmas Came Early|LISA
+fr|The End Of The World|SIENNA SPIRO
+fr|J'peux pas reculer|Bouss
+fr|Sicario|Timal
+fr|SMG KILLUMINATY|RDN
+fr|On M'appelle|Free-B, merveille
+fr|Wetin Day|Zed
+fr|Caméléon|Tiakola
+fr|Ma cause|Bouss
+fr|La donneuse|Gazo, Lagui
+fr|Solitaire|Werenoi
+fr|Airbnb 2|Mauvais Djo
+fr|Papel Music|Mous-K
+fr|Idées noires|Bernard Lavilliers, Catherine Ringer
+fr|Gimme! Gimme! Gimme! (A Man After Midnight)|ABBA
+fr|Mopao aye (feat. Mauvais djo, Kokosvoice & MC YOSHI)|TRIANGLE DES BERMUDES
+fr|Sarà perché ti amo|Ricchi E Poveri
+fr|Sophie Marceau|Heuss L’enfoiré
+fr|FOREVER / UNTIL THE END (Live) (feat. Eira)|Kaelvar Ironvoice
+fr|J'aimerais m'aimer|LECYA
+fr|Herhlaup|VYRMA
+it|Acqua Santa|SHIVA
+it|Victory Lap|Sfera Ebbasta, SHIVA, Geolier
+it|PER NOI (feat. Achille Lauro)|Geolier
+it|Eri solo da incontrare|Alfa
+it|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+it|Dai Dai|Shakira, Burna Boy
+it|Non guardarmi così|Sfera Ebbasta
+it|NON SEI PIÙ TU (feat. Lazza)|Geolier
+it|STELLE|Geolier
+it|DON'T TELL NOBODY|ANNA
+it|La testa gira|Fred De Palma, Anitta, Emis Killa
+it|CANZONE D'AMORE|Geolier
+it|Last Christmas|Wham!
+it|ARCOBALENO (feat. Anuel AA)|Geolier
+it|Lontano|Sfera Ebbasta
+it|Mi Chico|DJ Goja, Jason Derulo, Melody
+it|Vita da adulti|Angelina Mango
+it|2 GIORNI DI FILA (feat. ANNA & Sfera Ebbasta)|Geolier
+it|800 cv|Sfera Ebbasta
+it|Nella Borsa Di Anna|Pinguini Tattici Nucleari
+it|BbY WOW|KAROL G, Judeline, rusowsky
+it|Amica (con Madame) (feat. Madame)|Annalisa
+it|Per sempre sì|Sal da Vinci
+it|Purosangue|Sfera Ebbasta
+it|Account|Sfera Ebbasta
+it|Bad Bad Bad|Geolier
+it|Canto d’amore (con Marco Mengoni)|Angelina Mango, Marco Mengoni
+it|Genova e Napoli|Alfa, Gigi D'Alessio
+it|Sopravvivo|Mina
+it|Bonito, Bonito|Thiago Navarro Music
+it|Rockin' Around The Christmas Tree|Brenda Lee
+it|RIONE (feat. Geolier)|Night Skinny
+it|LA CURA (con Salmo)|Pitta, Salmo
+it|BENNY BLANCO (feat. Achille Lauro, Tony Boy &  Simba La Rue)|Night Skinny
+it|One of One|Jozi
+it|7/7|Frezza
+it|LA COSTIERA AMALFITANA (feat. Arisa & Nino D'Angelo)|Fabio Rovazzi
+it|AUTORITÀ|Geolier
+it|Snowman|Sia
+it|Movin' To The Sun (feat. HUGEL & Imael Angel)|Ultra Naté
+it|OSSESSIONE|Samurai Jay
+it|Moonlight (feat. Tony Boy)|Sfera Ebbasta
+it|DALE (feat. G.Mineiro, R3versal & Frezza)|Yung Snapp
+it|Rise Slow|Kimo Sounds
+it|Na Lettera|Jhosef
+it|NUN L’AGGIO FATTO|Kekko Dany
+it|Flower In A Hurricane (feat. Tame Impala, SZA & King Lizard Wizard)|Justice
+it|Quevedo: Bzrp Music Sessions, Vol. 52|Quevedo, Bizarrap
+it|Chist’Omm È Ddo Mi|Susy Graziano
+it|Valhalla Calling|Ragal Ironbull
+it|Sentire La Musica|Kid Yugi
+it|Le_Ali|Max Pezzali
+it|TUTTO|Ultimo
+it|Impariamo le Forme! 🔴 Cerchio, Quadrato e Triangolo con Nina ⭐️ Video Educativo per Bambini|Ludoteca Elementare
+it|A capa nun mo da (feat. Carmen Borriello)|Very e Sasy
+it|KELLY|POISON, Le-one, RRARI DAL TACCO, Dipinto
+it|Azura, khadiz & ZAMIRO - Chrome on the corner|Azura
+it|WINNER|Geolier
+it|Boss|Dipinto, Fresh Beatz
+it|BONASERA SIGNO'|Rocco Hunt, Clementino
+it|Vivian|Alex Fontana
+it|O' NAPOLI CREATORS|Francesco Sarnataro
+it|Las Mas Bonitas Son P*tas|Anuel AA
+it|DÁKITI|Bad Bunny, Jhay Cortez
+it|My life, My rules|DjElynzoo
+it|BAD TIMES (feat. Cali Bee)|Imael Angel
+it|Cose molto piccole (Live)|Cesare Cremonini, Malika Ayane
+it|SaWaDiKa|LISA
+it|800 cv / Victory Lap (feat. Shiva & Geolier)|Sfera Ebbasta
+it|Ciao|Elisa
+it|Jerusalema (feat. Nomcebo Zikode)|Master KG
+it|Bugie|SHIVA
+it|Dopamine (feat. Fatlinda Beqiri)|2Ton
+it|Basta un sorriso|Mira Mova Music
+it|7 E MIEZZ|El Chapo Junior, EMDI
+it|Calm Down|Rema, Selena Gomez
+it|BENIHANA|ANNA
+it|Babydoll|Jamie Miller
+it|Un Attimo Ancora|Gemelli Diversi
+it|Ti soffro|Sfera Ebbasta
+it|BAILE INoLVIDABLE|Bad Bunny
+it|CELL&CELL|Im Envy
+it|La Prima Volta|Negramaro
+it|One life|DjElynzoo
+it|QUANTO FORTE TI PENSAVO|Madame
+it|Disfruto (Live)|Carla Morrison
+it|Shiva - Acqua Santa|ItalianHype
+it|Let Me Love You (feat. Justin Bieber)|DJ Snake
+it|Let It Snow! Let It Snow! Let It Snow!|Dean Martin
+it|Unstoppable (Live)|Sia
+it|PRIME TIME|2Ton, Fero
+it|Marmellata #25|Cesare Cremonini
+it|Serenamente|Juli, Bresh
+it|Chantaje (feat. Maluma)|Shakira
+it|ME LO MERITO|Don Pero
+it|Giornate perse|Marco Mengoni
+it|A un Passo da Te|MinaCelentano
+it|Cioccolata|Very e Sasy
+it|SINTOMI|Madame, Tony Boy
+it|It's Beginning to Look a Lot like Christmas|Michael Bublé
+it|Spie|SHIVA
+it|Big City Life (Remix)|Shiva
+it|Santa Claus Is Coming to Town|Michael Bublé
+it|STRESSATA|Pucho, Mia, Artthur Lima
+it|Holly Jolly Christmas|Michael Bublé
+it|Let It Snow!|Michael Bublé
+it|The Christmas Magic We Passed On / 1950s Vintage Christmas Songs & Storybook Winter|The Serene Keepsake
+it|Santa Tell Me|Ariana Grande
+it|Jingle Bells|Bell Bringers
+it|Guapo|Dipinto, Fresh Beatz
+it|Malas Ideas|Ozuna, De La Rose
+it|94|Pinguini Tattici Nucleari
+it|EMANUELE E ANDREA (feat. Shiva)|Geolier
+it|Mistletoe (Official Music Video)|Justin Bieber
+it|Quelli Che Benpensano (videoclip)|Frankie hi-nrg mc
+it|Ho Incontrato Il Diavolo All'Una|Pinguini Tattici Nucleari
+it|FOREVER / UNTIL THE END (Live) (feat. Eira)|Kaelvar Ironvoice
+it|Sleigh Ride|The Ronettes
+it|La sera dei miracoli|Lucio Dalla
+it|Merry Christmas|Ed Sheeran, Elton John
+it|Ginevra|Pinguini Tattici Nucleari
+it|SUPERCAR|Heavy Drug, Im Envy
+it|Rockin' Around the Christmas Tree (feat. Grace Vanderwaal)|Ingrid Michaelson
+it|Someone Like You|Adele
+de|Dai Dai|Shakira, Burna Boy
+de|365|Sampagne
+de|Lametta (Letzte Weihnacht)|Die Atzen
+de|BLACK (Remix)|Bantu Nation
+de|Last Christmas|Wham!
+de|Forever|Levant
+de|Kırgınım|BLOK3
+de|Kayıp Kalp|BLOK3
+de|Ich Liebe Das Leben (Live)|Nina Chuba, Vicky Leandros
+de|Mi Chico|DJ Goja, Jason Derulo, Melody
+de|All I Want for Christmas Is You (Make My Wish Come True Edition)|Mariah Carey
+de|Sebebi Yar|BLOK3
+de|Çok Güzel Gülüyorsun|BLOK3, Poizi
+de|Merry Christmas Everyone|Shakin' Stevens
+de|Don't Forget Where You Came From|Imagine Dragons, Lil Baby
+de|Dopamine (feat. Fatlinda Beqiri)|2Ton
+de|Snowman|Sia
+de|DEMON'S SHOT (feat. DEMONDICE)|Aiobahn
+de|KEViN ALLEiN|FiNCH
+de|JORGAN|Bujar Mustafa
+de|Flower In A Hurricane (feat. Tame Impala, SZA & King Lizard Wizard)|Justice
+de|TILT|Pierre Baigorry, 2nd Movement
+de|Valhalla Calling|Ragal Ironbull
+de|PRIME TIME|2Ton, Fero
+de|Rockin' Around The Christmas Tree|Brenda Lee
+de|Tränen|Makar
+de|Olurmusun?|MERO, Poizi
+de|Değiştiremezsin Yazılmışsa|BLOK3
+de|Herhlaup|VYRMA
+de|ISSA|Sido
+de|SOFRA|Durim Malaj
+de|Babydoll|Jamie Miller
+de|Rise Slow|Kimo Sounds
+de|Wonderful Dream (Holidays Are Coming)|Melanie Thornton
+de|THE FUNERAL (REMIX)|Kopf & Hörer
+de|FLÜGEL|Sido
+de|Umrumdışı|Mabel Matiz
+de|Uninteressant|Lucio101, Nizi19, 1019
+de|Sheqere|Durim Malaj
+de|Toxische Frauen|Mucco
+de|Merry Christmas|Ed Sheeran, Elton John
+de|One life|DjElynzoo
+de|Zahide Allein zu Haus|ZAH1DE
+de|Sebebi Yar(Live)|BLOK3
+de|SaWaDiKa|LISA
+de|Mother Told Me|Wolfskald
+de|Taa|Al Shami
+de|Azura, khadiz & ZAMIRO - Chrome on the corner|Azura
+de|WAS HAST DU MIT MIR GEMACHT|Helene Fischer
+de|Scrie-i Moșului de mine|Toni De La Brasov
+de|Schwesterherz|Bosse
+de|Do They Know It's Christmas? (1984 Version)|Band Aid
+de|My life, My rules|DjElynzoo
+de|Ya Jereh|Al Shami
+de|If I Ain't Got You|Alicia Keys
+de|Dorința de Crăciun (Prea târziu Moșule)|Cocos de la Calarasi
+de|Around The World (La La La La La)|Maddix, Olly James
+de|YAKARYDISS|18 Karat
+de|HEADBANGER|HOLY PRIEST
+de|Echo|November Kid
+de|I'M SORRY|PA Sports
+de|Ghazali|Elyanna
+de|ПАРАЛЕЛЬНІ|DOROFEEVA, Vladimir Dantes
+de|Şahidim|Eypio
+de|Skandinavia|RAVNIR, YRVANA
+de|Lej kto rrena|Butrint Imeri
+de|Eja el Lei|Al Shami
+de|Hawdi Ouyoun|Nassif Zeytoun
+de|BAD TIMES (feat. Cali Bee)|Imael Angel
+de|My Only Vice|The Weeknd, Michael McDonald, Justice
+de|FOREVER / UNTIL THE END (Live) (feat. Eira)|Kaelvar Ironvoice
+de|Condeiul cu cerneala neagra|Tzanca Uraganu
+de|Familje e Madhe|Kushtrim Kelani
+de|Zinxhiri|Bujar Mustafa
+de|We Are the Echo|Echos Surreal AI Art
+de|زکریا|Sasy
+de|ASSALAMUALEIKUM|Samra, Capital Bra
+de|E TEPRUME|Bujar Mustafa
+de|Housewife|Tate McRae
+de|Draugr (Live)|RAVNIR
+de|International|Bantu Nation, Gzuz, Mucco
+de|MO' MONEY MO' HATERS|Shirin David, Summer Cem
+de|BLACK|Bantu Nation, Jazeek, Luciano, reezy
+de|Ninao|AfroxHouse
+de|Ehre wem Ehre gebührt|NGEE
+de|Garson|Burak Bulut, İrem Derici
+de|Habar n-ai tu cat te iubesc|Leo de la Rosiori, Adnana
+de|Ah Be Manolya|Burak Bulut
+de|Fight Like a Lion|Doro
+de|Rave Therapy|Maddix, Bassjackers
+de|Let It Snow! Let It Snow! Let It Snow!|Dean Martin
+de|Yüreğime mi Sorsam?|Aykut Aksöz
+de|Gözlerin Yabancı|Semicenk
+de|Movin' To The Sun (feat. HUGEL & Imael Angel)|Ultra Naté
+de|Mørk Pels|RAVNIR
+de|One of One|Jozi
+de|Du hast (Live)|Rammstein
+de|Someone Like You|Adele
+de|Gnarly (Clean Edit)|KATSEYE
+de|Vanilla Sky|Kollegah
+de|KUSURA BAKMA|BLOK3
+de|GTA|LACAZETTE, Ski Aggu
+de|Familie|Herbert Grönemeyer
+de|VOGUE (feat. FKA twigs & Tame Impala)|Don Toliver
+de|Christmas Came Early|LISA
+de|Vikings by Heart (feat. Alva)|Runa & Eirik
+de|napıyosun mesela ?|Blok3
+de|Te quiero puta! (Live)|Rammstein
+de|git|Blok3
+de|Ferrari F8|Capital Bra, Samra
+de|Gut Genug (feat. Blumengarten & Shirin David)|KITSCHKRIEG
+de|Boma ni zile (feat. Lori)|Meda
+de|Arrive|Luciano, La Mano 1.9
+de|All I Want For Christmas Is You|Mariah Carey
+de|Ohne Sex|TILL LINDEMANN
+de|Wo Wohnst Du|Bantu Nation, XATAR, Nu51, Des
+de|War Hero|Don Toliver
+de|Underneath the Tree|Kelly Clarkson
+de|Bu Bir Vedaymış|Ebru Yaşar, Shawty
+de|Wenn Du so klug bist|Audio88
+de|It's Beginning to Look a Lot like Christmas|Michael Bublé
+de|Heróp|VYRMA
+de|يمكن|ADAM
+de|Gargamel|GANGSTA RALPH
+de|Alles muss man selber lieben|Jennifer Rostock
+de|Der Teufel und das Licht|Kontra K
+de|Halo Halo Kocham Cię|Musicairecords
+de|TRALALA|manifest
+de|Für immer|AYLIVA
+de|VERLIEBT VERLETZT|Helene Fischer
+de|Highlig Abend|GReeeN
+de|Suze|Dzejla Ramovic  , Jakov Jozinovic
+de|Lej|Don Xhoni, Dhurata Dora
+de|Durch den Monsun (Original Version 2003)|Tokio Hotel
+de|The End Of The World|SIENNA SPIRO
+de|VOGUE (feat. Tame Impala & FKA Twigs)|Don Toliver

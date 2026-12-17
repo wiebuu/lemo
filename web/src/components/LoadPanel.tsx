@@ -101,6 +101,8 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
   }, [loadRequests])
 
   const open = async (id: string) => {
+    // listed but not analysed yet: asking for it puts it in the queue (and the singer is told when it is ready)
+    if (catalog.find((c) => c.id === id)?.light) return void askLemody(`https://www.youtube.com/watch?v=${id.slice(3)}`)
     setErr(null)
     setOpening(id)
     try {
@@ -384,7 +386,7 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
         requests={requests}
         onCancelRequest={async (id) => { setRequests((r) => r.filter((x) => x.songId !== id)); forgetRequest(id); sfx.play('cancel'); await analyzer.cancelRequest(id).catch(() => {}) }}
         onPrepare={async (now) => { await analyzer.prepareFeatured(now).catch((e) => setErr((e as Error).message)); void refresh() }}
-        onFetch={(id) => (catalog.some((c) => c.id === id) ? void open(id) : void askLemody(`https://www.youtube.com/watch?v=${id.slice(3)}`))}
+        onFetch={(id) => (catalog.some((c) => c.id === id && !c.light) ? void open(id) : void askLemody(`https://www.youtube.com/watch?v=${id.slice(3)}`))}
         onRemove={async (id) => {
           // off your list only: the song stays in Lemody for everyone
           events.emit('songRemoved', id)

@@ -93,6 +93,8 @@ export interface CatalogItem {
   range?: [number, number, number] | null
   /** where the song's best 10 seconds start (the chorus), for the preview */
   previewAt?: number | null
+  /** listed but not analysed yet: opening it asks for it (the song is made ready in the background) */
+  light?: boolean
   /** unlicensed | user-upload | public-domain | cc0 | cc-by | cc-by-sa | original | licensed */
   licence?: string
 }

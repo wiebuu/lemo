@@ -450,6 +450,27 @@ async def device_result(song_id: str, vocals: UploadFile, backing: UploadFile, f
         raise HTTPException(422, {"code": "rejected", "message": str(e)}) from e
 
 
+_light_cache: dict = {"mtime": 0.0, "items": []}
+
+
+def _light_songs() -> list[dict]:
+    """Songs that are listed but not analysed yet (data/light.json: id, title, artist, lang). Opening one asks
+    for it (the request queue analyses it on the admin's computer and mails the singer)."""
+    f = CONFIG.data_dir / "light.json"
+    try:
+        m = f.stat().st_mtime
+    except OSError:
+        return []
+    if m != _light_cache["mtime"]:
+        try:
+            raw = json.loads(f.read_text())
+        except (OSError, json.JSONDecodeError):
+            return _light_cache["items"]
+        _light_cache["items"] = [r for r in raw if isinstance(r, dict) and str(r.get("id", "")).startswith("yt-") and r.get("title")]
+        _light_cache["mtime"] = m
+    return _light_cache["items"]
+
+
 @app.get("/api/catalog")
 def song_catalog() -> list[dict]:
     """Every stored YouTube song, for search. Opening one never re-analyses it.
@@ -468,6 +489,10 @@ def song_catalog() -> list[dict]:
                     "licence": catalog.licence_of(e["id"], licences),
                     # a result is always on a started test (plays from before tests were counted per song)
                     "plays": plays, "sung": max(plays, started.get(e["id"], 0)), "views": popularity.views(e["id"])})
+    have = {e["id"] for e in out}
+    out += [{"id": r["id"], "title": r["title"], "artist": r.get("artist"), "duration": r.get("duration"), "lang": r.get("lang"),
+             "featured": False, "preview": False, "light": True, "plays": 0, "sung": 0, "views": None}
+            for r in _light_songs() if r["id"] not in have]
     return out
 
 

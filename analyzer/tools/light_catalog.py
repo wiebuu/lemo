@@ -56,31 +56,35 @@ def main() -> None:
     state = json.loads(STATE.read_text()) if STATE.exists() else {}
     have, have_ids = kf.existing(), kf.ids_have()
     done = 0
-    for lang, title, artist in order:
+    from concurrent.futures import ThreadPoolExecutor
+
+    def resolve(row):
+        lang, title, artist = row
         key = f"{lang}|{title}|{artist}"
-        if key in state:
-            continue
         if (kf.n(kf.BRACKETS.sub("", title)), kf.n(artist.split(",")[0])) in have:
-            state[key] = None
-            continue
+            return key, None, True
         singers = [x.strip() for x in artist.split(",") if x.strip()]
         try:
             hit = kf.pick(kf.music_search(f"{title} {artist}", *kf.LOCALE[lang]), title, singers, lang)
-        except Exception as e:
-            print("ERR", title, str(e)[:80], flush=True)
-            time.sleep(10)
-            continue
-        time.sleep(0.8)
+        except Exception:
+            time.sleep(5)
+            return key, None, False  # tried again on the next run
+        time.sleep(0.3)
         sid = f"yt-{hit['videoId']}" if hit else None
         if not hit or sid in have_ids:
-            state[key] = None
-        else:
-            shown = kf.BRACKETS.sub("", hit["track"]).strip() or hit["track"]
-            state[key] = {"id": sid, "title": title if lang in kf.NATIVE_TITLES else shown,
-                          "artist": artist if lang in kf.NATIVE_TITLES else ", ".join(hit["artists"]),
-                          "lang": lang, "duration": hit["duration"]}
-        done += 1
-        if done % 100 == 0:
+            return key, None, True
+        shown = kf.BRACKETS.sub("", hit["track"]).strip() or hit["track"]
+        return key, {"id": sid, "title": title if lang in kf.NATIVE_TITLES else shown,
+                     "artist": artist if lang in kf.NATIVE_TITLES else ", ".join(hit["artists"]),
+                     "lang": lang, "duration": hit["duration"]}, True
+
+    todo = [r for r in order if f"{r[0]}|{r[1]}|{r[2]}" not in state]
+    with ThreadPoolExecutor(4) as pool:
+        for i in range(0, len(todo), 100):
+            for key, val, ok in pool.map(resolve, todo[i:i + 100]):
+                if ok:
+                    state[key] = val
+            done += 100
             STATE.write_text(json.dumps(state, ensure_ascii=False))
             print(time.strftime("%H:%M"), done, "searched;", write(state, order, a.max), "songs listed", flush=True)
     STATE.write_text(json.dumps(state, ensure_ascii=False))

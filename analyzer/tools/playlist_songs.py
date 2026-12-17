@@ -14,7 +14,7 @@ sys.path.insert(0, str(__import__("pathlib").Path(__file__).resolve().parent))
 from charts_to_list import CTX, post, songs  # noqa: E402
 
 NAMES = {"ta": "Tamil", "te": "Telugu", "mr": "Marathi", "gu": "Gujarati", "kn": "Kannada", "ml": "Malayalam", "ne": "Nepali",
-         "ka": "Georgian", "gw": "Garhwali", "hr": "Haryanvi", "pa": "Punjabi", "bn": "Bengali", "ur": "Urdu"}
+         "ka": "Georgian", "gw": "Garhwali", "hr": "Haryanvi", "pa": "Punjabi", "bn": "Bengali", "ur": "Urdu", "hi": "Hindi", "en": "English", "ja": "Japanese", "ko": "Korean", "id": "Indonesian", "es": "Spanish", "pt": "Portuguese", "fr": "French", "it": "Italian", "de": "German", "tl": "Filipino", "vi": "Vietnamese", "th": "Thai", "ms": "Malay", "zh": "Chinese", "ru": "Russian", "ar": "Arabic", "tr": "Turkish"}
 QUERIES = ("top 100 {} songs", "{} hit songs", "best {} songs of all time", "{} evergreen hits", "most popular {} songs")
 
 

@@ -1066,7 +1066,6 @@ gw|Fyonladiya|Meena Rana
 gw|Phul Chadhaye|Gajendra Rana
 gw|Chaita Ki Chaitwali|Gajendra Rana
 gw|Fauji Bhai|Gajendra Rana
-gw|Saali Nandi|Garhwali Folk
 gw|Bedu Pako|Mohan Upreti
 gw|Bedu Pako Baro Masa|Naiyyara Khan
 gw|Ghughuti Ghurongi|Kishan Mahipal
@@ -2911,36 +2910,6 @@ th|Yud|Bodyslam
 th|Rak Tae|Bodyslam
 th|Seu|Bodyslam
 th|Wela|Bodyslam
-th|Why|Tata Young
-th|Sexy Naughty Bitchy|Tata Young
-th|Dhoom Dhoom|Tata Young
-th|Ice Cream|Tata Young
-th|Hola|Tata Young
-th|Ruk Tae|Tata Young
-th|Sam Fan|Tata Young
-th|Goodbye|Tata Young
-th|Dai Kae Nan|Tata Young
-th|Tong Ma|Tata Young
-th|Sitting on the Dock|Tata Young
-th|Kon Kon Kon|Tata Young
-th|Wa Duay Rak|Tata Young
-th|Mai Mee Krai|Tata Young
-th|Mai Pen Rai|Tata Young
-th|Wai Wai|Tata Young
-th|Mai Kid|Tata Young
-th|Rak Mai|Tata Young
-th|Ha Ha Ha|Tata Young
-th|Ya Ya Ya|Tata Young
-th|Kid Tueng|Tata Young
-th|Dok Mai|Tata Young
-th|Kwam Rak|Tata Young
-th|Yim|Tata Young
-th|Prom|Tata Young
-th|Mai Ao|Tata Young
-th|Koh|Tata Young
-th|Nam Ta|Tata Young
-th|Sa-Ngop|Tata Young
-th|Pen Yang Ngai|Tata Young
 ms|Bunga Bunga Cinta|Ziana Zain
 ms|Madah Berhelah|Ziana Zain
 ms|Selamat Tinggal Cinta|Ziana Zain
@@ -3093,3 +3062,671 @@ bn|Aaj Jyotsna Raate|Rabindranath Tagore
 bn|Bhalobasi Bhalobasi|Nachiketa
 bn|Chokher Aloy|Anupam Roy
 bn|Guli Maro|Anupam Roy
+# ---- round 3: languages and regions with few or no songs ----
+ta|Why This Kolaveri Di|Dhanush
+ta|Vaathi Coming|Anirudh Ravichander
+ta|Arabic Kuthu|Anirudh Ravichander
+ta|Rowdy Baby|Dhanush, Dhee
+ta|Kutti Story|Vijay
+ta|Vaadi Pulla Vaadi|Vijay
+ta|Ennai Konjam|A. R. Rahman
+ta|Munbe Vaa|Shreya Ghoshal
+ta|Vennilave Vennilave|Hariharan
+ta|Kannalane|A. R. Rahman
+ta|Mustafa Mustafa|A. R. Rahman
+ta|Mukkala Muqabala|A. R. Rahman
+ta|Urvasi Urvasi|A. R. Rahman
+ta|Chinna Chinna Aasai|Minmini
+ta|Poo Poova Poothirukku|Ilaiyaraaja
+ta|Thendral Vanthu|Ilaiyaraaja
+ta|Kadhal Rojave|S. P. Balasubrahmanyam
+ta|Roja Jaaneman|A. R. Rahman
+ta|Oru Deivam Thantha Poove|Ilaiyaraaja
+ta|Nenjukkul Peidhidum|Harris Jayaraj
+ta|Anbil Avan|Harris Jayaraj
+ta|Vaseegara|Bombay Jayashri
+ta|Ennodu Nee Irundhaal|Sid Sriram
+ta|Enna Solla Pogirai|Sid Sriram
+ta|Kadhal Cassette|Sid Sriram
+ta|Thalli Pogathey|Sid Sriram
+ta|Kalaasala|Sid Sriram
+ta|Maruvaarthai|Sid Sriram
+ta|Aaruyire|Sid Sriram
+ta|Vellai Pookal|A. R. Rahman
+ta|Ottagathai Kattiko|A. R. Rahman
+ta|Hosanna|Vijay Prakash
+ta|Enna Sona|Arijit Singh
+ta|Mazhai Kuruvi|A. R. Rahman
+ta|Oh Penne|Vishal Mishra
+ta|Marana Mass|Anirudh Ravichander
+ta|Danga Maari|Anirudh Ravichander
+ta|Kolaveri|Dhanush
+ta|Whistle Podu|Vijay
+ta|Ranjithame|Vijay
+ta|Jimikki Kammal|Vineeth Sreenivasan
+ta|Pachai Nirame|A. R. Rahman
+ta|Dhinam Dhinam|Hariharan
+ta|Ae Sandakkari|Unni Krishnan
+te|Butta Bomma|Armaan Malik
+te|Ramuloo Ramulaa|Anurag Kulkarni
+te|Naatu Naatu|Rahul Sipligunj
+te|Oo Antava|Indravathi Chauhan
+te|Srivalli|Sid Sriram
+te|Saami Saami|Mounika Yadav
+te|Samajavaragamana|Sid Sriram
+te|Inkem Inkem Kavale|Sid Sriram
+te|Nee Kannu Neeli Samudram|Javed Ali
+te|Priyathama Priyathama|Sid Sriram
+te|Ye Maaya Chesave|Karthik
+te|Yenti Yenti|Chinmayi
+te|Neeli Neeli Aakasam|Pradeep Kumar
+te|Vachindamma|Sid Sriram
+te|Mind Block|Blaaze
+te|Dhoom Dhaam|Sid Sriram
+te|Ala Vaikunthapurramuloo|Thaman
+te|Pilla Raa|Anurag Kulkarni
+te|Telusa Telusa|Sid Sriram
+te|Ninnila|Sid Sriram
+te|Kanti Papa|Sid Sriram
+te|Ammaye Sannaga|Yazin Nizar
+te|Jai Balayya|Thaman
+te|Naa Roja Nuvve|Sid Sriram
+te|Chitti|Dhanush
+te|Adiga Adiga|Sid Sriram
+te|Malli Malli|Karthik
+te|Nuvvante Naa Nuvve|Hariharan
+te|Choosi Chudangane|Sid Sriram
+te|Emaindho Emo|Kk
+te|Okey Oka Lokam|Sid Sriram
+te|Nijamenaa|Sid Sriram
+mr|Zingaat|Ajay-Atul
+mr|Aika Dajiba|Ajay-Atul
+mr|Mala Ved Lagale|Ajay-Atul
+mr|Sairat Zaala Ji|Ajay-Atul
+mr|Yad Lagla|Ajay-Atul
+mr|Apsara Aali|Bela Shende
+mr|Ghungroo|Arijit Singh
+mr|Chandra|Shreya Ghoshal
+mr|Kombdi Palali|Ajay Gogavale
+mr|Wajle Ki Bara|Avadhoot Gupte
+mr|Mauli Mauli|Ajay-Atul
+mr|Deva Shree Ganesha|Ajay-Atul
+mr|Lai Bhaari|Ajay-Atul
+mr|Dhagala Lagali Kala|Ajay-Atul
+mr|Tula Japnar Aahe|Aarya Ambekar
+mr|Man Udhan Varyache|Hrishikesh Ranade
+mr|Majhi Jiv Chhana|Sandeep Khare
+gu|Chogada|Darshan Raval
+gu|Odhani|Falguni Pathak
+gu|Maiyya Mori|Falguni Pathak
+gu|Pankhida|Sachin-Jigar
+gu|Kinjal Dave Chhello Divas|Kinjal Dave
+gu|Char Char Bangadi|Kinjal Dave
+gu|Mogal Chhedi|Kinjal Dave
+gu|Vaat Vaat Ma|Rakesh Barot
+gu|Ghoomar|Shreya Ghoshal
+gu|Moj Ma Re|Dhaval Barot
+kn|Jothe Jotheyali|Sonu Nigam
+kn|Kannadada Kanda|Dr. Rajkumar
+kn|Neene Neene|Sonu Nigam
+kn|Karabuu|Armaan Malik
+kn|Belageddu|Vijay Prakash
+kn|Ee Sanje|Sonu Nigam
+kn|Ninna Nodalu|Anuradha Bhat
+kn|Yajamana|Vijay Prakash
+kn|Mungaru Male|Sonu Nigam
+kn|Sulthan|Vijay Prakash
+kn|Kantara Varaha Roopam|Sai Vignesh
+kn|Salaam Rocky Bhai|Yash
+kn|Toofan|Yash
+kn|Gaganavu Ello|Sonu Nigam
+kn|Anisuthide|Sonu Nigam
+kn|Jogi|Vijay Prakash
+ml|Jimikki Kammal|Vineeth Sreenivasan
+ml|Malare|Vijay Yesudas
+ml|Aaromale|Alphons Joseph
+ml|Kudukku|Sushin Shyam
+ml|Entammede Jimikki Kammal|Shaan Rahman
+ml|Manikya Malaraya Poovi|Vineeth Sreenivasan
+ml|Kaathirunnu|Vineeth Sreenivasan
+ml|Etho Nidrayil|Shreya Ghoshal
+ml|Ponveene|Shreya Ghoshal
+ml|Kanthari|Vineeth Sreenivasan
+ml|Mele Mele|Hesham Abdul Wahab
+ml|Thaarame|Vijay Yesudas
+ml|Ottakkoru Kaattu|K. S. Chithra
+ml|Nilave Nilave|K. J. Yesudas
+ml|Pavizha Mazha|Anwar Sadath
+ml|Kadalinakkare|K. S. Chithra
+ml|Pookkal|Vijay Yesudas
+ml|Anuraga Karikkin Vellam|Shreya Ghoshal
+ml|Aaradhike|Vijay Yesudas
+ml|Pranayam|Sushin Shyam
+ml|Rathri|Sithara Krishnakumar
+ne|Resham Firiri|Narayan Gopal
+ne|Mayalu|Pramod Kharel
+ne|Timro Jasto|Sunil Singh
+ne|Katha Haru|Sushant KC
+ne|Sambodhan|Sushant KC
+ne|Timilai Nai Maya|Anil Singh
+ne|Maya Ko Bahana|Lutinaa
+ne|Maiya Ho|Sabin Rai
+ne|Kina Kina|Prabin Bhandari
+ne|Maya Garchu Ra|Abhaya Subba
+ne|Bhimsen|Raju Pariyar
+ne|Hit Tune|Pramod Kharel
+ne|Sahara|Sanjeev Singh
+ne|Parkhi Baseko|Ani Choying Drolma
+ne|Chadhaye Sushma|Rajesh Payal Rai
+ne|Lyang Lyang|Ranjit Gazmer
+ne|Kahile Kahi|Nepathya
+ne|Resham|Nepathya
+ne|Syndicate|Sunil Singh
+ne|Lahure|Bipul Chhetri
+ne|Sapana Ma|Bipul Chhetri
+ru|Katyusha|Lidiya Ruslanova
+ru|Kalinka|Ivan Rebroff
+ru|Trava u doma|Zemlyane
+ru|Belye rozy|Laskovyj Maj
+ru|Million alyh roz|Alla Pugacheva
+ru|Arlekino|Alla Pugacheva
+ru|Dorogoj dlinnoyu|Vladimir Vysotsky
+ru|Sinij inej|Aleksandr Rozenbaum
+ru|Muzhchina v plashche|Mikhail Shufutinsky
+ru|Tri belyh konya|Igor Matvienko
+ru|Kukushka|Viktor Tsoi
+ru|Gruppa krovi|Kino
+ru|Zvezda po imeni Solntse|Kino
+ru|Perimeny|Viktor Tsoi
+ru|Moya malenkaya|Ruki Vverh
+ru|Sem tysyach za gorizont|Ruki Vverh
+ru|Detskaja|Polina Gagarina
+ru|Kolybelnaya|Polina Gagarina
+ru|Vremya prishlo|Dima Bilan
+ru|Nevozmozhnoe vozmozhno|Dima Bilan
+ru|Opa Gangnam Style|PSY
+ru|Mama|Egor Krid
+ru|Kolibri|Egor Krid
+ru|Kapitan|Kapitan
+ru|Eta Pesnya|Nyusha
+ru|Ay Yay Yay|Hi-Fi
+ru|Roma Zukhoy|Zhenya Otradnaya
+ru|Vechnaya Lyubov|Valeri Meladze
+ru|Samba Blyudo|Sergey Zhukov
+ru|Ya Ne Boyus|Yuliya Savicheva
+ru|Dikie Tantsy|Nyusha
+ru|Tantsuj Rossiya|Tatiana Bulanova
+ru|Sunlight|Slava
+ru|Odinochestvo|Alexander Ivanov
+ru|Tsvety|Mikhail Boyarsky
+ru|Ya ne Moryak|Alexander Gradsky
+ru|Stranniki|Zemfira
+ru|Iskala|Zemfira
+ru|Ne Otpuskaj|Zemfira
+ru|Ulitsy Ognya|Brother 2
+ru|Nepogoda|Sergey Lazarev
+ru|Take Me to the Moon|Sergey Lazarev
+ru|Skolko Stoit Lyubov|Alyona Apina
+ru|Ya Ni Zhaleyu|Sergei Esenin
+ru|Slezy|Mark Tishman
+ru|Moskva|Otdel
+ru|Zimnyaya Vishnya|Alla Pugacheva
+ru|Nepravilnaya|Lolita
+ru|Vsyo Budet Horosho|Sergey Zhukov
+ar|3 Daqat|Abu ft. Yousra
+ar|Tamally Maak|Amr Diab
+ar|Nour El Ain|Amr Diab
+ar|Habibi Ya Nour El Ain|Amr Diab
+ar|Wayah|Amr Diab
+ar|Ana Wi Habibi|Amr Diab
+ar|Gamar Elnegma|Hakim
+ar|Ya Habibi Ta'ala|Mohamed Hamaki
+ar|Kalimat|Kadim Al Sahir
+ar|Ya Msafer Wahdak|Hosni
+ar|Habbaytak Ya Barad|Fairuz
+ar|Kifak Inta|Fairuz
+ar|Sahar El Layali|Fairuz
+ar|Aatini al Nay|Fairuz
+ar|Nassam Alayna El Hawa|Fairuz
+ar|Zaman Ya Hob|Fairuz
+ar|Eyoun Elbi|Wael Kfoury
+ar|Ana Albi|Majida El Roumi
+ar|Ya Msafer|Nawal El Zoghbi
+ar|Aaman Aaman|Najwa Karam
+ar|Nehna El Eshaa|Nancy Ajram
+ar|Ya Tabtab|Nancy Ajram
+ar|Ya Salam|Nancy Ajram
+ar|Akhasmak Ah|Nancy Ajram
+ar|Ya Banat|Nancy Ajram
+ar|Ma Tegi Hena|Nancy Ajram
+ar|Ah W Noss|Nancy Ajram
+ar|Yalla Habibi|Elissa
+ar|Aa Bali Habibi|Elissa
+ar|Ajmal Ihsas|Elissa
+ar|Ya Merayti|Elissa
+ar|Tab'a Kida|Elissa
+ar|Inta Eyh|Elissa
+ar|Hob El Kol|Elissa
+ar|Ana Kamen|Nawal Al Zoghbi
+ar|Law Beeda|Hamza Namira
+ar|Waylak|Aseel
+ar|Ya Habibi|Dalida
+ar|Salma Ya Salama|Dalida
+ar|Enta Omri|Umm Kulthum
+ar|Alf Leila Wa Leila|Umm Kulthum
+ar|Al Atlal|Umm Kulthum
+ar|Ghanili Shwayya|Umm Kulthum
+ar|Amal Hayati|Umm Kulthum
+ar|Inta Eih|Umm Kulthum
+ar|Ana Fi Intizarak|Umm Kulthum
+ar|Fakarouni|Umm Kulthum
+ar|Ya Mahla Al Rakha|Fairuz
+ar|Ya Qamar|Hamdi Bata
+ar|Ya Zahratan|Abdel Halim Hafez
+ar|Gabbar|Abdel Halim Hafez
+ar|Ala Hesb Wedad|Abdel Halim Hafez
+ar|Sawah|Abdel Halim Hafez
+ar|Zay El Hawa|Abdel Halim Hafez
+ar|Ahwak|Abdel Halim Hafez
+ar|Fatet Ganbena|Abdel Halim Hafez
+ar|Maaw'd Ma'ah|Hamza Namira
+tr|Kuzu Kuzu|Tarkan
+tr|Simarik|Tarkan
+tr|Dudu|Tarkan
+tr|Hepsi Senin Mi|Tarkan
+tr|Yolla|Tarkan
+tr|Bir Oluruz Yolun Sonunda|Tarkan
+tr|Sevdim Seni|Tarkan
+tr|Ayrilik Zor|Sezen Aksu
+tr|Seni Dusunurum|Sezen Aksu
+tr|Gelmiyorsun|Sezen Aksu
+tr|Hadi Bakalim|Sezen Aksu
+tr|Sarsilmak|Sezen Aksu
+tr|Sen Aglama|Sezen Aksu
+tr|Firuze|Sezen Aksu
+tr|Kaybolan Yillar|Sezen Aksu
+tr|Allimin Mi|Sezen Aksu
+tr|Gesi Bagları|Sezen Aksu
+tr|Rakkas|Sezen Aksu
+tr|Ya Rab|Sezen Aksu
+tr|Mavi Mavi|Sezen Aksu
+tr|Seni Yazdim|Sezen Aksu
+tr|Ben Sana Mecburum|Ibrahim Tatlises
+tr|Aman Aman|Ibrahim Tatlises
+tr|Mavi Mavi|Ibrahim Tatlises
+tr|Allahim|Ibrahim Tatlises
+tr|Sari Gelin|Ibrahim Tatlises
+tr|Yaktin Beni|Ibrahim Tatlises
+tr|Gelin|Ibrahim Tatlises
+tr|Sana Dusmanim|Ibrahim Tatlises
+tr|Kiskaniyorum|Ibrahim Tatlises
+tr|Ahde Vefa|Ibrahim Tatlises
+tr|Hasret|Ibrahim Tatlises
+tr|Sen Gelmez Oldun|Ibrahim Tatlises
+tr|Yalan Dunya|Ibrahim Tatlises
+tr|Bir Teselli Ver|Ibrahim Tatlises
+tr|Ilk Gunah|Ibrahim Tatlises
+tr|Mesafe|Ibrahim Tatlises
+tr|Cesaret|Ibrahim Tatlises
+tr|Gonlumun Efendisi|Ibrahim Tatlises
+tr|Dum Tek Tek|Hadise
+tr|Düm Tek Tek|Hadise
+tr|Aşk Kaç Beden Giyer|Hadise
+tr|Evlenmeliyiz|Hadise
+tr|Sıfır Tolerans|Hadise
+tr|Prenses|Hadise
+tr|Kalp Yarası|Hadise
+tr|Stir Me Up|Hadise
+tr|Sevgilim|Sertab Erener
+tr|Everyway That I Can|Sertab Erener
+tr|Aldatıldık|Sertab Erener
+tr|Lal|Sertab Erener
+tr|Kendime Şarkılar|Sertab Erener
+tr|Sakin Ol|Sertab Erener
+tr|Yaz Bitti|Sertab Erener
+tr|Rüya|Sertab Erener
+tr|Gamsız|Sertab Erener
+tr|Bir Derdim Var|Mor ve Ötesi
+tr|Cambaz|Mor ve Ötesi
+tr|Deli|Mor ve Ötesi
+tr|Sonbahar|Mor ve Ötesi
+tr|Bir Derdim Var|Mor ve Ötesi
+tr|Kal Yanımda|Murat Boz
+tr|Aşkın Nur Yengi|Aşkın Nur Yengi
+tr|Sen Olsan Bari|Ajda Pekkan
+tr|Hoşgeldin|Ajda Pekkan
+tr|Yakar Geçerim|Ajda Pekkan
+tr|Bambaşka Biri|Ajda Pekkan
+tr|Kaybolan Yillar|Ajda Pekkan
+tr|Bir Yaz Gecesi|Ajda Pekkan
+tr|Sakın Ha|Ajda Pekkan
+tr|Yaz Yaz Yaz|Ajda Pekkan
+tr|Seviyorum Seni|Mustafa Sandal
+tr|Aya Benzer|Mustafa Sandal
+tr|Isyankar|Mustafa Sandal
+tr|Araba|Mustafa Sandal
+tr|Jest Oldu|Mustafa Sandal
+tr|Yalnız Çiçek|Mustafa Sandal
+zh|月亮代表我的心|Teresa Teng
+zh|甜蜜蜜|Teresa Teng
+zh|小城故事|Teresa Teng
+zh|何日君再来|Teresa Teng
+zh|我只在乎你|Teresa Teng
+zh|夜来香|Teresa Teng
+zh|千言万语|Teresa Teng
+zh|漫步人生路|Teresa Teng
+zh|在水一方|Teresa Teng
+zh|恰似你的温柔|Teresa Teng
+zh|晴天|Jay Chou
+zh|七里香|Jay Chou
+zh|稻香|Jay Chou
+zh|告白气球|Jay Chou
+zh|青花瓷|Jay Chou
+zh|夜曲|Jay Chou
+zh|简单爱|Jay Chou
+zh|双截棍|Jay Chou
+zh|龙卷风|Jay Chou
+zh|听妈妈的话|Jay Chou
+zh|彩虹|Jay Chou
+zh|搁浅|Jay Chou
+zh|说好的幸福呢|Jay Chou
+zh|安静|Jay Chou
+zh|给我一首歌的时间|Jay Chou
+zh|煎蛋|Jay Chou
+zh|屋顶|Jay Chou
+zh|园游会|Jay Chou
+zh|倒带|Jay Chou
+zh|不能说的秘密|Jay Chou
+zh|一路向北|Jay Chou
+zh|枫|Jay Chou
+zh|菊花台|Jay Chou
+zh|发如雪|Jay Chou
+zh|东风破|Jay Chou
+zh|兰亭序|Jay Chou
+zh|最长的电影|Jay Chou
+zh|淘汰|Eason Chan
+zh|十年|Eason Chan
+zh|浮夸|Eason Chan
+zh|富士山下|Eason Chan
+zh|红玫瑰|Eason Chan
+zh|好久不见|Eason Chan
+zh|爱情转移|Eason Chan
+zh|孤勇者|Eason Chan
+zh|K歌之王|Eason Chan
+zh|不要说话|Eason Chan
+zh|最佳损友|Eason Chan
+zh|海阔天空|Beyond
+zh|光辉岁月|Beyond
+zh|真的爱你|Beyond
+zh|喜欢你|Beyond
+zh|大地|Beyond
+zh|再见理想|Beyond
+zh|情人|Beyond
+zh|冷雨夜|Beyond
+zh|无地自容|Beyond
+zh|不再犹豫|Beyond
+zh|爱你|Wang Leehom
+zh|大城小爱|Wang Leehom
+zh|依然爱你|Wang Leehom
+zh|唯一|Wang Leehom
+zh|心中的日月|Wang Leehom
+zh|你不知道的事|Wang Leehom
+zh|忘情森巴舞|Wang Leehom
+zh|花又开好了|Wang Leehom
+zh|一个人的天荒地老|Wang Leehom
+zh|大男人|Wang Leehom
+zh|小幸运|Hebe Tien
+zh|你就不要想起我|Hebe Tien
+zh|寂寞寂寞就好|Hebe Tien
+zh|魔鬼中的天使|Hebe Tien
+zh|不将就|Hebe Tien
+zh|我不难过|Hebe Tien
+zh|还是要幸福|Hebe Tien
+zh|姐姐|Hebe Tien
+zh|倔强|Mayday
+zh|突然好想你|Mayday
+zh|知足|Mayday
+zh|温柔|Mayday
+zh|你不是真正的快乐|Mayday
+zh|拥抱|Mayday
+zh|终结孤单|Mayday
+zh|干杯|Mayday
+zh|离开地球表面|Mayday
+zh|如烟|Mayday
+zh|倔强|Mayday
+zh|少年他的奇幻漂流|Mayday
+zh|恋爱ING|Mayday
+zh|笑忘书|Mayday
+zh|相信|Mayday
+zh|爱情万岁|Mayday
+zh|星空|Mayday
+zh|晚安地球人|Mayday
+zh|倔强|Mayday
+zh|光年之外|G.E.M.
+zh|泡沫|G.E.M.
+zh|喜欢你|G.E.M.
+zh|来自天堂的魔鬼|G.E.M.
+zh|再见|G.E.M.
+zh|多远都要在一起|G.E.M.
+zh|刚好遇见你|Li Yuchun
+zh|匆匆那年|Wang Fei
+zh|红豆|Faye Wong
+zh|传奇|Faye Wong
+zh|月亮代表我的心|Faye Wong
+zh|我愿意|Faye Wong
+zh|梦中人|Faye Wong
+zh|容易受伤的女人|Faye Wong
+zh|当你老了|Zhao Zhaoying
+zh|知心爱人|Zhao Zhaoying
+zh|朋友|Zhou Huajian
+zh|爱拼才会赢|Ye Qiming
+zh|一剪梅|Fei Yuqing
+zh|冬天里的一把火|Gao Feng
+zh|东方红|Guo Lanying
+zh|我的中国心|Zhang Mingmin
+zh|大海|Zhang Yu
+zh|北京欢迎你|Various
+zh|吻别|Jacky Cheung
+zh|情书|Jacky Cheung
+zh|每天爱你多一些|Jacky Cheung
+zh|李香兰|Jacky Cheung
+zh|一千个伤心的理由|Jacky Cheung
+zh|祝福|Jacky Cheung
+zh|等你等到我心痛|Jacky Cheung
+zh|她来听我的演唱会|Jacky Cheung
+zh|一路上有你|Jacky Cheung
+zh|忘记你我做不到|Jacky Cheung
+zh|信自己|Jacky Cheung
+zh|忘情水|Andy Lau
+zh|今天|Andy Lau
+zh|中国人|Andy Lau
+zh|如果你是我的传说|Andy Lau
+zh|真永远|Andy Lau
+zh|至少还有你|Sandy Lam
+zh|当爱已成往事|Sandy Lam
+zh|最爱|Sandy Lam
+zh|每个人都有一个梦|Sandy Lam
+zh|一生何求|Danny Chan
+zh|当年情|Danny Chan
+zh|被遗忘的时光|Cecilia Cheung
+zh|在人间|Wang Zhiwen
+zh|平凡之路|Pu Shu
+zh|南山南|Ma Dingkui
+zh|成都|Zhao Lei
+zh|理想|Zhao Lei
+zh|消愁|Mao Buyi
+zh|像我这样的人|Mao Buyi
+zh|起风了|Mai Xiaoyi
+zh|红色高跟鞋|Cai Yilin
+zh|海底|Yilin
+ka|Tbilisi|Nino Katamadze
+ka|Mravalzhamier|Rustavi Choir
+ka|Kakhuri|Trio Mandili
+ka|Shen Khar Venakhi|Nodar Gabunia
+ka|Chven Vart Kartvelebi|Vakhtang Kikabidze
+ka|Mgzavrebi|Vakhtang Kikabidze
+ka|Mimino|Vakhtang Kikabidze
+vi|Hoa Nở Không Màu|Hoài Lâm
+vi|Em Của Quá Khứ|Dương Hoàng Yến
+vi|Mưa Tháng Sáu|Văn Mai Hương
+vi|Đom Đóm|Jack
+vi|Cô Đơn Trên Sofa|Hồ Ngọc Hà
+vi|Hơn Cả Yêu|Đức Phúc
+vi|Sao Cũng Được|Thành Đạt
+vi|Ngày Chưa Giông Bão|Bùi Lan Hương
+vi|Em Hát Ai Nghe|Orange
+vi|Thủy Triều|Quang Hùng MasterD
+vi|Em Ơi Em Đừng Khóc|Hà Nhi
+vi|Dại Khờ|Phạm Hồng Phước
+vi|Nắng Ấm Xa Dần|Sơn Tùng M-TP
+vi|Hãy Ra Khỏi Người Ấy Đi|Sơn Tùng M-TP
+vi|Âm Thầm Bên Em|Sơn Tùng M-TP
+vi|Remember Me|Sơn Tùng M-TP
+vi|Chúng Ta Của Hiện Tại|Sơn Tùng M-TP
+vi|Cơn Mưa Ngang Qua|Sơn Tùng M-TP
+vi|Buông Đôi Tay Nhau Ra|Sơn Tùng M-TP
+vi|Em Của Ngày Hôm Qua|Sơn Tùng M-TP
+vi|Có Không Giữ Mất Đừng Tìm|Sơn Tùng M-TP
+vi|Anh Sai Rồi|Sơn Tùng M-TP
+vi|Không Phải Dạng Vừa Đâu|Sơn Tùng M-TP
+vi|Làm Người Yêu Anh Nhé Baby|Sơn Tùng M-TP
+vi|Mưa Qua Phố Vắng|Hà Anh Tuấn
+vi|Yêu Một Người Có Lẽ|Lou Hoàng
+vi|Thức Giấc|Da LAB
+vi|Là Một Thằng Con Trai|Jack
+vi|Ngày Em Đẹp Nhất|Tama
+vi|Em Dạo Này|Ngọt
+vi|Hạ Còn Vương Nắng|DatKaa
+vi|Cưới Nhau Đi|Bùi Anh Tuấn
+vi|Em Là Ai|Keyo
+vi|Ánh Nắng Của Anh|Đức Phúc
+vi|Chạm Đáy Nỗi Đau|Erik
+vi|Sau Tất Cả|Erik
+vi|Chạy Về Khóc Với Anh|Erik
+vi|Cô Ấy Của Anh Ấy|Erik
+vi|Em Không Sai Chúng Ta Sai|Erik
+vi|Yêu Là Cưới|Phát Hồ
+vi|Anh Thanh Niên|HuyR
+vi|Giá Như|Noo Phước Thịnh
+vi|Sau Lưng Anh Có Ai Kìa|Thiều Bảo Trâm
+vi|Bạc Phận|Jack
+vi|Bình Yên|Vũ
+vi|Đông Kiếm Em|Vũ
+vi|Lạ Lùng|Vũ
+vi|Để Dành|Vũ
+vi|Mùa Hè Của Em|Vũ
+vi|Một Triệu Like|Đạt G
+vi|Thương Nhau Cứ Rủ Sẵn|Hòa Minzy
+vi|Bật Tình Yêu Lên|Hòa Minzy
+vi|Rời Bỏ|Hòa Minzy
+vi|Kết Thúc Rồi|Hòa Minzy
+vi|Chuyện Đôi Ta|Emcee L
+vi|Xin Em Đừng Khóc Vì Anh|Nguyễn Hồng Thuận
+vi|Em Muốn Ta Là Gì|Voi Bản Đôn
+vi|Hậu Duệ Mặt Trời|Various
+vi|Anh Chưa Thương Em Đến Vậy Đâu|Ngô Lan Hương
+vi|Từ Chối Nhẹ Nhàng Thôi|Bích Phương
+vi|Đi Về Nhà|Đen Vâu
+vi|Một Đời|14 Casper
+vi|Ngày Tận Thế|Bùi Công Nam
+vi|Nghe Nói Em Sắp Kết Hôn|Lê Bảo Bình
+vi|Em Ra Đi|Lê Bảo Bình
+vi|Anh Không Đòi Quà|Only C
+vi|Cứ Chill Thôi|Chillies
+vi|Gặp Nhưng Không Ở Lại|Hiền Hồ
+vi|Anh Đồng Ý|Hồ Ngọc Hà
+vi|Phố Không Em|Thái Đinh
+vi|Có Em Chờ|Min
+vi|Ghé Qua|Dick, Tofu, PC
+vi|Mùa Xuân Đầu Tiên|Vũ Thảo My
+vi|Mưa Hồng|Hồ Quang Hiếu
+vi|Khuê Mộc Lang|Hương Ly
+vi|Nước Ngoài|Phan Mạnh Quỳnh
+vi|Tìm Lại Bầu Trời|Phan Mạnh Quỳnh
+vi|Vợ Người Ta|Phan Mạnh Quỳnh
+vi|Nơi Này Có Anh|Hương Giang
+vi|Phía Sau Em|Kay Trần
+vi|Trời Hôm Nay Nhiều Mây Cực|Đen Vâu
+vi|Gác Lại Âu Lo|Da LAB
+vi|Waiting for You|MONO
+vi|Ngày Mai Người Ta Lấy Chồng|Thành Đạt
+th|Kon Rak Kan|Kla
+th|Mai Mee Wan Nan|Tilly Birds
+th|Wherever You Are|Tilly Birds
+th|Khon Mai Mee Samor|Pang Nakarin
+th|Khai|Pang Nakarin
+th|Dek Mai Dee|Ink Waruntorn
+th|Kham Tob|Ink Waruntorn
+th|Khon Kheaw Khon Kham|Kamikaze
+ms|Dealova|Once
+ms|Cinta Satu Malam|Faizal Tahir
+ms|Aku Dan Kamu|Ayda Jebat
+ms|Jaga Dia Untukku|Khai Bahar
+ms|Takdir Cinta|Azhar
+ms|Sampai Hati|Awie
+ms|Isabella|Search
+ms|Fantasi Bulan Madu|Search
+ms|Kembali Pulang|Spoon
+ms|Kau Ilhamku|Man Bai
+ms|Demi Cinta|Hael Husaini
+ms|Hanya Satu|Jaz
+ms|Terukir di Bintang|Hael Husaini
+ms|Dewa|Soo Wincci
+ms|Pergi Pagi Pulang Pagi|Siti Nurhaliza
+ms|Gadis Malaya|Anuar Zain
+ms|Ku Mohon|Anuar Zain
+ms|Destinasi Cinta|Anuar Zain
+ms|Pelangi Di Matamu|Anuar Zain
+ms|Satu Cinta|Anuar Zain
+ms|Pujaan Hati|Kris Dayanti
+ms|Seandainya|Anuar Zain
+ms|Gerimis Mengundang|Slam
+ms|Aku Cinta Kau|Alleycats
+ms|Teratai|Nisa
+ms|Khayalan|Siti Nurhaliza
+ms|Dia|Anuar Zain
+ms|Bahagia Yang Satu|Anuar Zain
+ms|Aku Mencarimu|Hujan
+ms|Pagi Yang Gelap|Hujan
+ms|Penantian|Hujan
+ms|Kehilangan|Hujan
+ms|Sampai Mati|Hujan
+ur|Tera Mera Pyar|Atif Aslam
+ur|Aadat|Atif Aslam
+ur|Jal Pari|Atif Aslam
+ur|Pehli Dafa|Atif Aslam
+ur|Hona Tha Pyar|Atif Aslam
+ur|Kuch Is Tarah|Atif Aslam
+ur|Tera Hone Laga Hoon|Atif Aslam
+ur|Rabba|Atif Aslam
+ur|Bakhuda Tumhi Ho|Atif Aslam
+ur|Yaad Aa Rahi Hai|Atif Aslam
+ur|Tajdar-e-Haram|Atif Aslam
+ur|Jeena Jeena|Atif Aslam
+ur|Dil Diyan Gallan|Atif Aslam
+ur|Woh Lamhe|Atif Aslam
+ur|Tu Jaane Na|Atif Aslam
+ur|Sajda|Rahat Fateh Ali Khan
+ur|Ae Mohabbat|Begum Akhtar
+ur|Dil Jalane Ko|Muhammad Rafi
+ur|Dil Dil Pakistan|Junaid Jamshed
+ur|Sanwal|Junaid Jamshed
+ur|Ye Shaam|Junaid Jamshed
+bn|Amar Bhitor Bahire|Anupam Roy
+bn|Tumi Ashbe Bole|Anupam Roy
+bn|Jaadur Sheher|Anupam Roy
+bn|Ekla Pakhi|Anupam Roy
+bn|Mon Kharap Korar Gaan|Anupam Roy
+bn|Hariye Jaoa|Anupam Roy
+bn|Tomake Chhuye Dilam|Anupam Roy
+bn|Ami Je Ke Tomar|Anupam Roy
+bn|Tui Amar Hok|Anupam Roy
+bn|Shunte Ki Pao|Anupam Roy
+hr|Mera Dil Ye Pukare|Sapna Choudhary
+hr|Sapne Mein Milti Hai|Sapna Choudhary
+hr|Dhol Baaje|Sapna Choudhary
+hr|Dj Wale Babu|Sapna Choudhary
+hr|Lal Chunariya|Sapna Choudhary
+hr|Sherni|Sapna Choudhary
+hr|Daaru Badnaam|Sapna Choudhary
+gw|Ghuggi Ghurongi|Narendra Singh Negi

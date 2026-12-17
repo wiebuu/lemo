@@ -39,8 +39,8 @@ PART = ROOT / "data" / "karaoke.part-new.json"  # picked up by karaoke_match --m
 ADMIN = "http://localhost:8790"
 SONGS_ONLY = "EgWKAQIIAWoKEAkQBRAKEAMQBA%3D%3D"
 LOCALE = {"hi": ("en", "IN"), "en": ("en", "US"), "pa": ("en", "IN"), "hr": ("en", "IN"), "id": ("id", "ID"), "ja": ("ja", "JP"),
-          "fr": ("fr", "FR"), "it": ("it", "IT"), "pt": ("pt", "BR"), "es": ("es", "MX"), "ko": ("ko", "KR"), "tl": ("en", "PH"), "gw": ("en", "IN"), "de": ("de", "DE")}
-NATIVE_TITLES = ("ja", "ko")  # their YouTube Music names are in the native script: the list's own names are kept
+          "fr": ("fr", "FR"), "it": ("it", "IT"), "pt": ("pt", "BR"), "es": ("es", "MX"), "ko": ("ko", "KR"), "tl": ("en", "PH"), "ta": ("en", "IN"), "te": ("en", "IN"), "mr": ("en", "IN"), "gu": ("en", "IN"), "kn": ("en", "IN"), "ml": ("en", "IN"), "ne": ("en", "NP"), "ru": ("ru", "RU"), "ar": ("ar", "EG"), "tr": ("tr", "TR"), "zh": ("zh", "TW"), "ka": ("en", "GE"), "vi": ("vi", "VN"), "th": ("th", "TH"), "ms": ("ms", "MY"), "ur": ("en", "PK"), "bn": ("en", "BD"), "gw": ("en", "IN"), "de": ("de", "DE")}
+NATIVE_TITLES = ("ja", "ko", "zh", "ru", "ar", "ka", "th")  # their YouTube Music names are in the native script: the list's own names are kept
 OTHER = re.compile(r"remix|\blive\b|cover|instrumental|karaoke|off ?vocal|acoustic|sped|slowed|reverb|piano|orchestra|"
                    r"tv ?size|movie ver|ライブ|カラオケ|インスト|オルゴール", re.I)
 BRACKETS = re.compile(r"[\(\[（【〔<＜].*?[\)\]）】〕>＞]")

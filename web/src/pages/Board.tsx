@@ -48,7 +48,11 @@ function Avatar({ e }: { e: Pick<TopEntry, 'name' | 'photo' | 'username'> }) {
   return <SingerPhoto name={e.name} username={e.username}>{e.photo ? (
     <img src={e.photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-7 h-7 sm:w-9 sm:h-9 rounded-full shrink-0" />
   ) : (
-    <LetterAvatar name={e.name} className="w-7 h-7 sm:w-9 sm:h-9 text-[13px] sm:text-[16px]" />
+    e.username ? (
+      <LetterAvatar name={e.name} className="w-7 h-7 sm:w-9 sm:h-9" />
+    ) : (  // a guest keeps the plain Lemody tile
+      <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-sub-alt text-text text-[12px] sm:text-[15px] flex items-center justify-center shrink-0">{e.name.trim().charAt(0).toUpperCase() || '?'}</span>
+    )
   )}</SingerPhoto>
 }
 

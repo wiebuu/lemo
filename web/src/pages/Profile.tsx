@@ -8,6 +8,7 @@ import { studio } from '../state/studio'
 import { cx, InfoTip, Pager, Tip, usePaged } from '../components/ui'
 import type { MetricKey } from '../lib/types'
 import { go, navigate } from './router'
+import { LetterAvatar } from '../components/LetterAvatar'
 import { About, AboutEditor } from '../components/ProfileAbout'
 import { ProfileVoice } from './Voice'
 import { CourseStats } from '../practice/CourseStats'
@@ -55,7 +56,7 @@ function Avatar({ name, photo }: { name: string; photo: string | null }) {
   return photo ? (
     <img src={photo} alt="" referrerPolicy="no-referrer" className={cls} />
   ) : (
-    <span className={cx(cls, 'bg-sub-alt text-text flex items-center justify-center')}>{name.charAt(0).toUpperCase() || '?'}</span>
+    <LetterAvatar name={name} className={cls} />
   )
 }
 

@@ -1,4 +1,5 @@
 import { ChallengeBadge } from './Challenge'
+import { LetterAvatar } from './LetterAvatar'
 import { AudioLines, ChartColumn, MicVocal, ArrowRight, CircleHelp, Crown, Info, ListMusic, LogOut, Music2, PencilLine, Settings, Shield, UserRound } from 'lucide-react'
 import { signInWithGoogle, signOut, useAuth } from '../auth/firebase'
 import { useCloud } from '../state/cloud'
@@ -124,7 +125,6 @@ function Account() {
       : cloud.state === 'syncing' ? 'saving to your account…'
         : cloud.state === 'unavailable' ? 'not syncing — saved in this browser for now'
           : ''
-  const initial = (u.displayName ?? u.email ?? '?').trim().charAt(0).toUpperCase()
   return (
     <Menu
       tip={u.email ?? 'Your account'}
@@ -133,7 +133,7 @@ function Account() {
         u.photoURL ? (
           <img src={u.photoURL} alt="" referrerPolicy="no-referrer" className="w-[26px] h-[26px] rounded-full" />
         ) : (
-          <span className="w-[26px] h-[26px] rounded-full bg-sub-alt text-text text-xs flex items-center justify-center">{initial}</span>
+          <LetterAvatar name={u.displayName ?? u.email ?? '?'} className="w-[26px] h-[26px] text-xs" />
         )
       }
     >

@@ -9,6 +9,7 @@ import { cx, InfoTip, Pager, usePaged } from '../components/ui'
 import { MyPlaces } from '../components/MyPlaces'
 import { takeWanted } from './topPlace'
 import { SingerName, SingerPhoto } from '../components/SingerName'
+import { LetterAvatar } from '../components/LetterAvatar'
 import { go, navigate } from './router'
 
 const pct = (v: number) => `${(v * 100).toFixed(2)}%`
@@ -47,7 +48,7 @@ function Avatar({ e }: { e: Pick<TopEntry, 'name' | 'photo' | 'username'> }) {
   return <SingerPhoto name={e.name} username={e.username}>{e.photo ? (
     <img src={e.photo} alt="" loading="lazy" referrerPolicy="no-referrer" className="w-7 h-7 sm:w-9 sm:h-9 rounded-full shrink-0" />
   ) : (
-    <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-sub-alt text-text text-[12px] sm:text-[15px] flex items-center justify-center shrink-0">{e.name.trim().charAt(0).toUpperCase() || '?'}</span>
+    <LetterAvatar name={e.name} className="w-7 h-7 sm:w-9 sm:h-9 text-[13px] sm:text-[16px]" />
   )}</SingerPhoto>
 }
 

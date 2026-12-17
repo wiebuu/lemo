@@ -1612,7 +1612,9 @@ def stats() -> dict:
     """Numbers for the stats page."""
     def run():
         s = userdata.stats(top.today())
-        return {**s, "songs": sum(1 for e in catalog.all_songs() if catalog.is_public(e["id"])), "inTop": len(userdata.top_ids())}
+        have = {e["id"] for e in catalog.all_songs() if catalog.is_public(e["id"])}
+        listed = have | {r["id"] for r in _light_songs()}  # the songs waiting to be analysed are in the library too
+        return {**s, "songs": len(listed), "inTop": len(userdata.top_ids())}
 
     return _data(run)
 

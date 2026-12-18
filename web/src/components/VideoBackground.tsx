@@ -94,7 +94,7 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
   return (
     <div
       ref={box}
-      aria-hidden
+      aria-hidden={phone ? undefined : true}
       className={phone
         ? `pointer-events-none relative w-full shrink-0 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
         : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
@@ -107,6 +107,15 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
             {layers}
           </div>
           {title}
+          {/* the player's own big play button is dead (it is under a page that drives it): a tap anywhere on the picture plays or pauses, like the round button below */}
+          {visible && (
+            <button
+              type="button"
+              aria-label="play / pause"
+              onClick={() => void studio.togglePlay()}
+              className="pointer-events-auto absolute inset-0 rounded-2xl bg-transparent [-webkit-tap-highlight-color:transparent]"
+            />
+          )}
         </>
       ) : (
         <>

@@ -84,8 +84,8 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
         const tr = studio.snap.track
         drawWave(el, reducedMotion() ? null : { t, tempo: tr?.tempo, firstBeat: tr?.firstBeat }, rtl ? el.offsetLeft + el.offsetWidth - x : x - el.offsetLeft)
       }
-      // the continuous line keeps the singing a third of the way in, so most of it shows what's coming
-      const at = focus ? 0.5 : rtl ? 0.68 : 0.32
+      // the continuous line keeps the singing in the centre
+      const at = 0.5
       const target = wrap.current.clientWidth * at - x
       // Eased towards the target, so a seek or a slow frame glides instead of jumping;
       // a new line starts in place (it slides in on its own).

@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
 import {
-  Languages,
+  Languages, Palette,
   AudioLines, AudioWaveform, Clock, Wind, Crosshair, Gauge, Minus, Plus, SignalHigh, SignalLow, SignalMedium, SlidersHorizontal, Spline, Target, Waves,
 } from 'lucide-react'
 import type { LyricsScript } from '../state/persist'
+import { nextTint, tintDot } from '../lib/tint'
 import { studio } from '../state/studio'
 import { PREVIEW } from './previews'
 import { cx, Divider, IconToggle, Menu, MenuItem, MenuLabel, Tip, useStudio } from './ui'
@@ -98,6 +99,14 @@ export function ConfigBar() {
             )}
           </Menu>
         </span>
+        <Divider />
+        <IconToggle tip="Shake up the colours — the graph lines and lyrics take a new pair of tones (keep pressing until you like one)" active={st.tint > 0}
+          onClick={() => studio.updateSettings({ tint: nextTint(st.tint) })}>
+          <span className="relative flex">
+            <Palette size={15} />
+            {tintDot(st.tint) && <span className="absolute -right-1 -top-1 w-1.5 h-1.5 rounded-full" style={{ background: tintDot(st.tint)! }} />}
+          </span>
+        </IconToggle>
         <Divider />
         <Menu tip={`Difficulty: ${level.name} · scoring · what to show`} button={<span className="flex items-center gap-1"><span className="hidden sm:contents"><LevelIcon size={15} /></span><SlidersHorizontal size={15} /></span>}>
           <MenuLabel>difficulty</MenuLabel>

@@ -1,3 +1,4 @@
+import { applyTint } from './lib/tint'
 import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import './index.css'
@@ -17,6 +18,7 @@ import { installFeedback } from './state/feedback'
 // Apply the saved theme before first paint (the canvas reads its colours on creation).
 document.documentElement.dataset.theme = persist.settings().theme
 document.documentElement.dataset.mode = persist.settings().mode
+applyTint(persist.settings().tint, persist.settings().mode)
 installGuards()
 installStaleBuildReload()
 fetchPartsEarly()

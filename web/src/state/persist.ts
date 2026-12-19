@@ -35,6 +35,8 @@ export interface Settings {
   mode: ThemeMode
   /** true once the user picked a theme themselves (so defaults can improve for everyone else). */
   themePicked: boolean
+  /** a quick colour shuffle over the theme (lib/tint.ts): 0 = the theme's own colours */
+  tint: number
   toleranceCents: number
   /** Manual latency compensation in ms; null = use the browser's estimate. */
   latencyMs: number | null
@@ -91,6 +93,7 @@ export const DEFAULT_SETTINGS: Settings = {
   theme: 'ocean',
   mode: 'dark',
   themePicked: false,
+  tint: 0,
   toleranceCents: 50,
   latencyMs: null,
   showGrid: true,

@@ -1,3 +1,4 @@
+import { applyTint } from '../lib/tint'
 import type { Backdrop } from '../lib/backdropLight'
 // The studio controller: owns the playback engine, microphone, takes and
 // scoring, and drives the per-frame render loop. React subscribes to a small
@@ -1777,6 +1778,7 @@ export class Studio {
     this.set({ settings: fixed })
     document.documentElement.dataset.theme = fixed.theme
     document.documentElement.dataset.mode = fixed.mode
+    applyTint(fixed.tint, fixed.mode)
     requestAnimationFrame(() => this.renderer?.refreshTheme())
     this.applyVolumes()
     this.set({ lyricsShown: this.inScript(this.snap.lyrics) })
@@ -1801,7 +1803,12 @@ export class Studio {
       this.scriptRetried.clear()
       this.set({ lyricsShown: this.inScript(this.snap.lyrics) })
     }
-    if ('theme' in patch || 'mode' in patch) requestAnimationFrame(() => this.renderer?.refreshTheme())
+    if ('theme' in patch || 'mode' in patch || 'tint' in patch) {
+      document.documentElement.dataset.theme = settings.theme
+      document.documentElement.dataset.mode = settings.mode
+      applyTint(settings.tint, settings.mode)
+      requestAnimationFrame(() => this.renderer?.refreshTheme())
+    }
     this.applyVolumes()
     this.renderOnce()
   }

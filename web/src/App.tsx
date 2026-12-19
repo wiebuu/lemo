@@ -1,3 +1,4 @@
+import { applyTint } from './lib/tint'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { early } from './lib/staleBuild'
 import { detectOutput, onOutputChange } from './audio/output'
@@ -96,9 +97,10 @@ export default function App() {
     document.documentElement.dataset.theme = s.settings.theme
     document.documentElement.dataset.mode = s.settings.mode
     // the phone's status bar / browser chrome follows the background
+    applyTint(s.settings.tint, s.settings.mode)
     const bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()
     if (bg) document.querySelector('meta[name=theme-color]')?.setAttribute('content', bg)
-  }, [s.settings.theme, s.settings.mode])
+  }, [s.settings.theme, s.settings.mode, s.settings.tint])
 
   useEffect(() => () => studio.dispose(), [])
 

@@ -716,9 +716,21 @@ export const KARAOKE_LANGS = {
   Portuguese: { slug: 'portuguese', intro: 'Brazilian and Portuguese songs, with synced lyrics.' },
   German: { slug: 'german', intro: 'German pop and rock, with synced lyrics.' },
   Vietnamese: { slug: 'vietnamese', intro: 'Vietnamese pop and ballads, with synced lyrics.' },
-  Filipino: { slug: 'filipino', intro: 'OPM and Filipino ballads, with synced lyrics.' },
+  Filipino: { slug: 'filipino', intro: 'OPM and Filipino ballads, with synced lyrics: videoke without a song number.' },
   Malay: { slug: 'malay', intro: 'Malay pop and ballads, with synced lyrics.' },
   Thai: { slug: 'thai', intro: 'Thai pop and ballads, with synced lyrics.' },
+  Tamil: { slug: 'tamil', intro: 'Tamil film songs and hits, with synced lyrics.' },
+  Telugu: { slug: 'telugu', intro: 'Telugu film songs and hits, with synced lyrics.' },
+  Malayalam: { slug: 'malayalam', intro: 'Malayalam film songs and hits, with synced lyrics.' },
+  Kannada: { slug: 'kannada', intro: 'Kannada film songs and hits, with synced lyrics.' },
+  Marathi: { slug: 'marathi', intro: 'Marathi songs, from film hits to folk, with synced lyrics.' },
+  Gujarati: { slug: 'gujarati', intro: 'Gujarati songs, garba and folk hits, with synced lyrics.' },
+  Nepali: { slug: 'nepali', intro: 'Nepali pop and folk songs, with synced lyrics.' },
+  Chinese: { slug: 'chinese', intro: 'Mandarin and Cantonese pop (C-pop) and ballads, with synced lyrics.' },
+  Arabic: { slug: 'arabic', intro: 'Arabic pop and classics, with synced lyrics.' },
+  Turkish: { slug: 'turkish', intro: 'Turkish pop and ballads, with synced lyrics.' },
+  Russian: { slug: 'russian', intro: 'Russian pop and rock, with synced lyrics.' },
+  Georgian: { slug: 'georgian', intro: 'Georgian pop and folk songs, with synced lyrics.' },
 }
 
 /** Links in the site footer (static pages show all; the app shows a shorter list). */

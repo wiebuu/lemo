@@ -11,7 +11,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ARTICLES, FOOTER, KARAOKE_LANGS, SITE, UPDATED, UPDATED_ISO } from '../src/pages/content.js'
-import { factRows, gradeAll, hardnessText, LEVELS, noteName, similar, spanWords, tips } from './song-insights.mjs'
+import { clock, factRows, gradeAll, hardnessText, LEVELS, noteName, similar, spanWords, tips } from './song-insights.mjs'
 
 
 
@@ -31,6 +31,7 @@ const LANGS = {
   ta: 'Tamil', te: 'Telugu', ml: 'Malayalam', bn: 'Bengali', mr: 'Marathi', ne: 'Nepali', es: 'Spanish',
   fr: 'French', it: 'Italian', pt: 'Portuguese', ja: 'Japanese', ko: 'Korean', ru: 'Russian', ka: 'Georgian',
   de: 'German', id: 'Indonesian', vi: 'Vietnamese', tl: 'Filipino', ms: 'Malay', th: 'Thai',
+  zh: 'Chinese', ar: 'Arabic', tr: 'Turkish', gu: 'Gujarati', kn: 'Kannada', pl: 'Polish', nl: 'Dutch',
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
@@ -195,6 +196,8 @@ function write(path, html) {
 
 /** sitemap entries: [path, changefreq, priority, lastmod?] */
 const map = [['/', 'weekly', '1.0'], ['/practice', 'monthly', '0.8']]
+const songMap = []
+const artistMap = []
 
 // ---- the reading pages (written after the songs are known: the guides link to some of them)
 const writeArticles = () => ARTICLES.forEach((a, ai) => {
@@ -214,23 +217,37 @@ const writeArticles = () => ARTICLES.forEach((a, ai) => {
   map.push([a.path, freq, pri, UPDATED_ISO])
 })
 
-// ---- the songs: every one in the library (found on YouTube), once
+// ---- the songs: every one in the library (found on YouTube), once. First the featured list (in
+// its order, so the old pages keep their addresses), then every other song in Lemody's catalog
+// (scripts/catalog.json, made by scripts/refresh-seo-data.sh). A song's address, once given, is
+// kept in scripts/slugs.json so it never moves.
+const CATALOG = existsSync(join(here, 'catalog.json')) ? JSON.parse(readFileSync(join(here, 'catalog.json'), 'utf8')) : []
+const SLUGS_FILE = join(here, 'slugs.json')
+const SLUGS = existsSync(SLUGS_FILE) ? JSON.parse(readFileSync(SLUGS_FILE, 'utf8')) : {}
 const songs = []
-if (existsSync(queue)) {
-  const used = new Set()
-  for (const it of JSON.parse(readFileSync(queue, 'utf8'))) {
-    if (!it?.videoId || !it.title) continue
-    const id = `yt-${it.videoId}`
-    if (songs.some((s) => s.id === id)) continue
-    const people = artistsOf(it.artist)
-    let slug = slugify(`${it.title} ${people[0] ?? ''}`) || it.videoId.toLowerCase().replace(/[^a-z0-9]+/g, '-')
-    while (used.has(slug)) slug += '-2'
-    used.add(slug)
-    songs.push({ id, slug, title: it.title, artist: it.artist ?? '', people, lang: LANGS[it.lang] ?? null })
+{
+  const used = new Set(Object.values(SLUGS))
+  const seen = new Set()
+  const meta = new Map(CATALOG.map((c) => [c.id, c]))
+  const add = (id, title, artist, lang) => {
+    if (seen.has(id)) return
+    seen.add(id)
+    const people = artistsOf(artist)
+    let slug = SLUGS[id]
+    if (!slug) {
+      slug = slugify(`${title} ${people[0] ?? ''}`) || `song-${id.slice(3).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`
+      while (used.has(slug)) slug += '-2'
+      used.add(slug)
+      SLUGS[id] = slug
+    }
+    const c = meta.get(id) ?? {}
+    songs.push({ id, slug, title, artist: artist ?? '', people, lang: LANGS[lang] ?? null, duration: c.duration ?? null, views: c.views ?? 0, karaoke: !!c.karaoke })
   }
+  if (existsSync(queue)) for (const it of JSON.parse(readFileSync(queue, 'utf8'))) if (it?.videoId && it.title) add(`yt-${it.videoId}`, it.title, it.artist, it.lang)
+  for (const c of CATALOG) if (c?.id?.startsWith('yt-') && c.title) add(c.id, c.title, c.artist, c.lang)
+  if (!songs.length) console.log('seo-pages: no analyzer/featured.json or scripts/catalog.json here, song pages skipped')
   songs.sort((a, b) => a.title.localeCompare(b.title))
-} else {
-  console.log('seo-pages: no analyzer/featured.json here, song pages skipped')
+  writeFileSync(SLUGS_FILE, `{\n${Object.entries(SLUGS).map(([k, v]) => `${JSON.stringify(k)}:${JSON.stringify(v)}`).join(',\n')}\n}\n`)
 }
 
 /** guides and lessons end with a few songs to try, a different set on each page (so songs get links from the guides too) */
@@ -265,6 +282,48 @@ const artistLinks = (s) =>
 const singBtn = (s) => `<a class="sing" href="/?song=${encodeURIComponent(s.id)}" aria-label="Sing ${esc(s.title)} now">Sing</a>`
 const songLink = (s) => `<li><a href="/sing/${s.slug}">${esc(s.title)}</a><span>${esc(s.artist)}</span>${singBtn(s)}</li>`
 
+const letterOf = (title) => {
+  const c = slugify(title).charAt(0)
+  return /[a-z]/.test(c) ? c : /[0-9]/.test(c) ? '0-9' : 'other'
+}
+const letterName = (l) => (l === 'other' ? 'other letters' : l === '0-9' ? 'a number' : l.toUpperCase())
+const LETTERS = [...'abcdefghijklmnopqrstuvwxyz', '0-9', 'other']
+const byLetter = new Map(LETTERS.map((l) => [l, []]))
+for (const s of songs) byLetter.get(letterOf(s.title)).push(s)
+const azTags = (cur) => `<p class="tags">${LETTERS.filter((l) => byLetter.get(l).length).map((l) => (l === cur ? `<b>${esc(l === 'other' ? 'Other' : l.toUpperCase())}</b> ` : `<a href="/songs/letter/${l}">${esc(l === 'other' ? 'Other' : l.toUpperCase())}</a>`)).join('')}</p>`
+const TEMPO_WORD = (t) => (t < 80 ? 'slow' : t < 108 ? 'easy-going' : t < 130 ? 'lively' : 'fast')
+const faqHtml = (heading, faq) => (faq.length ? `<h2>${esc(heading)}</h2><div class="faq">${faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('')}</div>` : '')
+
+/** What people ask about a song (from Search Console): BPM, key, range, how hard, karaoke number, lyrics. */
+function songFaq(s, f) {
+  const by = s.artist ? ` by ${s.artist}` : ''
+  const q = []
+  q.push([`Where can I sing ${s.title} karaoke with lyrics?`, `On Lemody, free: ${s.title}${by} plays from its own video, the lyrics scroll in time where they are available, and your voice is drawn live on the original melody with a score at the end. It works in the browser on a phone or a computer, with no app and no sign-up.`])
+  if (f?.tempo) q.push([`What is the BPM of ${s.title}?`, `${s.title}${by} runs at about ${f.tempo} BPM (beats per minute), a ${TEMPO_WORD(f.tempo)} tempo, measured by Lemody from the recording.`])
+  if (f?.key && f.key.margin >= 0.05) q.push([`What key is ${s.title} in?`, `${s.title} is in ${f.key.tonic} ${f.key.mode}, measured by Lemody from its melody. In Lemody you can move the key up or down to suit your voice, and the music and the target notes move with it.`])
+  if (f) q.push([`What is the vocal range of ${s.title}?`, `The melody of ${s.title} goes from ${noteName(f.low)} to ${noteName(f.high)}, ${spanWords(f.span)}. Its highest note is ${noteName(f.top)}.`])
+  if (f) q.push([`Is ${s.title} hard to sing?`, hardnessText(s.title, f)])
+  q.push([`What is the karaoke number of ${s.title}?`, `You don't need one on Lemody: search ${s.title} and press Sing, and it plays free in your browser with synced lyrics. Song numbers on karaoke and videoke machines (Magic Sing, Platinum, TJ Media and others) differ by brand and songbook, so for a machine, look ${s.title} up in that machine's songbook.`])
+  q.push([s.karaoke ? `Is there a karaoke version of ${s.title}?` : `Can I sing ${s.title} without the original vocals?`, s.karaoke
+    ? `Yes. Lemody found a karaoke (instrumental) version of ${s.title} on YouTube that lines up with the song, and after you sing it plays your voice over that karaoke track.`
+    : `Lemody plays ${s.title} and draws the original singer's melody as a line, so you can follow it note by note. Where a karaoke version exists on YouTube, Lemody plays your take over it.`])
+  q.push([`Can I download ${s.title} karaoke?`, `Lemody doesn't offer downloads. You can sing ${s.title} karaoke online instead, free, in the browser on Android, iPhone, Windows or Mac, with nothing to install.`])
+  return q
+}
+
+/** A small table about the song (for every song; the measured ones also have the melody table). */
+const aboutTable = (s, f) => {
+  const rows = [['Song', s.title]]
+  if (s.artist) rows.push(['Artist', s.artist])
+  if (s.lang) rows.push(['Language', s.lang])
+  if (s.duration) rows.push(['Length', clock(s.duration)])
+  if (f?.tempo) rows.push(['BPM (tempo)', `${f.tempo} BPM`])
+  rows.push(['Lyrics', 'Synced, scrolling as you sing (where available)'])
+  rows.push(['Karaoke version', s.karaoke ? 'Yes, matched from YouTube' : 'The song with its melody drawn as a line'])
+  rows.push(['Karaoke number', 'Not needed: sing it online free'])
+  return `<h2>About ${esc(s.title)}</h2><table class="facts">${rows.map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`
+}
+
 // ---- one page per song: what Lemody measured in its melody, and how to sing it
 const factsTable = (f) => `<table class="facts">${factRows(f).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`
 const cmpTable = (list) => `<table class="cmp"><tr><th>Song</th><th>Range</th><th>Level</th><th>Tempo</th><th></th></tr>${list.map((x) => {
@@ -284,15 +343,19 @@ for (const s of songs) {
   const vids = shortsOf(s.id)
   const t = esc(s.title)
   const tipList = f ? tips(s.title, f) : []
+  const faq = songFaq(s, f)
+  const keyOf = f?.key && f.key.margin >= 0.05 ? `${f.key.tonic} ${f.key.mode}` : null
   write(`sing/${s.slug}`, page({
     path: `/sing/${s.slug}`,
-    noindex: !f,
-    // how people search: "<song> karaoke", "<song> lyrics", "<song> karaoke with lyrics", "<song> vocal range"
-    title: `${s.title} karaoke with lyrics${s.people[0] ? ` · ${s.people[0]}` : ''} | Lemody`,
+    // how people search: "<song> karaoke", "<song> lyrics", "<song> karaoke with lyrics", "<song> vocal range",
+    // "<song> bpm", "<song> key", "<song> karaoke number"
+    title: f
+      ? `${s.title} karaoke with lyrics${s.people[0] ? ` · ${s.people[0]}` : ''} · BPM, key & vocal range | Lemody`
+      : `${s.title} karaoke with lyrics${s.people[0] ? ` · ${s.people[0]}` : ''} · sing online free | Lemody`,
     description: f
-      ? `Sing ${s.title} karaoke with lyrics online, free${s.artist ? ` (${s.artist})` : ''}: a live pitch graph on the melody. Vocal range ${noteName(f.low)}–${noteName(f.high)}, ${LEVELS[f.level - 1]} to sing (${f.level}/5), with tips.`
-      : `Sing ${s.title} karaoke with lyrics online, free${s.artist ? ` (${s.artist})` : ''}: a live pitch graph on the melody and an honest score.`,
-    h1: `Sing ${t}`,
+      ? `Sing ${s.title} karaoke with lyrics online, free${s.artist ? ` (${s.artist})` : ''}: a live pitch graph on the melody. Vocal range ${noteName(f.low)}–${noteName(f.high)}${f.tempo ? `, ${f.tempo} BPM` : ''}${keyOf ? `, key ${keyOf}` : ''}, ${LEVELS[f.level - 1]} to sing (${f.level}/5), with tips.`
+      : `Sing ${s.title} karaoke with lyrics online, free${s.artist ? ` (${s.artist})` : ''}${s.karaoke ? ', with a karaoke version' : ''}: a live pitch graph on the melody and an honest score. No karaoke number, app or download needed.`,
+    h1: `Sing ${t} · karaoke with lyrics`,
     body: `<p class="by">${s.people.length ? `by ${artistLinks(s)}` : ''}${s.lang ? ` · ${lp ? `<a href="${lp}">${esc(s.lang)} song</a>` : `${esc(s.lang)} song`}` : ''}</p>
 <a class="cta" href="/?song=${encodeURIComponent(s.id)}">Sing it now · free</a>
 <p class="note">Opens Lemody in your browser, free and with no number to enter: the song plays from its own video, the lyrics scroll where they are available, and your voice is drawn on the original melody. Use headphones.</p>
@@ -302,6 +365,7 @@ ${factsTable(f)}
 <h2>How hard is ${t} to sing?</h2>
 <p>${esc(hardnessText(s.title, f))}</p>
 ${tipList.length ? `<h2>Tips for singing ${t}</h2><ul>${tipList.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}` : `<p>Lemody plays ${t}${s.artist ? ` by ${esc(s.artist)}` : ''} with the vocals turned down and draws the original singer's melody on a moving graph, with your own voice on top.</p>`}
+${aboutTable(s, f)}
 <p class="note">How to read what you see: <a href="/guides/how-to-read-the-pitch-graph">the pitch graph</a> · <a href="/guides/find-your-vocal-range">find your vocal range</a></p>
 ${vids.length ? `<h2>Watch: ${t} pitch graph on Lemody</h2>
 <p>The white line is the original singer's voice, note by note. Try to stay on it when you sing.</p>
@@ -309,11 +373,14 @@ ${vids.length ? `<h2>Watch: ${t} pitch graph on Lemody</h2>
 <p class="note"><a href="https://www.youtube.com/shorts/${vids[0].short}" rel="noopener">Watch on YouTube</a> · more on <a href="https://www.youtube.com/@lemodysounds.online" rel="noopener">Lemody's channel</a></p>` : ''}
 ${like.length ? `<h2>Songs at a similar level</h2><p>These ask about as much of your voice as ${t}: a similar range and difficulty.</p>${cmpTable(like)}` : ''}
 ${same.length ? `<h2>More songs by ${esc(s.people[0])}</h2>${cmpTable(same)}<p class="note">All of <a href="/artists/${slugify(s.people[0])}">${esc(s.people[0])}'s songs and vocal range</a>.</p>` : ''}
-${more.length ? `<h2>More ${esc(s.lang)} karaoke songs</h2><ul class="songs">${more.map(songLink).join('')}</ul>${lp ? `<p class="note"><a href="${lp}">All ${esc(s.lang)} karaoke songs</a> · ` : '<p class="note">'}<a href="/songs/easy">Easy songs to sing</a> · <a href="/songs/hard">Hardest songs</a> · <a href="/songs/low-voice">Songs for low voices</a> · <a href="/songs/high-voice">Songs for high voices</a></p>` : ''}`,
+${more.length ? `<h2>More ${esc(s.lang)} karaoke songs</h2><ul class="songs">${more.map(songLink).join('')}</ul>${lp ? `<p class="note"><a href="${lp}">All ${esc(s.lang)} karaoke songs</a> · ` : '<p class="note">'}<a href="/songs/easy">Easy songs to sing</a> · <a href="/songs/hard">Hardest songs</a> · <a href="/songs/low-voice">Songs for low voices</a> · <a href="/songs/high-voice">Songs for high voices</a></p>` : ''}
+${faqHtml(`${s.title}: questions people ask`, faq)}
+<p class="note">More: <a href="/songs/letter/${letterOf(s.title)}">songs starting with ${esc(letterName(letterOf(s.title)))}</a> · <a href="/song-bpm">song BPM, key and vocal range</a> · <a href="/karaoke-number">no karaoke number needed</a></p>`,
     jsonld: [
       { '@type': 'MusicRecording', name: s.title, url: `${SITE}/sing/${s.slug}`, inLanguage: s.lang ?? undefined,
         byArtist: s.people.map((n) => ({ '@type': 'MusicGroup', name: n })) },
       crumbs(['Songs', '/songs'], ...(lp ? [[`${s.lang} karaoke`, lp]] : []), [s.title, `/sing/${s.slug}`]),
+      faqLd(faq),
       ...vids.slice(0, 1).map((v) => ({
         '@type': 'VideoObject',
         name: `${s.title} karaoke pitch graph${s.people[0] ? ` · ${s.people[0]}` : ''} | Lemody`,
@@ -326,14 +393,26 @@ ${more.length ? `<h2>More ${esc(s.lang)} karaoke songs</h2><ul class="songs">${m
       })),
     ],
   }))
-  if (f) map.push([`/sing/${s.slug}`, 'monthly', '0.8'])
+  songMap.push([`/sing/${s.slug}`, 'monthly', f ? '0.8' : '0.6'])
+}
+
+/** "easiest olivia rodrigo song to sing", "<singer> vocal range", "<singer> karaoke songs with lyrics" */
+function artistFaq(a, fs, easiest, hardest, lo, hi) {
+  const q = [[`Where can I sing ${a.name} karaoke songs with lyrics?`, `On Lemody, free: ${a.songs.length} of ${a.name}'s songs${a.songs.length > 1 ? ` (${a.songs.slice(0, 4).map((x) => x.title).join(', ')}${a.songs.length > 4 ? ' and more' : ''})` : ''} play from their own videos with synced lyrics, and your voice is drawn live on the melody. No app, no karaoke number, no sign-up.`]]
+  if (fs.length >= 2) {
+    q.push([`What is the easiest ${a.name} song to sing?`, `Of the ${a.name} songs Lemody measured, ${easiest.title} is the easiest (${LEVELS[FACTS[easiest.id].level - 1]}, ${FACTS[easiest.id].level} of 5), with a range of ${noteName(FACTS[easiest.id].low)} to ${noteName(FACTS[easiest.id].high)}.`])
+    q.push([`What is the hardest ${a.name} song to sing?`, `Of the ${a.name} songs Lemody measured, ${hardest.title} is the hardest (${LEVELS[FACTS[hardest.id].level - 1]}, ${FACTS[hardest.id].level} of 5), reaching up to ${noteName(FACTS[hardest.id].top)}.`])
+    q.push([`What is ${a.name}'s vocal range?`, `Across the ${fs.length} songs Lemody measured, ${a.name}'s melodies span ${spanWords(hi - lo)}, from ${noteName(lo)} to ${noteName(hi)}. That is the range of these recorded melodies, not a full measure of the singer's voice.`])
+  }
+  return q
 }
 
 // ---- one page per artist: only singers with a few songs here are worth a page in search
 const ARTIST_MIN = 3
 for (const a of artists.values()) {
   const measured = a.songs.filter((x) => FACTS[x.id])
-  const thin = measured.length < ARTIST_MIN
+  // a singer with a few songs here is worth a page ("<singer> karaoke songs"), measured or not
+  const thin = measured.length < ARTIST_MIN && a.songs.length < 2
   const fs = measured.map((x) => FACTS[x.id])
   const easiest = [...measured].sort((x, y) => FACTS[x.id].score - FACTS[y.id].score)[0]
   const hardest = [...measured].sort((x, y) => FACTS[y.id].score - FACTS[x.id].score)[0]
@@ -343,17 +422,18 @@ for (const a of artists.values()) {
   write(`artists/${a.slug}`, page({
     path: `/artists/${a.slug}`,
     noindex: thin,
-    title: `${a.name} vocal range, easiest and hardest songs to sing | Lemody`,
-    description: `${a.name}'s songs ranked by how hard they are to sing${fs.length ? `: from ${easiest.title} (${LEVELS[FACTS[easiest.id].level - 1]}) to ${hardest.title} (${LEVELS[FACTS[hardest.id].level - 1]})` : ''}. Vocal range, level and tempo of ${a.songs.length} song${a.songs.length > 1 ? 's' : ''}, and free ${a.name} karaoke with your pitch live on the melody.`,
-    h1: `Sing ${esc(a.name)} songs`,
+    title: `${a.name} karaoke songs with lyrics · vocal range, easiest and hardest songs to sing | Lemody`,
+    description: `${a.name} karaoke songs with lyrics, free online${fs.length ? `, ranked by how hard they are to sing: from ${easiest.title} (${LEVELS[FACTS[easiest.id].level - 1]}) to ${hardest.title} (${LEVELS[FACTS[hardest.id].level - 1]})` : ''}. Vocal range, level and tempo of ${a.songs.length} song${a.songs.length > 1 ? 's' : ''}, with your pitch live on the melody.`,
+    h1: `Sing ${esc(a.name)} songs · karaoke with lyrics`,
     body: `<p class="by">${a.songs.length} song${a.songs.length > 1 ? 's' : ''} on Lemody</p>
 ${fs.length >= 2 ? `<p>Across these songs, ${esc(a.name)}'s melodies on Lemody span ${spanWords(hi - lo)}, from ${noteName(lo)} to ${noteName(hi)}, with an average difficulty of ${avgLevel.toFixed(1)} out of 5. The easiest to start with is <a href="/sing/${easiest.slug}">${esc(easiest.title)}</a> (${LEVELS[FACTS[easiest.id].level - 1]}); the hardest is <a href="/sing/${hardest.slug}">${esc(hardest.title)}</a> (${LEVELS[FACTS[hardest.id].level - 1]}, up to ${noteName(FACTS[hardest.id].top)}).</p>` : `<p>Pick a song and sing along: the lyrics scroll with the music and your voice is drawn live on the original melody.</p>`}
 <h2>Songs, from easiest to hardest</h2>
 ${cmpTable([...a.songs].sort((x, y) => (FACTS[x.id]?.score ?? 99) - (FACTS[y.id]?.score ?? 99)))}
-<p class="note">Level 1 is easy, 5 is hard, measured against every song on Lemody. Not sure what your range is? <a href="/guides/find-your-vocal-range">Find your vocal range</a>.</p>`,
-    jsonld: [{ '@type': 'MusicGroup', name: a.name, url: `${SITE}/artists/${a.slug}` }, crumbs(['Songs', '/songs'], [a.name, `/artists/${a.slug}`])],
+<p class="note">Level 1 is easy, 5 is hard, measured against every song on Lemody. Not sure what your range is? <a href="/guides/find-your-vocal-range">Find your vocal range</a>.</p>
+${faqHtml(`${a.name} karaoke: questions people ask`, artistFaq(a, fs, easiest, hardest, lo, hi))}`,
+    jsonld: [{ '@type': 'MusicGroup', name: a.name, url: `${SITE}/artists/${a.slug}` }, crumbs(['Songs', '/songs'], [a.name, `/artists/${a.slug}`]), faqLd(artistFaq(a, fs, easiest, hardest, lo, hi))],
   }))
-  if (!thin) map.push([`/artists/${a.slug}`, 'weekly', '0.6'])
+  if (!thin) artistMap.push([`/artists/${a.slug}`, 'weekly', '0.6'])
 }
 
 // ---- song lists from the measurements: easy songs, songs for low and for high voices
@@ -483,7 +563,7 @@ if (songs.length) {
   const langLinks = order.map((k) => langPage(k)).filter(Boolean)
   write('songs', page({
     path: '/songs',
-    title: `${songs.length}+ karaoke songs with lyrics · Hindi, Punjabi, English | Lemody`,
+    title: `${songs.length}+ karaoke songs with lyrics · Hindi, Punjabi, English, K-pop, OPM | Lemody`,
     description: `Sing ${songs.length}+ songs with synced lyrics and see your pitch live on the melody: Bollywood, Punjabi, Garhwali, Haryanvi and English hits. Free online karaoke and singing practice.`,
     h1: 'Songs you can sing on Lemody',
     body: `<p class="by">${songs.length} songs · new ones added every week</p>
@@ -491,6 +571,9 @@ if (songs.length) {
 ${langLinks.length ? `<h2>By language</h2><p class="tags">${order.filter((k) => langPage(k)).map((k) => `<a href="${langPage(k)}">${esc(k)} karaoke</a>`).join('')}</p>` : ''}
 <h2>Find songs that suit your voice</h2>
 <p class="tags"><a href="/songs/easy">Easy songs</a><a href="/songs/hard">Hardest songs</a><a href="/songs/slow">Slow songs</a><a href="/songs/fast">Fast songs</a><a href="/songs/low-voice">Songs for low voices</a><a href="/songs/high-voice">Songs for high voices</a></p>
+<h2>Songs A–Z</h2>
+${azTags(null)}
+<p class="note"><a href="/song-bpm">Song BPM, key and vocal range</a> · <a href="/karaoke-number">No karaoke number needed</a></p>
 <h2>Popular artists</h2>
 <p class="tags">${topArtists.map((a) => `<a href="/artists/${a.slug}">${esc(a.name)}</a>`).join('')}</p>
 ${order.map((k) => `<h2 id="${slugify(k)}">${esc(k)} songs</h2><ul class="songs">${byLang.get(k).map(songLink).join('')}</ul>`).join('\n')}`,
@@ -499,12 +582,94 @@ ${order.map((k) => `<h2 id="${slugify(k)}">${esc(k)} songs</h2><ul class="songs"
   map.splice(1, 0, ['/songs', 'weekly', '0.9'])
 }
 
-// ---- the sitemap
+const BPM_FAQ = [
+  ['How does Lemody measure a song’s BPM and key?', 'It separates the singer’s voice from the music, traces the melody note by note, tracks the beat for the tempo and matches the notes against major and minor keys. A song whose key is not clear shows a dash.'],
+  ['Can I sing a song in a different key?', 'Yes. In Lemody you can move any song up or down by semitones; the music and the target notes move together, so your score still counts.'],
+  ['Why is a song’s BPM half or double what I expected?', 'Beat trackers sometimes count a slow song in double time. Lemody halves the tempo of a slow-moving melody that measures 135 BPM or more, but a few may still read double or half.'],
+]
+const NUMBER_FAQ = [
+  ['What is the karaoke number of a song?', 'It is the code a karaoke or videoke machine uses for that song in its songbook. Each brand (Magic Sing, Platinum, TJ Media and others) numbers its songs differently, so the same song has different numbers on different machines.'],
+  ['Can I sing karaoke online without a number?', 'Yes. On Lemody you search the song by name and press Sing. It plays free in your browser with synced lyrics, and your voice is drawn on the original melody.'],
+  ['Does Lemody give a score like a videoke?', 'Yes, and an honest one: every take is scored for melody, key, rhythm, steadiness, tone and dynamics, on easy, normal or strict.'],
+]
+
+// ---- songs A–Z: every song is two clicks from /songs
+for (const l of LETTERS) {
+  const list = byLetter.get(l)
+  if (!list.length) continue
+  const path = `/songs/letter/${l}`
+  const name = letterName(l)
+  write(path.slice(1), page({
+    path,
+    title: `Karaoke songs starting with ${name} · ${list.length} songs with lyrics | Lemody`,
+    description: `${list.length} karaoke songs with lyrics starting with ${name}, in every language: sing them online free with your pitch live on the melody. No karaoke number needed.`,
+    h1: `Karaoke songs starting with ${esc(name)}`,
+    body: `<p class="by">${list.length} songs · A–Z</p>
+${azTags(l)}
+<ul class="songs">${list.map(songLink).join('')}</ul>`,
+    jsonld: [{ '@type': 'CollectionPage', name: `Karaoke songs starting with ${name}`, url: `${SITE}${path}` }, crumbs(['Songs', '/songs'], [`Songs starting with ${name}`, path])],
+  }))
+  map.push([path, 'weekly', '0.5'])
+}
+
+// ---- "<song> bpm", "<song> key", "<song> vocal range": one searchable table of every measured song
+{
+  const path = '/song-bpm'
+  const rows = [...measuredSongs].sort((a, b) => a.title.localeCompare(b.title))
+  write(path.slice(1), page({
+    path,
+    title: `Song BPM, key and vocal range finder · ${rows.length} songs | Lemody`,
+    description: `The BPM (tempo), key, vocal range and difficulty of ${rows.length} songs in Hindi, English, Punjabi, K-pop, OPM and more, measured by Lemody from each recording. Search a song, then sing it free.`,
+    h1: 'Song BPM, key and vocal range',
+    body: `<p class="lead">The tempo (BPM), key, vocal range and difficulty of ${rows.length} songs, measured by Lemody from each recording: the voice is separated from the music and the melody traced note by note.</p>
+<p><input id="q" type="search" placeholder="Search a song or artist" aria-label="Search a song or artist" style="width:100%;padding:10px 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit"></p>
+<table class="cmp" id="bpm"><tr><th>Song</th><th>BPM</th><th>Key</th><th>Range</th><th>Level</th></tr>${rows.map((x) => {
+  const f = FACTS[x.id]
+  return `<tr><td><a href="/sing/${x.slug}">${esc(x.title)}</a>${x.artist ? `<br><span class="note">${esc(x.artist)}</span>` : ''}</td><td>${f.tempo ?? '–'}</td><td>${f.key && f.key.margin >= 0.05 ? `${f.key.tonic} ${f.key.mode === 'minor' ? 'm' : ''}` : '–'}</td><td>${noteName(f.low)}–${noteName(f.high)}</td><td><span class="lvl" title="${LEVELS[f.level - 1]}">${f.level}</span></td></tr>`
+}).join('')}</table>
+<script>(function(){var q=document.getElementById('q'),r=[].slice.call(document.querySelectorAll('#bpm tr')).slice(1);q.oninput=function(){var v=q.value.toLowerCase().trim();r.forEach(function(t){t.hidden=v&&t.textContent.toLowerCase().indexOf(v)<0})}})()</script>
+<p class="note">BPM is beats per minute. Key "m" is minor. Level 1 is easy, 5 is hard, measured against every song on Lemody. Read <a href="/guides/choose-the-right-key">how to choose the right key</a> and <a href="/guides/find-your-vocal-range">find your vocal range</a>.</p>
+${faqHtml('Questions', BPM_FAQ)}`,
+    jsonld: [{ '@type': 'Dataset', name: 'Song BPM, key and vocal range', description: 'Tempo, key, vocal range and difficulty of songs, measured by Lemody from each recording.', url: `${SITE}${path}`, creator: ORG, isAccessibleForFree: true }, crumbs(['Songs', '/songs'], ['Song BPM, key and vocal range', path]), faqLd(BPM_FAQ)],
+  }))
+  map.push([path, 'weekly', '0.8'])
+}
+
+// ---- "<song> karaoke number" / "<song> number in videoke": sing without one
+{
+  const path = '/karaoke-number'
+  const fil = songs.filter((s) => s.lang === 'Filipino')
+  const top = [...songs].sort((a, b) => (b.views || 0) - (a.views || 0)).slice(0, 60)
+  write(path.slice(1), page({
+    path,
+    title: 'Karaoke number / videoke number of a song? Sing it online free, no number | Lemody',
+    description: 'Looking for a song’s karaoke or videoke number? On Lemody you need none: search the song and sing it free online with synced lyrics and a live pitch graph.',
+    h1: 'No karaoke number needed',
+    body: `<p class="lead">Karaoke and videoke machines (Magic Sing, Platinum, TJ Media and others) give every song a number in their songbook, and the number differs from brand to brand. On Lemody there is no number: search the song by name and press Sing.</p>
+<a class="cta" href="/">Open Lemody · free</a>
+<p class="note">${songs.length}+ songs with synced lyrics, in your browser on a phone or a computer. Your voice is drawn live on the melody and every take gets a score, like a videoke score but honest.</p>
+${fil.length ? `<h2>OPM and Filipino videoke songs</h2><ul class="songs">${fil.map(songLink).join('')}</ul>` : ''}
+<h2>Popular karaoke songs</h2><ul class="songs">${top.map(songLink).join('')}</ul>
+<p class="note">Every song: <a href="/songs">all songs</a> · ${LETTERS.filter((l) => byLetter.get(l).length).map((l) => `<a href="/songs/letter/${l}">${esc(l === 'other' ? 'Other' : l.toUpperCase())}</a>`).join(' ')}</p>
+${faqHtml('Questions', NUMBER_FAQ)}`,
+    jsonld: [{ '@type': 'WebPage', name: 'No karaoke number needed', url: `${SITE}${path}` }, crumbs(['Songs', '/songs'], ['Karaoke number', path]), faqLd(NUMBER_FAQ)],
+  }))
+  map.push([path, 'monthly', '0.8'])
+}
+
+// ---- the sitemaps: an index of three (reading pages and lists, songs, artists)
 const today = new Date().toISOString().slice(0, 10)
-writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+const urlset = (list) => `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${map.map(([p, freq, pri, mod]) => `  <url><loc>${SITE}${p}</loc><lastmod>${mod ?? today}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`).join('\n')}
+${list.map(([p, freq, pri, mod]) => `  <url><loc>${SITE}${p}</loc><lastmod>${mod ?? today}</lastmod><changefreq>${freq}</changefreq><priority>${pri}</priority></url>`).join('\n')}
 </urlset>
+`
+const SITEMAPS = [['sitemap-pages.xml', map], ['sitemap-songs.xml', songMap], ['sitemap-artists.xml', artistMap]]
+for (const [file, list] of SITEMAPS) writeFileSync(join(dist, file), urlset(list))
+writeFileSync(join(dist, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${SITEMAPS.map(([file]) => `  <sitemap><loc>${SITE}/${file}</loc><lastmod>${today}</lastmod></sitemap>`).join('\n')}
+</sitemapindex>
 `)
 
 // ---- llms-full.txt: a plain-text description of Lemody and its pages, for AI assistants and search tools
@@ -531,7 +696,11 @@ ${map.map(([p, freq, pri, mod]) => `  <url><loc>${SITE}${p}</loc><lastmod>${mod 
     '## Main pages',
     `- App: ${u('/')}`, `- All songs: ${u('/songs')}`, `- Guides: ${u('/guides')}`, `- Free singing course: ${u('/practice')}`, `- Karaoke online: ${u('/karaoke-online')}`, `- Today\'s top singers: ${u('/top')}`, `- Help: ${u('/help')}`, '',
     '## Song lists by difficulty, tempo and voice',
-    ...LISTS.map((l) => `- ${l.h1}: ${u(l.path)}`), '',
+    ...LISTS.map((l) => `- ${l.h1}: ${u(l.path)}`),
+    `- Song BPM, key and vocal range (searchable table): ${u('/song-bpm')}`,
+    `- No karaoke / videoke number needed: ${u('/karaoke-number')}`,
+    `- Songs A–Z: ${u('/songs/letter/a')} (and /songs/letter/b … /songs/letter/z)`,
+    `- Every song has a page at ${u('/sing/<song>-<artist>')}: karaoke with lyrics, BPM, key, vocal range, difficulty, and whether a karaoke version exists.`, '',
     '## Karaoke songs by language')
   for (const [lang, { slug }] of Object.entries(KARAOKE_LANGS)) if (byLang.get(lang)?.length) L.push(`- ${lang} karaoke (${byLang.get(lang).length} songs): ${u(`/karaoke/${slug}`)}`)
   L.push('', '## Guides')
@@ -543,7 +712,9 @@ ${map.map(([p, freq, pri, mod]) => `  <url><loc>${SITE}${p}</loc><lastmod>${mod 
     const f = FACTS[x.id]
     L.push(`- ${x.title}${x.artist ? ` — ${x.artist}` : ''}${x.lang ? ` (${x.lang})` : ''}: range ${noteName(f.low)}–${noteName(f.high)}, level ${f.level}/5 (${LEVELS[f.level - 1]})${f.tempo ? `, ${f.tempo} BPM` : ''}. ${u(`/sing/${x.slug}`)}`)
   }
+  L.push('', '## More songs you can sing on Lemody (free karaoke with lyrics)')
+  for (const x of songs) if (!FACTS[x.id]) L.push(`- ${x.title}${x.artist ? ` — ${x.artist}` : ''}${x.lang ? ` (${x.lang})` : ''}${x.karaoke ? ', karaoke version' : ''}: ${u(`/sing/${x.slug}`)}`)
   writeFileSync(join(dist, 'llms-full.txt'), L.join('\n') + '\n')
 }
 
-console.log(`seo-pages: ${ARTICLES.length} reading pages, ${songs.length} songs, ${artists.size} artists, ${map.length} urls in the sitemap`)
+console.log(`seo-pages: ${ARTICLES.length} reading pages, ${songs.length} songs, ${artists.size} artists, ${map.length + songMap.length + artistMap.length} urls in the sitemaps`)

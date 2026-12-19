@@ -7,7 +7,6 @@ import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { askSignIn } from '../state/signInAsk'
 import { tidyTitle } from '../lib/titles'
 import { searchSongs } from '../lib/songSearch'
-import { songLink } from '../lib/songLinks'
 import { countsLine, inLanguage, languageName, languagesIn, shortCount, SORTS, sortSongs, youtubeSearch, type SortOrder, type Counted, shuffled, visitSeed } from '../lib/library'
 import { setCatalog as shareCatalog, useLikes } from '../state/library'
 import { cloudSongs, refreshCloudSongs } from '../state/cloud'
@@ -1042,15 +1041,7 @@ function ListSearch({ value, onChange, label, onClose }: { value: string; onChan
   )
 }
 
-/** What to call a picked song before it's analysed: the file's name, or where its link points. */
+/** What to call a picked song before it's analysed: the file's name, or its YouTube link. */
 export function songName(src: string | File): string {
-  if (typeof src !== 'string') return src.name.replace(/\.[^.]+$/, '')
-  const link = songLink(src)
-  try {
-    const file = decodeURIComponent(new URL(link?.url ?? src).pathname.split('/').pop() ?? '')
-    if (/\.\w{2,4}$/.test(file)) return file.replace(/\.[^.]+$/, '')
-  } catch {
-    /* not a full link */
-  }
-  return link?.kind === 'file' && link.from !== 'a link' ? `your song from ${link.from}` : src
+  return typeof src === 'string' ? src : src.name.replace(/\.[^.]+$/, '')
 }

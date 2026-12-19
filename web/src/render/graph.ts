@@ -59,7 +59,7 @@ export interface GraphView {
 }
 
 interface Palette {
-  bg: string; main: string; main2: string; voice: string; sub: string; subAlt: string; text: string; error: string; sharp: string; flat: string
+  bg: string; main: string; main2: string; voice: string; lineYou: string | null; lineRef: string | null; sub: string; subAlt: string; text: string; error: string; sharp: string; flat: string
 }
 
 export const PLAYHEAD = 0.5
@@ -607,9 +607,10 @@ export class GraphRenderer {
     const { ctx, p } = this
     const len = Math.min(px, Math.max(60, pxPerSec * 1.1))
     const g = ctx.createLinearGradient(px - len, 0, px, 0)
-    g.addColorStop(0, withAlpha(p.text, 0))
-    g.addColorStop(0.55, withAlpha(p.text, 0.55))
-    g.addColorStop(1, p.text)
+    const lit = p.lineRef ?? p.text
+    g.addColorStop(0, withAlpha(lit, 0))
+    g.addColorStop(0.55, withAlpha(lit, 0.55))
+    g.addColorStop(1, lit)
     ctx.save()
     ctx.beginPath()
     ctx.rect(px - len, 0, len + 1, plotH)
@@ -698,7 +699,7 @@ export class GraphRenderer {
   private strokeSinger(path: Path2D, alpha: number) {
     const { ctx, p } = this
     if (!discoLive.on) {
-      ctx.strokeStyle = withAlpha(p.text, alpha)
+      ctx.strokeStyle = withAlpha(p.lineRef ?? p.text, p.lineRef ? Math.min(1, alpha + 0.3) : alpha)
       ctx.stroke(path)
       return
     }
@@ -1036,12 +1037,12 @@ export class GraphRenderer {
       const end = tip as Pt | null
       if (!end) continue
       if (style === 'main') {
-        const mine = this.bareNow ? this.voiceStroke() : p.voice
+        const mine = p.lineYou ?? (this.bareNow ? this.voiceStroke() : p.voice)
         // on the plain page: a soft glow of your colour around it, then a thin dark edge so your line
         // stands apart from the lit melody under it. Over a picture: the line alone, no borders.
         ctx.save()
         if (!this.bareNow) {
-          ctx.strokeStyle = withAlpha(hexOr(p.voice, '#7ccbc2'), discoLive.on ? 0.16 : 0.07)
+          ctx.strokeStyle = withAlpha(hexOr(p.lineYou ?? p.voice, '#7ccbc2'), discoLive.on ? 0.16 : 0.07)
           ctx.lineWidth = width + 9
           ctx.stroke(path)
           ctx.strokeStyle = withAlpha(p.bg, 0.8)
@@ -1324,6 +1325,8 @@ function readPalette(): Palette {
     main: v('--main', '#e2b714'),
     main2: v('--main-2', v('--main', '#e2b714')),
     voice: v('--voice', '#7ccbc2'),
+    lineYou: v('--line-you', '') || null,
+    lineRef: v('--line-ref', '') || null,
     sub: v('--sub', '#646669'),
     subAlt: v('--sub-alt', '#2c2e31'),
     text: v('--text', '#d1d0c5'),

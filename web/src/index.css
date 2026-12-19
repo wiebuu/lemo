@@ -1186,3 +1186,7 @@ input[type='range'].fx-range::-moz-range-thumb { width: 16px; height: 16px; back
 :root[data-video] .legend-you {
   background: linear-gradient(90deg, var(--main), var(--main-2));
 }
+
+/* the graph's colour shuffle (lib/tint.ts): the legend follows the two lines */
+:root[style*='--line-you'] .legend-you { background: var(--line-you) !important; }
+:root[style*='--line-ref'] .legend-ref { background: var(--line-ref) !important; }

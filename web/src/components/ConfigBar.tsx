@@ -100,7 +100,7 @@ export function ConfigBar() {
           </Menu>
         </span>
         <Divider />
-        <IconToggle tip="Shake up the colours — the graph lines and lyrics take a new pair of tones (keep pressing until you like one)" active={st.tint > 0}
+        <IconToggle tip="Graph line colours — press again for another pair until you like one" active={st.tint > 0}
           onClick={() => studio.updateSettings({ tint: nextTint(st.tint) })}>
           <span className="relative flex">
             <Palette size={15} />

@@ -234,15 +234,6 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
   const cantAnalyse = !!device && !device.ok && !health?.separation
   const [weak, setWeak] = useState(false)
 
-  /** a link to a song file (Drive, Dropbox, …): analysed on this device */
-  const submitUrl = (u: string) => {
-    setSearching(false)
-    if (!health) return setErr('Lemody\u2019s server can\u2019t be reached right now. Try again in a minute.')
-    if (cantAnalyse) return setWeak(true)
-    setErr(null)
-    if (storageFull()) return
-    setChoosing(u)
-  }
   const serverSec = (health?.queue?.waitSec ?? 0) + (health?.analysisRate ?? 1.4) * 240 + (health?.analysisFixedSec ?? 8)
 
   const running = (job && !['done', 'failed', 'cancelled'].includes(job.stage)) || !!onDevice
@@ -257,7 +248,6 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
         opening={opening}
         disabled={!!running}
         onOpen={(id) => void open(id)}
-        onLink={submitUrl}
         onAsk={(u) => void askLemody(u)}
         onTyping={setTyping}
         autoFocus={inline || undefined}
@@ -289,9 +279,9 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
       {!typing && !running && !choosing && (
         <ul className="mt-3 px-1 flex flex-col gap-1 text-[10px] sm:text-[11px] text-sub leading-snug">
           {device && (cantAnalyse
-            ? <li><span className="text-text/80">Adding songs</span> needs Chrome on a computer. Paste a link and we’ll add it for you.</li>
+            ? <li><span className="text-text/80">Adding songs</span> needs Chrome on a computer. Paste a YouTube link and we’ll add it for you.</li>
             : <li><span className="text-text/80">Want it now?</span> Download the song as MP3 and upload it. Lyrics come automatically.</li>)}
-          <li><span className="text-text/80">YouTube, Spotify & more:</span> paste the link, we add it within a week</li>
+          <li><span className="text-text/80">On YouTube?</span> paste the song’s YouTube link, we add it within a week</li>
         </ul>
       )}
     </>
@@ -816,7 +806,7 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
       {q ? <>no {lang ? `${languageName(lang)} ` : ''}song matches “{q}”. </> : <>no {lang ? `${languageName(lang)} ` : ''}songs here yet. </>}
       {q && (
         <><a href={youtubeSearch(q)} target="_blank" rel="noreferrer" className="text-main underline underline-offset-2">search on YouTube ↗</a>
-          {' '}— then paste the song’s link in “search or add a song” to add it.</>
+          {' '}— then paste the song’s YouTube link in “search or add a song” to add it.</>
       )}
     </div>
   )
@@ -975,7 +965,7 @@ function Hero({ onSearch }: { onSearch: () => void }) {
           What are we <span className="accent-text">singing</span> today?
         </h1>
         <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 sm:gap-x-5 -ml-0.5 sm:ml-0 sm:mb-1.5">
-          <button type="button" onClick={onSearch} aria-label="search songs, upload one or paste a link"
+          <button type="button" onClick={onSearch} aria-label="search songs, upload one or paste a YouTube link"
             className="group flex items-center gap-2 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
             <Search size={16} className="text-text/80 group-hover:text-main transition-colors" />
             <span>search or add a song</span>
@@ -1028,7 +1018,7 @@ function SearchPopup({ onClose, children }: { onClose: () => void; children: Rea
         style={room ? { maxHeight: `calc(${room}px - max(24px, env(safe-area-inset-top) + 12px))` } : undefined}
         className="modal-in modal-card w-full sm:max-w-2xl max-h-[calc(100dvh-24px)] sm:max-h-[76vh] overflow-y-auto overscroll-contain rounded-2xl shadow-2xl p-3 sm:p-4">
         <div className="flex items-center justify-between mb-2.5 px-1">
-          <span className="text-[11px] tracking-wide text-sub">search, upload or paste a link</span>
+          <span className="text-[11px] tracking-wide text-sub">search, upload or paste a YouTube link</span>
           <button type="button" onClick={onClose} aria-label="close" className="w-7 h-7 -mr-1 rounded-full text-sub hover:text-text flex items-center justify-center"><X size={15} /></button>
         </div>
         {children}

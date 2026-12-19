@@ -5,16 +5,16 @@ import { analyzer, type CatalogItem, type LinkSong } from '../api/analyzer'
 import { formatTime } from '../lib/music'
 import { searchSongs } from '../lib/songSearch'
 import { tidyTitle } from '../lib/titles'
-import { songLink } from '../lib/songLinks'
+import { songLink, YOUTUBE_ONLY } from '../lib/songLinks'
 import { youtubeSearch } from '../lib/library'
 import { cx, Tip, usePhone } from './ui'
 
 /**
  * The start box: type a song or a singer to find it among the songs Lemody already
- * has (they open straight away, ▶ plays 10 seconds first) — or paste a link: a song
- * file (Drive, Dropbox, …) is analysed on this device; a YouTube link to a song that's
- * already here opens it; any other site's link can be sent to Lemody to add. A few
- * words from the lyrics find the song too, spelled any way ("From the lyrics").
+ * has (they open straight away, ▶ plays 10 seconds first) — or paste a YouTube link:
+ * a song that's already here opens, another one can be sent to Lemody to add. Any other
+ * link is turned away. A few words from the lyrics find the song too, spelled any way
+ * ("From the lyrics").
  */
 /**
  * Songs whose lyrics contain what's typed (two words or more, spelled any way): asked of
@@ -47,7 +47,7 @@ export function withLyricHits<T extends { id: string }>(named: T[], pool: T[], h
   return [...named, ...extra]
 }
 
-export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, onLink, onAsk, onTyping, actions, autoFocus }: {
+export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, onAsk, onTyping, actions, autoFocus }: {
   catalog: CatalogItem[]
   /** the song list is still on its way */
   loading: boolean
@@ -57,9 +57,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
   opening: string | null
   disabled: boolean
   onOpen: (id: string) => void
-  /** a song file link: analysed on this device */
-  onLink: (url: string) => void
-  /** a link from a site that doesn't let Lemody use it: Lemody adds it by hand */
+  /** a YouTube link to a song that isn't here yet: Lemody adds it by hand */
   onAsk: (url: string) => void
   /** something is typed: the results take the song list's place */
   onTyping?: (typing: boolean) => void
@@ -75,9 +73,9 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
   const link = songLink(q)
   const vid = link?.kind === 'youtube' ? link.videoId : null
   const byId = vid ? catalog.find((c) => c.id === `yt-${vid}`) : undefined
-  // a link from a site we can't take songs from: is it exactly a song we already have?
+  // a YouTube link to a song that isn't stored under that video: is it one we already have?
   // Songs with the same name are only suggested (they may be a cover or another version).
-  const askable = !!link && link.kind !== 'file' && !byId
+  const askable = link?.kind === 'youtube' && !byId
   const [matched, setMatched] = useState<{ url: string; song: LinkSong | null; similar: LinkSong[] } | null>(null)
   useEffect(() => {
     if (!askable || !link) return
@@ -94,8 +92,8 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
   const checked = matched && link && matched.url === link.url ? matched : null
   const known = byId ?? (checked?.song ? { id: checked.song.id, title: checked.song.title } : undefined)
   const checking = askable && !checked
-  const locked = askable && checked && !checked.song ? (link?.kind === 'locked' ? link.site : 'YouTube') : null
-  const similar = locked && checked ? checked.similar : []
+  const missing = askable && !!checked && !checked.song
+  const similar = missing && checked ? checked.similar : []
   const named = useMemo(() => (link ? [] : searchSongs(catalog, q)), [catalog, q, link])
   const { hits: lyricHits, pending: lyricsPending } = useLyricHits(link ? '' : q)
   const found = useMemo(() => {
@@ -117,7 +115,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
     if (link) {
       preview.stop()
       if (known) return onOpen(known.id)
-      if (link.kind === 'file') return onLink(link.url)
+      if (link.kind === 'other') return // the alert under the box says why
       return onAsk(link.url)
     }
     const pick = found[sel]
@@ -152,7 +150,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
             else if (e.key === 'Escape') setQ('')
           }}
           disabled={disabled}
-          placeholder={phone ? 'song, singer or link' : 'search a song or singer — or paste a link'}
+          placeholder={phone ? 'song, singer or YouTube link' : 'search a song or singer — or paste a YouTube link'}
           aria-label="search songs or paste a link"
           className={cx('w-full bg-transparent rounded-xl pl-11 py-2.5 sm:py-3.5 text-[16px] sm:text-[15px] text-text placeholder:text-sub outline-none', link ? 'pr-28' : typed ? 'pr-9' : 'pr-3')}
         />
@@ -163,11 +161,11 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
               <X size={14} />
             </button>
           )}
-          {link && (known || link.kind === 'file') && (
+          {link && known && (
             <button type="submit" disabled={disabled || busy}
               className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium rounded-lg bg-main text-bg disabled:opacity-60">
               {busy && <Loader2 size={12} className="animate-spin" />}
-              {busy ? 'checking' : known ? 'open' : 'analyse'}
+              {busy ? 'checking' : 'open'}
             </button>
           )}
         </span>
@@ -182,12 +180,12 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
         <p className="mt-2 px-1 text-[11px] text-sub fade-in">Already in Lemody: <span className="text-text">{known.title}</span>
           {checked?.song?.artist && <span> · {checked.song.artist}</span>}</p>
       )}
-      {link?.kind === 'file' && (
-        <p className="mt-2 px-1 text-[11px] text-sub fade-in">A song file from {link.from} — analysed on your device.</p>
+      {link?.kind === 'other' && (
+        <p role="alert" className="mt-2 surface rounded-xl p-3 text-[13px] text-error fade-in">{YOUTUBE_ONLY}</p>
       )}
-      {locked && link && (
+      {missing && link && (
         <div className="mt-2 surface rounded-xl p-3 fade-in">
-          <p className="text-[13px] text-text">{locked} doesn’t let Lemody use its songs.</p>
+          <p className="text-[13px] text-text">This song isn’t in Lemody yet.</p>
           <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button type="button" disabled={disabled || busy} onClick={() => onAsk(link.url)}
               className="flex items-center gap-1.5 rounded-full bg-main text-bg text-xs font-medium px-4 py-1.5 disabled:opacity-60">
@@ -253,8 +251,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
             <ResultSkeleton />
           ) : (
             <div className="px-3 py-3 text-[13px] text-sub leading-relaxed">
-              <span className="text-text">No “{q.trim()}” in Lemody yet.</span> Upload the song, or paste a link to it here —
-              from any site.{' '}
+              <span className="text-text">No “{q.trim()}” in Lemody yet.</span> Upload the song, or paste its YouTube link here.{' '}
               <a href={youtubeSearch(q)} target="_blank" rel="noreferrer" className="text-main underline underline-offset-2 whitespace-nowrap">search on YouTube ↗</a>
             </div>
           )}

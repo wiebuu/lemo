@@ -395,7 +395,7 @@ export const analyzer = {
   fulfilRequest: (songId: string, target: string) =>
     fetch(`/api/requests/${songId}/fulfil`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ target }) })
       .then((r) => json<{ ok: boolean }>(r)),
-  /** A link from YouTube, Spotify, …: the song Lemody already has for it (maybe another upload of it), or null. */
+  /** A YouTube link: the song Lemody already has for it (maybe another upload of it), or null. */
   matchLink: (url: string) =>
     fetch(`/api/songs/match?${new URLSearchParams({ url })}`).then((r) => json<LinkMatch>(r)),
   cancelRequest: (id: string) => fetch(`/api/requests/${id}`, { method: 'DELETE' }).then((r) => json<{ ok: boolean }>(r)),

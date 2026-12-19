@@ -5,10 +5,10 @@ import { early } from '../lib/staleBuild'
 import { ExternalLink, Link2, Play, Plus, Upload, X } from 'lucide-react'
 import { analyzer, type RequestBoard } from '../api/analyzer'
 import { useAuth } from '../auth/firebase'
-import { songLink } from '../lib/songLinks'
+import { songLink, YOUTUBE_ONLY } from '../lib/songLinks'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
-import { cx, InfoTip, Pager, usePaged } from '../components/ui'
+import { InfoTip, Pager, usePaged } from '../components/ui'
 import { SingerName } from '../components/SingerName'
 import { navigate } from './router'
 import { noteRequested, notifications } from '../state/notifications'
@@ -42,18 +42,20 @@ function Who({ names, usernames }: { names: string[]; usernames?: (string | null
   )
 }
 
+/** Old requests can be from other sites; new ones are YouTube only. */
 function site(url: string): string {
-  const l = songLink(url)
-  if (l?.kind === 'youtube') return 'YouTube'
-  if (l?.kind === 'locked') return l.site
-  if (l?.kind === 'file') return l.from
-  return 'a link'
+  if (songLink(url)?.kind === 'youtube') return 'YouTube'
+  try {
+    return new URL(url).hostname.replace(/^www\.|^open\./, '')
+  } catch {
+    return 'a link'
+  }
 }
 
 /**
  * Coming soon: every song people asked Lemody to add, who asked and when — and the ones
- * added this week. Anyone whose device can analyse songs can add one for everyone now:
- * the link itself when it's a song file (Drive, Dropbox …), otherwise their own copy.
+ * added this week. Anyone whose device can analyse songs can add one for everyone now,
+ * from their own copy of the song.
  */
 export function ComingPage() {
   const auth = useAuth()
@@ -100,8 +102,7 @@ export function ComingPage() {
         <InfoTip>
           <div>They’re added within a week, or right now if you help.</div>
           <div className="mt-2">
-            Got a good laptop or computer? Analyse a song on it and it’s added for everyone who asked. Song-file links are analysed
-            straight from the link; for YouTube, Spotify and the rest, use your own copy of the song.
+            Got a good laptop or computer? Analyse your own copy of the song on it and it’s added for everyone who asked.
           </div>
         </InfoTip>
       </div>
@@ -135,7 +136,6 @@ export function ComingPage() {
           <ul className="not-prose border-t border-line" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {waiting.items.map((r) => {
               const t = tidyTitle(r.title ?? '', r.artist ?? '')
-              const fileLink = songLink(r.url)?.kind === 'file'
               const here = running?.songId === r.songId
               return (
                 <li key={r.songId} className="border-b border-line py-2.5" style={{ margin: 0, padding: undefined }}>
@@ -153,15 +153,11 @@ export function ComingPage() {
                       <button type="button" disabled={!!running}
                         onClick={() => {
                           setThanks(null)
-                          if (fileLink) setRunning({ songId: r.songId, src: r.url })
-                          else {
-                            picking.current = r.songId
-                            pick.current?.click()
-                          }
+                          picking.current = r.songId
+                          pick.current?.click()
                         }}
-                        className={cx('shrink-0 rounded-full text-[11px] sm:text-xs font-medium px-3 py-1.5 flex items-center gap-1.5 disabled:opacity-40',
-                          fileLink ? 'bg-main text-bg' : 'bg-main/15 text-main hover:bg-main/25')}>
-                        {fileLink ? <><Play size={11} className="fill-current" /> analyse it</> : <><Upload size={11} /> use my copy</>}
+                        className="shrink-0 rounded-full text-[11px] sm:text-xs font-medium px-3 py-1.5 flex items-center gap-1.5 disabled:opacity-40 bg-main/15 text-main hover:bg-main/25">
+                        <Upload size={11} /> use my copy
                       </button>
                     )}
                   </div>
@@ -212,7 +208,7 @@ export function ComingPage() {
   )
 }
 
-/** Paste a link to a song (YouTube, Spotify, …): it joins the list, and it's in your songs once added. */
+/** Paste a song's YouTube link: it joins the list, and it's in your songs once added. */
 export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: () => void }) {
   const [url, setUrl] = useState('')
   const [state, setState] = useState<{ kind: 'idle' | 'sending' } | { kind: 'done'; title: string } | { kind: 'ready'; id: string } | { kind: 'error'; message: string }>({ kind: 'idle' })
@@ -239,7 +235,7 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
   }, [onClose])
   const link = songLink(url)
   const send = async () => {
-    if (!link) return setState({ kind: 'error', message: 'That doesn’t look like a link — copy it from the share button of YouTube, Spotify or wherever the song is.' })
+    if (link?.kind !== 'youtube') return setState({ kind: 'error', message: YOUTUBE_ONLY })
     setState({ kind: 'sending' })
     try {
       const r = await analyzer.requestSong(url.trim())
@@ -284,12 +280,12 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
           </>
         ) : (
           <>
-            <p className="mt-1 text-[12.5px] text-sub leading-relaxed">Paste the song’s link from YouTube, Spotify, JioSaavn or anywhere else.</p>
+            <p className="mt-1 text-[12.5px] text-sub leading-relaxed">Paste the song’s YouTube link (from the share button on YouTube).</p>
             <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); void send() }}>
               <span className="flex-1 min-w-0 flex items-center gap-2 rounded-xl surface px-3">
                 <Link2 size={15} className="text-sub shrink-0" />
                 <input ref={input} value={url} onChange={(e) => { setUrl(e.target.value); if (state.kind === 'error') setState({ kind: 'idle' }) }}
-                  inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://…"
+                  inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://youtu.be/…"
                   className="flex-1 min-w-0 h-11 bg-transparent text-[14px] text-text outline-none placeholder:text-sub/70" />
               </span>
               <button type="submit" disabled={!url.trim() || state.kind === 'sending'}
@@ -297,10 +293,8 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
                 {state.kind === 'sending' ? 'sending…' : 'send'}
               </button>
             </form>
-            {link?.kind === 'file' && (
-              <p className="mt-2 text-[11.5px] text-sub">That’s a song file ({link.from}): you can also add it yourself right away from the home page.</p>
-            )}
-            {state.kind === 'error' && <p className="mt-2 text-[12px] text-error">{state.message}</p>}
+            {link?.kind === 'other' && state.kind !== 'error' && <p role="alert" className="mt-2 text-[12px] text-error">{YOUTUBE_ONLY}</p>}
+            {state.kind === 'error' && <p role="alert" className="mt-2 text-[12px] text-error">{state.message}</p>}
           </>
         )}
       </div>

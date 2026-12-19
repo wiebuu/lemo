@@ -27,7 +27,7 @@ interface Step {
 
 const STEPS: Step[] = [
   { on: 'home', target: '[data-tour="featured"]', title: 'Songs people know', body: 'The best-known songs in your language, in a new order each visit. Swipe sideways for more, or tap ▷ to watch 10 seconds.' },
-  { on: 'home', target: 'button[aria-label="search songs, upload one or paste a link"]', title: 'Find any song', body: 'Search by title, artist or a line of the lyrics. You can also paste a YouTube link to add a song that isn’t here yet.' },
+  { on: 'home', target: 'button[aria-label="search songs, upload one or paste a YouTube link"]', title: 'Find any song', body: 'Search by title, artist or a line of the lyrics. You can also paste a YouTube link to add a song that isn’t here yet.' },
   { on: 'home', target: '[data-tour="featured"] button[aria-label^="sing "]', title: 'Open a song', body: 'Let’s try one. Tap this song to open it.', press: true, hint: 'Tap the song' },
   { on: 'song', target: '[aria-label^="pitch graph"]', title: 'The pitch graph', body: 'Time moves right to left past the line in the middle. The grey line is how the original singer sings; higher on the graph means a higher note.' },
   { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song: its video starts, and the melody moves across the graph. Press it again to pause.', press: true, hint: 'Tap play' },

@@ -156,9 +156,10 @@ class UserDataTests(unittest.TestCase):
         self.assertEqual(userdata.untold_requests(), [])
 
     def test_a_link_from_another_site_is_delivered_as_the_song_picked_for_it(self):
-        with mock.patch.object(server, "_oembed", return_value=("Kesariya", None)):
-            r = self.call("POST", "/api/requests", data={"url": "https://open.spotify.com/track/abc123"}).json()
-        self.assertTrue(r["id"].startswith("rq-"))
+        # asked for before only YouTube links were accepted
+        self.call("GET", "/api/me")
+        r = {"id": "rq-0123456789abcdef"}
+        userdata.request_song("alice", r["id"], "https://open.spotify.com/track/abc123", "Kesariya", None)
         self.assertIsNone(userdata.pending_requests()[0]["target"])  # nothing to add yet
         userdata.set_target(r["id"], "yt-AbCdEfGhIjK")
         with mock.patch.object(server.remote, "has", return_value=True):
@@ -168,9 +169,9 @@ class UserDataTests(unittest.TestCase):
     def test_everyone_sees_what_is_coming_and_anyone_can_analyse_it_for_them(self):
         self.call("GET", "/api/me")  # profiles (names shown with the request)
         self.call("GET", "/api/me", who="b")
-        with mock.patch.object(server, "_oembed", return_value=("Kesariya", "Arijit Singh")):
-            r = self.call("POST", "/api/requests", data={"url": "https://open.spotify.com/track/abc123"}).json()
-            self.call("POST", "/api/requests", who="b", data={"url": "https://open.spotify.com/track/abc123"})
+        r = {"id": "rq-0123456789abcdef"}
+        for uid in ("alice", "bob"):
+            userdata.request_song(uid, r["id"], "https://open.spotify.com/track/abc123", "Kesariya", "Arijit Singh")
         board = self.call("GET", "/api/requests/all", who="b").json()
         [p] = board["pending"]
         self.assertEqual((p["title"], p["people"], p["names"], p["mine"]), ("Kesariya", 2, ["Alice", "Bob"], True))
@@ -187,6 +188,11 @@ class UserDataTests(unittest.TestCase):
         board = self.call("GET", "/api/requests/all").json()
         self.assertEqual(board["pending"], [])
         self.assertEqual((board["added"][0]["target"], board["added"][0]["helper"]), (target, "Bob"))
+
+    def test_only_youtube_links_can_be_asked_for(self):
+        for url in ("https://open.spotify.com/track/abc123", "https://drive.google.com/file/d/x/view", "https://www.youtube.com/@channel"):
+            self.assertEqual(self.call("POST", "/api/requests", data={"url": url}).status_code, 400, url)
+        self.assertEqual(userdata.pending_requests(), [])
 
     def test_a_request_can_be_cancelled(self):
         with mock.patch.object(server, "_oembed", return_value=(None, None)):

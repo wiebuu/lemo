@@ -1,3 +1,4 @@
+import { levelName } from './levels'
 import { useEffect, useRef } from 'react'
 import { Crown, Globe, Lock, LogIn, Pause, Play, X } from 'lucide-react'
 import { studio } from '../state/studio'
@@ -60,10 +61,10 @@ export function TopCelebration() {
     <>
       <div ref={layer} className="fixed inset-0 z-[60] pointer-events-none overflow-hidden" aria-hidden />
       {show && top && (
-        <div role="status" aria-label={`#${top.rank} in today's top`}
+        <div role="status" aria-label={`#${top.rank} on today's ${levelName(top.level)} board`}
           className="toast-in fixed z-50 left-1/2 -translate-x-1/2 bottom-24 sm:bottom-28 max-w-[calc(100vw-2rem)] flex items-center gap-1.5 sm:gap-2 rounded-full surface shadow-lg pl-3 pr-1.5 py-1.5 text-xs whitespace-nowrap">
           <Crown size={14} className="text-main shrink-0" />
-          <span className="font-medium text-text">#{top.rank} today</span>
+          <span className="font-medium text-text">#{top.rank} today on {levelName(top.level)}</span>
           {top.guest ? (
             <>
               <span className="text-sub hidden sm:inline">· as a guest singer</span>

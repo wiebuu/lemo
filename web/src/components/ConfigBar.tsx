@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react'
-import {
-  Languages, Palette,
-  AudioLines, AudioWaveform, Clock, Wind, Crosshair, Gauge, Minus, Plus, SignalHigh, SignalLow, SignalMedium, SlidersHorizontal, Spline, Target, Waves,
-} from 'lucide-react'
+import { Languages, Palette, AudioLines, AudioWaveform, Clock, Wind, Crosshair, Gauge, Minus, Plus, SlidersHorizontal, Spline, Target, Waves } from 'lucide-react'
+import { LEVELS } from './levels'
 import type { LyricsScript } from '../state/persist'
 import { nextTint, tintDot } from '../lib/tint'
 import { studio } from '../state/studio'
@@ -20,13 +18,6 @@ const DETAILS = [
   { id: 'smooth' as const, icon: Spline, tip: 'Calm lines, easiest to follow.' },
   { id: 'natural' as const, icon: Waves, tip: 'Keeps vibrato and slides.' },
   { id: 'detailed' as const, icon: AudioWaveform, tip: 'Every tiny movement.' },
-]
-
-/** How close counts as "on the line". Beginners see levels, not cents. */
-export const LEVELS = [
-  { cents: 100, icon: SignalLow, name: 'easy', tip: 'Within one piano key counts as on the line.' },
-  { cents: 50, icon: SignalMedium, name: 'normal', tip: 'Within half a piano key.' },
-  { cents: 25, icon: SignalHigh, name: 'strict', tip: 'Within a quarter of a piano key.' },
 ]
 
 /**

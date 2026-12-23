@@ -283,7 +283,7 @@ function ResultSkeleton() {
 export type Preview = ReturnType<typeof usePreview>
 
 /** ▶ — 10 seconds of the song, with a ring that fills while it plays. */
-export function PreviewButton({ id, has, preview }: { id: string; has: boolean; preview: Preview }) {
+export function PreviewButton({ id, has, preview, over }: { id: string; has: boolean; preview: Preview; /** it sits on a song's picture */ over?: boolean }) {
   const playing = preview.playing === id
   const loading = preview.loading === id
   return (
@@ -294,7 +294,7 @@ export function PreviewButton({ id, has, preview }: { id: string; has: boolean; 
         onClick={(e) => (playing && !loading ? preview.stop() : preview.play(id, e.currentTarget))}
         aria-label={playing && !loading ? 'stop preview' : 'watch a 10-second preview'}
         className={cx('relative w-7 h-7 rounded-full flex items-center justify-center transition-colors disabled:opacity-30',
-          playing ? 'bg-main text-bg' : 'bg-sub-alt text-text hover:bg-main hover:text-bg')}
+          playing ? 'bg-main text-bg' : over ? 'bg-black/50 text-white hover:bg-main hover:text-bg' : 'bg-sub-alt text-text hover:bg-main hover:text-bg')}
       >
         {loading ? <Loader2 size={13} className="animate-spin" /> : playing ? <Pause size={12} /> : <Play size={12} className="ml-0.5" />}
         {playing && (

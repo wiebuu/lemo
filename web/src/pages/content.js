@@ -5,8 +5,8 @@
 
 export const SITE = 'https://www.lemodysounds.online'
 export const EMAIL = 'wiecodes@gmail.com'
-export const UPDATED = '15 December 2026'
-export const UPDATED_ISO = '2026-12-15'
+export const UPDATED = '23 December 2026'
+export const UPDATED_ISO = '2026-12-23'
 
 import { MORE_GUIDES } from './guides-more.js'
 
@@ -146,7 +146,7 @@ ${faqHtml(HELP_FAQ)}
 
 <h2>Today’s top</h2>
 <p><b>Your consent.</b> The first time a take of yours is good enough for today’s top, Lemody asks. You tick that you’re 13 or older and agree, and only then is your result listed and your recording stored for that day as described below. If you say no, nothing is uploaded and you aren’t asked again. You can change your mind any time in Settings → scoring → today’s top, and withdraw consent by writing to ${mail}.</p>
-<p>If a take scores among the best 100 of the day, it is shown on <a href="/top">today’s top</a> with your Lemody username and photo (as “a guest singer” if you’re not signed in), the song, your result and your pitch line. Your recording of that take is stored too, so you can play it back and download your cover; it stays private (only you, and Lemody’s administrator reviewing today’s top, can hear it) unless you choose to let others hear it. Takes are deleted when they drop out of the 100, and all takes are deleted at the end of the day (midnight, India time). To stay off the board, choose Settings → scoring → today’s top → don’t share.</p>
+<p>If a take scores among the best 100 of the day on its difficulty, it is shown on <a href="/top">today’s top</a> with your Lemody username and photo (as “a guest singer” if you’re not signed in), the song, your result and your pitch line. Your recording of that take is stored too, so you can play it back and download your cover; it stays private (only you, and Lemody’s administrator reviewing today’s top, can hear it) unless you choose to let others hear it. Takes are deleted when they drop out of the 100, and all takes are deleted at the end of the day (midnight, India time). To stay off the board, choose Settings → scoring → today’s top → don’t share.</p>
 
 <h2>Songs</h2>
 <p>A song added by YouTube link is analysed once and the result is stored, so it opens instantly for everyone. Others can find it in search but can’t see who added it. An audio file you upload is stored for you only, and deleted when you remove it from your list.</p>
@@ -169,7 +169,7 @@ ${faqHtml(HELP_FAQ)}
 <h2>Other services</h2>
 <ul>
 <li><b>Google / Firebase</b> — sign-in and the database.</li>
-<li><b>YouTube</b> — songs added by link are played through YouTube’s embedded player, so YouTube serves the video and sound. Lemody uses YouTube API Services, and by using Lemody you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. YouTube (Google) may set cookies and collect data such as your IP address and what you watch when a video or preview plays: see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can manage or revoke what YouTube holds through the <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Songs analysed from YouTube links are also processed to draw their melody.</li>
+<li><b>YouTube</b> — songs added by link are played through YouTube’s embedded player, so YouTube serves the video and sound. Lemody uses YouTube API Services, and by using Lemody you agree to be bound by the <a href="https://www.youtube.com/t/terms">YouTube Terms of Service</a>. YouTube (Google) may set cookies and collect data such as your IP address and what you watch when a video or preview plays. The pictures beside songs are YouTube’s own thumbnails, so they load from YouTube (without cookies) when a list of songs shows. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. You can manage or revoke what YouTube holds through the <a href="https://security.google.com/settings/security/permissions">Google security settings</a>. Songs analysed from YouTube links are also processed to draw their melody.</li>
 <li><b>Lyrics sources</b> (LRCLIB, NetEase, lyrics.ovh, YouTube captions) — receive a song’s title, singer and length when lyrics are looked up. Nothing about you.</li>
 </ul>
 <p>We don’t sell your personal data.</p>
@@ -404,7 +404,7 @@ ${tryIt('Take the singing test')}
 <li>Warm up for a few minutes first. See the <a href="/guides/daily-vocal-practice-routine">daily practice routine</a>.</li>
 </ul>
 <h2>Make the board</h2>
-<p>The best 100 takes of the day go on <a href="/top">today’s top</a>. Sing at least 10 seconds of a song to qualify; any score counts.</p>
+<p>The best 100 takes of the day on each difficulty go on the <a href="/top">leaderboard</a>: easy, normal and strict each have their own, so you’re only ranked against takes sung on the same one. Sing at least 10 seconds of a song to qualify; any score counts.</p>
 <h2>Questions</h2>`,
   },
 

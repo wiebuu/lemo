@@ -22,7 +22,9 @@ import { sfx } from '../lib/sfx'
 const AnalyseChoice = lazy(early(() => import('./DeviceAnalysis').then((m) => ({ default: m.AnalyseChoice }))))
 const DeviceRun = lazy(early(() => import('./DeviceAnalysis').then((m) => ({ default: m.DeviceRun }))))
 const TooWeak = lazy(early(() => import('./DeviceAnalysis').then((m) => ({ default: m.TooWeak }))))
+import { Cover } from './Cover'
 import { FeaturedShelf } from './FeaturedShelf'
+import { Leaders } from './Leaders'
 import { shelfLanguages, visitorHome } from '../lib/region'
 import { LikeButton } from './Like'
 import { Plays, PreviewButton, useLyricHits, usePreview, withLyricHits } from './SongSearch'
@@ -287,8 +289,8 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
   )
 
   return (
-    <div className={cx('w-full', inline && 'max-w-3xl mx-auto my-auto max-h-full min-h-0 flex flex-col')}>
-      {inline && <Hero onSearch={() => setSearching(true)} />}
+    <div className={cx('w-full', inline && 'max-w-5xl mx-auto my-auto max-h-full min-h-0 flex flex-col')}>
+      {inline && <Hero songs={catalog.length} onSearch={() => setSearching(true)} />}
       {!inline && searchBox}
       {inline && searching && <SearchPopup onClose={() => setSearching(false)}>{searchBox}</SearchPopup>}
 
@@ -451,12 +453,12 @@ const LOCAL_MIN = 4
 const langOf = (f: FeaturedItem) => f.lang ?? (f.group === 'garhwali' ? 'gw' : f.group === 'hindi' ? 'hi' : 'en')
 /** curated groups that belong on their language's shelf (others, like an artist's own, don't) */
 const SHELF_GROUPS = new Set(['garhwali', 'hindi', 'english'])
-/** Explore: 15 songs to a page, the most sung first (of the language picked); the page buttons go further */
-const EXPLORE_TOP = 15
+/** Explore: 16 songs to a page (two columns on a computer), the most sung first (of the language picked); the page buttons go further */
+const EXPLORE_TOP = 16
 
 /**
  * Featured songs live on the server for everyone, in short lists: garhwali,
- * hindi, english. Explore has every song, 15 to a page, the most sung first. "your songs" are the ones you added
+ * hindi, english. Explore has every song, 16 to a page, the most sung first. "your songs" are the ones you added
  * (kept in your account; the songs themselves live on Lemody's server).
  */
 function SongList({ featured, catalog, online, canPrepare, requests, onCancelRequest, fill, opening, loading, onOpen, onFetch, onPrepare, onRemove }: {
@@ -542,7 +544,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   // Lemody's own order for explore: most results first, then the newest (as it always was)
   const exploreBase = useMemo(() => [...catalog].sort((a, b) => (b.plays ?? 0) - (a.plays ?? 0) || (b.addedAt ?? 0) - (a.addedAt ?? 0)), [catalog])
   const exploreAll = useMemo(() => inLanguage(exploreBase, shownLang), [exploreBase, shownLang])
-  // every song, in the order picked (the most sung first by default), 15 to a page
+  // every song, in the order picked (the most sung first by default), 16 to a page
   const exploreSorted = useMemo(() => sortSongs(exploreAll, sort), [exploreAll, sort])
   // for you: the songs that fit your voice (from the voice test), best first
   const voice = useVoice()
@@ -617,8 +619,8 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   const idle = waiting.length > 0 && waiting.every((f) => !f.stage || f.stage === 'failed' || f.stage === 'cancelled')
 
   return (
-    <div className={cx('mt-3 sm:mt-8', fill && 'flex-1 min-h-0 flex flex-col')}>
-      <div className="flex items-center gap-2 mb-3 h-8 shrink-0 text-xs">
+    <div className={cx(fill ? 'flex-1 min-h-0 flex flex-col' : 'mt-3 sm:mt-8')}>
+      <div className="flex items-center gap-2 mb-3 h-8 shrink-0 text-[12.5px] sm:text-[13.5px]">
         {searching || find ? (
           <ListSearch value={find} onChange={setFind} label={findLabel} onClose={closeFind} />
         ) : (
@@ -693,13 +695,14 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
             </div>
           )
         ) : show === 'featured' && featuredLoading ? (
-          <SkeletonRows />
+          <SkeletonShelves />
         ) : show === 'featured' ? (
           <>
             {shelves.filter((g) => g.items.length).map((g, i) => (
               // the first shelf is where the tour starts
               <div key={g.id} data-tour={i === 0 ? 'featured' : undefined}>
-                <FeaturedShelf label={g.label} items={g.items} counts={byId} opening={opening} preview={preview} onOpen={(id) => { preview.stop(); onOpen(id) }} />
+                <FeaturedShelf label={g.label} items={g.items} counts={byId} opening={opening} preview={preview} onOpen={(id) => { preview.stop(); onOpen(id) }}
+                  onAll={() => { preview.stop(); pick({ lang: g.id }); setTab('explore') }} />
               </div>
             ))}
             {!shelves.some((g) => g.items.length) && shownLang && (
@@ -718,10 +721,11 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
           </>
         ) : own.length || requests.length ? (
           <>
-          <ol className="flex flex-col">
+          <ol className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-8">
             {minePage.items.map((row) => row.kind === 'request' ? ((r) => (
-              <li key={r.songId} className="group grid grid-cols-[1.75rem_1fr_auto_auto] items-baseline gap-3 px-2 py-1.5 rounded-lg">
+              <li key={r.songId} className="group grid grid-cols-[1.4rem_auto_minmax(0,1fr)_auto_auto] items-center gap-2.5 px-2 py-1.5 rounded-xl">
                 <span className="text-[11px] text-sub">··</span>
+                <Cover id={r.songId} className="w-11 rounded-lg opacity-60" />
                 <span className="min-w-0 truncate text-[14px] text-sub" title={r.title ?? ''}>{r.title ?? 'requested song'}</span>
                 <span className="text-[11px] text-main">requested · within a week</span>
                 <Tip tip="cancel this request" className="self-center flex">
@@ -734,8 +738,9 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
             ))(row.r) : ((it, n) => (
               <Fragment key={it.id}>
               {it.line && !(n > 0 && ownShown[n - 1]?.line) && <FromLyrics />}
-              <li className="track group grid grid-cols-[1.75rem_1fr_auto_auto] items-baseline gap-3 px-2 py-1.5 rounded-lg">
+              <li className="track group grid grid-cols-[1.4rem_auto_minmax(0,1fr)_auto_auto] items-center gap-2.5 px-2 py-1.5 rounded-xl">
                 <span className="text-[11px] text-sub tabular-nums">{String(n + 1).padStart(2, '0')}</span>
+                <Cover id={it.id} className="w-11 rounded-lg" />
                 <button
                   type="button"
                   disabled={!online || !!opening}
@@ -777,7 +782,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   )
 }
 
-/** Songs (already filtered and sorted), 20 to a page; a search ranks by how well they match. */
+/** Songs (already filtered and sorted), a page at a time; a search ranks by how well they match. */
 function Explore({ songs: list, loading, find, lang, sort, opening, online, onOpen, notes }: {
   songs: CatalogItem[]
   /** a word per song instead of its counts (for you: how well it fits your voice) */
@@ -812,24 +817,26 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
   const songs = page.items.map((c) => ({ ...c, ...tidyTitle(c.title, c.artist) }))
   return (
     <div>
-      <ol className="flex flex-col">
+      <ol className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-8">
         {songs.map((it, i) => {
           const n = page.offset + i
           return (
             <Fragment key={it.id}>
             {it.line && !songs[i - 1]?.line && <FromLyrics />}
-            <li className="track group grid grid-cols-[1.75rem_2rem_1fr_auto_auto_auto] items-center gap-2 px-2 py-1 rounded-lg">
+            <li className="track group grid grid-cols-[1.4rem_auto_minmax(0,1fr)_auto_auto_auto] items-center gap-2.5 px-2 py-1.5 rounded-xl">
               <span className={cx('text-[11px] tabular-nums', n < 3 && !q && sort !== 'lemody' && (it.views || it.sung) ? 'text-main font-medium' : 'text-sub')}>{String(n + 1).padStart(2, '0')}</span>
-              <PreviewButton id={it.id} has={canPreview(it.id)} preview={preview} />
-              <button type="button" disabled={!online || !!opening} onClick={() => { preview.stop(); onOpen(it.id) }} className="min-w-0 text-left truncate">
-                <span className="text-[14px] font-medium text-text group-hover:text-main">{it.title}</span>
-                {it.artist && <span className="text-[11px] text-sub ml-2">{it.artist}</span>}
-                {it.line && <span className="block text-[12px] text-sub italic truncate">“{it.line}”</span>}
+              <span className="relative shrink-0">
+                <Cover id={it.id} className="w-11 rounded-lg" />
+                <span className="absolute inset-0 flex items-center justify-center scale-90"><PreviewButton id={it.id} has={canPreview(it.id)} preview={preview} over /></span>
+              </span>
+              <button type="button" disabled={!online || !!opening} onClick={() => { preview.stop(); onOpen(it.id) }} className="min-w-0 text-left leading-tight">
+                <span className="block text-[14px] font-medium text-text group-hover:text-main truncate">{it.title}</span>
+                {it.artist && <span className="block mt-0.5 text-[11.5px] text-sub truncate">{it.artist}</span>}
+                {it.line && <span className="block mt-0.5 text-[12px] text-sub italic truncate">“{it.line}”</span>}
               </button>
               {notes ? <span className="text-[11px] text-main tabular-nums whitespace-nowrap">{notes.get(it.id)}</span> : <span className="text-[11px] text-sub tabular-nums whitespace-nowrap">
-                <span className="hidden sm:inline">{countsLine(it)}</span>
-                {/* phones: only the number it's sorted by */}
-                <span className="sm:hidden">{sort === 'sung' ? (it.sung ? `${shortCount(it.sung)} sung` : '') : it.views ? shortCount(it.views) : ''}</span>
+                {/* only the number it's sorted by: the name needs the room */}
+                <span title={countsLine(it)}>{sort === 'sung' ? (it.sung ? `${shortCount(it.sung)} sung` : '') : it.views ? shortCount(it.views) : ''}</span>
               </span>}
               <LikeButton id={it.id} size={13} />
               <span className="text-[11px] text-sub tabular-nums w-9 text-right">
@@ -847,7 +854,7 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
 
 /** The heading above songs found by their lyrics (as in the big search box). */
 function FromLyrics() {
-  return <li aria-hidden className="px-2 pt-2 pb-1 text-[10px] uppercase tracking-wider text-sub">From the lyrics</li>
+  return <li aria-hidden className="lg:col-span-full px-2 pt-2 pb-1 text-[10px] uppercase tracking-wider text-sub">From the lyrics</li>
 }
 
 /** No name matched yet, and the lyrics are still being searched. */
@@ -925,62 +932,84 @@ function SkeletonRows() {
   )
 }
 
-/** Placeholder tracklist while the song lists load. */
-function ListSkeleton({ fill }: { fill?: boolean }) {
+/** Placeholder shelves: the shape of the featured ones, so nothing moves when they arrive. */
+function SkeletonShelves() {
   return (
-    <div aria-label="loading songs" className={cx('mt-8', fill && 'flex-1 min-h-0')}>
-      <div className="flex items-center gap-5 mb-4">
-        <span className="h-3 w-16 rounded skeleton" />
-        <span className="h-3 w-20 rounded skeleton" />
-        <span className="flex-1 h-px bg-line" />
-      </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-3">
-        {Array.from({ length: 8 }, (_, i) => (
-          <div key={i} className="flex items-center gap-3 px-2 py-1">
-            <span className="h-2.5 w-4 rounded skeleton" />
-            <span className="h-3 rounded skeleton" style={{ width: `${70 - (i % 4) * 11}%` }} />
+    <div aria-label="loading songs" className="overflow-hidden">
+      {[0, 1].map((n) => (
+        <div key={n} className="mb-3 sm:mb-5">
+          <span className="block h-4 w-20 rounded skeleton mb-2.5" />
+          <div className="flex gap-2.5 sm:gap-4">
+            {Array.from({ length: 8 }, (_, i) => (
+              <div key={i} className="shrink-0 w-[7.75rem] sm:w-[9.5rem]">
+                <span className="block aspect-square rounded-xl skeleton" />
+                <span className="block mt-2 h-3 w-4/5 rounded skeleton" />
+                <span className="block mt-1.5 mb-4 h-2.5 w-1/2 rounded skeleton" />
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      ))}
     </div>
   )
 }
 
-/** The start screen's headline, under a staff with a melody drifting across it — and the way into search. */
-function Hero({ onSearch }: { onSearch: () => void }) {
-  const [defs, paint] = useAccentStroke()
+/** The same while the lists' own tabs load (on the start page, over the shelves). */
+function ListSkeleton({ fill }: { fill?: boolean }) {
   return (
-    <div className="hero mb-5 sm:mb-7 shrink-0 fade-in">
-      <svg viewBox="0 0 640 46" className="hero-staff w-full h-6 mb-3 sm:h-9 sm:mb-4" aria-hidden preserveAspectRatio="none">
-        {[0, 1, 2, 3, 4].map((i) => (
-          <line key={i} x1="0" x2="640" y1={5 + i * 9} y2={5 + i * 9} stroke="var(--text)" strokeOpacity=".07" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-        ))}
-        {defs}
-        <path d="M0 34 C60 34 70 16 120 16 S190 38 250 30 S330 8 390 12 S470 34 520 22 S600 10 640 14"
-          fill="none" stroke={paint} strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-      </svg>
-      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2.5">
-        <h1 className="hero-title text-[28px] sm:text-[44px] leading-[1.05] font-semibold text-text tracking-[-0.035em]">
+    <div className={cx(fill ? 'flex-1 min-h-0 overflow-hidden' : 'mt-3 sm:mt-8')}>
+      <div className="flex items-center gap-5 mb-3 h-8">
+        <span className="h-3 w-16 rounded skeleton" />
+        <span className="h-3 w-20 rounded skeleton" />
+        <span className="flex-1 h-px bg-line" />
+      </div>
+      {fill && <div className="flex gap-1.5 mb-2.5 h-8 overflow-hidden">{Array.from({ length: 7 }, (_, i) => <span key={i} className="h-7 w-16 rounded-full skeleton shrink-0" />)}</div>}
+      <SkeletonShelves />
+    </div>
+  )
+}
+
+/**
+ * The start screen's headline, under a staff with a melody drifting across it, and the search
+ * bar (it opens the search popup). Computers: who leads the leaderboard today, beside it.
+ */
+function Hero({ songs, onSearch }: { songs: number; onSearch: () => void }) {
+  const [defs, paint] = useAccentStroke()
+  const many = songs >= 100 ? `${(Math.floor(songs / 100) * 100).toLocaleString('en')} ` : ''
+  return (
+    <div className="hero mb-4 sm:mb-7 shrink-0 fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 lg:items-center">
+      <div className="min-w-0">
+        <svg viewBox="0 0 640 46" className="hero-staff w-full h-6 mb-3 sm:h-9 sm:mb-4" aria-hidden preserveAspectRatio="none">
+          {[0, 1, 2, 3, 4].map((i) => (
+            <line key={i} x1="0" x2="640" y1={5 + i * 9} y2={5 + i * 9} stroke="var(--text)" strokeOpacity=".07" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          ))}
+          {defs}
+          <path d="M0 34 C60 34 70 16 120 16 S190 38 250 30 S330 8 390 12 S470 34 520 22 S600 10 640 14"
+            fill="none" stroke={paint} strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+        </svg>
+        <h1 className="hero-title text-[28px] sm:text-[46px] leading-[1.05] font-semibold text-text tracking-[-0.035em]">
           What are we <span className="accent-text">singing</span> today?
         </h1>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-0.5 sm:gap-x-5 -ml-0.5 sm:ml-0 sm:mb-1.5">
-          <button type="button" onClick={onSearch} aria-label="search songs, upload one or paste a YouTube link"
-            className="group flex items-center gap-2 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
-            <Search size={16} className="text-text/80 group-hover:text-main transition-colors" />
-            <span>search or add a song</span>
-          </button>
+        <button type="button" onClick={onSearch} aria-label="search songs, upload one or paste a YouTube link"
+          className="group mt-3.5 sm:mt-5 w-full h-12 sm:h-[54px] flex items-center gap-3 rounded-2xl surface pl-4 pr-2 text-left text-[14px] sm:text-[15px] text-sub hover:border-main/50 transition-colors">
+          <Search size={18} className="text-main shrink-0" />
+          <span className="flex-1 min-w-0 truncate group-hover:text-text transition-colors">Search {many}songs or paste a YouTube link</span>
+          <kbd className="hidden [@media(pointer:fine)]:flex w-8 h-8 items-center justify-center rounded-lg border border-line text-[12px] text-sub font-sans">/</kbd>
+        </button>
+        <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-0.5">
           {/* new to singing: the course is one tap away */}
-          <a href="/practice" onClick={go} className="group flex items-center gap-1.5 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
+          <a href="/practice" onClick={go} className="flex items-center gap-1.5 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
             <AudioLines size={15} className="text-main" />
             <span>learn to sing in tune</span>
           </a>
           {/* the voice test: your voice type and the songs that fit it */}
-          <a href="/voice" onClick={go} className="group flex items-center gap-1.5 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
+          <a href="/voice" onClick={go} className="flex items-center gap-1.5 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
             <MicVocal size={15} className="text-main" />
             <span>songs for your voice</span>
           </a>
         </div>
       </div>
+      <Leaders className="hidden lg:block" />
     </div>
   )
 }

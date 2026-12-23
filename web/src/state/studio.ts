@@ -41,7 +41,8 @@ import { beatAt, trackBeats } from '../lib/beats'
 import type { FxIn, FxOut } from '../audio/voiceFx.worker'
 import { persist, type Settings, type SongPrefs } from './persist'
 import type { ShareInfo } from '../lib/shareCard'
-import { packFrames, sungShare, TOP_MIN_SCORE, TOP_MIN_SECONDS, TOP_SUNG_SHARE, unpackFrames, wavOf } from '../lib/topTake'
+import { levelOf } from '../components/levels'
+import { packFrames, placeOn, sungShare, TOP_MIN_SCORE, TOP_MIN_SECONDS, TOP_SUNG_SHARE, unpackFrames, wavOf } from '../lib/topTake'
 
 export type MicState = 'off' | 'starting' | 'on' | 'error'
 
@@ -122,7 +123,7 @@ export interface Snapshot {
   /** guest: on it as "a guest singer"; seen: the guest closed the note about it */
   /** a friend's link: the score to beat on this song (0–100), until another song opens */
   challenge: number | null
-  topRank: { rank: number; id: string | null; saving: boolean; voice: 'ask' | 'sending' | 'shared' | 'private' | 'no'; guest?: boolean; seen?: boolean } | null
+  topRank: { rank: number; /** the difficulty it was sung at: each has its own board */ level: number; id: string | null; saving: boolean; voice: 'ask' | 'sending' | 'shared' | 'private' | 'no'; guest?: boolean; seen?: boolean } | null
   /** The result shown is someone's take from today's top, not yours. */
   viewing: { id: string; name: string; username?: string | null; photo: string | null; rank: number | null; hasVoice: boolean; mine?: boolean; voicePrivate?: boolean
     /** Lemody changed this take's score (the reason only for its singer / the admin) */
@@ -1423,6 +1424,11 @@ export class Studio {
     w?.(ok)
   }
 
+  /** Its place among takes of its own difficulty (the server's word if the board can't be read). */
+  private placeToday(take: Parameters<typeof placeOn>[2], fallback: number): Promise<number> {
+    return analyzer.top().then((d) => placeOn(d.entries, levelOf, take), () => fallback)
+  }
+
   private async offerToTop(songId: string, ev: Evaluation, mode: { toleranceCents: number; scoringMode: 'shape' | 'exact' }) {
     const take = this.lastTake
     const track = this.snap.track
@@ -1434,12 +1440,15 @@ export class Studio {
     // you sang along for at least a little (a tenth) of the original singer's lines in that part (not just played it)
     if (sungShare(take.frames, track.notes, take.from, take.to) < TOP_SUNG_SHARE) return
     try {
-      const { rank } = await analyzer.topCheck(score, songId)
-      if (!rank || this.lastTake !== take) return
+      const sung = { score, songId, toleranceCents: mode.toleranceCents }
+      const check = await analyzer.topCheck(score, songId, mode.toleranceCents)
+      if (!check.rank || this.lastTake !== take) return
+      const rank = await this.placeToday(sung, check.rank)
+      if (this.lastTake !== take) return
       if (!(await this.askTopConsent()) || this.lastTake !== take) return
       // a guest goes on it too, as "a guest singer" (their voice stays with them)
       const guest = !signedIn()
-      this.set({ topRank: { rank, id: null, saving: true, voice: guest ? 'no' : 'ask', guest } })
+      this.set({ topRank: { rank, level: mode.toleranceCents, id: null, saving: true, voice: guest ? 'no' : 'ask', guest } })
       const meta = {
         songId, title: track.title, artist: track.artist ?? null, score, seconds: take.to - take.from,
         from: take.from, to: take.to, start: take.start, keyOffset: ev.keyOffset,
@@ -1451,8 +1460,9 @@ export class Studio {
       // and download their cover, even if they never answer the share question; a guest's
       // stays private (only Lemody's admin, reviewing today's top, can hear it)
       if (res.rank && res.id) this.saveTopVoice(res.id, take)
+      const place = res.rank && res.id ? await this.placeToday({ ...sung, id: res.id }, res.rank) : null
       if (this.lastTake !== take) return
-      this.set({ topRank: res.rank ? { rank: res.rank, id: res.id, saving: false, voice: guest ? 'no' : 'ask', guest } : null })
+      this.set({ topRank: place ? { rank: place, level: mode.toleranceCents, id: res.id, saving: false, voice: guest ? 'no' : 'ask', guest } : null })
     } catch {
       if (this.lastTake === take) this.set({ topRank: null }) // offline etc.: it just doesn't count
     }
@@ -1582,6 +1592,7 @@ export class Studio {
     this.set({ busy: 'opening the take', error: null })
     try {
       const t = await analyzer.topTake(id)
+      const place = t.rank ? this.placeToday({ ...t, toleranceCents: t.meta.toleranceCents ?? null }, t.rank) : Promise.resolve(null) // an earlier day's take has none
       await this.loadAnalyzed(t.songId)
       const e = this.engine
       const track = this.snap.track
@@ -1605,12 +1616,13 @@ export class Studio {
       this.ghost = frames
       this.results.clear()
       this.reviewCache = null
+      const rank = await place
       // scored exactly as its singer's result was: the same number as on today's top
       const mode = { toleranceCents: t.meta.toleranceCents ?? DEFAULT_EVAL.toleranceCents, scoringMode: t.meta.scoringMode ?? 'shape' }
       this.set({
         busy: null, canReplay: true, lastResult: withScoreChange(this.topEval(take, track, mode), t), resultsView: 'results',
         resultMode: mode,
-        viewing: { id: t.id, name: t.name, username: t.username, photo: t.photo, rank: t.rank, hasVoice: t.hasVoice, mine: t.mine, voicePrivate: t.voicePrivate,
+        viewing: { id: t.id, name: t.name, username: t.username, photo: t.photo, rank, hasVoice: t.hasVoice, mine: t.mine, voicePrivate: t.voicePrivate,
           changed: t.meta.adjusted ? { original: t.meta.adjusted.original, reason: t.meta.adjusted.reason } : null, admin: t.admin },
       })
       await this.enterReview()

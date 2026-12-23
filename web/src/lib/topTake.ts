@@ -34,6 +34,20 @@ export function sungShare(frames: UserFrame[], notes: { startTime: number; endTi
   return Math.min(1, (n * step) / total)
 }
 
+/** One take on today's boards, as far as its place needs it. */
+interface Placed { id: string; score: number; songId: string; mine: boolean; toleranceCents: number | null }
+
+/**
+ * A take's place on its own difficulty's board, counted from the takes on it: by its id once it's
+ * listed, else where its score would land (your earlier take of the song makes room for it).
+ */
+export function placeOn(entries: Placed[], levelOf: (cents: number | null) => number, take: { id?: string; score: number; songId: string; toleranceCents: number | null }): number {
+  const board = entries.filter((e) => levelOf(e.toleranceCents) === levelOf(take.toleranceCents)).sort((a, b) => b.score - a.score)
+  const at = take.id ? board.findIndex((e) => e.id === take.id) : -1
+  if (at >= 0) return at + 1
+  return board.filter((e) => e.score >= take.score && !(e.mine && e.songId === take.songId)).length + 1
+}
+
 const r = (v: number, d: number) => Math.round(v * d) / d
 
 export interface PackedFrames {

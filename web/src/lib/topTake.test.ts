@@ -1,5 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { packFrames, unpackFrames, wavOf } from './topTake'
+import { packFrames, placeOn, unpackFrames, wavOf } from './topTake'
+import { levelOf } from '../components/levels'
+
+describe('a place on today’s boards', () => {
+  const e = (id: string, score: number, toleranceCents: number | null, songId = 's', mine = false) => ({ id, score, toleranceCents, songId, mine })
+  const board = [e('a', 0.9, 100), e('b', 0.8, 50), e('c', 0.7, 25), e('d', 0.6, null), e('me', 0.5, 50, 'song', true)]
+  it('counts only takes of the same difficulty', () => {
+    expect(placeOn(board, levelOf, { id: 'd', score: 0.6, songId: 's', toleranceCents: 50 })).toBe(2)
+    expect(placeOn(board, levelOf, { id: 'c', score: 0.7, songId: 's', toleranceCents: 25 })).toBe(1)
+  })
+  it('a new score lands under the better ones, and takes the place of your earlier take', () => {
+    expect(placeOn(board, levelOf, { score: 0.4, songId: 'song', toleranceCents: 50 })).toBe(3)
+    expect(placeOn(board, levelOf, { score: 0.4, songId: 'other', toleranceCents: 50 })).toBe(4)
+    expect(placeOn(board, levelOf, { score: 0.1, songId: 's', toleranceCents: 25 })).toBe(2)
+  })
+})
 
 describe('top takes', () => {
   it('packs the pitch line and gets it back', () => {

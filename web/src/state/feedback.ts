@@ -4,6 +4,7 @@
 // - your account: welcome, songs you asked for arriving, sync trouble → notifications
 // Installed once, from main.tsx.
 
+import { levelName } from '../components/levels'
 import { analyzer } from '../api/analyzer'
 import { authState, subscribeAuth } from '../auth/firebase'
 import { sfx, type CueName } from '../lib/sfx'
@@ -102,8 +103,8 @@ function onStudio(p: Snapshot, s: Snapshot) {
     notifications.notify({
       key: `top:${top.id}`,
       kind: 'top',
-      title: `#${top.rank} in today’s top!`,
-      body: s.track ? `Your take of “${s.track.title}” made today’s best 100.` : 'Your take made today’s best 100.',
+      title: `#${top.rank} on today’s ${levelName(top.level)} board!`,
+      body: s.track ? `Your take of “${s.track.title}” made today’s best 100 on ${levelName(top.level)}.` : `Your take made today’s best 100 on ${levelName(top.level)}.`,
       href: '/top',
     })
   }

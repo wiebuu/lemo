@@ -1,3 +1,4 @@
+import { levelName } from './levels'
 import type { ReactNode } from 'react'
 import { early, prefetch } from '../lib/staleBuild'
 import { ViewControls } from './ViewControls'
@@ -263,7 +264,7 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
             {s.viewing.photo
               ? <SingerPhoto name={s.viewing.name} username={s.viewing.username}><img src={s.viewing.photo} alt="" referrerPolicy="no-referrer" className="w-4 h-4 rounded-full" /></SingerPhoto>
               : <Crown size={12} className="ml-1" />}
-            <SingerName name={s.viewing.name} username={s.viewing.username} />{s.viewing.rank ? ` · #${s.viewing.rank} today` : ''}{s.viewing.mine && s.viewing.voicePrivate ? ' · private, only you can listen' : s.viewing.hasVoice ? '' : ' · voice private'}
+            <SingerName name={s.viewing.name} username={s.viewing.username} />{s.viewing.rank ? ` · #${s.viewing.rank} today${s.resultMode ? ` on ${levelName(s.resultMode.toleranceCents)}` : ''}` : ''}{s.viewing.mine && s.viewing.voicePrivate ? ' · private, only you can listen' : s.viewing.hasVoice ? '' : ' · voice private'}
           </button>
         </Tip>
       )}
@@ -279,7 +280,7 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
       {s.topRank && (
         <Tip tip={s.topRank.saving ? 'Saving your take to today’s top…' : s.topRank.guest ? 'Your take is on today’s top as a guest singer — sign in to show your name next time.' : s.topRank.saving ? 'Saving your take to today’s top…' : s.topRank.voice === 'shared' ? 'Your take is on today’s top — others can open it and hear you.' : 'Your take is on today’s top — others can see your result and pitch line. Your voice is private: only you can listen.'}>
           <button type="button" onClick={() => showOnTop(s.topRank?.id ?? null)} className={cx('flex items-center gap-1 px-2 py-0.5 rounded-full bg-main text-bg', s.topRank.saving && 'opacity-60')}>
-            <Crown size={12} /> #{s.topRank.rank} in today’s top{s.topRank.saving ? '…' : ''}
+            <Crown size={12} /> #{s.topRank.rank} on today’s {levelName(s.topRank.level)} board{s.topRank.saving ? '…' : ''}
           </button>
         </Tip>
       )}

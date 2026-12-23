@@ -176,6 +176,10 @@ export interface TopEntry {
   voicePrivate?: boolean
   /** the difficulty it was sung (and scored) at */
   toleranceCents: number | null
+  /** the board it's on: easy 100, normal 50, strict 25 (its rank is its place there) */
+  level?: number
+  /** the parts of the score the board shows (0–1) */
+  scores?: { shape?: number; harmony?: number; rhythm?: number; tone?: number }
   scoringMode: 'shape' | 'exact' | null
   /** Lemody changed this take's score */
   adjusted?: boolean
@@ -303,7 +307,7 @@ export const analyzer = {
   activity: () => fetch('/api/activity', { method: 'POST' }).catch(() => undefined),
   /** someone got a result on this song: one more play for Explore */
   played: (id: string) => fetch(`/api/songs/${id}/played`, { method: 'POST' }).catch(() => undefined),
-  /** today's top 100 */
+  /** today's top 100 of each difficulty */
   top: () => fetch('/api/top').then((r) => json<TopBoard>(r)),
   topTake: (id: string) => fetch(`/api/top/${id}${adminQuery(id)}`).then((r) => json<TopTake>(r)),
   topVoice: (id: string) =>
@@ -314,8 +318,8 @@ export const analyzer = {
   /** would this score make today's top? */
   /** news from Lemody itself for you */
   notices: () => fetch('/api/me/notices').then((r) => json<Notice[]>(r)),
-  topCheck: (score: number, songId: string) =>
-    fetch('/api/top/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score, songId }) })
+  topCheck: (score: number, songId: string, toleranceCents: number) =>
+    fetch('/api/top/check', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ score, songId, toleranceCents }) })
       .then((r) => json<{ rank: number | null; reason: string | null }>(r)),
   /** a take that makes today's top: its result and pitch line (the voice only if the singer shares it) */
   topSubmit(meta: Record<string, unknown>, frames: string, voice?: Blob) {

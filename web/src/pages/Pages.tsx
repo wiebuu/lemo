@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useRef, type MouseEvent, type ReactNode } from 'react'
 import { ArrowLeft } from 'lucide-react'
 import { Wordmark } from '../components/Brand'
-import { cx } from '../components/ui'
+import { isPlace, TabBar, TopNav } from '../components/Nav'
+import { cx, usePhone } from '../components/ui'
 
 import { SiteFooter } from './Footer'
 import { StatsPage, TopPage } from './Board'
@@ -50,6 +51,7 @@ function useHead(path: string, page: (typeof PAGES)[string] | undefined) {
 export function SitePage({ path }: { path: string }) {
   const page = useMemo(() => pageFor(path), [path])
   const scroller = useRef<HTMLDivElement>(null)
+  const phone = usePhone()
   useHead(path, page)
   useEffect(() => {
     scroller.current?.scrollTo({ top: 0 })
@@ -61,35 +63,47 @@ export function SitePage({ path }: { path: string }) {
     return () => window.removeEventListener('keydown', onKey, true)
   }, [])
 
+  const footer = (
+    <footer className="flex justify-center text-sub px-4 pt-3 pb-4 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
+      <SiteFooter />
+    </footer>
+  )
   return (
     // the page covers the app at once (no fade of the whole screen); only its content fades in,
-    // and the footer is the same one, in the same place, as on the home screen — so it never
-    // seems to load again or jump
-    <div ref={scroller} className="fixed inset-0 z-[70] bg-bg overflow-y-auto overscroll-contain">
-      <div className={`${page?.wide ? 'max-w-4xl' : 'max-w-2xl'} mx-auto px-4 sm:px-8 flex flex-col min-h-full`}>
-        <header className="flex items-center gap-2 sm:gap-4 pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3 sticky top-0 bg-bg/90 backdrop-blur z-10">
-          <a href="/" onClick={go} aria-label="Lemody home"><Wordmark /></a>
-          <span className="flex-1" />
-          <BackButton />
-        </header>
-        <main key={path} className={cx('screen-in flex-1', page?.fit ? 'flex flex-col pt-2 sm:pt-5' : page?.compact ? 'py-4 sm:py-12' : 'py-8 sm:py-12')}>
-          {page ? (
-            <article className={cx('prose-lemody', page.compact && 'prose-compact', page.fit && 'flex-1 flex flex-col')}>
-              {!page.bare && <h1>{page.title}</h1>}
-              <page.body />
-            </article>
-          ) : (
-            <div className="text-center py-16">
-              <div className="text-5xl font-semibold text-text tracking-tight">404</div>
-              <p className="mt-3 text-sub text-sm">This page doesn't exist — maybe the link was mistyped.</p>
-              <a href="/" onClick={go} className="inline-block mt-6 rounded-full bg-main text-bg text-sm font-medium px-5 py-2">Go to Lemody</a>
-            </div>
-          )}
-        </main>
-        <footer className="flex justify-center text-sub pt-3 pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
-          <SiteFooter />
-        </footer>
+    // and the header and the places are the same ones, in the same place, as on the home screen —
+    // so they never seem to load again or jump
+    <div className="fixed inset-0 z-[70] bg-bg flex flex-col">
+      <div ref={scroller} data-page-scroller className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div className="min-h-full flex flex-col">
+          <div className="sticky top-0 z-10 bg-bg/90 backdrop-blur px-4 sm:px-10 shrink-0">
+            <header className="max-w-5xl mx-auto flex items-center gap-2 sm:gap-4 pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3">
+              <a href="/" onClick={go} aria-label="Lemody home" className="shrink-0 h-8 flex items-center"><Wordmark /></a>
+              <TopNav />
+              <span className="flex-1" />
+              {!(phone && isPlace(path)) && <BackButton />}
+            </header>
+          </div>
+          <main key={path} className={cx('screen-in flex-1 w-full mx-auto px-4 sm:px-8', page?.wide ? 'max-w-4xl' : 'max-w-2xl',
+            page?.fit ? 'flex flex-col pt-2 sm:pt-5' : page?.compact ? 'py-4 sm:py-12' : 'py-8 sm:py-12')}>
+            {page ? (
+              <article className={cx('prose-lemody', page.compact && 'prose-compact', page.fit && 'flex-1 flex flex-col')}>
+                {!page.bare && <h1>{page.title}</h1>}
+                <page.body />
+              </article>
+            ) : (
+              <div className="text-center py-16">
+                <div className="text-5xl font-semibold text-text tracking-tight">404</div>
+                <p className="mt-3 text-sub text-sm">This page doesn't exist — maybe the link was mistyped.</p>
+                <a href="/" onClick={go} className="inline-block mt-6 rounded-full bg-main text-bg text-sm font-medium px-5 py-2">Go to Lemody</a>
+              </div>
+            )}
+          </main>
+          {!phone && footer}
+        </div>
+        {/* phones: under the page, a scroll away; the tab bar has the bottom of the screen */}
+        {phone && footer}
       </div>
+      <TabBar />
     </div>
   )
 }
@@ -99,7 +113,7 @@ export function SitePage({ path }: { path: string }) {
 export function BackButton() {
   return (
     <button type="button" onClick={back} aria-label="back" title="Back"
-      className="w-[29px] h-[29px] shrink-0 flex items-center justify-center rounded-full surface text-sub hover:text-text active:scale-95 transition-all">
+      className="w-8 h-8 shrink-0 flex items-center justify-center rounded-full surface text-sub hover:text-text active:scale-95 transition-all">
       <ArrowLeft size={15} />
     </button>
   )

@@ -106,7 +106,7 @@ export function Modal({ title, onClose, children, wide, tabs }: {
           <div className="mx-auto h-1 w-10 rounded-full bg-sub/40" />
         </div>
         <div {...drag} className="flex items-center justify-between px-5 sm:px-7 pt-3 sm:pt-4 pb-2 shrink-0 touch-none sm:touch-auto">
-          <h2 className="text-base font-semibold tracking-tight text-text">{title}</h2>
+          <h2 className="text-[17px] font-semibold tracking-tight text-text first-letter:uppercase">{title}</h2>
           <IconBtn title="close (esc)" onClick={onClose}>
             <X size={16} />
           </IconBtn>
@@ -181,7 +181,7 @@ function useSheetDrag(sheet: React.RefObject<HTMLDivElement | null>, overlay: Re
 export function Section({ title, hint, children }: { title: string; hint?: ReactNode; children: ReactNode }) {
   return (
     <div className="py-4 border-b border-sub-alt last:border-0">
-      <div className="text-text text-sm flex items-center gap-1">{title}{hint && <InfoTip>{hint}</InfoTip>}</div>
+      <div className="text-text text-[14.5px] font-medium flex items-center gap-1"><span className="block first-letter:uppercase">{title}</span>{hint && <InfoTip>{hint}</InfoTip>}</div>
       <div className="flex flex-wrap items-center gap-2 mt-3">{children}</div>
     </div>
   )
@@ -193,7 +193,7 @@ export function Tabs<T extends string>({ value, options, onChange }: { value: T;
     <div className="flex gap-1 surface rounded-full p-1">
       {options.map((o) => (
         <button key={o.value} type="button" onClick={() => onChange(o.value)}
-          className={cx('flex-1 px-3 py-1 rounded-full text-xs transition-colors whitespace-nowrap', value === o.value ? 'bg-bg text-text font-medium' : 'text-sub hover:text-text')}>
+          className={cx('flex-1 px-3 h-8 rounded-full text-[13px] first-letter:uppercase transition-colors whitespace-nowrap', value === o.value ? 'bg-bg text-text font-medium' : 'text-sub hover:text-text')}>
           {o.label}
         </button>
       ))}
@@ -215,7 +215,7 @@ export function Choice<T extends string | number>({
           disabled={o.disabled}
           onClick={() => onChange(o.value)}
           className={cx(
-            'px-3 py-1.5 rounded-md text-xs transition-colors disabled:opacity-35',
+            'px-3.5 h-9 rounded-lg text-[13px] first-letter:uppercase transition-colors disabled:opacity-35',
             o.value === value ? 'bg-main text-bg font-medium' : 'surface text-text hover:text-main',
           )}
         >
@@ -236,7 +236,7 @@ export function Btn({ onClick, children, disabled, primary, className, title }: 
       disabled={disabled}
       onClick={onClick}
       className={cx(
-        'px-3.5 py-1.5 rounded-full text-xs transition-all disabled:opacity-35 inline-flex items-center gap-2 active:scale-[.97]',
+        'px-4 h-9 rounded-full text-[13px] transition-all disabled:opacity-35 inline-flex items-center gap-2 active:scale-[.97]',
         primary ? 'bg-main text-bg font-medium hover:brightness-110' : 'surface text-text hover:text-main hover:border-main/30',
         className,
       )}
@@ -353,7 +353,7 @@ export function centsInWords(c: number | null): string {
 }
 
 /** Click-to-open menu anchored to its button (portal, so it's never clipped). */
-export function Menu({ button, tip, children, active, disabled, buttonClassName }: {
+export function Menu({ button, tip, children, active, disabled, buttonClassName, label, className }: {
   button: ReactNode
   tip: ReactNode
   /** Content, or a function receiving close() so a choice can dismiss the menu. */
@@ -361,6 +361,10 @@ export function Menu({ button, tip, children, active, disabled, buttonClassName 
   active?: boolean
   disabled?: boolean
   buttonClassName?: string
+  /** what a screen reader says, for a button that is only an icon */
+  label?: string
+  /** for the wrapper round the button */
+  className?: string
 }) {
   const ref = useRef<HTMLButtonElement>(null)
   const panel = useRef<HTMLDivElement>(null)
@@ -396,8 +400,8 @@ export function Menu({ button, tip, children, active, disabled, buttonClassName 
   }
   return (
     <>
-      <Tip tip={tip}>
-        <button ref={ref} type="button" onClick={toggle} aria-expanded={!!pos} disabled={disabled}
+      <Tip tip={tip} className={className}>
+        <button ref={ref} type="button" onClick={toggle} aria-expanded={!!pos} aria-label={label} disabled={disabled}
           className={cx('p-1.5 rounded-md transition-colors disabled:opacity-30', pos || active ? 'text-main' : 'text-sub hover:text-text', buttonClassName)}>
           {button}
         </button>
@@ -438,7 +442,7 @@ export function MenuItem({ icon, label, tip, active, onClick, disabled, preview 
         className={cx('w-full flex items-center gap-2.5 px-2 py-1.5 rounded-md text-xs transition-colors disabled:opacity-30',
           active ? 'text-main bg-bg/60' : 'text-sub hover:text-text hover:bg-bg/40')}>
         {icon}
-        <span>{label}</span>
+        <span className="block first-letter:uppercase">{label}</span>
       </button>
     </Tip>
   )
@@ -516,7 +520,13 @@ export function Pager({ at, pages, onPage }: { at: number; pages: number; onPage
   if (pages <= 1) return null
   const go = (p: number) => {
     onPage(p)
-    nav.current?.previousElementSibling?.scrollIntoView({ block: 'nearest' })
+    const list = nav.current?.previousElementSibling
+    if (!list) return
+    // a list whose top has scrolled away starts again at its top; one in full view stays put
+    let box = list.parentElement
+    while (box && !/auto|scroll/.test(getComputedStyle(box).overflowY)) box = box.parentElement
+    const top = Math.max(0, box?.getBoundingClientRect().top ?? 0)
+    list.scrollIntoView({ block: list.getBoundingClientRect().top < top ? 'start' : 'nearest' })
   }
   return (
     <nav ref={nav} aria-label="pages" className="not-prose flex items-center justify-center gap-1 pt-3 pb-1 text-xs">

@@ -8,6 +8,7 @@ import { useAuth } from '../auth/firebase'
 import { songLink, YOUTUBE_ONLY } from '../lib/songLinks'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
+import { Cover } from '../components/Cover'
 import { InfoTip, Pager, usePaged } from '../components/ui'
 import { SingerName } from '../components/SingerName'
 import { navigate } from './router'
@@ -23,7 +24,20 @@ function ago(at: number): string {
   return d === 1 ? 'yesterday' : `${d} days ago`
 }
 
-/** "Alice", "Alice and Bob", "Alice, Bob and 3 others" — first names only. */
+/** The shape of the list while it loads. */
+function RowsLoading() {
+  return (
+    <div aria-label="loading" className="not-prose mt-6">
+      {Array.from({ length: 6 }, (_, i) => (
+        <div key={i} className="flex items-center gap-3 py-2.5 border-b border-line">
+          <span className="w-12 sm:w-14 aspect-square rounded-lg skeleton shrink-0" />
+          <span className="flex-1"><span className="block h-3.5 w-2/5 rounded skeleton" /><span className="block mt-2 h-2.5 w-1/4 rounded skeleton" /></span>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 /** Who asked: the first two by name (each opening their profile), then "and 3 others". */
 function Who({ names, usernames }: { names: string[]; usernames?: (string | null)[] }) {
   const people = names.map((n, i) => ({ name: n.trim().split(/\s+/)[0] || 'a singer', username: usernames?.[i] ?? null }))
@@ -107,8 +121,8 @@ export function ComingPage() {
         </InfoTip>
       </div>
       <button type="button" onClick={() => (signedIn() ? setAsking(true) : askSignIn('request'))}
-        className="not-prose mb-4 rounded-full bg-main text-bg text-[13px] font-medium px-4 py-2 inline-flex items-center gap-1.5">
-        <Plus size={14} /> ask for a song
+        className="not-prose mb-2 rounded-full bg-main text-bg text-[14px] font-medium px-5 h-10 inline-flex items-center gap-1.5 active:scale-[.98] transition-transform">
+        <Plus size={16} /> Ask for a song
       </button>
       {asking && <AskDialog onClose={() => setAsking(false)} onAsked={() => void load()} />}
       {err && <p className="card">{err}</p>}
@@ -118,7 +132,7 @@ export function ComingPage() {
           <p><b>{thanks}</b> is in Lemody now, and in the song list of everyone who asked for it.</p>
         </div>
       )}
-      {!board && !err && <p className="text-sub">loading…</p>}
+      {!board && !err && <RowsLoading />}
 
       <input ref={pick} type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac" hidden
         onChange={(e) => {
@@ -140,11 +154,11 @@ export function ComingPage() {
               return (
                 <li key={r.songId} className="border-b border-line py-2.5" style={{ margin: 0, padding: undefined }}>
                   <div className="flex items-center gap-3">
-                    <span className="flex-1 min-w-0 leading-tight">
-                      <span className="block text-text truncate text-[13px] sm:text-[15px]">
-                        {t.title || site(r.url)}{t.artist && <span className="text-sub"> · {t.artist}</span>}
-                      </span>
-                      <span className="block text-[11px] sm:text-xs text-sub truncate">
+                    <Cover id={r.songId} className="w-12 sm:w-14 shrink-0 rounded-lg" />
+                    <span className="flex-1 min-w-0 leading-snug">
+                      <span className="block text-text font-medium truncate text-[14px] sm:text-[15px]">{t.title || site(r.url)}</span>
+                      {t.artist && <span className="block text-sub truncate text-[12px] sm:text-[13px]">{t.artist}</span>}
+                      <span className="block mt-0.5 text-[11.5px] sm:text-xs text-sub truncate">
                         asked by <Who names={r.names} usernames={r.usernames} />{r.mine && <span className="text-main"> (you)</span>} · {ago(r.firstAt)} · {' '}
                         <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5">{site(r.url)} <ExternalLink size={10} /></a>
                       </span>
@@ -156,8 +170,9 @@ export function ComingPage() {
                           picking.current = r.songId
                           pick.current?.click()
                         }}
-                        className="shrink-0 rounded-full text-[11px] sm:text-xs font-medium px-3 py-1.5 flex items-center gap-1.5 disabled:opacity-40 bg-main/15 text-main hover:bg-main/25">
-                        <Upload size={11} /> use my copy
+                        title="Add it for everyone now, from your own copy of the song"
+                        className="shrink-0 rounded-full text-[12px] font-medium px-3 h-8 flex items-center gap-1.5 disabled:opacity-40 bg-main/15 text-main hover:bg-main/25">
+                        <Upload size={13} /> Upload it
                       </button>
                     )}
                   </div>
@@ -182,17 +197,19 @@ export function ComingPage() {
                   const t = tidyTitle(r.title ?? '', r.artist ?? '')
                   return (
                     <li key={r.songId} className="border-b border-line py-2.5 flex items-center gap-3" style={{ margin: 0 }}>
-                      <span className="flex-1 min-w-0 leading-tight">
-                        <span className="block text-text truncate text-[13px] sm:text-[15px]">{t.title || 'a song'}{t.artist && <span className="text-sub"> · {t.artist}</span>}</span>
-                        <span className="block text-[11px] sm:text-xs text-sub truncate">
+                      <Cover id={r.target ?? r.songId} className="w-12 sm:w-14 shrink-0 rounded-lg" />
+                      <span className="flex-1 min-w-0 leading-snug">
+                        <span className="block text-text font-medium truncate text-[14px] sm:text-[15px]">{t.title || 'A song'}</span>
+                        {t.artist && <span className="block text-sub truncate text-[12px] sm:text-[13px]">{t.artist}</span>}
+                        <span className="block mt-0.5 text-[11.5px] sm:text-xs text-sub truncate">
                           asked by <Who names={r.names} usernames={r.usernames} /> · added {ago(r.doneAt)}
                           {r.helper && <> by <Who names={[r.helper]} usernames={[r.helperUsername ?? null]} /> 💛</>}
                         </span>
                       </span>
                       {r.target && (
                         <button type="button" onClick={() => { navigate('/'); void studio.loadAnalyzed(r.target!) }}
-                          className="shrink-0 rounded-full surface text-text text-[11px] sm:text-xs px-3 py-1.5 flex items-center gap-1.5">
-                          <Play size={11} className="text-main fill-current" /> sing
+                          className="shrink-0 rounded-full surface text-text text-[13px] font-medium px-3.5 h-8 flex items-center gap-1.5 hover:border-main/40">
+                          <Play size={12} className="text-main fill-current" /> Sing
                         </button>
                       )}
                     </li>
@@ -266,8 +283,8 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
               then it’s in your songs, and everyone can sing it.
             </p>
             <div className="mt-4 flex gap-2">
-              <button type="button" onClick={() => { setUrl(''); setState({ kind: 'idle' }) }} className="flex-1 h-10 rounded-full surface text-text text-[13px]">ask for another</button>
-              <button type="button" onClick={onClose} className="flex-1 h-10 rounded-full bg-main text-bg text-[13px] font-medium">done</button>
+              <button type="button" onClick={() => { setUrl(''); setState({ kind: 'idle' }) }} className="flex-1 h-10 rounded-full surface text-text text-[13px]">Ask for another</button>
+              <button type="button" onClick={onClose} className="flex-1 h-10 rounded-full bg-main text-bg text-[13px] font-medium">Done</button>
             </div>
           </>
         ) : state.kind === 'ready' ? (
@@ -275,7 +292,7 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
             <p className="mt-2 text-[13px] text-sub leading-relaxed"><span className="text-text font-medium">Good news:</span> this song is already in Lemody.</p>
             <button type="button" onClick={() => { onClose(); navigate('/'); void studio.loadAnalyzed(state.id) }}
               className="mt-4 w-full h-10 rounded-full bg-main text-bg text-[13px] font-medium flex items-center justify-center gap-1.5">
-              <Play size={12} className="fill-current" /> sing it now
+              <Play size={12} className="fill-current" /> Sing it now
             </button>
           </>
         ) : (
@@ -290,7 +307,7 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
               </span>
               <button type="submit" disabled={!url.trim() || state.kind === 'sending'}
                 className="shrink-0 h-11 px-4 rounded-xl bg-main text-bg text-[13px] font-medium disabled:opacity-40">
-                {state.kind === 'sending' ? 'sending…' : 'send'}
+                {state.kind === 'sending' ? 'Sending…' : 'Send'}
               </button>
             </form>
             {link?.kind === 'other' && state.kind !== 'error' && <p role="alert" className="mt-2 text-[12px] text-error">{YOUTUBE_ONLY}</p>}

@@ -11,7 +11,7 @@ import { showOnTop } from '../pages/topPlace'
 import { SingerName, SingerPhoto } from './SingerName'
 import { availableAspects, reviewNotes, type ReviewAspect } from '../lib/review'
 import { formatTime } from '../lib/music'
-import type { MetricResult } from '../lib/evaluation'
+import type { Evaluation, MetricResult } from '../lib/evaluation'
 import type { MetricKey } from '../lib/types'
 import { studio } from '../state/studio'
 import { centsInWords, cx, Tip, usePhone, useStudio } from './ui'
@@ -22,7 +22,7 @@ import { navigate } from '../pages/router'
 const pct = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${Math.round(v * 100)}%`)
 const pct2 = (v: number | null | undefined) => (v === null || v === undefined ? '—' : `${(v * 100).toFixed(2)}%`)
 const ORDER: MetricKey[] = ['shape', 'harmony', 'rhythm', 'tone', 'attack', 'stability', 'dynamics', 'exact']
-const SHORT: Record<MetricKey, string> = { shape: 'shape', harmony: 'in key', rhythm: 'rhythm', tone: 'tone', attack: 'attack', stability: 'steadiness', dynamics: 'dynamics', exact: 'exact notes' }
+const SHORT: Record<MetricKey, string> = { shape: 'melody', harmony: 'in key', rhythm: 'rhythm', tone: 'tone', attack: 'attack', stability: 'steady', dynamics: 'dynamics', exact: 'exact notes' }
 const ABOUT: Record<MetricKey, string> = {
   shape: 'Did your voice go up and down like the melody? Your key doesn’t matter here.',
   harmony: 'Were you in tune with the music? Singing an octave up or down is fine; any other key clashes with the backing.',
@@ -44,8 +44,8 @@ export function ResultsPanel() {
   const phone = usePhone()
   if (!s.lastResult) return null
   return (
-    <div className="fade-in w-full h-full flex flex-col justify-center overflow-hidden">
-      <ResultsBody tabs={null} compact={phone} />
+    <div className="fade-in w-full">
+      <ResultsBody phone={phone} />
     </div>
   )
 }
@@ -66,8 +66,8 @@ export function ListenControls({ noSwitch }: { /** the you / song switch is show
       <ViewControls round />
       <Tip tip="Back to practice">
         <button type="button" onClick={() => studio.leaveReview()} aria-label="back to practice"
-          className="w-9 h-9 rounded-full text-sub flex items-center justify-center hover:text-text hover:bg-sub-alt">
-          <X size={18} />
+          className="w-9 lg:w-auto lg:px-3 h-9 rounded-full text-sub flex items-center justify-center gap-1.5 text-[13px] font-medium hover:text-text hover:bg-sub-alt">
+          <X size={18} /><span className="hidden lg:inline">Close results</span>
         </button>
       </Tip>
     </div>
@@ -86,9 +86,9 @@ function VoiceTools({ labelled }: { labelled?: boolean }) {
       <Tip tip="Voice tools: studio sound, tune, pitch, echo, reverb">
         <button type="button" onClick={() => { setOpen((o) => !o); studio.setListenSource('me') }} aria-label="voice effects" aria-pressed={open}
           className={cx('relative flex items-center justify-center gap-1.5 rounded-full transition-colors',
-            labelled ? 'px-3 py-1.5 text-xs font-medium bg-sub-alt text-text' : cx('w-9 h-9', open ? 'bg-main text-bg' : 'text-sub hover:text-text hover:bg-sub-alt'))}>
+            labelled ? 'px-3 h-9 text-[12px] font-medium bg-sub-alt text-text' : cx('w-9 h-9', open ? 'bg-main text-bg' : 'text-sub hover:text-text hover:bg-sub-alt'))}>
           <SlidersHorizontal size={labelled ? 13 : 17} />
-          {labelled && 'voice tools'}
+          {labelled && 'Voice tools'}
           {on && !open && <span className="absolute top-0.5 right-0.5 w-1.5 h-1.5 rounded-full bg-main" />}
         </button>
       </Tip>
@@ -102,27 +102,50 @@ export function VoiceSwitch() {
   const me = s.listenSource === 'me'
   const canOriginal = !!s.caps?.hasGuide
   return (
-    <div className="relative flex items-center bg-sub-alt rounded-full p-0.5 text-[11px]">
+    <div className="relative flex items-center bg-sub-alt rounded-full p-0.5 text-[12px]">
       <span className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-main transition-transform duration-300 ease-[cubic-bezier(.3,.9,.3,1)]"
         style={{ transform: me ? 'translateX(0)' : 'translateX(100%)' }} />
       <Tip tip="▶ plays your cover: your voice with the karaoke music (V)">
         <button type="button" onClick={() => studio.setListenSource('me')}
           className={cx('relative z-10 flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full w-[4.25rem] sm:w-[5.5rem] justify-center transition-colors duration-300', me ? 'text-bg' : 'text-sub hover:text-text')}>
-          <MicVocal size={12} /> cover
+          <MicVocal size={13} /> Cover
         </button>
       </Tip>
       <Tip tip={canOriginal ? '▶ plays the original song, to compare (V)' : 'The original song can’t play here.'}>
         <button type="button" onClick={() => studio.setListenSource('original')} disabled={!canOriginal}
           className={cx('relative z-10 flex items-center gap-1.5 px-2 sm:px-3 py-1 rounded-full w-[4.25rem] sm:w-[5.5rem] justify-center transition-colors duration-300 disabled:opacity-30', !me ? 'text-bg' : 'text-sub hover:text-text')}>
-          <Music2 size={12} /> song
+          <Music2 size={13} /> Song
         </button>
       </Tip>
     </div>
   )
 }
 
-/** Scores (click one to shade that aspect on the graph) and one line of detail. */
-function ResultsBody({ tabs, compact }: { tabs: React.ReactNode; /** phones: all scores in a grid, a little smaller */ compact?: boolean }) {
+/** A score in words: what a teacher would say first. */
+function verdict(score: number | null): string {
+  if (score === null) return 'Not enough singing to score'
+  if (score >= 0.9) return 'Superb!'
+  if (score >= 0.75) return 'Great singing!'
+  if (score >= 0.6) return 'Really good!'
+  if (score >= 0.45) return 'Good going!'
+  if (score >= 0.25) return 'Nice start'
+  return 'Keep going'
+}
+
+/** The best part of a take and the one to work on next, in a line. */
+function advice(r: Evaluation, keys: MetricKey[], own: boolean): string {
+  const scored = keys.flatMap((k) => (r.metrics[k].score === null ? [] : [{ k, v: r.metrics[k].score! }])).sort((a, b) => b.v - a.v)
+  if (scored.length < 2) return own ? 'Sing a little more of the song next time.' : ''
+  const best = scored[0]
+  const worst = scored[scored.length - 1]
+  if (!own) return `Best part: ${SHORT[best.k]}, ${pct(best.v)}`
+  if (r.harmony.keyClash) return 'You sang in another key than the music. Try starting on the singer’s first note.'
+  if (worst.v >= 0.85) return 'Every part of it was strong.'
+  return `Best part: ${SHORT[best.k]}. Work on ${SHORT[worst.k]} next.`
+}
+
+/** The score and what it means, each part of it (press one to see it on the graph), what to do with it, and a line of detail. */
+function ResultsBody({ phone }: { phone: boolean }) {
   const s = useStudio()
   const r = s.lastResult!
   const notes = s.track?.notes ?? []
@@ -132,46 +155,47 @@ function ResultsBody({ tabs, compact }: { tabs: React.ReactNode; /** phones: all
   const weights = Object.keys(r.overall.weights).map((k) => SHORT[k as MetricKey])
   const phrase = s.loop ? s.attempts[s.attempts.length - 1]?.phrase ?? null : null
   const history = s.attempts.filter((a) => a.phrase === phrase).slice(-12)
-  const overall = s.settings.showOverall && (
-    <Tip wide tip={weights.length ? <>The average of your {weights.length} scores ({weights.join(', ')}), each counting the same. Today's top shows this same number.</> : 'Not enough singing for an overall score.'}>
-      <div className="cursor-default">
-        <div className={cx('text-main font-medium tabular-nums leading-none', compact ? 'text-3xl' : 'text-4xl')}>{pct2(r.overall.score)}</div>
-        <div className="text-sub text-[11px] mt-1">overall</div>
-      </div>
-    </Tip>
-  )
-  const share = r.overall.score !== null && !s.viewing && <ShareButton compact={compact} />
+  const own = !s.viewing || !!s.viewing.mine
+  const share = r.overall.score !== null && !s.viewing
+  const tools = phone && s.canReplay && !!s.replay
   return (
-    <div className="w-full flex flex-col gap-2">
-      {/* phones: the overall score on its own row, with the friend's score to beat and ↗ share */}
-      {compact && (overall || share || s.challenge !== null || s.replay) && (
-        <div className="flex items-end justify-between gap-3">
-          {overall || <span />}
-          <div className="flex items-center gap-2 pb-0.5"><ChallengeBadge />{s.canReplay && s.replay && <VoiceTools labelled />}{share}</div>
-        </div>
-      )}
-      {/* one row; on narrow screens it scrolls sideways instead of wrapping out of its space */}
-      <div className="flex items-center gap-3">
-      <div className={compact ? 'flex-1 min-w-0 flex flex-nowrap items-end justify-between gap-x-1'
-        : 'edge-fade flex-1 min-w-0 flex flex-nowrap items-end gap-x-5 overflow-x-auto [&>*]:shrink-0 -mx-1 px-1 py-0.5'}>
-        {!compact && overall}
-        {keys.map((k) => (
-          <MetricTile key={k} k={k} m={r.metrics[k]} selected={ASPECT_OF[k] === aspect && (k !== 'exact' || !keys.includes('shape'))}
-            selectable={aspects.includes(ASPECT_OF[k])} compact={compact} />
-        ))}
-        {s.settings.showHistory && history.length > 1 && !compact && (
-          <Tip tip="Your recent tries — the bright bar is this one.">
-            <div className="flex items-end gap-[3px] h-7 ml-auto">
-              {history.map((a, i) => (
-                <div key={a.id} className={cx('w-1.5 rounded-sm', i === history.length - 1 ? 'bg-main' : 'bg-sub/60')}
-                  style={{ height: `${Math.max(10, ((a.scores.overall ?? a.scores.shape) ?? 0) * 100)}%` }} />
-              ))}
+    <div className="w-full flex flex-col gap-2 sm:gap-3">
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-x-3 lg:gap-x-8 gap-y-2.5">
+        <div className="flex-1 lg:flex-none min-w-0 flex items-center gap-3 sm:gap-4">
+          {s.settings.showOverall && (
+            <Tip wide tip={weights.length ? <>The average of your {weights.length} scores ({weights.join(', ')}), each counting the same. Today's top shows this same number.</> : 'Not enough singing for an overall score.'}>
+              <div aria-label="overall score" className="cursor-default accent-text font-semibold tabular-nums leading-none tracking-[-0.03em] text-[30px] sm:text-[46px]">{pct2(r.overall.score)}</div>
+            </Tip>
+          )}
+          <div className="min-w-0 lg:w-[13.5rem] leading-snug">
+            <div className="text-[14px] sm:text-[17px] font-semibold tracking-tight text-text truncate">
+              {own ? verdict(r.overall.score) : `${s.viewing!.name}’s take`}
             </div>
-          </Tip>
+            <div className="mt-0.5 text-[11.5px] sm:text-[12.5px] text-sub line-clamp-2">{advice(r, keys, own)}</div>
+          </div>
+        </div>
+        {(share || tools || (phone && s.challenge !== null)) && (
+          <div className="lg:order-3 shrink-0 flex items-center gap-2">
+            {phone && <ChallengeBadge />}
+            {tools && <VoiceTools labelled />}
+            {share && <ShareButton compact={phone} />}
+          </div>
         )}
-      </div>
-      {!compact && share}
-      {tabs}
+        <div role="group" aria-label="scores" className="basis-full lg:basis-0 lg:flex-1 min-w-0 flex items-stretch gap-0.5 sm:gap-1.5">
+          {keys.map((k) => (
+            <MetricTile key={k} k={k} m={r.metrics[k]} selected={ASPECT_OF[k] === aspect && (k !== 'exact' || !keys.includes('shape'))} selectable={aspects.includes(ASPECT_OF[k])} />
+          ))}
+          {s.settings.showHistory && history.length > 1 && !phone && (
+            <Tip tip="Your recent tries — the bright bar is this one." className="hidden xl:flex self-center">
+              <div className="flex items-end gap-[3px] h-9 ml-3">
+                {history.map((a, i) => (
+                  <div key={a.id} className={cx('w-1.5 rounded-sm', i === history.length - 1 ? 'bg-main' : 'bg-sub/60')}
+                    style={{ height: `${Math.max(10, ((a.scores.overall ?? a.scores.shape) ?? 0) * 100)}%` }} />
+                ))}
+              </div>
+            </Tip>
+          )}
+        </div>
       </div>
       <DetailLine aspect={aspect} />
     </div>
@@ -218,22 +242,27 @@ function ShareButton({ compact }: { compact?: boolean }) {
     <Tip tip="Send your score to friends: can they beat it?">
       <button type="button" onClick={() => void share()} disabled={busy} aria-label="share your score"
         className={cx('shrink-0 flex items-center gap-1.5 rounded-full bg-main/15 text-main hover:bg-main/25 font-medium disabled:opacity-60',
-          compact ? 'p-2' : 'text-xs px-3 py-1.5')}>
-        {busy ? <Loader2 size={13} className="animate-spin" /> : <Share2 size={13} />}
-        {!compact && 'share'}
+          compact ? 'w-9 h-9 justify-center' : 'text-[13px] px-4 h-9')}>
+        {busy ? <Loader2 size={15} className="animate-spin" /> : <Share2 size={15} />}
+        {!compact && 'Share'}
       </button>
     </Tip>
   )
 }
 
-function MetricTile({ k, m, selected, selectable, compact }: { k: MetricKey; m: MetricResult; selected: boolean; selectable: boolean; compact?: boolean }) {
+/** One part of the score: its name, how much, and a bar to compare them at a glance. */
+function MetricTile({ k, m, selected, selectable }: { k: MetricKey; m: MetricResult; selected: boolean; selectable: boolean }) {
   const lines = m.score === null ? [`Couldn't measure this time: ${m.note}.`] : plainDetails(k, m)
   return (
-    <Tip wide tip={<>{ABOUT[k]}{lines.map((l) => <span key={l} className="block mt-1 opacity-80">{l}</span>)}{selectable && <span className="block mt-1 opacity-60">Click to see where on the graph.</span>}</>}>
-      <button type="button" disabled={!selectable} onClick={() => studio.setReviewAspect(ASPECT_OF[k])}
-        className={cx('pb-1 border-b-2 transition-colors', compact ? 'min-w-0 text-center' : 'text-left', selected ? 'border-main' : 'border-transparent hover:border-sub-alt', !selectable && 'cursor-default')}>
-        <div className={cx('tabular-nums leading-none', compact ? 'text-[15px]' : 'text-xl', m.score === null ? 'text-sub' : 'text-text')}>{pct(m.score)}</div>
-        <div className={cx('mt-1 whitespace-nowrap', compact ? 'text-[9px] tracking-tight' : 'text-[11px] truncate', selected ? 'text-main' : 'text-sub')}>{SHORT[k]}</div>
+    <Tip wide className="flex-1 min-w-0" tip={<>{ABOUT[k]}{lines.map((l) => <span key={l} className="block mt-1 opacity-80">{l}</span>)}{selectable && <span className="block mt-1 opacity-60">Click to see where on the graph.</span>}</>}>
+      <button type="button" disabled={!selectable} onClick={() => studio.setReviewAspect(ASPECT_OF[k])} aria-pressed={selected}
+        className={cx('w-full min-w-0 rounded-lg sm:rounded-xl px-1 sm:px-2.5 py-1.5 sm:py-2 text-center sm:text-left transition-colors',
+          selected ? 'bg-sub-alt' : selectable ? 'hover:bg-sub-alt/50' : 'cursor-default')}>
+        <span className={cx('block text-[15px] sm:text-[19px] font-medium tabular-nums leading-none', m.score === null ? 'text-sub' : 'text-text')}>{pct(m.score)}</span>
+        <span className={cx('block mt-1.5 text-[10px] sm:text-[12px] leading-none tracking-tight sm:tracking-normal whitespace-nowrap first-letter:uppercase', selected ? 'text-text' : 'text-sub')}>{SHORT[k]}</span>
+        <span className="block mt-1.5 sm:mt-2 mx-0.5 sm:mx-0 h-[3px] rounded-full bg-line overflow-hidden">
+          <span className={cx('block h-full rounded-full', selected ? 'bg-grad' : 'bg-main/55')} style={{ width: `${Math.round((m.score ?? 0) * 100)}%` }} />
+        </span>
       </button>
     </Tip>
   )
@@ -256,7 +285,7 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
     return null
   }
   return (
-    <div className="edge-fade flex flex-nowrap items-center gap-x-3 text-xs text-sub min-h-5 whitespace-nowrap overflow-x-auto [&>*]:shrink-0">
+    <div className="edge-fade flex flex-nowrap items-center gap-x-3 text-[12px] sm:text-[12.5px] text-sub min-h-6 whitespace-nowrap overflow-x-auto [&>*]:shrink-0">
       {s.viewing && (
         <Tip tip={s.viewing.mine && s.viewing.voicePrivate ? 'Your take on today’s top. Your voice is private: only you can listen. ▶ plays it with the music.'
           : s.viewing.hasVoice ? 'A take from today’s top. ▶ plays their voice with the music.' : 'A take from today’s top. They kept their voice private: ▶ plays the original singer, with their pitch line.'}>
@@ -289,7 +318,7 @@ function DetailLine({ aspect }: { aspect: ReviewAspect }) {
           <button type="button" onClick={() => void studio.downloadCover(coverId)} disabled={s.coverMaking}
             className="flex items-center gap-1 px-2 py-0.5 rounded-full surface text-text disabled:opacity-60">
             {s.coverMaking ? <Loader2 size={12} className="animate-spin" /> : <Download size={12} />}
-            {s.coverMaking ? 'making your cover…' : 'download my cover'}
+            {s.coverMaking ? 'Making your cover…' : 'Download my cover'}
           </button>
         </Tip>
       )}

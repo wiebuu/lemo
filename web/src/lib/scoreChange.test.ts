@@ -15,9 +15,15 @@ describe('a score changed by Lemody', () => {
     expect(r.overall.score).toBe(0.5)
     expect(r.metrics.shape.score).toBe(0.4)
     expect(r.metrics.rhythm.score).toBe(0.95)
-    expect(r.metrics.harmony).toBeUndefined() // not lowered: as the pitch line gives it
+    expect(r.metrics.harmony).toBeUndefined() // only parts this take was scored on
   })
-  it('leaves an unchanged take alone', () => {
+  it('shows the scores stored with a take, not the ones worked out again', () => {
+    const r = withScoreChange(ev, { score: 0.779, meta: { ...meta, scores: { overall: 0.779, shape: 0.7848, rhythm: null } } })
+    expect(r.overall.score).toBe(0.779) // the leaderboard's number
+    expect(r.metrics.shape.score).toBe(0.7848)
+    expect(r.metrics.rhythm.score).toBe(0.7) // not stored: as the pitch line gives it
+  })
+  it('leaves a take with nothing stored alone', () => {
     expect(withScoreChange(ev, { score: 0.1, meta })).toBe(ev)
   })
 })

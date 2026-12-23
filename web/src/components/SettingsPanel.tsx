@@ -39,18 +39,18 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial }: { onClose: (
             {/* the quiet ones (one accent on a neutral dark), then the colourful ones (two colours, each from something) */}
             {[THEMES.slice(0, 5), THEMES.slice(5)].map((group, g) => (
               <div key={g} className={cx('w-full', g > 0 && 'mt-3')}>
-                <div className="text-[10px] uppercase tracking-[0.12em] text-sub/70 mb-1.5">{g ? 'colourful' : 'calm'}</div>
-                <div className="flex flex-wrap gap-2">
+                <div className="text-[10px] uppercase tracking-[0.12em] text-sub/70 mb-1.5">{g ? 'Colourful' : 'Calm'}</div>
+                <div className="grid grid-cols-5 sm:flex sm:flex-wrap gap-1 sm:gap-2">
                   {group.map((t) => <ThemeSwatch key={t} t={t} on={st.theme === t} mode={st.mode} />)}
                 </div>
               </div>
             ))}
           </Section>
-          <Section title="original melody" hint="one continuous line to follow, or one block per note.">
+          <Section title="original melody" hint="One continuous line to follow, or one block per note.">
             <Choice<MelodyView> value={st.melodyView} onChange={(melodyView) => studio.updateSettings({ melodyView })}
               options={[{ value: 'line', label: 'line' }, { value: 'bars', label: 'blocks' }]} />
           </Section>
-          <Section title="line detail" hint="how much the lines are smoothed. scoring is the same either way.">
+          <Section title="line detail" hint="How much the lines are smoothed. Scoring is the same either way.">
             <Choice<LineDetail> value={st.lineDetail} onChange={(lineDetail) => studio.updateSettings({ lineDetail })}
               options={[{ value: 'smooth', label: 'smooth' }, { value: 'natural', label: 'natural' }, { value: 'detailed', label: 'detailed' }]} />
           </Section>
@@ -60,7 +60,7 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial }: { onClose: (
             <Choice value={st.showNoteNames ? 'on' : 'off'} onChange={(v) => studio.updateSettings({ showNoteNames: v === 'on' })}
               options={[{ value: 'on', label: 'note names' }, { value: 'off', label: 'no names' }]} />
           </Section>
-          <Section title="zoom" hint="or pinch / ⌘-scroll on the graph (⌥-scroll for pitch).">
+          <Section title="zoom" hint="Or pinch / ⌘-scroll on the graph (⌥-scroll for pitch).">
             <div className="grid grid-cols-[3rem_1fr] items-center gap-x-3 gap-y-2 w-full max-w-sm text-xs text-sub">
               <span>time</span>
               <input type="range" min={40} max={500} value={st.pxPerSec}
@@ -75,15 +75,15 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial }: { onClose: (
 
       {tab === 'scoring' && (
         <>
-          <Section title="mode" hint="melody shape: sing in any key or octave. exact: also checks the original notes.">
+          <Section title="mode" hint="Melody shape: sing in any key or octave. Exact: also checks the original notes.">
             <Choice value={st.scoringMode} onChange={(scoringMode) => studio.updateSettings({ scoringMode })}
               options={[{ value: 'shape', label: 'melody shape' }, { value: 'exact', label: '+ exact notes' }]} />
           </Section>
-          <Section title="difficulty" hint="how close counts as on the line — easy: one piano key, normal: half, strict: a quarter.">
+          <Section title="difficulty" hint="How close counts as on the line — easy: one piano key, normal: half, strict: a quarter.">
             <Choice value={st.toleranceCents} onChange={(v) => studio.updateSettings({ toleranceCents: v })}
               options={[{ value: 100, label: 'easy' }, { value: 50, label: 'normal' }, { value: 25, label: 'strict' }]} />
           </Section>
-          <Section title="overall score" hint="the average of the separate scores. it's a practice guide, not a verdict on your voice.">
+          <Section title="overall score" hint="The average of the separate scores. It's a practice guide, not a verdict on your voice.">
             <Choice value={st.showOverall ? 'on' : 'off'} onChange={(v) => studio.updateSettings({ showOverall: v === 'on' })}
               options={[{ value: 'on', label: 'show overall' }, { value: 'off', label: 'separate scores only' }]} />
           </Section>
@@ -91,17 +91,17 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial }: { onClose: (
             <Choice value={st.shareTop ? 'on' : 'off'} onChange={(v) => studio.updateSettings({ shareTop: v === 'on' })}
               options={[{ value: 'on', label: 'take part' }, { value: 'off', label: 'don’t take part' }]} />
           </Section>
-          <Section title="attempt history" hint={s.track ? `${s.attempts.length} attempts saved for this song, in your account.` : 'your recent tries for each song.'}>
+          <Section title="attempt history" hint={s.track ? `${s.attempts.length} attempts saved for this song, in your account.` : 'Your recent tries for each song.'}>
             <Choice value={st.showHistory ? 'on' : 'off'} onChange={(v) => studio.updateSettings({ showHistory: v === 'on' })}
               options={[{ value: 'off', label: 'hide' }, { value: 'on', label: 'show on results' }]} />
-            {s.track && s.attempts.length > 0 && <Btn onClick={() => studio.clearAttempts()}>clear</Btn>}
+            {s.track && s.attempts.length > 0 && <Btn onClick={() => studio.clearAttempts()}>Clear</Btn>}
           </Section>
         </>
       )}
 
       {tab === 'sound' && (
         <>
-          <Section title="sound effects" hint="little sounds on taps, play / pause, results and notifications. never while a test is recording or the mic hears the song.">
+          <Section title="sound effects" hint="Little sounds on taps, play / pause, results and notifications. Never while a test is recording or the mic hears the song.">
             <Choice value={st.sfx ? 'on' : 'off'} onChange={(v) => studio.updateSettings({ sfx: v === 'on' })}
               options={[{ value: 'on', label: 'on' }, { value: 'off', label: 'off' }]} />
             {st.sfx && (
@@ -110,26 +110,26 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial }: { onClose: (
             )}
           </Section>
           {st.sfx && (
-            <Section title="sound style" hint="the same sounds, a different feel. tap one to hear it.">
+            <Section title="sound style" hint="The same sounds, a different feel. Tap one to hear it.">
               <Choice value={st.sfxPack} onChange={(sfxPack: SfxPack) => { studio.updateSettings({ sfxPack }); sfx.preview('complete', sfxPack) }}
                 options={SFX_PACKS.map((p) => ({ value: p, label: p }))} />
             </Section>
           )}
-          <Section title="vibration" hint="phones: a light tap you can feel when you press something. never while a test is recording or the mic hears the song.">
+          <Section title="vibration" hint="Phones: a light tap you can feel when you press something. Never while a test is recording or the mic hears the song.">
             <Choice value={st.haptics !== false ? 'on' : 'off'} onChange={(v) => { studio.updateSettings({ haptics: v === 'on' }); if (v === 'on') haptics.play('success') }}
               options={[{ value: 'on', label: 'on' }, { value: 'off', label: 'off' }]} />
           </Section>
           <Section
             title="latency"
-            hint={`lines your voice up with what you hear. ${st.latencyMs === null ? `auto: ${auto} ms.` : `manual: ${st.latencyMs} ms.`} bluetooth usually needs 150–300 ms — calibrate once.`}
+            hint={`Lines your voice up with what you hear. ${st.latencyMs === null ? `Auto: ${auto} ms.` : `Manual: ${st.latencyMs} ms.`} Bluetooth usually needs 150–300 ms — calibrate once.`}
           >
-            <Btn primary onClick={onCalibrate}>calibrate</Btn>
+            <Btn primary onClick={onCalibrate}>Calibrate</Btn>
             <input type="range" min={0} max={400} step={5} value={st.latencyMs ?? auto} className="w-40"
               onChange={(e) => studio.updateSettings({ latencyMs: Number(e.target.value) })} />
-            {st.latencyMs !== null && <Btn onClick={() => studio.updateSettings({ latencyMs: null })}>auto</Btn>}
+            {st.latencyMs !== null && <Btn onClick={() => studio.updateSettings({ latencyMs: null })}>Auto</Btn>}
           </Section>
           {s.track && (
-            <Section title="melody offset · this song" hint="nudge the melody if it doesn't line up with the audio.">
+            <Section title="melody offset · this song" hint="Nudge the melody if it doesn't line up with the audio.">
               <Btn onClick={() => studio.setOffset(s.offsetMs - 50)}>−50</Btn>
               <Btn onClick={() => studio.setOffset(s.offsetMs - 10)}>−10</Btn>
               <span className="text-xs w-16 text-center tabular-nums">{s.offsetMs} ms</span>
@@ -137,12 +137,12 @@ export function SettingsPanel({ onClose, onCalibrate, onTutorial }: { onClose: (
               <Btn onClick={() => studio.setOffset(s.offsetMs + 50)}>+50</Btn>
             </Section>
           )}
-          <Section title="your voice" hint="your singing is heard and scored right here on your device — it's never uploaded or recorded. only your last take is kept, in memory, so you can listen back.">
-            <a href="/privacy" onClick={go} className="text-xs text-main hover:underline">privacy policy</a>
+          <Section title="your voice" hint="Your singing is heard and scored right here on your device. Only your last take is kept, in memory, so you can listen back. A take is uploaded only if it makes today's top and you agreed to that.">
+            <a href="/privacy" onClick={go} className="text-xs text-main hover:underline">Privacy policy</a>
           </Section>
           <Section title="help">
-            <Btn onClick={onTutorial}>show tutorial</Btn>
-            <a href="/help" onClick={go} className="text-xs text-main hover:underline ml-1">help & questions</a>
+            <Btn onClick={onTutorial}>Show the guide</Btn>
+            <a href="/help" onClick={go} className="text-xs text-main hover:underline ml-1">Help & questions</a>
           </Section>
         </>
       )}
@@ -160,8 +160,8 @@ function ThemeSwatch({ t, on, mode }: { t: ThemeName; on: boolean; mode: ThemeMo
   return (
     <Tip tip={SWATCH[t].mood}>
       <button type="button" onClick={() => studio.updateSettings({ theme: t, themePicked: true })} aria-label={`${t} theme`}
-        className={cx('rounded-xl p-1 transition-all', on ? 'ring-grad bg-sub-alt/60' : 'hover:bg-sub-alt/60')}>
-        <svg width="56" height="34" viewBox="0 0 56 34" className="rounded-md block border border-line">
+        className={cx('w-full rounded-xl p-1 transition-all', on ? 'ring-grad bg-sub-alt/60' : 'hover:bg-sub-alt/60')}>
+        <svg viewBox="0 0 56 34" className="w-full sm:w-14 rounded-md block border border-line">
           <defs>
             <linearGradient id={`sw-${t}`} x1="0" x2="1" y1="0" y2="0">
               <stop offset="0" stopColor={c.main} />
@@ -172,7 +172,7 @@ function ThemeSwatch({ t, on, mode }: { t: ThemeName; on: boolean; mode: ThemeMo
           <path d="M6 24 C14 24 14 10 22 10 S32 26 40 22 S48 12 50 12" fill="none" stroke={`url(#sw-${t})`} strokeWidth="2.5" strokeLinecap="round" />
           <path d="M6 20 C14 20 16 14 24 14 S34 22 50 16" fill="none" stroke={c.text} strokeOpacity=".45" strokeWidth="2" strokeLinecap="round" />
         </svg>
-        <span className="block text-[10px] text-sub mt-1">{t}</span>
+        <span className="block text-[11px] text-sub mt-1 capitalize">{t}</span>
       </button>
     </Tip>
   )

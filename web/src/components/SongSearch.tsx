@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
+import { Cover } from './Cover'
 import { canPreview, playPreview, stopPreview, usePreviewState } from '../lib/previewVideo'
 import { ArrowRight, Link2, Loader2, Pause, Play, Search, X } from 'lucide-react'
 import { analyzer, type CatalogItem, type LinkSong } from '../api/analyzer'
@@ -127,13 +128,13 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
 
   return (
     <div>
-      <div className="flex items-stretch gap-2">
+      <div className="flex flex-col sm:flex-row items-stretch gap-2">
       <form
         onSubmit={(e) => {
           e.preventDefault()
           submit()
         }}
-        className="relative flex-1 min-w-0 rounded-xl surface focus-within:border-main/50 transition-colors"
+        className="relative sm:flex-1 min-w-0 rounded-xl surface focus-within:border-main/50 transition-colors"
       >
         {link ? (
           <Link2 size={17} className="absolute left-4 top-1/2 -translate-y-1/2 text-main pointer-events-none" />
@@ -150,9 +151,9 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
             else if (e.key === 'Escape') setQ('')
           }}
           disabled={disabled}
-          placeholder={phone ? 'song, singer or YouTube link' : 'search a song or singer — or paste a YouTube link'}
+          placeholder={phone ? 'Song, singer or YouTube link' : 'Search a song or singer, or paste a YouTube link'}
           aria-label="search songs or paste a link"
-          className={cx('w-full bg-transparent rounded-xl pl-11 py-2.5 sm:py-3.5 text-[16px] sm:text-[15px] text-text placeholder:text-sub outline-none', link ? 'pr-28' : typed ? 'pr-9' : 'pr-3')}
+          className={cx('w-full bg-transparent rounded-xl pl-11 py-3 sm:py-3.5 text-[16px] sm:text-[15px] text-text placeholder:text-sub outline-none', link ? 'pr-28' : typed ? 'pr-9' : 'pr-3')}
         />
         <span className="absolute right-2 top-1/2 -translate-y-1/2 flex items-center gap-1">
           {loading && typed && !link && <Loader2 size={15} className="animate-spin text-sub mr-2" aria-label="loading songs" />}
@@ -165,12 +166,13 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
             <button type="submit" disabled={disabled || busy}
               className="flex items-center gap-1.5 px-4 py-1.5 text-xs font-medium rounded-lg bg-main text-bg disabled:opacity-60">
               {busy && <Loader2 size={12} className="animate-spin" />}
-              {busy ? 'checking' : 'open'}
+              {busy ? 'Checking' : 'Open'}
             </button>
           )}
         </span>
       </form>
-      {actions}
+      {/* phones: under the box, out of the way of the results */}
+      {!(phone && typed) && <div className="flex items-stretch gap-2">{actions}</div>}
       </div>
 
       {checking && (
@@ -189,7 +191,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
           <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2">
             <button type="button" disabled={disabled || busy} onClick={() => onAsk(link.url)}
               className="flex items-center gap-1.5 rounded-full bg-main text-bg text-xs font-medium px-4 py-1.5 disabled:opacity-60">
-              {busy && <Loader2 size={12} className="animate-spin" />} ask Lemody to add it
+              {busy && <Loader2 size={12} className="animate-spin" />} Ask Lemody to add it
             </button>
             <span className="text-[11px] text-sub">about a week · then it’s in your songs</span>
           </div>
@@ -225,22 +227,24 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
                 aria-selected={i === sel}
                 onPointerEnter={(e) => e.pointerType === 'mouse' && setSel(i)}
                 // the highlighted row (for the keyboard / mouse) — not on touch screens, where it read as a stuck hover
-                className={cx('group grid grid-cols-[2rem_1fr_auto] items-center gap-2 px-1.5 py-1.5 rounded-lg', i === sel && '[@media(pointer:fine)]:bg-sub-alt/60')}
+                className={cx('group flex items-center gap-3 px-1.5 py-1.5 rounded-lg', i === sel && '[@media(pointer:fine)]:bg-sub-alt/60')}
               >
-                <PreviewButton id={s.id} has={canPreview(s.id)} preview={preview} />
-                <button type="button" disabled={!!opening} onClick={() => { preview.stop(); onOpen(s.id) }} className="min-w-0 text-left truncate">
-                  <span className="text-[14px] font-medium text-text group-hover:text-main">{s.shownTitle}</span>
-                  {s.shownArtist && <span className="text-[11px] text-sub ml-2">{s.shownArtist}</span>}
-                  <Plays n={s.plays} />
-                  {s.line && <span className="block text-[12px] text-sub italic truncate">“{s.line}”</span>}
+                <span className="relative shrink-0">
+                  <Cover id={s.id} className="w-11 rounded-lg" />
+                  <span className="absolute inset-0 flex items-center justify-center scale-90"><PreviewButton id={s.id} has={canPreview(s.id)} preview={preview} over /></span>
+                </span>
+                <button type="button" disabled={!!opening} onClick={() => { preview.stop(); onOpen(s.id) }} className="flex-1 min-w-0 text-left leading-tight">
+                  <span className="block text-[14.5px] font-medium text-text group-hover:text-main truncate">{s.shownTitle}</span>
+                  {s.shownArtist && <span className="block mt-0.5 text-[12px] text-sub truncate">{s.shownArtist}</span>}
+                  {s.line && <span className="block mt-0.5 text-[12px] text-sub italic truncate">“{s.line}”</span>}
                 </button>
-                <span className="flex items-center gap-2 text-[11px] text-sub tabular-nums pr-1">
+                <span className="shrink-0 flex items-center gap-2 text-[12px] text-sub tabular-nums pr-1">
                   {opening === s.id ? (
                     <span className="flex items-center gap-1 text-main"><Loader2 size={12} className="animate-spin" /> opening</span>
                   ) : (
                     <>
                       {s.duration ? formatTime(s.duration) : null}
-                      <ArrowRight size={13} className="opacity-0 group-hover:opacity-100" />
+                      <ArrowRight size={13} className="hidden sm:block opacity-0 group-hover:opacity-100" />
                     </>
                   )}
                 </span>
@@ -272,7 +276,7 @@ function ResultSkeleton() {
     <div aria-label="loading songs" className="flex flex-col gap-1 p-1">
       {[0, 1, 2].map((i) => (
         <div key={i} className="flex items-center gap-3 px-1 py-1.5">
-          <span className="w-7 h-7 rounded-full skeleton" />
+          <span className="w-11 h-11 rounded-lg skeleton" />
           <span className="h-3 rounded skeleton" style={{ width: `${55 - i * 12}%` }} />
         </div>
       ))}

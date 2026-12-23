@@ -6,6 +6,7 @@ import { formatTime } from '../lib/music'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
 import { cx, InfoTip, Pager, usePaged } from '../components/ui'
+import { LevelBars } from '../components/LevelBars'
 import { levelName, levelOf, LEVELS } from '../components/levels'
 import { MyPlaces } from '../components/MyPlaces'
 import { takeWanted } from './topPlace'
@@ -204,7 +205,7 @@ function TopTakes() {
               className={cx('text-left rounded-xl sm:rounded-2xl border px-2.5 sm:px-4 py-2 sm:py-3 transition-colors',
                 on ? 'border-main/60 bg-main/10' : 'border-line bg-sub-alt/50 hover:bg-sub-alt')}>
               <span className="flex items-center gap-1.5 sm:gap-2">
-                <Bars n={i + 1} on={on} />
+                <span className={cx('flex', on ? 'text-main' : 'text-sub')}><LevelBars n={i + 1} /></span>
                 <span className={cx('text-[13px] sm:text-[15px] font-medium capitalize', on ? 'text-text' : 'text-text/80')}>{name}</span>
                 <span className="flex-1" />
                 {me && <span className="rounded-full bg-main text-bg text-[10px] sm:text-[11px] font-medium tabular-nums px-1.5 sm:px-2 py-px whitespace-nowrap"><span className="hidden sm:inline">you </span>#{me.rank}</span>}
@@ -286,17 +287,6 @@ function TopTakes() {
       </div>
       <div className="h-11 shrink-0"><Pager at={page.at} pages={page.pages} onPage={page.go} /></div>
     </>
-  )
-}
-
-/** How hard a difficulty is: one, two or three bars. */
-function Bars({ n, on }: { n: number; on: boolean }) {
-  return (
-    <span className="shrink-0 flex items-end gap-[2px] h-3" aria-hidden>
-      {[5, 8.5, 12].map((h, i) => (
-        <span key={h} className={cx('w-[3px] rounded-full', i < n ? (on ? 'bg-main' : 'bg-sub') : 'bg-text/15')} style={{ height: h }} />
-      ))}
-    </span>
   )
 }
 
@@ -454,10 +444,10 @@ function PracticeBoard({ kind }: { kind: 'today' | 'all' }) {
 
 function Stat({ value, label, sub }: { value: string; label: string; sub?: string }) {
   return (
-    <div className="py-2.5 sm:py-4">
-      <div className="text-[9.5px] sm:text-[11px] uppercase tracking-wider text-sub">{label}</div>
-      <div className="text-text text-xl sm:text-4xl font-medium tabular-nums leading-tight mt-0.5 sm:mt-1">{value}</div>
-      {sub && <div className="text-[10.5px] sm:text-xs text-sub mt-0.5">{sub}</div>}
+    <div className="rounded-2xl border border-line bg-sub-alt/40 px-4 py-3.5 sm:px-5 sm:py-5">
+      <div className="text-[12.5px] sm:text-[14px] text-sub first-letter:uppercase">{label}</div>
+      <div className="text-text text-[28px] sm:text-[40px] font-semibold tracking-[-0.03em] tabular-nums leading-none mt-2 sm:mt-3">{value}</div>
+      {sub && <div className="text-[12px] sm:text-[13px] text-sub mt-2">{sub}</div>}
     </div>
   )
 }
@@ -477,7 +467,7 @@ export function StatsPage() {
       {error && <p className="card">{error}</p>}
       {/* the same grid while the numbers load (dashes), so nothing below it moves when they arrive */}
       {!error && (
-        <div className="grid grid-cols-3 gap-x-4 sm:gap-x-6 border-t border-line">
+        <div className="not-prose mt-5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-4">
           <Stat label="singers" value={data ? num(data.singers) : '–'} sub={data ? `${num(data.singersToday)} in the last 24 h` : '\u00a0'} />
           <Stat label="tests started" value={data ? num(data.testsStarted) : '–'} sub={data ? `${num(data.today.testsStarted)} today` : '\u00a0'} />
           <Stat label="tests finished" value={data ? num(data.testsFinished) : '–'} sub={data ? `${num(data.today.testsFinished)} today` : '\u00a0'} />
@@ -486,7 +476,7 @@ export function StatsPage() {
           <Stat label="leaderboard" value={data ? num(data.inTop) : '–'} sub="takes on it now" />
         </div>
       )}
-      {!error && <p className="mt-4 sm:mt-6"><a href="/top" onClick={go}>See today’s top</a></p>}
+      {!error && <p className="!mt-6"><a href="/top" onClick={go}>See today’s leaderboard</a></p>}
     </>
   )
 }

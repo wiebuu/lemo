@@ -7,6 +7,7 @@ import { ArrowRight, AudioWaveform, Check, ChevronDown, ChevronLeft, ChevronRigh
 import { Wordmark, useAccentStroke } from '../components/Brand'
 import { cx } from '../components/ui'
 import { back, navigate } from '../pages/router'
+import { TabBar, TopNav } from '../components/Nav'
 import { SiteFooter } from '../pages/Footer'
 import { BackButton } from '../pages/Pages'
 import { studio } from '../state/studio'
@@ -96,19 +97,21 @@ export default function PracticeApp() {
   const screenKey = screen.k === 'lesson' ? `lesson${screen.i}` : screen.k
 
   return (
-    <div ref={scroller} className="fixed inset-0 z-[70] bg-bg overflow-y-auto overscroll-contain select-none">
+    <div className="fixed inset-0 z-[70] bg-bg flex flex-col select-none">
+    <div ref={scroller} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
       {/* exactly the studio's header: same height, same place — it never moves */}
-      <div className="sticky top-0 z-20 bg-bg/85 backdrop-blur-md">
-        <header className="max-w-3xl mx-auto px-4 sm:px-8 flex items-center gap-2 sm:gap-4 pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3">
-          <button type="button" onClick={() => navigate('/')} className="shrink-0" aria-label="Lemody home"><Wordmark /></button>
+      <div className="sticky top-0 z-20 bg-bg/85 backdrop-blur-md px-4 sm:px-10">
+        <header className="max-w-5xl mx-auto flex items-center gap-2 sm:gap-4 pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3">
+          <button type="button" onClick={() => navigate('/')} className="shrink-0 h-8 flex items-center" aria-label="Lemody home"><Wordmark /></button>
+          <TopNav />
           <span className="flex-1" />
           <button type="button" onClick={() => setScreen({ k: 'voice' })} title="Your home note — tap to change"
-            className="h-[29px] flex items-center gap-1.5 rounded-full border border-line px-2.5 text-[11px] text-sub hover:text-text transition-colors">
+            className="h-8 flex items-center gap-1.5 rounded-full border border-line px-2.5 text-[11px] text-sub hover:text-text transition-colors">
             <span className="w-1.5 h-1.5 rounded-full bg-main" />
             <span className="font-mono text-text">{homeName(p.notation, p.home)}</span>
             {p.notation !== 'letters' && <span className="font-mono">{midiToNoteName(p.home)}</span>}
           </button>
-          <BackButton />
+          {screen.k === 'home' ? <span className="hidden sm:flex"><BackButton /></span> : <BackButton />}
         </header>
       </div>
 
@@ -131,6 +134,8 @@ export default function PracticeApp() {
         )}
         {screen.k === 'free' && <FreePractice voice={voice} p={p} update={update} back={() => setScreen({ k: 'home' })} />}
       </main>
+    </div>
+    {screen.k === 'home' && <TabBar />}
     </div>
   )
 }

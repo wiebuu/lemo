@@ -3,6 +3,7 @@ import { GraphRenderer } from '../render/graph'
 import { studio } from '../state/studio'
 import { BusyCard, cx, useStudio } from './ui'
 import { DelayPill } from './DelayPill'
+import { StartCard } from './StartCard'
 import { VoiceCoach } from './VoiceCoach'
 import { attachPinch } from './ViewControls'
 
@@ -121,13 +122,13 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       style={{ touchAction: 'none' }}
-      className={cx('relative w-full flex-1 min-h-[160px] select-none', !hidden && 'cursor-crosshair')}
+      className={cx('relative w-full flex-1 min-h-[160px] [@media(max-height:700px)]:min-h-[110px] select-none', !hidden && 'cursor-crosshair')}
       aria-label="pitch graph: click to jump, scroll to zoom"
     >
       <canvas ref={canvas} className={cx('absolute inset-0 w-full h-full transition-opacity duration-500', hidden && 'opacity-0')} />
       {overlay}
       {s.track && !noMelody && !hidden && (
-        <div className="absolute top-1 left-10 flex items-center gap-4 text-[11px] text-sub pointer-events-none" aria-hidden>
+        <div className="absolute top-1 left-10 flex items-center gap-4 text-[12px] text-sub pointer-events-none" aria-hidden>
           <span className="flex items-center gap-1.5"><span className="legend-you w-4 h-[3px] rounded-full bg-voice" />you</span>
           <span className="flex items-center gap-1.5"><span className="legend-ref w-4 h-[3px] rounded-full bg-text/60" />original</span>
         </div>
@@ -151,6 +152,7 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
         </div>
       )}
       {!s.replay && <VoiceCoach issue={s.voiceIssue} />}
+      {!noMelody && <StartCard />}
       <DelayPill />
       {s.busy && (
         <div className="absolute inset-0 flex items-center justify-center bg-bg/60">

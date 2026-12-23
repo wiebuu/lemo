@@ -13,6 +13,7 @@ import { cloudSongs, refreshCloudSongs } from '../state/cloud'
 import { events } from '../state/events'
 import { useAccentStroke } from './Brand'
 import { formatTime } from '../lib/music'
+import { SiteFooter } from '../pages/Footer'
 import { go, navigate } from '../pages/router'
 import { useVoice } from '../state/voice'
 import { fitText, rangeText, songsForYou, voiceType } from '../lib/voice'
@@ -254,21 +255,21 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
         autoFocus={inline || undefined}
         actions={
           <>
-            <Tip className="flex" tip={health ? 'Upload a song from your phone or computer' : 'Needs Lemody\u2019s server'}>
+            <Tip className="flex flex-1 sm:flex-none" tip={health ? 'Upload a song from your phone or computer' : 'Needs Lemody\u2019s server'}>
               <button type="button" aria-label="upload a song" disabled={!!running || !health}
                 onClick={() => (cantAnalyse ? setWeak(true) : audioInput.current?.click())}
-                className="w-11 sm:w-[52px] shrink-0 flex items-center justify-center rounded-xl surface text-sub hover:text-main hover:border-main/30 transition-all active:scale-[.97] disabled:opacity-35">
-                <Upload size={16} />
+                className="w-full sm:w-[52px] h-11 sm:h-auto shrink-0 flex items-center justify-center gap-2 rounded-xl surface text-text sm:text-sub text-[13.5px] hover:text-main hover:border-main/30 transition-all active:scale-[.97] disabled:opacity-35">
+                <Upload size={16} className="text-main sm:text-inherit" /><span className="sm:hidden">Upload a song</span>
               </button>
             </Tip>
-            <Tip className="flex" tip="Try the demo song">
+            <Tip className="flex flex-1 sm:flex-none" tip="Try the demo song">
               <button type="button" disabled={!!running}
                 onClick={async () => {
                   await studio.loadDemo()
                   onDone()
                 }}
-                className="group shrink-0 flex items-center gap-1.5 px-3 sm:px-4 rounded-xl surface text-text text-[13px] hover:text-main hover:border-main/30 transition-all active:scale-[.97] disabled:opacity-35">
-                <Play size={12} className="text-main fill-current" /> demo
+                className="group w-full h-11 sm:h-auto shrink-0 flex items-center justify-center gap-2 px-3 sm:px-4 rounded-xl surface text-text text-[13.5px] hover:text-main hover:border-main/30 transition-all active:scale-[.97] disabled:opacity-35">
+                <Play size={13} className="text-main fill-current" /> <span className="sm:hidden">Try the demo</span><span className="hidden sm:inline">Demo</span>
               </button>
             </Tip>
             <input ref={audioInput} type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac" hidden
@@ -278,18 +279,20 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
       />
 
       {!typing && !running && !choosing && (
-        <ul className="mt-3 px-1 flex flex-col gap-1 text-[10px] sm:text-[11px] text-sub leading-snug">
+        <ul className="mt-3 px-1 flex flex-col gap-1.5 text-[12px] sm:text-[12.5px] text-sub leading-snug">
           {device && (cantAnalyse
             ? <li><span className="text-text/80">Adding songs</span> needs Chrome on a computer. Paste a YouTube link and we’ll add it for you.</li>
             : <li><span className="text-text/80">Want it now?</span> Download the song as MP3 and upload it. Lyrics come automatically.</li>)}
-          <li><span className="text-text/80">On YouTube?</span> paste the song’s YouTube link, we add it within a week</li>
+          <li><span className="text-text/80">Can’t find it?</span> Paste the song’s YouTube link and we add it within a week.</li>
         </ul>
       )}
     </>
   )
 
   return (
-    <div className={cx('w-full', inline && 'max-w-5xl mx-auto my-auto max-h-full min-h-0 flex flex-col')}>
+    // the start page scrolls as one (its tabs stay at the top); in the popup the lists have their own box
+    <div data-home-scroller={inline || undefined} className={cx(inline ? 'flex-1 min-h-0 -mx-4 sm:-mx-10 px-4 sm:px-10 overflow-y-auto overscroll-contain' : 'w-full')}>
+    <div className={cx(inline && 'min-h-full max-w-5xl mx-auto flex flex-col pt-2 sm:pt-6')}>
       {inline && <Hero songs={catalog.length} onSearch={() => setSearching(true)} />}
       {!inline && searchBox}
       {inline && searching && <SearchPopup onClose={() => setSearching(false)}>{searchBox}</SearchPopup>}
@@ -384,6 +387,8 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
           void refresh()
         }}
       />}
+      {inline && <footer className="mt-auto pt-10 pb-5 flex justify-center text-sub text-[11px]"><SiteFooter /></footer>}
+    </div>
     </div>
   )
 }
@@ -475,7 +480,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   /** the lists are still on their way */
   loading: boolean
   online: boolean
-  /** On the start page the list takes the remaining height (and scrolls) so the page never does. */
+  /** On the start page the list is part of the page (which scrolls); elsewhere it has a box of its own. */
   fill?: boolean
   onOpen: (id: string) => void
   /** a YouTube song of yours: opens straight away when the server has it, else it's analysed again */
@@ -493,42 +498,41 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   // the list search: an icon at the end of the tabs, always there; its box takes the tabs' row
   const [searching, setSearching] = useState(false)
   useEffect(() => setFind(''), [tab])
-  // phones: the language chips, search and sort slide away while you scroll down the list
-  // (more songs in sight), and come back as soon as you scroll up — never while you're searching.
-  // The bar floats over the top of the list (which keeps room for it), so hiding it never
-  // changes the list's size: no jump in the list, and no scroll nudge that would flip it back.
+  // The tabs stay at the top while the songs scroll under them. Phones: the language chips and
+  // the sort slide away behind the tabs while you scroll down (more songs in sight), and come
+  // back as soon as you scroll up — never while you're searching. They keep their place in the
+  // page, so hiding them never moves the songs.
   const phone = usePhone()
-  const scroller = useRef<HTMLDivElement>(null)
-  const [barH, setBarH] = useState(0)
+  const root = useRef<HTMLDivElement>(null)
+  const bar = useRef<HTMLDivElement>(null)
   const lastTop = useRef(0)
   const [toolsAway, setToolsAway] = useState(false)
-  const onListScroll = () => {
-    const el = scroller.current
+  const scroller = () => root.current?.closest<HTMLElement>('[data-home-scroller]') ?? null
+  const ready = !(loading && !featured.length)
+  useEffect(() => {
+    const el = scroller()
     if (!el) return
-    // the bounce past either end (phones) isn't the singer changing direction: count it as the end
-    const top = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, el.scrollTop))
-    const dy = top - lastTop.current
-    if (Math.abs(dy) < 8) return
-    lastTop.current = top
-    const away = dy > 0 && top > barH
-    if (away !== toolsAway) setToolsAway(away)
-  }
+    const onScroll = () => {
+      // the bounce past either end (phones) isn't the singer changing direction: count it as the end
+      const top = Math.max(0, Math.min(el.scrollHeight - el.clientHeight, el.scrollTop))
+      const dy = top - lastTop.current
+      if (Math.abs(dy) < 8) return
+      lastTop.current = top
+      const stuck = (root.current?.getBoundingClientRect().top ?? 0) < el.getBoundingClientRect().top - (bar.current?.offsetHeight ?? 0)
+      setToolsAway(dy > 0 && stuck)
+    }
+    el.addEventListener('scroll', onScroll, { passive: true })
+    return () => el.removeEventListener('scroll', onScroll)
+  }, [ready])
   useEffect(() => {
     setToolsAway(false)
-    lastTop.current = 0
+    // another list starts at its top, under the tabs
+    const el = scroller()
+    const over = el && root.current ? el.getBoundingClientRect().top - root.current.getBoundingClientRect().top : 0
+    if (el && over > 0) el.scrollTop -= over
+    lastTop.current = el?.scrollTop ?? 0
   }, [tab])
   const toolsHidden = phone && toolsAway && !find
-  // the room the list keeps for the bar follows its height (it wraps on narrow screens)
-  const barSeen = useRef<ResizeObserver | null>(null)
-  const barRef = useCallback((el: HTMLDivElement | null) => {
-    barSeen.current?.disconnect()
-    barSeen.current = null
-    if (!el) return setBarH(0)
-    const ro = new ResizeObserver(() => setBarH(el.offsetHeight))
-    ro.observe(el)
-    barSeen.current = ro
-    setBarH(el.offsetHeight)
-  }, [])
   // the language chips and the sort apply to featured, explore and liked (the sort is remembered on this device)
   const [{ lang, sort }, setView] = useState(savedView)
   const pick = (v: Partial<LibraryView>) => setView((was) => { const now = { ...was, ...v }; saveView(now); return now })
@@ -619,46 +623,48 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   const idle = waiting.length > 0 && waiting.every((f) => !f.stage || f.stage === 'failed' || f.stage === 'cancelled')
 
   return (
-    <div className={cx(fill ? 'flex-1 min-h-0 flex flex-col' : 'mt-3 sm:mt-8')}>
-      <div className="flex items-center gap-2 mb-3 h-8 shrink-0 text-[12.5px] sm:text-[13.5px]">
+    <div ref={root} className={cx(!fill && 'mt-3 sm:mt-8')}>
+      <div ref={bar} className={cx(fill && 'sticky top-0 z-10 -mx-2 px-2 pointer-events-none [&>*]:pointer-events-auto')}>
+      <div className="relative z-[1] flex items-center gap-2 h-11 text-[13.5px] sm:text-[14.5px] bg-bg">
         {searching || find ? (
           <ListSearch value={find} onChange={setFind} label={findLabel} onClose={closeFind} />
         ) : (
           <>
-            <div className="shelf flex-1 min-w-0 flex items-center gap-3.5 sm:gap-5 overflow-x-auto">
+            <div className="shelf flex-1 min-w-0 flex items-center gap-4 sm:gap-6 overflow-x-auto">
               {(featured.length > 0 || featuredLoading) && (
                 <>
                   {([['featured', 'featured'], ['foryou', 'for you'], ['explore', 'explore'], ['liked', `liked${likedIds.length ? ` · ${likedIds.length}` : ''}`],
                     ['mine', `your songs${own.length + requests.length ? ` · ${own.length + requests.length}` : ''}`]] as const).map(([v, label]) => (
                     <button key={v} type="button" onClick={() => setTab(v)}
-                      className={cx('relative pt-1 pb-1.5 tracking-wide whitespace-nowrap', show === v ? 'text-text' : 'text-sub hover:text-text')}>
-                      {label}
+                      className={cx('relative pt-1.5 pb-2 whitespace-nowrap font-medium', show === v ? 'text-text' : 'text-sub hover:text-text')}>
+                      <span className="block first-letter:uppercase">{label}</span>
                       <span className={cx('absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-grad transition-opacity', show === v ? 'opacity-100' : 'opacity-0')} />
                     </button>
                   ))}
                 </>
               )}
-              <span className="flex-1 h-px bg-line" />
+              {!phone && <span className="flex-1 h-px bg-line" />}
             </div>
-            <Tip tip={findLabel}>
-              <button type="button" onClick={() => setSearching(true)} aria-label={findLabel}
-                className="shrink-0 p-1.5 -mr-1 rounded-md text-sub hover:text-text transition-colors">
-                <Search size={15} />
-              </button>
-            </Tip>
+            {/* the big search bar looks through every song: this one is for your own lists */}
+            {(!fill || findIn !== 'all') && (
+              <Tip tip={findLabel}>
+                <button type="button" onClick={() => setSearching(true)} aria-label={findLabel}
+                  className="shrink-0 p-1.5 -mr-1 rounded-md text-sub hover:text-text transition-colors">
+                  <Search size={16} />
+                </button>
+              </Tip>
+            )}
           </>
         )}
       </div>
-      {/* clipped above and below only: the bar slides up out of sight, the rows keep their side room */}
-      <div className={cx('relative [clip-path:inset(0_-1rem)]', fill && 'flex-1 min-h-0 flex flex-col')}>
       {hasBar && (
-        <div ref={barRef} className={cx('absolute inset-x-0 top-0 z-10 bg-bg transition-[transform,opacity] duration-300 ease-out will-change-transform',
-          toolsHidden && '-translate-y-full opacity-0 pointer-events-none')}>
+        <div className={cx('pt-1.5 pb-2.5 bg-bg transition-[transform,opacity] duration-300 ease-out',
+          toolsHidden && '-translate-y-full opacity-0 !pointer-events-none')}>
             <LibraryBar langs={langs} lang={shownLang} sort={sort} onLang={(l) => pick({ lang: l })} onSort={(o) => pick({ sort: o })} />
         </div>
       )}
-      <div ref={scroller} onScroll={onListScroll} style={{ paddingTop: hasBar ? barH : 0, maxHeight: fill ? undefined : `calc(42vh + ${hasBar ? barH : 0}px)` }}
-        className={cx('overflow-y-auto -mx-2 px-2', fill && 'flex-1 min-h-0')}>
+      </div>
+      <div className={cx('-mx-2 px-2 pt-1 [&_ol]:scroll-mt-28', !fill && 'max-h-[42vh] overflow-y-auto')}>
         {show === 'foryou' && !findEvery ? (
           voice ? (
             <>
@@ -777,7 +783,6 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
           <div className="text-xs text-sub py-2 px-2">songs you open or add show up here — on every device you sign in on. nothing is stored on your phone.</div>
         )}
       </div>
-      </div>
     </div>
   )
 }
@@ -823,23 +828,24 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
           return (
             <Fragment key={it.id}>
             {it.line && !songs[i - 1]?.line && <FromLyrics />}
-            <li className="track group grid grid-cols-[1.4rem_auto_minmax(0,1fr)_auto_auto_auto] items-center gap-2.5 px-2 py-1.5 rounded-xl">
-              <span className={cx('text-[11px] tabular-nums', n < 3 && !q && sort !== 'lemody' && (it.views || it.sung) ? 'text-main font-medium' : 'text-sub')}>{String(n + 1).padStart(2, '0')}</span>
+            <li className="track group flex items-center gap-2.5 px-2 py-1.5 rounded-xl">
+              <span className={cx('w-[1.4rem] shrink-0 text-[11px] tabular-nums', n < 3 && !q && sort !== 'lemody' && (it.views || it.sung) ? 'text-main font-medium' : 'text-sub')}>{String(n + 1).padStart(2, '0')}</span>
               <span className="relative shrink-0">
                 <Cover id={it.id} className="w-11 rounded-lg" />
                 <span className="absolute inset-0 flex items-center justify-center scale-90"><PreviewButton id={it.id} has={canPreview(it.id)} preview={preview} over /></span>
               </span>
-              <button type="button" disabled={!online || !!opening} onClick={() => { preview.stop(); onOpen(it.id) }} className="min-w-0 text-left leading-tight">
+              <button type="button" disabled={!online || !!opening} onClick={() => { preview.stop(); onOpen(it.id) }} className="flex-1 min-w-0 text-left leading-tight">
                 <span className="block text-[14px] font-medium text-text group-hover:text-main truncate">{it.title}</span>
                 {it.artist && <span className="block mt-0.5 text-[11.5px] text-sub truncate">{it.artist}</span>}
                 {it.line && <span className="block mt-0.5 text-[12px] text-sub italic truncate">“{it.line}”</span>}
               </button>
-              {notes ? <span className="text-[11px] text-main tabular-nums whitespace-nowrap">{notes.get(it.id)}</span> : <span className="text-[11px] text-sub tabular-nums whitespace-nowrap">
+              {notes ? <span className="shrink-0 text-[11.5px] text-main tabular-nums whitespace-nowrap">{notes.get(it.id)}</span> : <span className="shrink-0 text-[11.5px] text-sub tabular-nums whitespace-nowrap">
                 {/* only the number it's sorted by: the name needs the room */}
                 <span title={countsLine(it)}>{sort === 'sung' ? (it.sung ? `${shortCount(it.sung)} sung` : '') : it.views ? shortCount(it.views) : ''}</span>
               </span>}
-              <LikeButton id={it.id} size={13} />
-              <span className="text-[11px] text-sub tabular-nums w-9 text-right">
+              <LikeButton id={it.id} size={15} className="shrink-0" />
+              {/* phones: the name needs the room more than the length does */}
+              <span className={cx('shrink-0 text-[11.5px] text-sub tabular-nums w-9 text-right', opening !== it.id && 'hidden sm:inline')}>
                 {opening === it.id ? <Loader2 size={11} className="animate-spin inline text-main" /> : it.duration ? formatTime(it.duration) : ''}
               </span>
             </li>
@@ -895,10 +901,10 @@ function LibraryBar({ langs, lang, sort, onLang, onSort }: {
     const on = row.current?.querySelector<HTMLElement>('[aria-pressed="true"]')
     if (on && row.current) row.current.scrollTo({ left: Math.max(0, on.offsetLeft - row.current.clientWidth / 2 + on.offsetWidth / 2), behavior: 'smooth' })
   }, [lang])
-  const chip = (on: boolean) => cx('shrink-0 h-7 px-3 rounded-full text-[11px] whitespace-nowrap transition-colors',
+  const chip = (on: boolean) => cx('shrink-0 h-8 px-3.5 rounded-full text-[12.5px] whitespace-nowrap transition-colors',
     on ? 'bg-main text-bg font-medium' : 'bg-sub-alt/50 text-sub hover:text-text hover:bg-sub-alt/80')
   return (
-    <div className="flex items-center gap-2 mb-2.5 h-8">
+    <div className="flex items-center gap-2 h-8">
       <div ref={row} role="group" aria-label="language" className="shelf relative flex-1 min-w-0 flex gap-1.5 overflow-x-auto -ml-0.5 pl-0.5">
         <button type="button" aria-pressed={!lang} onClick={() => onLang(null)} className={chip(!lang)}>All</button>
         {langs.map((l) => (
@@ -907,8 +913,8 @@ function LibraryBar({ langs, lang, sort, onLang, onSort }: {
           </button>
         ))}
       </div>
-      <Menu tip="Sort songs" buttonClassName="shrink-0 flex items-center gap-1 text-[11px] whitespace-nowrap"
-        button={<><ArrowDownWideNarrow size={13} /><span>{SORTS.find((s) => s.id === sort)?.short}</span></>}>
+      <Menu tip="Sort songs" buttonClassName="shrink-0 flex items-center gap-1 text-[12.5px] whitespace-nowrap"
+        button={<><ArrowDownWideNarrow size={13} /><span className="inline-block first-letter:uppercase">{SORTS.find((s) => s.id === sort)?.short}</span></>}>
         {(close) => SORTS.map((o) => (
           <MenuItem key={o.id} icon={<Check size={13} className={cx(sort !== o.id && 'opacity-0')} />} label={o.label} active={sort === o.id}
             tip={o.id === 'popular' ? 'Most plays on YouTube (counted once a week)' : o.id === 'sung' ? 'Most tests started on Lemody' : 'As Lemody lists them'}
@@ -957,13 +963,13 @@ function SkeletonShelves() {
 /** The same while the lists' own tabs load (on the start page, over the shelves). */
 function ListSkeleton({ fill }: { fill?: boolean }) {
   return (
-    <div className={cx(fill ? 'flex-1 min-h-0 overflow-hidden' : 'mt-3 sm:mt-8')}>
-      <div className="flex items-center gap-5 mb-3 h-8">
+    <div className={cx(!fill && 'mt-3 sm:mt-8')}>
+      <div className="flex items-center gap-5 mb-1.5 h-11">
         <span className="h-3 w-16 rounded skeleton" />
         <span className="h-3 w-20 rounded skeleton" />
         <span className="flex-1 h-px bg-line" />
       </div>
-      {fill && <div className="flex gap-1.5 mb-2.5 h-8 overflow-hidden">{Array.from({ length: 7 }, (_, i) => <span key={i} className="h-7 w-16 rounded-full skeleton shrink-0" />)}</div>}
+      {fill && <div className="flex gap-1.5 mb-3.5 h-8 overflow-hidden">{Array.from({ length: 7 }, (_, i) => <span key={i} className="h-8 w-16 rounded-full skeleton shrink-0" />)}</div>}
       <SkeletonShelves />
     </div>
   )
@@ -977,7 +983,7 @@ function Hero({ songs, onSearch }: { songs: number; onSearch: () => void }) {
   const [defs, paint] = useAccentStroke()
   const many = songs >= 100 ? `${(Math.floor(songs / 100) * 100).toLocaleString('en')} ` : ''
   return (
-    <div className="hero mb-4 sm:mb-7 shrink-0 fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 lg:items-center">
+    <div className="hero mb-3 sm:mb-7 shrink-0 fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 lg:items-center">
       <div className="min-w-0">
         <svg viewBox="0 0 640 46" className="hero-staff w-full h-6 mb-3 sm:h-9 sm:mb-4" aria-hidden preserveAspectRatio="none">
           {[0, 1, 2, 3, 4].map((i) => (
@@ -996,16 +1002,16 @@ function Hero({ songs, onSearch }: { songs: number; onSearch: () => void }) {
           <span className="flex-1 min-w-0 truncate group-hover:text-text transition-colors">Search {many}songs or paste a YouTube link</span>
           <kbd className="hidden [@media(pointer:fine)]:flex w-8 h-8 items-center justify-center rounded-lg border border-line text-[12px] text-sub font-sans">/</kbd>
         </button>
-        <div className="mt-2 sm:mt-3 flex flex-wrap items-center gap-x-4 sm:gap-x-6 gap-y-0.5">
-          {/* new to singing: the course is one tap away */}
-          <a href="/practice" onClick={go} className="flex items-center gap-1.5 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
+        <div className="hidden sm:flex mt-3 flex-wrap items-center gap-x-6 gap-y-0.5">
+          {/* new to singing: the course is one tap away (phones: both are in the tab bar) */}
+          <a href="/practice" onClick={go} className="flex items-center gap-1.5 py-1 text-sm text-sub hover:text-text transition-colors">
             <AudioLines size={15} className="text-main" />
-            <span>learn to sing in tune</span>
+            <span>Learn to sing in tune</span>
           </a>
           {/* the voice test: your voice type and the songs that fit it */}
-          <a href="/voice" onClick={go} className="flex items-center gap-1.5 py-1 text-[13px] sm:text-sm text-sub hover:text-text transition-colors">
+          <a href="/voice" onClick={go} className="flex items-center gap-1.5 py-1 text-sm text-sub hover:text-text transition-colors">
             <MicVocal size={15} className="text-main" />
-            <span>songs for your voice</span>
+            <span>Songs for your voice</span>
           </a>
         </div>
       </div>
@@ -1046,8 +1052,8 @@ function SearchPopup({ onClose, children }: { onClose: () => void; children: Rea
         style={room ? { maxHeight: `calc(${room}px - max(24px, env(safe-area-inset-top) + 12px))` } : undefined}
         className="modal-in modal-card w-full sm:max-w-2xl max-h-[calc(100dvh-24px)] sm:max-h-[76vh] overflow-y-auto overscroll-contain rounded-2xl shadow-2xl p-3 sm:p-4">
         <div className="flex items-center justify-between mb-2.5 px-1">
-          <span className="text-[11px] tracking-wide text-sub">search, upload or paste a YouTube link</span>
-          <button type="button" onClick={onClose} aria-label="close" className="w-7 h-7 -mr-1 rounded-full text-sub hover:text-text flex items-center justify-center"><X size={15} /></button>
+          <h2 className="text-[17px] font-semibold tracking-tight text-text">Find a song</h2>
+          <button type="button" onClick={onClose} aria-label="close" className="w-9 h-9 -mr-1.5 rounded-full text-sub hover:text-text hover:bg-sub-alt flex items-center justify-center"><X size={17} /></button>
         </div>
         {children}
       </div>

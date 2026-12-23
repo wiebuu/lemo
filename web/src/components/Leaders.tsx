@@ -25,7 +25,7 @@ export function Leaders({ className }: { className?: string }) {
       <button type="button" onClick={() => navigate('/top')} className="group w-full flex items-center gap-2 px-2 pt-1 pb-1.5 text-[13px] font-medium text-text">
         <Crown size={14} className="text-main" /> Today’s leaders
         <span className="flex-1" />
-        <span className="flex items-center text-[12px] font-normal text-sub group-hover:text-text">leaderboard <ChevronRight size={13} /></span>
+        <span className="flex items-center text-[12px] font-normal text-sub group-hover:text-text">See all <ChevronRight size={13} /></span>
       </button>
       {LEVELS.map(({ cents, name }) => {
         const e = entries?.find((x) => (x.level ?? levelOf(x.toleranceCents)) === cents) // best first
@@ -41,7 +41,7 @@ export function Leaders({ className }: { className?: string }) {
             </span>
             <span className="text-right leading-tight">
               <span className="block text-[13px] text-main font-medium tabular-nums">{e ? `${(e.score * 100).toFixed(1)}%` : '–'}</span>
-              <span className="block text-[11px] text-sub">{name}</span>
+              <span className="block text-[11px] text-sub capitalize">{name}</span>
             </span>
           </button>
         )

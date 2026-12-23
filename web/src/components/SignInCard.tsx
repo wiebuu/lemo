@@ -31,7 +31,7 @@ export function SignInCard({ icon, title, body, onSignIn, onClose }: {
 }
 
 /** Google's mark, as their sign-in buttons carry it. */
-function Google() {
+export function Google() {
   return (
     <span className="w-5 h-5 rounded-full bg-white flex items-center justify-center shrink-0" aria-hidden>
       <svg viewBox="0 0 18 18" width="13" height="13">

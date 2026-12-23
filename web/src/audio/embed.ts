@@ -133,6 +133,7 @@ export class EmbedAudio implements MediaLink {
           playerVars: { controls: 0, disablekb: 1, fs: 0, modestbranding: 1, rel: 0, iv_load_policy: 3, playsinline: 1, cc_load_policy: 0, origin: location.origin },
           events: {
             onReady: () => {
+              if (this.dead || !this.p) return // closed while it was still loading
               this.ready = true
               this.p!.unMute()
               this.p!.setVolume(Math.round(this.vol * 100))
@@ -349,6 +350,7 @@ export class EmbedAudio implements MediaLink {
       /* already gone */
     }
     this.p = null
+    this.ready = false // (the engine may still ask it to pause as the next song opens)
   }
 }
 

@@ -31,7 +31,7 @@ export function FeaturedShelf({ label, items, counts, opening, preview, onOpen, 
       <div className="flex items-center gap-2 mb-2 sm:mb-2.5">
         <h2 className="text-[14px] sm:text-[16px] font-semibold tracking-tight text-text first-letter:uppercase">{label}</h2>
         <span className="flex-1" />
-        {onAll && <button type="button" onClick={onAll} aria-label={`all ${label} songs`} className="text-[12px] text-sub hover:text-text py-0.5">see all</button>}
+        {onAll && <button type="button" onClick={onAll} aria-label={`all ${label} songs`} className="text-[12px] text-sub hover:text-text py-0.5">See all</button>}
         <span className="hidden [@media(pointer:fine)]:flex gap-0.5">
           <button type="button" aria-label={`scroll ${label} back`} onClick={() => scroll(-1)} className="p-1 rounded-full text-sub hover:text-text hover:bg-sub-alt"><ChevronLeft size={16} /></button>
           <button type="button" aria-label={`scroll ${label} on`} onClick={() => scroll(1)} className="p-1 rounded-full text-sub hover:text-text hover:bg-sub-alt"><ChevronRight size={16} /></button>

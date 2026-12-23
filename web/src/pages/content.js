@@ -31,9 +31,9 @@ const HELP_FAQ = [
   ['Why can’t I turn the singer’s voice down?', 'While you practise, the sound is the song’s own video, where the voice and the music are one. On the results, where a karaoke version of the song exists, you hear your voice over the music alone.'],
   ['Which speeds can I practise at?', 'With a song that plays from its video: 0.5, 0.75, 1 and 1.25 times. The pitch stays the same.'],
   ['Do I have to sing in the original key?', 'No. In the default “melody shape” mode you can sing in any key or octave; only the shape of the melody counts. Switch to “+ exact notes” in Settings → scoring to have the original notes checked too.'],
-  ['What do the scores mean?', 'Melody shape: how closely you follow the tune. Rhythm: whether notes start and end on time. Stability: how steadily you hold notes. Tone and dynamics: how your loudness and expression follow the original. They’re a practice guide, not a verdict on your voice.'],
+  ['What do the scores mean?', 'Melody: how closely you follow the tune. In key: whether you sang in tune with the music. Rhythm: whether notes start and end on time. Steady: how steadily you hold notes. Tone and dynamics: how your loudness and expression follow the original. They’re a practice guide, not a verdict on your voice.'],
   ['My voice line is a little behind the music.', 'That’s latency, common with Bluetooth. Run Settings → sound → calibrate once and it lines up.'],
-  ['The lyrics are wrong or out of time.', 'Open the lyrics editor (the pencil icon) to search other sources, edit lines, or fix the timing. Your edits are saved to your account.'],
+  ['The lyrics are wrong or out of time.', 'Open the lyrics editor (Edit lyrics above the song; on a phone it’s in the ⋯ menu) to search other sources, edit lines, or fix the timing. Your edits are saved to your account.'],
   ['What is the singing course?', 'More than sixty short lessons that teach you to hit a note and hold it in tune, one note at a time, the way a typing course adds one key at a time. Each lesson has four stages: meet the note, a drill where every note is played for you, practice where you ask for help only when stuck, and a test on your own. After the first notes come long notes, jumps, patterns, low notes, flats and sharps, and other scales and ragas. There’s also Note run, a game with endless levels where you sing each note as it comes. Open it from the practice button at the top, or go to <a href="/learn-to-sing">learn to sing</a>.'],
   ['Sa Re Ga or Do Re Mi?', 'Both, and more. The singing course writes notes the way you learned them: Do Re Mi (solfège), Sa Re Ga (sargam), C D E (note names) or 1 2 3 (numbers). Switch at any time; your progress stays.'],
   ['What is my home note?', 'The note the whole scale is built on (your Sa or Do). The first time you open the course, sing an easy “aah” and Lemody picks a home note that suits your voice. A low or high voice both fit. Change it any time from the note at the top of the course.'],
@@ -67,7 +67,7 @@ export const ARTICLES = [
 <ol>
 <li><b>Pick a song.</b> Search the songs already in Lemody, or paste a YouTube link to add a new one. A new song is analysed once: the voice is separated from the music and its melody is drawn. From then on it opens instantly for everyone.</li>
 <li><b>Sing along.</b> Put on headphones and turn on the mic. The song plays from its own YouTube video, above the graph on a phone and behind it on a computer. The original melody scrolls past as a line, and your voice is drawn on top of it as you sing.</li>
-<li><b>See how it went.</b> After a test you get separate scores for melody shape, rhythm, stability, tone and dynamics. You can replay any phrase to hear yourself against the original.</li>
+<li><b>See how it went.</b> After a test you get one overall score and separate ones for melody, key, rhythm, steadiness, tone and dynamics. You can replay any phrase to hear yourself against the original.</li>
 </ol>
 <h2>Practice tools</h2>
 <ul>
@@ -390,7 +390,7 @@ ${tryIt('Check my pitch')}
 ${tryIt('Take the singing test')}
 <h2>Your results</h2>
 <ul>
-<li><b>Melody shape</b> — how closely you follow the tune.</li>
+<li><b>Melody</b> — how closely you follow the tune.</li>
 <li><b>Rhythm</b> — whether your notes start and end on time.</li>
 <li><b>Stability</b> — how steadily you hold notes.</li>
 <li><b>Tone and dynamics</b> — whether your loudness rises and falls like the original.</li>

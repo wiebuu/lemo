@@ -485,7 +485,7 @@ export class Studio {
       const viaVideo = id.startsWith('yt-') && !this.embedBlocked.has(id)
       if (viaVideo) {
         const emb = this.songVideo(id, ref.video)
-        emb.onFail = (why) => this.embedFailed(id, why)
+        emb.onFail = () => void this.embedFailed(id)
         emb.onNote = (text) => this.toast(text, 3000)
         this.embed = emb
         emb.volume(this.snap.settings.backingVolume) // (the volume you set, from the start)
@@ -687,7 +687,7 @@ export class Studio {
       emb?.destroy()
       emb = this.songVideo(id, this.snap.track?.video)
     }
-    emb.onFail = (why) => this.embedFailed(id, why)
+    emb.onFail = () => void this.embedFailed(id)
     emb.onNote = (text) => this.toast(text, 3000)
     this.embed = emb
     this.videoActive = false
@@ -715,12 +715,23 @@ export class Studio {
     return emb
   }
 
-  private embedFailed(id: string, why: string) {
+  private async embedFailed(id: string) {
     if (this.analyzerId !== id || !this.embed) return
     void analyzer.embedFail(id, this.embed.failCode) // so Lemody finds a copy of the song that plays here
     this.embedBlocked.add(id)
-    this.toast(`${why} Playing the song from Lemody instead.`, 4500)
-    void this.loadAnalyzed(id)
+    this.toast('This song’s video can’t play here, so you’re hearing Lemody’s own copy.', 4500)
+    // the song opens again with Lemody's sound and carries on as you were: the same place, playing
+    // if you'd pressed play, your test (nothing was sung yet) or the take you opened
+    const e = this.engine
+    const at = e?.time() ?? 0
+    const playing = !!e && (e.playing || e.buffering)
+    const testing = this.snap.session
+    const take = this.snap.viewing?.id
+    await (take ? this.openTopTake(take) : this.loadAnalyzed(id))
+    if (!e || this.analyzerId !== id || !this.snap.track || this.snap.error) return
+    if (testing) return this.startTest(at, true)
+    if (!take && at > 0.5) this.seek(at)
+    if (playing) await e.play()
   }
 
   private stemFrac = { backing: 0, vocals: 0 }
@@ -1234,7 +1245,7 @@ export class Studio {
    * Start a test from the playhead (or from the start of the last test when
    * you're looking at its results). Turns the mic on if needed.
    */
-  async startTest(at?: number) {
+  async startTest(at?: number, /** the same test, started again (its video failed): counted once */ again = false) {
     const e = this.engine
     if (!e || !this.snap.track || this.snap.session) return
     this.embed?.prime() // inside the tap, before the microphone question
@@ -1252,7 +1263,7 @@ export class Studio {
     this.sessionEval = null
     this.liveFix = null
     this.set({ session: true, lastResult: null, autoSync: null, delayHint: null, delayDone: null, resultsView: 'results', topRank: null, viewing: null })
-    void analyzer.countTest(false, 0, this.analyzerId, { title: this.snap.track?.title, artist: this.snap.track?.artist }) // most sung on Lemody; your profile
+    if (!again) void analyzer.countTest(false, 0, this.analyzerId, { title: this.snap.track?.title, artist: this.snap.track?.artist }) // most sung on Lemody; your profile
     await e.play()
   }
 
@@ -1353,7 +1364,9 @@ export class Studio {
     }
     if (this.embedding && !karaoke && !ownVideo) e.setLink(null)
     e.window = focus
-    e.seek(focus.start)
+    // a long intro before the first note you were to sing: start just before the singing (⏮ still goes to the very start)
+    const first = this.snap.track?.notes.find((n) => n.endTime > focus.start)?.startTime ?? focus.start
+    e.seek(Math.min(focus.end, Math.max(focus.start, first - 3)))
     this.set({ replay: true, listenSource: 'me', focus, preparing: true, playSoon: false })
     // your take is heard with the music: a karaoke video that lines up with the song when there is one, else Lemody's own copy
     if (karaoke) await this.useKaraoke(karaoke)

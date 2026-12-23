@@ -1,11 +1,12 @@
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { Languages, Palette, AudioLines, AudioWaveform, Clock, Wind, Crosshair, Gauge, Minus, Plus, SlidersHorizontal, Spline, Target, Waves } from 'lucide-react'
+import { LevelBars } from './LevelBars'
 import { LEVELS } from './levels'
 import type { LyricsScript } from '../state/persist'
 import { nextTint, tintDot } from '../lib/tint'
 import { studio } from '../state/studio'
 import { PREVIEW } from './previews'
-import { cx, Divider, IconToggle, Menu, MenuItem, MenuLabel, Tip, useStudio } from './ui'
+import { cx, Menu, MenuItem, MenuLabel, Tip, useStudio } from './ui'
 
 const SPEEDS = [0.5, 0.75, 0.9, 1, 1.1]
 /** What the analyzer can render: half speed up to 1.25×, in steps of 0.05. */
@@ -20,132 +21,123 @@ const DETAILS = [
   { id: 'detailed' as const, icon: AudioWaveform, tip: 'Every tiny movement.' },
 ]
 
+/** A tool in the bar: its sign, and its name — under it on phones, beside it where there's room. */
+export function Tool({ icon, name }: { icon: ReactNode; name: ReactNode }) {
+  return (
+    <span className="flex flex-col sm:flex-row items-center gap-1 sm:gap-1.5">
+      <span className="h-[17px] flex items-center justify-center">{icon}</span>
+      <span className="text-[10.5px] sm:text-[12.5px] leading-none whitespace-nowrap sm:hidden lg:inline">{name}</span>
+    </span>
+  )
+}
+/** Every tool the same size: a thumb's width on phones, as wide as its name on computers. */
+export const TOOL = 'w-full flex items-center justify-center px-0.5 sm:px-2.5 h-12 sm:h-8 rounded-lg sm:rounded-full sm:hover:bg-bg/60'
+/** …and the space it stands in */
+export const TOOL_BOX = 'flex-1 sm:flex-none min-w-0'
+
 /**
- * Monkeytype-style pill: only the everyday controls (speed, breaths, lyrics).
- * Difficulty, scoring mode and graph layers live in one menu.
+ * What you can change about the song and the test, each by name: speed, difficulty, the lyrics'
+ * script and the lines' colours; the rest is behind "more".
  */
-export function ConfigBar() {
+export function ConfigBar({ children }: { /** the view's own tools (text size, lyrics only), between the colours and "more" */ children?: ReactNode }) {
   const s = useStudio()
   const caps = s.caps
   const st = s.settings
   const toggleLayer = (k: keyof typeof st.layers) => studio.updateSettings({ layers: { ...st.layers, [k]: !st.layers[k] } })
-  const level = LEVELS.find((l) => l.cents === st.toleranceCents) ?? LEVELS[1]
-  const LevelIcon = level.icon
+  const at = Math.max(0, LEVELS.findIndex((l) => l.cents === st.toleranceCents))
 
   // Why a control is unavailable right now — shown on hover instead of a dead button.
   const audioWhy = s.replay ? 'Locked while you listen back.' : s.busy ? `Wait — ${s.busy}…` : undefined
   const speedWhy = audioWhy ?? (caps?.canSpeed ? undefined : 'Speed change needs a song analysed by Lemody (not a plain audio file).')
 
   return (
-    <div className="flex justify-center">
-      <div className="px-1 py-0.5 text-xs flex items-center gap-0.5 sm:gap-1.5 max-w-full overflow-x-auto [scrollbar-width:none]">
-        <Menu
-          tip={speedWhy ?? 'Speed — slow the song down to learn it. The pitch stays the same.'}
-          disabled={!!speedWhy}
-          active={s.speed !== 1}
-          buttonClassName={cx('px-1.5', speedWhy && 'opacity-40')}
-          button={<span className="flex items-center gap-1.5"><Gauge size={15} /><span className="tabular-nums text-xs">{speedLabel(s.speed)}</span></span>}
-        >
-          {(close) => <SpeedPicker value={s.speed} onPick={(v) => { close(); if (v !== s.speed) studio.setVariant(v, s.transpose) }} />}
-        </Menu>
-        {/* bigger screens: breath marks and the lyrics script */}
-        <span className="hidden sm:contents">
-        <Divider />
-        <span className="flex items-center">
-          <IconToggle tip={st.showBreaths ? 'Hide breath marks' : 'Show breath marks'} preview={PREVIEW.breath} active={st.showBreaths}
-            onClick={() => studio.updateSettings({ showBreaths: !st.showBreaths })}>
-            <Wind size={15} />
-          </IconToggle>
-          <IconToggle tip="Add a breath mark at the playhead (B) — again on the same spot removes it" onClick={() => studio.addBreath()}
-            disabled={!s.track} why="Load a song first.">
-            <Plus size={12} />
-          </IconToggle>
-        </span>
-        <Divider />
-        <Menu tip="Lyrics script — English, Hindi or Urdu" active={st.lyricsScript !== 'original'}
-          button={<span className="flex items-center gap-1"><Languages size={15} /><span className="text-[11px]">{SCRIPTS.find((x) => x.id === st.lyricsScript)!.short}</span></span>}>
-          {(close) => (
-            <>
-              <MenuLabel>show lyrics in</MenuLabel>
-              {SCRIPTS.map(({ id, label, sample, tip }) => (
-                <MenuItem key={id} icon={<span className="w-5 text-center text-[13px] text-text">{sample}</span>} label={label} tip={tip}
-                  active={st.lyricsScript === id} onClick={() => { close(); studio.updateSettings({ lyricsScript: id }) }} />
-              ))}
-            </>
-          )}
-        </Menu>
-        </span>
-        {/* phones: just the lyrics script (no breath marks) */}
-        <span className="contents sm:hidden">
-          <Divider />
-          <Menu tip="Lyrics script — as found, English, Hindi or Urdu" active={st.lyricsScript !== 'original'} button={<Languages size={16} />}>
-            {(close) => (
-              <>
-                <MenuLabel>show lyrics in</MenuLabel>
-                {SCRIPTS.map(({ id, label, sample, tip }) => (
-                  <MenuItem key={id} icon={<span className="w-5 text-center text-[13px] text-text">{sample}</span>} label={label} tip={tip}
-                    active={st.lyricsScript === id} onClick={() => { close(); studio.updateSettings({ lyricsScript: id }) }} />
-                ))}
-              </>
-            )}
-          </Menu>
-        </span>
-        <Divider />
-        <IconToggle tip="Graph line colours — press again for another pair until you like one" active={st.tint > 0}
-          onClick={() => studio.updateSettings({ tint: nextTint(st.tint) })}>
-          <span className="relative flex">
-            <Palette size={15} />
-            {tintDot(st.tint) && <span className="absolute -right-1 -top-1 w-1.5 h-1.5 rounded-full" style={{ background: tintDot(st.tint)! }} />}
-          </span>
-        </IconToggle>
-        <Divider />
-        <Menu tip={`Difficulty: ${level.name} · scoring · what to show`} button={<span className="flex items-center gap-1"><span className="hidden sm:contents"><LevelIcon size={15} /></span><SlidersHorizontal size={15} /></span>}>
-          <MenuLabel>difficulty</MenuLabel>
-          {LEVELS.map(({ cents, icon: Icon, name, tip }) => (
-            <MenuItem key={cents} icon={<Icon size={14} />} label={name} tip={tip} preview={PREVIEW.level(cents / 4)} active={st.toleranceCents === cents}
-              onClick={() => studio.updateSettings({ toleranceCents: cents })} />
-          ))}
-          <MenuLabel>scoring</MenuLabel>
-          <MenuItem icon={<Waves size={14} />} label="melody shape" active={st.scoringMode === 'shape'} preview={PREVIEW.shapeMode}
-            tip="Sing in any key — the shape of the melody counts."
-            onClick={() => studio.updateSettings({ scoringMode: 'shape' })} />
-          <MenuItem icon={<Crosshair size={14} />} label="exact notes" active={st.scoringMode === 'exact'} preview={PREVIEW.exactMode}
-            tip="Also checks the original singer's exact notes."
-            onClick={() => studio.updateSettings({ scoringMode: 'exact', layers: { ...st.layers, exact: true } })} />
-          <MenuLabel>headphone delay</MenuLabel>
-          <SyncControl />
-          <MenuLabel>line detail</MenuLabel>
-          <div className="flex gap-1 px-1">
-            {DETAILS.map(({ id, icon: Icon, tip }) => (
-              <Tip key={id} tip={tip} className="flex-1" preview={PREVIEW[id]}>
-                <button type="button" onClick={() => studio.updateSettings({ lineDetail: id })}
-                  className={cx('w-full flex flex-col items-center gap-1 py-1.5 rounded-md text-[10px]',
-                    st.lineDetail === id ? 'text-main bg-bg/60' : 'text-sub hover:text-text hover:bg-bg/40')}>
-                  <Icon size={14} />{id}
-                </button>
-              </Tip>
+    <>
+      <Menu
+        tip={speedWhy ?? 'Speed — slow the song down to learn it. The pitch stays the same.'}
+        disabled={!!speedWhy}
+        active={s.speed !== 1}
+        className={TOOL_BOX}
+        buttonClassName={cx(TOOL, speedWhy && 'opacity-40')}
+        button={<Tool icon={<Gauge size={16} />} name={<>{s.speed === 1 ? 'Speed' : 'Speed '}{s.speed !== 1 && <span className="tabular-nums">{speedLabel(s.speed)}</span>}</>} />}
+      >
+        {(close) => <SpeedPicker value={s.speed} onPick={(v) => { close(); if (v !== s.speed) studio.setVariant(v, s.transpose) }} />}
+      </Menu>
+      <Menu tip={`Difficulty: ${LEVELS[at].name}. Each has its own leaderboard.`} className={TOOL_BOX} buttonClassName={TOOL}
+        button={<Tool icon={<LevelBars n={at + 1} />} name={<span className="capitalize">{LEVELS[at].name}</span>} />}>
+        <MenuLabel>difficulty</MenuLabel>
+        {LEVELS.map(({ cents, name, tip }, i) => (
+          <MenuItem key={cents} icon={<LevelBars n={i + 1} />} label={name} tip={tip} preview={PREVIEW.level(cents / 4)} active={st.toleranceCents === cents}
+            onClick={() => studio.updateSettings({ toleranceCents: cents })} />
+        ))}
+        <MenuLabel>scoring</MenuLabel>
+        <MenuItem icon={<Waves size={14} />} label="melody shape" active={st.scoringMode === 'shape'} preview={PREVIEW.shapeMode}
+          tip="Sing in any key — the shape of the melody counts."
+          onClick={() => studio.updateSettings({ scoringMode: 'shape' })} />
+        <MenuItem icon={<Crosshair size={14} />} label="exact notes" active={st.scoringMode === 'exact'} preview={PREVIEW.exactMode}
+          tip="Also checks the original singer's exact notes."
+          onClick={() => studio.updateSettings({ scoringMode: 'exact', layers: { ...st.layers, exact: true } })} />
+      </Menu>
+      <Menu tip="Lyrics script — as found, English, Hindi or Urdu" active={st.lyricsScript !== 'original'} className={TOOL_BOX} buttonClassName={TOOL}
+        button={<Tool icon={<Languages size={16} />} name="Script" />}>
+        {(close) => (
+          <>
+            <MenuLabel>show lyrics in</MenuLabel>
+            {SCRIPTS.map(({ id, label, sample, tip }) => (
+              <MenuItem key={id} icon={<span className="w-5 text-center text-[13px] text-text">{sample}</span>} label={label} tip={tip}
+                active={st.lyricsScript === id} onClick={() => { close(); studio.updateSettings({ lyricsScript: id }) }} />
             ))}
-          </div>
-          <MenuLabel>show</MenuLabel>
-          <MenuItem icon={<Spline size={14} />} label="my line, in the song's key" active={st.layers.shape} preview={PREVIEW.shapeLine}
-            tip="Your line shifted onto the melody, whatever key you sing in." onClick={() => toggleLayer('shape')} />
-          <MenuItem icon={<Target size={14} />} label="my line, real pitch" active={st.layers.exact} preview={PREVIEW.exactLine}
-            tip="Your line exactly where you sang it." onClick={() => toggleLayer('exact')} />
-          <MenuItem icon={<AudioLines size={14} />} label="loudness" active={st.layers.loudness} preview={PREVIEW.loudness}
-            tip="Soft and strong parts: the original (bars) vs. you (line)." onClick={() => toggleLayer('loudness')} />
-          <MenuItem icon={<Clock size={14} />} label="timing" active={st.layers.timing} preview={PREVIEW.timing}
-            tip="Phrase edges, and when you came in (orange late, blue early)." onClick={() => toggleLayer('timing')} />
-        </Menu>
-      </div>
-    </div>
+          </>
+        )}
+      </Menu>
+      <Tip tip="Graph line colours — press again for another pair until you like one" className={TOOL_BOX}>
+        <button type="button" onClick={() => studio.updateSettings({ tint: nextTint(st.tint) })} aria-label="line colours"
+          className={cx(TOOL, 'transition-colors', st.tint > 0 ? 'text-main' : 'text-sub hover:text-text')}>
+          <Tool name="Colours" icon={
+            <span className="relative flex">
+              <Palette size={16} />
+              {tintDot(st.tint) && <span className="absolute -right-1 -top-1 w-1.5 h-1.5 rounded-full" style={{ background: tintDot(st.tint)! }} />}
+            </span>} />
+        </button>
+      </Tip>
+      {children}
+      <Menu tip="Headphone delay, breath marks and what the graph shows" className={TOOL_BOX} buttonClassName={TOOL} button={<Tool icon={<SlidersHorizontal size={16} />} name="More" />}>
+        <MenuLabel>headphone delay</MenuLabel>
+        <SyncControl />
+        <MenuLabel>line detail</MenuLabel>
+        <div className="flex gap-1 px-1">
+          {DETAILS.map(({ id, icon: Icon, tip }) => (
+            <Tip key={id} tip={tip} className="flex-1" preview={PREVIEW[id]}>
+              <button type="button" onClick={() => studio.updateSettings({ lineDetail: id })}
+                className={cx('w-full flex flex-col items-center gap-1 py-1.5 rounded-md text-[10px]',
+                  st.lineDetail === id ? 'text-main bg-bg/60' : 'text-sub hover:text-text hover:bg-bg/40')}>
+                <Icon size={14} />{id}
+              </button>
+            </Tip>
+          ))}
+        </div>
+        <MenuLabel>show</MenuLabel>
+        <MenuItem icon={<Spline size={14} />} label="my line, in the song's key" active={st.layers.shape} preview={PREVIEW.shapeLine}
+          tip="Your line shifted onto the melody, whatever key you sing in." onClick={() => toggleLayer('shape')} />
+        <MenuItem icon={<Target size={14} />} label="my line, real pitch" active={st.layers.exact} preview={PREVIEW.exactLine}
+          tip="Your line exactly where you sang it." onClick={() => toggleLayer('exact')} />
+        <MenuItem icon={<AudioLines size={14} />} label="loudness" active={st.layers.loudness} preview={PREVIEW.loudness}
+          tip="Soft and strong parts: the original (bars) vs. you (line)." onClick={() => toggleLayer('loudness')} />
+        <MenuItem icon={<Clock size={14} />} label="timing" active={st.layers.timing} preview={PREVIEW.timing}
+          tip="Phrase edges, and when you came in (orange late, blue early)." onClick={() => toggleLayer('timing')} />
+        <MenuItem icon={<Wind size={14} />} label="breath marks" active={st.showBreaths} preview={PREVIEW.breath}
+          tip="Where to breathe, on the graph." onClick={() => studio.updateSettings({ showBreaths: !st.showBreaths })} />
+        <MenuItem icon={<Plus size={14} />} label="add a breath mark here" disabled={!s.track}
+          tip="At the playhead (B) — again on the same spot removes it." onClick={() => studio.addBreath()} />
+      </Menu>
+    </>
   )
 }
 
-const SCRIPTS: { id: LyricsScript; label: string; short: string; sample: string; tip: string }[] = [
-  { id: 'original', label: 'as found', short: 'Aa', sample: '—', tip: 'Whatever script the lyrics came in.' },
-  { id: 'latin', label: 'English', short: 'En', sample: 'abc', tip: 'Any language written in English letters, as it sounds — not translated: "tum hi ho", "kimi no namae".' },
-  { id: 'deva', label: 'हिंदी', short: 'हि', sample: 'तुम', tip: 'Devanagari script.' },
-  { id: 'urdu', label: 'اردو', short: 'ار', sample: 'تم', tip: 'Urdu (Nastaliq) script, right to left.' },
+const SCRIPTS: { id: LyricsScript; label: string; sample: string; tip: string }[] = [
+  { id: 'original', label: 'as found', sample: '—', tip: 'Whatever script the lyrics came in.' },
+  { id: 'latin', label: 'English', sample: 'abc', tip: 'Any language written in English letters, as it sounds — not translated: "tum hi ho", "kimi no namae".' },
+  { id: 'deva', label: 'हिंदी', sample: 'तुम', tip: 'Devanagari script.' },
+  { id: 'urdu', label: 'اردو', sample: 'تم', tip: 'Urdu (Nastaliq) script, right to left.' },
 ]
 
 /**

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Play } from 'lucide-react'
 import type { EmbedAudio } from '../audio/embed'
 import { studio } from '../state/studio'
 import { backdropGrid, bgLight } from '../lib/backdropLight'
@@ -13,7 +14,7 @@ import { useStudio } from './ui'
  * Phone: the video sits above the graph, as wide as the screen (nothing cut off), rounded, shown
  * (paused) from the moment the song opens.
  */
-export function VideoBackground({ pictures, visible, phone }: { pictures: { all: EmbedAudio[]; front: EmbedAudio }; visible: boolean; phone: boolean }) {
+export function VideoBackground({ pictures, visible, phone, compact = false }: { pictures: { all: EmbedAudio[]; front: EmbedAudio }; visible: boolean; phone: boolean; /** the results are open below it */ compact?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const [, redraw] = useState(0)
   const info = useStudio().track
@@ -86,6 +87,8 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
     >
       <div className="text-text font-semibold leading-tight text-[clamp(20px,5vw,34px)] max-w-[28ch]">{info.title}</div>
       {info.artist && <div className="text-sub text-[clamp(13px,3vw,18px)] tracking-wide">{info.artist}</div>}
+      {/* (phones only: the whole card is the button) */}
+      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sub-alt text-text text-[13px] font-medium pl-3 pr-3.5 h-9"><Play size={13} className="fill-current text-main" /> Tap to listen</div>
     </div>
   )
   const layers = all.map((e) => (
@@ -96,7 +99,7 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
       ref={box}
       aria-hidden={phone ? undefined : true}
       className={phone
-        ? `pointer-events-none relative w-full shrink-0 ${visible ? 'aspect-video max-h-[60vw] opacity-100' : 'max-h-0 opacity-0'}`
+        ? `pointer-events-none relative w-full shrink-0 ${visible ? `aspect-video opacity-100 max-h-[min(60vw,27dvh)] ${compact ? '[@media(max-height:700px)]:max-h-[18dvh]' : ''}` /* short phones: the graph and the scores need the room */ : 'max-h-0 opacity-0'}`
         : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
     >
       {phone ? (
@@ -121,7 +124,6 @@ export function VideoBackground({ pictures, visible, phone }: { pictures: { all:
         <>
           {layers}
           <div className="absolute inset-0 transition-opacity duration-700" style={{ opacity: shows(front) ? 1 : 0, background: SHADE_SCREEN }} />
-          {title}
         </>
       )}
     </div>

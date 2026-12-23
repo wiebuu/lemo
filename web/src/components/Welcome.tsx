@@ -256,49 +256,49 @@ interface Topic { id: string; title: string; blurb: string; icon: typeof Play; c
 
 const TOPICS: Topic[] = [
   {
-    id: 'how', title: 'How it works', blurb: 'pick a song, sing, get a score', icon: Play,
+    id: 'how', title: 'How it works', blurb: 'Pick a song, sing, get a score', icon: Play,
     cards: [
-      { title: 'Pick a song you love', pic: <SongsPic />, body: 'Over a thousand songs in many languages. Tap ▷ on a song to watch 10 seconds of it, or tap its name to open it with its lyrics.' },
+      { title: 'Pick a song you love', pic: <SongsPic />, body: 'Over 6,000 songs in many languages. Tap ▷ on a song to watch 10 seconds of it, or tap its name to open it with its lyrics.' },
       { title: 'The song plays from its video', pic: <VideoPic />, body: 'The music comes from the song’s own YouTube video. On a phone it sits above the graph, on a computer it fills the screen behind it. The lyrics run underneath.' },
-      { title: 'Sing along', pic: <MicPic />, body: 'Turn on the mic and sing with the music. Lemody listens in your browser, with nothing to install. A take is only uploaded if it makes today’s top and you agreed to that.' },
-      { title: 'See how you did', pic: <ScorePic />, body: 'Every take gets a score, split into pitch, key, rhythm and steadiness, so you know what to work on next. Press play on the results to hear yourself with the music.' },
+      { title: 'Sing along', pic: <MicPic />, body: 'Press Sing, let Lemody use your mic, and sing with the music. Lemody listens in your browser, with nothing to install. A take is only uploaded if it makes today’s top and you agreed to that.' },
+      { title: 'See how you did', pic: <ScorePic />, body: 'Every take gets a score, split into melody, key, rhythm, tone and more, so you know what to work on next. Press play on the results to hear yourself with the music.' },
     ],
   },
   {
-    id: 'graph', title: 'Reading the graph', blurb: 'your voice on the melody, live', icon: Activity,
+    id: 'graph', title: 'Reading the graph', blurb: 'Your voice on the melody, live', icon: Activity,
     cards: [
       { title: 'Two lines: the singer and you', pic: <GraphPic />, body: 'The grey line is how the original singer sings it; your voice draws the coloured line as you sing. Higher on the graph is a higher note. Match the shape and you’re singing it right.' },
       { title: 'Higher or lower?', pic: <HighLowPic />, body: 'Above the grey line, you’re sharp: sing a little lower. Below it, you’re flat: go higher. Any key or octave that suits your voice counts.' },
     ],
   },
   {
-    id: 'scores', title: 'Your scores', blurb: 'what each number means', icon: Gauge,
+    id: 'scores', title: 'Your scores', blurb: 'What each number means', icon: Gauge,
     cards: [
-      { title: 'More than one number', pic: <ScorePic />, body: 'Pitch: did you follow the melody. In key: did you fit the music. Rhythm: did you come in on time. Steadiness: did long notes hold. Tap any score on the results to see where on the song it went up or down.' },
-      { title: 'Pick your difficulty', pic: <DifficultyPic />, body: 'Easy forgives a lot, normal is a fair test, strict wants every note close. Change it any time in the settings bar above the graph.' },
+      { title: 'More than one number', pic: <ScorePic />, body: 'Melody: did you follow the tune. In key: did you fit the music. Rhythm: did you come in on time. Steady: did long notes hold. Tap any score on the results to see where on the song it went up or down.' },
+      { title: 'Pick your difficulty', pic: <DifficultyPic />, body: 'Easy forgives a lot, normal is a fair test, strict wants every note close. Change it any time in the bar above the song: the button says which one is on.' },
     ],
   },
   {
-    id: 'top', title: 'Leaderboard', blurb: 'today’s best singers', icon: Crown,
+    id: 'top', title: 'Leaderboard', blurb: 'Today’s best singers', icon: Crown,
     cards: [
       { title: 'Make today’s top 100', pic: <PodiumPic />, body: 'Sing at least 10 seconds of a song: whatever you score, your take can land on today’s top. Easy, normal and strict each have their own top 100, and there are boards for the most practice today and of all time too.' },
     ],
   },
   {
-    id: 'course', title: 'Singing course', blurb: 'learn to sing in tune, free', icon: GraduationCap,
+    id: 'course', title: 'Singing course', blurb: 'Learn to sing in tune, free', icon: GraduationCap,
     cards: [
       { title: 'Learn one note at a time', pic: <CoursePic />, body: 'Short lessons teach you to find a note and hold it in tune, then to move between notes. Lemody plays each note, listens, and shows if you’re high or low until you land it.' },
     ],
   },
   {
-    id: 'tips', title: 'Tips for a great take', blurb: 'headphones and a quiet room', icon: Headphones,
+    id: 'tips', title: 'Tips for a great take', blurb: 'Headphones and a quiet room', icon: Headphones,
     cards: [
       { title: 'Headphones make it work', pic: <TipsPic />, body: 'With the song on your speaker, the mic hears it too and your line gets messy. Wired earphones are best; a quiet room and the phone close to your mouth help as well.' },
     ],
   },
 ]
 const PROFILE: Topic = {
-  id: 'profile', title: 'Your profile', blurb: 'every test, your streak, your days', icon: User,
+  id: 'profile', title: 'Your profile', blurb: 'Every test, your streak, your days', icon: User,
   cards: [
     { title: 'Everything you sing, kept', pic: <ProfilePic />, body: 'Your profile shows each test you finish, your streak, the days you sang and how your scores are going. Add a bio and links, and others can find you on the leaderboard.' },
   ],
@@ -422,7 +422,7 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
           </div>
           <button type="button" onClick={next}
             className="h-10 shrink-0 rounded-full bg-main text-bg text-[13px] font-medium px-4 inline-flex items-center gap-1.5">
-            {at.i < cards.length - 1 ? 'next' : at.topics.length === 1 ? 'done' : 'finish'} <ArrowRight size={14} />
+            {at.i < cards.length - 1 ? 'Next' : at.topics.length === 1 ? 'Done' : 'Finish'} <ArrowRight size={14} />
           </button>
         </div>
       </div>
@@ -474,7 +474,7 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
       <div role="dialog" aria-modal aria-label="welcome to Lemody"
         className="sheet-in modal-card relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94dvh] overflow-y-auto overscroll-contain px-4 sm:px-6 pt-4 sm:pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-[11px] text-sub">{end ? 'all set' : at ? `${at.i + 1} of ${cards.length}` : fresh ? 'welcome' : 'welcome to Lemody'}</span>
+          <span className="text-[11px] text-sub">{end ? 'All set' : at ? `${at.i + 1} of ${cards.length}` : fresh ? 'Welcome' : 'Welcome to Lemody'}</span>
           <button type="button" onClick={onClose} aria-label="close" className="-mr-1 p-1.5 rounded-full text-sub hover:text-text hover:bg-sub-alt"><X size={16} /></button>
         </div>
         {body}

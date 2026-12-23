@@ -3,7 +3,7 @@
 // a step lower each time until you can't, then a step higher. About a minute.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, Mic, Volume2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, AudioLines, ListMusic, Mic, MoveVertical, Volume2 } from 'lucide-react'
 import { median, midiToNoteName } from '../lib/music'
 import { rangeFrom, type VoiceRange } from '../lib/voice'
 import { VoiceIO } from '../practice/trainer'
@@ -125,16 +125,24 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
     return (
       <div className="text-center max-w-sm mx-auto">
         <div className="mx-auto w-14 h-14 rounded-2xl bg-main/10 text-main flex items-center justify-center"><Mic size={22} /></div>
-        <h2 className="mt-4 text-[22px] sm:text-2xl font-semibold tracking-tight text-text">Find your voice</h2>
-        <p className="mt-2 text-[13px] sm:text-sm text-sub leading-relaxed">
-          Hum an easy note, then sing back each note you hear: a step lower each time, then a step higher. About a minute.
-          Only sing what feels comfortable: no pushing or straining. Your range is where your voice feels easy, not the most you can squeeze out.
+        <h2 className="!mt-5 !mb-0 !text-[25px] sm:!text-[30px] font-semibold tracking-tight text-text">Find your voice</h2>
+        <p className="!mt-2 !mb-0 text-[14px] sm:text-sm text-sub leading-relaxed">
+          Hum an easy note, then sing back each note you hear: a little lower each time, then a little higher. It takes about a minute.
+          Only sing what feels comfortable, no straining.
         </p>
         <button type="button" onClick={() => void start()} disabled={mic === 'starting'}
-          className="mt-6 h-11 px-6 rounded-full bg-main text-bg text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60">
+          className="mt-6 h-12 px-7 rounded-full bg-main text-bg text-[15px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-60">
           {mic === 'starting' ? 'Starting the mic…' : 'Start the test'}
         </button>
         {mic !== 'off' && mic !== 'starting' && <p className="mt-3 text-[12px] text-error">{mic}</p>}
+        <ul className="!mt-9 !p-0 grid gap-2.5 text-left">
+          {([[AudioLines, 'Your voice type', 'From bass to soprano'], [MoveVertical, 'Your range', 'The lowest and highest notes that feel easy'], [ListMusic, 'Songs that fit you', 'Picked from every song in Lemody']] as const).map(([Icon, title, text]) => (
+            <li key={title} className="!m-0 !px-4 flex items-center gap-3.5 rounded-2xl border border-line py-3">
+              <Icon size={18} className="text-main shrink-0" />
+              <span className="leading-snug"><span className="block text-[14px] font-medium text-text">{title}</span><span className="block text-[12.5px] text-sub">{text}</span></span>
+            </li>
+          ))}
+        </ul>
       </div>
     )
   }

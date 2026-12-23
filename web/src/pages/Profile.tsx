@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { Crown, Pencil, Timer, Trophy } from 'lucide-react'
+import { ChartSpline, Crown, Flame, Heart, Pencil, Timer, Trophy, UserRound } from 'lucide-react'
+import { Google } from '../components/SignInCard'
 import { analyzer, localDay, type ActivityDay, type HistoryTest, type MyProfile, type ProfileTotals, type PublicProfile } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { METRIC_LABELS } from '../lib/evaluation'
@@ -422,10 +423,21 @@ export function ProfilePage() {
     <>
       {auth.status === 'loading' && <Loading error={null} />}
       {auth.status === 'signed-out' && (
-        <div className="card">
-          <div className="card-title">Your profile</div>
-          <p>Sign in to see the days you sang, your time singing and every test you've finished.</p>
-          <button type="button" onClick={() => void signInWithGoogle()} className="mt-2 rounded-full bg-main text-bg text-sm font-medium px-4 py-1.5">sign in</button>
+        <div className="not-prose text-center max-w-sm mx-auto sm:pt-6">
+          <div className="mx-auto w-14 h-14 rounded-2xl bg-main/10 text-main flex items-center justify-center"><UserRound size={24} /></div>
+          <h1 className="!mt-5 !mb-0 !text-[25px] sm:!text-[30px] font-semibold tracking-tight text-text">Keep everything you sing</h1>
+          <p className="!mt-2 !mb-0 text-[14px] text-sub leading-relaxed">An account is free, and your songs and scores follow you to every device.</p>
+          <button type="button" onClick={() => void signInWithGoogle()}
+            className="mt-6 w-full h-12 rounded-full bg-text text-bg text-[15px] font-medium flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[.98] transition-all">
+            <Google /> Continue with Google
+          </button>
+          <ul className="!mt-7 !p-0 grid gap-2.5 text-left">
+            {([[ChartSpline, 'Every score, and how you’re improving'], [Flame, 'Your streak and the days you sang'], [Heart, 'The songs you like and the ones you added'], [Crown, 'Your name on today’s leaderboard']] as const).map(([Icon, text]) => (
+              <li key={text} className="!m-0 !px-4 flex items-center gap-3.5 rounded-2xl border border-line h-[52px] text-[14px] text-text">
+                <Icon size={18} className="text-main shrink-0" /> {text}
+              </li>
+            ))}
+          </ul>
         </div>
       )}
       {signedIn && !data && <Loading error={error} />}

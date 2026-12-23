@@ -2,7 +2,8 @@ import { useEffect, type CSSProperties, type RefObject } from 'react'
 import { ALargeSmall, Captions, ChartSpline } from 'lucide-react'
 import { LYRICS_SCALE } from '../state/persist'
 import { studio } from '../state/studio'
-import { cx, Divider, Menu, MenuLabel, Tip, useStudio } from './ui'
+import { Tool, TOOL, TOOL_BOX } from './ConfigBar'
+import { cx, Menu, MenuLabel, Tip, useStudio } from './ui'
 
 const clampScale = (v: number) => Math.round(Math.min(LYRICS_SCALE.max, Math.max(LYRICS_SCALE.min, v)) * 100) / 100
 const pct = (v: number) => `${Math.round(v * 100)}%`
@@ -17,33 +18,25 @@ export function ViewControls({ round }: { /** results row: round icon buttons li
   // lyrics only: captions (the lyrics on their own); back to the graph: the melody line
   const ToggleIcon = lyricsOnly ? ChartSpline : Captions
   const toggle = (
-    <Tip tip={lyricsOnly ? 'Show the graph again' : 'Lyrics only — hide the graph (it keeps listening)'}>
+    <Tip className={round ? undefined : TOOL_BOX} tip={lyricsOnly ? 'Show the graph again' : 'Lyrics only — hide the graph (it keeps listening)'}>
       <button type="button" aria-pressed={lyricsOnly} aria-label={lyricsOnly ? 'show the graph' : 'lyrics only'}
         onClick={() => studio.updateSettings({ lyricsOnly: !lyricsOnly })}
         className={round
           ? 'w-9 h-9 rounded-full flex items-center justify-center text-sub hover:text-text hover:bg-sub-alt transition-colors'
-          : 'flex items-center p-1.5 rounded-md text-sub hover:text-text transition-colors'}>
-        <ToggleIcon size={round ? 17 : 16} />
+          : cx(TOOL, 'text-sub hover:text-text transition-colors')}>
+        {round ? <ToggleIcon size={17} /> : <Tool icon={<ToggleIcon size={16} />} name={lyricsOnly ? 'Graph' : 'Lyrics'} />}
       </button>
     </Tip>
   )
   const size = (
     <Menu tip={`Lyrics size · ${pct(s.settings.lyricsScale)} — or pinch the lyrics (⌘ / ctrl + scroll on a computer)`}
-      buttonClassName={round ? 'w-10 h-10 rounded-full flex items-center justify-center hover:bg-sub-alt' : 'px-1.5'}
-      button={<span className="flex items-center gap-1.5"><ALargeSmall size={round ? 18 : 16} /></span>}>
+      className={TOOL_BOX} buttonClassName={TOOL} button={<Tool icon={<ALargeSmall size={18} />} name="Text" />}>
       <LyricsSize />
     </Menu>
   )
   // results row: just the graph / lyrics toggle, beside ✕ (the size is a pinch away, and in the pill before singing)
   if (round) return <>{toggle}</>
-  return (
-    <div className="px-1 py-0.5 text-xs flex items-center gap-0.5 sm:gap-1.5 shrink-0">
-      {size}
-      <Divider />
-      
-      {toggle}
-    </div>
-  )
+  return <>{size}{toggle}</>
 }
 
 function LyricsSize() {

@@ -32,10 +32,10 @@ const STEPS: Step[] = [
   { on: 'song', target: '[aria-label^="pitch graph"]', title: 'The pitch graph', body: 'Time moves right to left past the line in the middle. The grey line is how the original singer sings; higher on the graph means a higher note.' },
   { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song: its video starts, and the melody moves across the graph. Press it again to pause.', press: true, hint: 'Tap play' },
   { on: 'song', target: 'button[aria-label="microphone"]', title: 'Turn on your mic', body: 'Sing and your voice draws a coloured line on the graph, right on top of the singer’s. Your browser asks for permission once. Earphones work best.', press: true, hint: 'Tap the mic' },
-  { on: 'song', target: 'button[aria-label="start test"]', title: 'Get a score', body: 'When you’re ready, start a test and sing along. Stop whenever you like: you get a score for pitch, key, rhythm and more. 10 seconds or more can land you on the leaderboard.' },
-  { on: 'song', target: '[data-tour="settings-bar"]', title: 'Practice tools', body: 'Slow the song down, change the difficulty and scoring, choose what the graph shows, and pick the lyrics’ script.' },
+  { on: 'song', target: 'button[aria-label="start test"]', title: 'Get a score', body: 'When you’re ready, press Sing and sing along. Press Finish whenever you like: you get a score for pitch, key, rhythm and more. 10 seconds or more can land you on the leaderboard.' },
+  { on: 'song', target: '[data-tour="settings-bar"]', title: 'Practice tools', body: 'Slow the song down, pick a difficulty, change the lyrics’ script and size, and choose the colours of the lines.' },
   { on: 'song', target: '[data-tour="lyrics"]', title: 'Lyrics', body: 'The lyrics follow the song word by word. Pinch to make them bigger or smaller.' },
-  { on: 'song', target: 'button[aria-label="how Lemody works"]', title: 'Help is always here', body: 'Tap ⓘ anytime to see how anything works, or to take this tour again.' },
+  { on: 'song', target: '[data-tour="help"]', title: 'Help is always here', body: 'Come here anytime for “How Lemody works”: see how anything works, or take this tour again.' },
 ]
 export const SONG_STEP = STEPS.findIndex((s) => s.on === 'song')
 
@@ -147,7 +147,7 @@ export function Tour() {
         </div>
         <p className="mt-1 text-[12.5px] text-sub leading-relaxed">{!hole && cur.on === 'song' ? 'Opening the song…' : cur.body}</p>
         <div className="mt-3 flex items-center gap-2">
-          <button type="button" onClick={endTour} className="text-[12px] text-sub hover:text-text">{last ? '' : 'skip tour'}</button>
+          <button type="button" onClick={endTour} className="text-[12px] text-sub hover:text-text">{last ? '' : 'Skip tour'}</button>
           <span className="flex-1" />
           {cur.press && !last ? (
             <>
@@ -155,21 +155,21 @@ export function Tour() {
                 <Pointer size={14} className="tour-tap" /> {cur.hint}
               </span>
               {cur.on === 'song' && (
-                <button type="button" onClick={() => tourStep(step + 1)} className="text-[12px] text-sub hover:text-text underline-offset-2 hover:underline">skip</button>
+                <button type="button" onClick={() => tourStep(step + 1)} className="text-[12px] text-sub hover:text-text underline-offset-2 hover:underline">Skip</button>
               )}
             </>
           ) : last ? (
             <>
               {!signedIn() && (
                 <button type="button" onClick={() => void signInWithGoogle().then(() => signedIn() && endTour())}
-                  className="h-8 rounded-full bg-sub-alt text-text text-[12px] px-3">sign in</button>
+                  className="h-8 rounded-full bg-sub-alt text-text text-[12px] px-3">Sign in</button>
               )}
-              <button type="button" onClick={endTour} className="h-8 rounded-full bg-main text-bg text-[12px] font-medium px-4">done</button>
+              <button type="button" onClick={endTour} className="h-8 rounded-full bg-main text-bg text-[12px] font-medium px-4">Done</button>
             </>
           ) : (
             <button type="button" onClick={() => tourStep(step + 1)} disabled={!hole}
               className={cx('h-8 rounded-full bg-main text-bg text-[12px] font-medium px-4 inline-flex items-center gap-1', !hole && 'opacity-50')}>
-              next <ArrowRight size={13} />
+              Next <ArrowRight size={13} />
             </button>
           )}
         </div>

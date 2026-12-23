@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { ChevronFirst, LoaderCircle, Circle, Mic, MicOff, MicVocal, Music, Pause, Play, RefreshCcwDot, Repeat, SkipBack, SkipForward, Square, UserRound, Volume2, VolumeX } from 'lucide-react'
+import { ChevronFirst, LoaderCircle, Mic, MicOff, MicVocal, Music, Pause, Play, RefreshCcwDot, Repeat, SkipBack, SkipForward, Square, UserRound, Volume2, VolumeX } from 'lucide-react'
 import { formatTime } from '../lib/music'
 import { studio } from '../state/studio'
 import { PREVIEW } from './previews'
@@ -32,8 +32,8 @@ export function PlayerBar() {
   return (
     <div className="pb-2 pt-1 shrink-0">
       {/* seek bar */}
-      <div className="flex items-center gap-3 text-xs text-sub tabular-nums">
-        <span ref={cur} className="w-10 text-right">0:00</span>
+      <div className="flex items-center gap-2.5 sm:gap-3 text-[12px] text-sub tabular-nums">
+        <span ref={cur} className="w-8 sm:w-10 text-right">0:00</span>
         <div
           ref={bar}
           className="group relative flex-1 h-4 cursor-pointer"
@@ -44,7 +44,7 @@ export function PlayerBar() {
           }}
           onPointerMove={(e) => e.buttons === 1 && !disabled && seekFromPointer(e.clientX)}
         >
-          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[3px] group-hover:h-[5px] transition-all rounded bg-sub-alt overflow-hidden">
+          <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-1 group-hover:h-1.5 transition-all rounded bg-sub-alt overflow-hidden">
             {/* how much of the song has arrived (the rest loads while you sing) */}
             {duration > 0 && s.loadedTime < duration && (
               <div className="absolute inset-y-0 left-0 bg-sub/35 rounded-full transition-[width] duration-300 ease-out"
@@ -71,11 +71,11 @@ export function PlayerBar() {
               />
             ))}
         </div>
-        <span className="w-10">{formatTime(duration)}</span>
+        <span className="w-8 sm:w-10">{formatTime(duration)}</span>
       </div>
 
       {/* controls */}
-      <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2">
+      <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[379px]:gap-0.5">
         <div className="sm:hidden">
           <VolumeMenu />
         </div>
@@ -119,8 +119,8 @@ export function PlayerBar() {
         </div>
 
         {/* the test button sits in the exact middle: the left and right halves get equal room */}
-        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2">
-          <div className="flex items-center justify-end gap-0.5 sm:gap-1">
+        <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[379px]:gap-1 sm:gap-3">
+          <div className="flex items-center justify-end gap-0.5 sm:gap-1.5">
           <IconToggle tip="Previous phrase (←)" onClick={() => studio.seekPhrase(-1)} disabled={disabled} why="Load a song first.">
             <SkipBack size={18} />
           </IconToggle>
@@ -148,16 +148,17 @@ export function PlayerBar() {
               disabled={disabled}
               data-sfx="own"
               aria-label={s.session ? 'end test' : 'start test'}
-              // the main button: sing and get scored — the biggest, filled
+              // the main button: sing and get scored — the biggest, filled, and named
               className={cx(
-                'w-12 h-12 shrink-0 rounded-full flex items-center justify-center active:scale-95 transition-all disabled:opacity-35',
+                'h-12 min-w-[5.75rem] max-[379px]:min-w-[5.25rem] sm:min-w-[8.5rem] px-3.5 max-[379px]:px-2.5 sm:px-6 shrink-0 rounded-full flex items-center justify-center gap-2 text-[15px] sm:text-[16px] font-semibold tracking-tight whitespace-nowrap active:scale-95 transition-all disabled:opacity-35',
                 s.session ? 'bg-error text-bg hover:brightness-110' : 'bg-main text-bg hover:brightness-110',
               )}
             >
-              {s.session ? <Square size={14} fill="currentColor" /> : <Circle size={15} fill="currentColor" className={cx(!disabled && 'rec-pulse')} />}
+              {s.session ? <Square size={13} fill="currentColor" className="shrink-0" /> : <MicVocal size={18} className="shrink-0" />}
+              {s.session ? 'Finish' : s.lastResult ? <>{'Sing'}<span className="hidden sm:inline -ml-1">again</span></> : 'Sing'}
             </button>
           </Tip>
-          <div className="flex items-center justify-start gap-0.5 sm:gap-1">
+          <div className="flex items-center justify-start gap-0.5 sm:gap-1.5">
           <span className="hidden sm:inline-flex">
             <IconToggle tip="Start a test from the beginning of the song" onClick={() => studio.startTestFromBeginning()}
               disabled={disabled || s.session} why={s.session ? 'End the current test first.' : 'Load a song first.'}>
@@ -223,7 +224,7 @@ function VolumeMenu() {
   const switchOnly = !!s.caps?.embed
   const on = s.settings.backingVolume > 0.01
   return (
-    <Menu tip="Volume" button={on || !switchOnly ? <Volume2 size={18} /> : <VolumeX size={18} />} buttonClassName="w-10 h-10 flex items-center justify-center">
+    <Menu tip="Volume" button={on || !switchOnly ? <Volume2 size={18} /> : <VolumeX size={18} />} buttonClassName="w-9 h-10 -ml-1.5 flex items-center justify-center" label="volume">
       <MenuLabel>volume</MenuLabel>
       {switchOnly ? (
         <div className="px-1 py-2 text-xs text-sub">

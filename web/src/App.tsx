@@ -2,7 +2,6 @@ import { applyTint } from './lib/tint'
 import { lazy, Suspense, useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { early } from './lib/staleBuild'
 import { detectOutput, onOutputChange } from './audio/output'
-import { SiteFooter } from './pages/Footer'
 import { ConfigBar } from './components/ConfigBar'
 import { Graph } from './components/Graph'
 import { Header, type Panel } from './components/Header'
@@ -13,7 +12,7 @@ import { adminView } from './lib/adminView'
 import { FocusLyrics, Lyrics } from './components/Lyrics'
 import { PlayerBar } from './components/PlayerBar'
 import { ResultsPanel, VoiceSwitch } from './components/Results'
-import { BusyCard, cx, Divider, Modal, Tip, usePhone, useStudio } from './components/ui'
+import { BusyCard, cx, Modal, Tip, usePhone, useStudio } from './components/ui'
 import { Keyboard } from 'lucide-react'
 import { useLyricsPinch, ViewControls } from './components/ViewControls'
 import { ErrorBoundary } from './components/ErrorBoundary'
@@ -28,7 +27,8 @@ import { firstVisitWelcome, freshAccount } from './state/welcome'
 import { apologyDue } from './state/apology'
 import { Tour } from './components/Tour'
 import { useTour } from './state/tour'
-import { PhoneSongName } from './components/SongCounts'
+import { ChallengeBadge } from './components/Challenge'
+import { TabBar } from './components/Nav'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
 import { VideoBackground } from './components/VideoBackground'
@@ -199,11 +199,9 @@ export default function App() {
               {/* the settings bar and, right beside it, the view (lyrics size, graph / lyrics only)
                   in its own pill: centred together */}
               <div className="pt-1.5 sm:pt-4 pb-0.5 sm:pb-1 flex justify-center">
-                {/* one soft pill behind the whole bar: a faint fill, no border */}
-                <div data-tour="settings-bar" className="max-w-full min-w-0 flex items-center gap-1 rounded-full bg-sub-alt/60 px-2 sm:px-3">
-                  <div className="min-w-0"><ErrorBoundary label="settings bar"><ConfigBar /></ErrorBoundary></div>
-                  <Divider />
-                  <ViewControls />
+                {/* one soft pill behind the whole bar: a faint fill, no border (phones: the full width, each tool a thumb wide) */}
+                <div data-tour="settings-bar" className="w-full sm:w-auto min-w-0 flex items-center rounded-2xl sm:rounded-full bg-sub-alt/60 px-1.5 sm:p-1">
+                  <ErrorBoundary label="settings bar"><ConfigBar><ViewControls /></ConfigBar></ErrorBoundary>
                 </div>
               </div>
             </div>
@@ -211,12 +209,11 @@ export default function App() {
           <ErrorBoundary label="live readout">
             {/* while singing the big note readout needs the room: the name steps aside */}
             <LiveStats big={s.session} center={phone && !s.session ? (results ? (s.canReplay ? <VoiceSwitch /> : undefined) : (
-              // phones: the header has no room for the song's name — it sits in this row, above the graph
-              <PhoneSongName track={s.track} />
+              <ChallengeBadge /> // phones: a friend's score to beat (computers: beside the song's name)
             )) : undefined} />
           </ErrorBoundary>
           {/* phones: the video above the graph */}
-          {phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone />}
+          {phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone compact={results} />}
           {/* phones: a little air between the song's name and the graph */}
           <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4', phone && results && 'pb-2' /* phones' results: the graph takes the room, with a little air below */)}>
             <ErrorBoundary label="graph">
@@ -231,7 +228,7 @@ export default function App() {
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
-            results ? (phone ? 'pt-1 pb-0.5' /* phones: just as tall as the scores need, down by the player */ : 'h-[10rem] py-4') : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
+            results ? (phone ? 'pt-1 pb-0.5' : 'py-3') /* just as tall as the scores need, down by the player */ : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player
@@ -243,15 +240,16 @@ export default function App() {
           </div>
         </main>
       ) : (
-        <main className="flex-1 min-h-0 flex flex-col py-3 sm:py-6">
+        <main className="flex-1 min-h-0 flex flex-col">
           <LoadPanel inline onDone={() => {}} />
         </main>
       )}
 
       {s.track && <ErrorBoundary label="player"><PlayerBar /></ErrorBoundary>}
 
-      <footer className="flex justify-center text-sub pb-[max(0.4rem,env(safe-area-inset-bottom))] sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
-        {s.track ? (
+      {/* the start screen's links are at the end of its page */}
+      {s.track && (
+        <footer className="hidden sm:flex justify-center text-sub sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
           <Tip wide tip={
             <span className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
               {[['space', 'play / pause'], ['tab', 'try the phrase again'], ['← →', 'previous / next phrase'], ['L', 'loop phrase'], ['M', 'microphone on / off'], ['N', 'mute'], ['B', 'breath mark'], ['T', 'start / end a test'], ['V', 'results: your cover / the song'], ['Esc', 'end the test · close the results']].map(([k, v]) => (
@@ -262,10 +260,10 @@ export default function App() {
             {/* keyboard shortcuts: only where there's a keyboard (not on phones) */}
             <span className="p-1 hidden [@media(pointer:fine)]:inline-flex"><Keyboard size={15} /></span>
           </Tip>
-        ) : (
-          <SiteFooter />
-        )}
-      </footer>
+        </footer>
+      )}
+      {/* phones: with a song open, only the room the phone's own home bar needs; else the places */}
+      {s.track ? <div className="sm:hidden shrink-0 h-[max(0.4rem,env(safe-area-inset-bottom))]" /> : <TabBar className="-mx-4" />}
 
       <TopCelebration />
       <PreviewWindow />
@@ -275,7 +273,7 @@ export default function App() {
       <TopConsent />
       {!s.session && <NotificationPopup />}
       {s.toast && (
-        <div key={s.toast.id} className="toast-in fixed bottom-28 left-1/2 -translate-x-1/2 z-40 bg-sub-alt text-text text-xs rounded-full px-4 py-2 shadow-lg pointer-events-none">
+        <div key={s.toast.id} className="toast-in fixed top-[max(4rem,calc(env(safe-area-inset-top)+3.25rem))] sm:top-20 left-1/2 -translate-x-1/2 z-40 w-max max-w-[min(92vw,30rem)] text-center modal-card text-text text-[13px] leading-snug rounded-2xl px-4 py-2 shadow-xl pointer-events-none">
           {s.toast.text}
         </div>
       )}

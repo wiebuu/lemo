@@ -164,12 +164,12 @@ class TopTests(unittest.TestCase):
             self.assertAlmostEqual(int(h) * 3600 + int(m) * 60 + float(s), 90.0, delta=0.5)  # the whole song
             self.assertIsNotNone(top.cover_file(take, None))  # Lemody's admin
 
-    def test_every_level_needs_at_least_10_and_the_level_is_shown(self):
-        meta = {"songId": SONG, "score": 0.09, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": 100}
+    def test_every_level_needs_at_least_1_and_the_level_is_shown(self):
+        meta = {"songId": SONG, "score": 0.009, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": 100}
         post = lambda: self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
                                    files={"frames": ("frames.json", FRAMES, "application/json")})
         self.assertEqual(post().status_code, 422)
-        meta["score"] = 0.1
+        meta["score"] = 0.01
         self.assertEqual(post().json()["rank"], 1)
         self.assertEqual(self.get("/api/top").json()["entries"][0]["toleranceCents"], 100)
         meta["score"], meta["toleranceCents"] = 0.9, 25
@@ -177,16 +177,16 @@ class TopTests(unittest.TestCase):
         self.assertEqual(r.json()["rank"], 1)
         self.assertEqual(self.get("/api/top").json()["entries"][0]["toleranceCents"], 25)
 
-    def test_normal_and_strict_need_at_least_10(self):
+    def test_normal_and_strict_need_at_least_1(self):
         for tol in (50, 25):
-            meta = {"songId": SONG, "score": 0.09, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": tol}
+            meta = {"songId": SONG, "score": 0.009, "seconds": 70.0, "from": 0, "to": 70, "start": 0, "toleranceCents": tol}
             r = self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
                             files={"frames": ("frames.json", FRAMES, "application/json")})
             self.assertEqual(r.status_code, 422)
-            self.assertIn("at least 10", r.json()["detail"])
-        self.assertEqual(self.submit(0.1).json()["rank"], 1)
+            self.assertIn("at least 1 ", r.json()["detail"])
+        self.assertEqual(self.submit(0.01).json()["rank"], 1)
 
-    def test_you_must_sing_half_of_the_singers_lines(self):
+    def test_you_must_sing_some_of_the_singers_lines(self):
         spans = [[10.0, 30.0], [40.0, 60.0]]  # the original sings 40 s of the 10-85 part
         userdata.save_song_vocal(SONG, spans)
         def frames(until):  # sung (a pitch every 10 ms) from 10 s up to `until`
@@ -196,11 +196,11 @@ class TopTests(unittest.TestCase):
             meta = {"songId": SONG, "score": 0.8, "seconds": 75.0, "from": 10.0, "to": 85.0, "start": 9.5, "toleranceCents": tol}
             return self.c.post("/api/top/submit", headers={"Authorization": "Bearer a"}, data={"meta": json.dumps(meta)},
                                files={"frames": ("frames.json", frames(until), "application/json")})
-        r = post(25)  # 15 of 40 s
+        r = post(13)  # 3 of 40 s
         self.assertEqual(r.status_code, 422)
-        self.assertIn("50%", r.json()["detail"])
-        self.assertEqual(post(25, tol=100).status_code, 422)  # easy: the same
-        self.assertEqual(post(45).json()["rank"], 1)  # 20 + 5 = 25 of 40 s
+        self.assertIn("10%", r.json()["detail"])
+        self.assertEqual(post(13, tol=100).status_code, 422)  # easy: the same
+        self.assertEqual(post(15).json()["rank"], 1)  # 5 of 40 s
         self.assertEqual(top.sung_share(json.loads(frames(85)), spans, 10, 85), 1.0)
         self.assertEqual(top.vocal_spans([{"startTime": 1, "endTime": 2}, {"startTime": 2.1, "endTime": 3},
                                           {"startTime": 5, "endTime": 6, "sung": False}]), [[1.0, 3.0]])
@@ -248,10 +248,10 @@ class TopTests(unittest.TestCase):
         self.assertIsNone(put(None).json()["voice"])
         self.assertEqual(self.c.put("/api/me/voice", json={"voice": None}).status_code, 401)  # guests keep it in the browser
 
-    def test_less_than_45_seconds_does_not_count(self):
-        self.assertEqual(self.submit(0.9, seconds=44).status_code, 422)
+    def test_less_than_10_seconds_does_not_count(self):
+        self.assertEqual(self.submit(0.9, seconds=9).status_code, 422)
         self.assertEqual(self.get("/api/top").json()["entries"], [])
-        self.assertEqual(self.submit(0.9, seconds=45).status_code, 200)
+        self.assertEqual(self.submit(0.9, seconds=10).status_code, 200)
         self.assertEqual(len(self.get("/api/top").json()["entries"]), 1)
 
     def test_one_place_per_singer_their_best(self):
@@ -333,24 +333,18 @@ class TopTests(unittest.TestCase):
         self.assertEqual(r.status_code, 200, r.text)
         self.assertEqual(r.json()["rank"], 1)
         self.assertEqual(self.guest(0.85, "1.2.3.4").json()["rank"], None)  # the same song, weaker: the best stays
-        # guests share one place per song: another guest's weaker take of it doesn't get in…
-        self.assertEqual(self.guest(0.7, "5.6.7.8").json()["rank"], None)
-        why = userdata.top_rank(top.today(), userdata.GUEST + "5678", 0.7, SONG)
-        self.assertEqual(why["rank"], None)
-        self.assertIn("guest singer has a better take", why["reason"])
-        self.assertEqual(self.guest(0.7, "5.6.7.8", song="yt-zyxwvutsrqp").json()["rank"], 3)  # …another song does
+        self.assertEqual(self.guest(0.7, "5.6.7.8").json()["rank"], 3)  # another guest: a place of their own
         self.assertEqual(self.guest(0.95, "9.9.9.9", voice=True).status_code, 401)  # a voice needs a sign-in
         board = self.c.get("/api/top", headers={"x-real-ip": "1.2.3.4"}).json()["entries"]
         self.assertEqual([(e["name"], e["mine"]) for e in board], [("a guest singer", True), ("alice", False), ("a guest singer", False)])
         self.assertEqual(self.get("/api/stats").json()["singers"], 1)  # guests aren't counted as singers
 
-    def test_guests_share_one_place_per_song_the_best_one(self):
-        self.submit(0.8)  # a signed-in singer keeps their own place, as always
+    def test_each_guest_has_their_own_place(self):
+        self.submit(0.8)
         self.guest(0.7, "1.2.3.4")
-        r = self.guest(0.9, "5.6.7.8")  # a new address (or the same guest on another network), better: it takes the place
-        self.assertEqual(r.json()["rank"], 1)
+        self.assertEqual(self.guest(0.9, "5.6.7.8").json()["rank"], 1)
         board = self.get("/api/top").json()["entries"]
-        self.assertEqual([(e["name"], round(e["score"], 2)) for e in board], [("a guest singer", 0.9), ("alice", 0.8)])
+        self.assertEqual([round(e["score"], 2) for e in board], [0.9, 0.8, 0.7])
 
     def test_a_guests_other_song_never_removes_their_first(self):
         other = "yt-zyxwvutsrqp"
@@ -362,15 +356,6 @@ class TopTests(unittest.TestCase):
         self.guest(0.8, "1.2.3.4")  # the first song again, better: only that place changes
         board = self.get("/api/top").json()["entries"]
         self.assertEqual([round(e["score"], 2) for e in board], [0.9, 0.8, 0.4])
-
-    def test_old_duplicate_guest_takes_are_tidied(self):
-        day = top.today()
-        for i, (uid, score) in enumerate([("guest-a", 0.9), ("guest-b", 0.7), ("guest-c", 0.6)]):
-            userdata._ensure_user(uid)
-            userdata._q("""INSERT INTO lemo_top (id, day, uid, song_id, score, seconds, created_at, meta)
-                           VALUES (%s, %s, %s, 'yt-abcdefghijk', %s, 60, %s, '{}')""", (f"dup{i}", day, uid, score, i))
-        self.assertEqual(sorted(userdata.top_prune(day)), ["dup1", "dup2"])
-        self.assertEqual(sorted(userdata.top_ids()), ["dup0"])
 
     def test_a_guests_voice_is_kept_private_for_the_admin(self):
         take = self.guest(0.9, "1.2.3.4").json()["id"]

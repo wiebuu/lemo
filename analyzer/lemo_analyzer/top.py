@@ -22,11 +22,11 @@ from . import userdata
 from .config import CONFIG, FFMPEG
 
 IST = timezone(timedelta(hours=5, minutes=30))
-MIN_SECONDS = 45  # at least 45 seconds of the song
-MIN_SCORE = 0.10  # a take needs a score of at least 10 (every difficulty)
+MIN_SECONDS = 10  # at least 10 seconds of the song: easy to get on, so new singers do
+MIN_SCORE = 0.01  # any score at all (every difficulty)
 # of the time the original singer sings in the part you sang, how much you must sing too
-# (the same on every difficulty; a chorus you mostly sat out doesn't count)
-SUNG_SHARE = {100: 0.5, 50: 0.5, 25: 0.5}
+# (the same on every difficulty; only a take that's nearly silent doesn't count)
+SUNG_SHARE = {100: 0.1, 50: 0.1, 25: 0.1}
 VOICE = "voice.m4a"
 PRIVATE = "private"  # marker: the voice is kept for its singer only
 COVER = "cover.m4a"  # the whole song with the singer's voice in it (made on first download)
@@ -158,7 +158,7 @@ def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None, 
         raise Rejected("which song?")
     frames = _frames(frames_raw)
     if spans is not None:
-        need = SUNG_SHARE.get(int(tol), 0.5)
+        need = SUNG_SHARE.get(int(tol), 0.1)
         start, end = _num(meta.get("from"), 0), _num(meta.get("to"), 0)
         if sung_share(frames, spans, start, end) < need:
             raise Rejected(f"sing at least {round(need * 100)}% of the original singer's lines in the part you sang to make today's top")

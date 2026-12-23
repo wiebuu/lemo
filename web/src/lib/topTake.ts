@@ -3,13 +3,13 @@
 
 import type { UserFrame } from './types'
 
-/** What a take needs to count: a song from the library, 45 seconds of it, normal speed and the original key. */
-export const TOP_MIN_SECONDS = 45
-/** A take also needs at least this score: more on easy than on normal or strict. */
-export const topMinScore = (toleranceCents: number) => (toleranceCents >= 100 ? 0.5 : 0.35)
+/** What a take needs to count: a song from the library, 10 seconds of it, normal speed and the original key. */
+export const TOP_MIN_SECONDS = 10
+/** A take also needs at least this score, on every difficulty (as the server asks). */
+export const TOP_MIN_SCORE = 0.01
 export const TOP_RATE = 22050
 /** Of the time the original singer sings in the part you sang, how much you must sing too. */
-export const TOP_SUNG_SHARE = 0.5
+export const TOP_SUNG_SHARE = 0.1
 
 /** Of the time the original sings between `from` and `to`, the share you sang too (as the server works it out). */
 export function sungShare(frames: UserFrame[], notes: { startTime: number; endTime: number; sung?: boolean }[], from: number, to: number): number {

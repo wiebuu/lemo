@@ -764,8 +764,8 @@ def _ip(request: Request) -> str:
 def _uid(request: Request) -> str:
     c = request.state.user
     if c is None:
-        # a guest (only on GUEST_READS / GUEST_POSTS), known by their address: one place on
-        # today's top per connection, so one person can't fill it
+        # a guest (only on GUEST_READS / GUEST_POSTS), known by their address: one place per
+        # song on today's top per connection
         return userdata.GUEST + hashlib.sha256(f"lemo-guest:{_ip(request)}".encode()).hexdigest()[:16]
     return c.get("uid") or c["user_id"]
 

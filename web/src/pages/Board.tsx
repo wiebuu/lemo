@@ -156,12 +156,12 @@ function TopTakes() {
         <InfoTip>
           <div className="font-medium text-text">How to get on today’s top</div>
           <ul className="mt-1 list-disc pl-4 space-y-0.5">
-            <li>Sing at least {data?.minSeconds ?? 45} seconds of a song from Lemody’s library.</li>
-            <li>Sing along for at least half of the time the original singer sings in that part. Playing the song without singing doesn’t count.</li>
-            <li>Score 10 or more.</li>
+            <li>Sing at least {data?.minSeconds ?? 10} seconds of a song from Lemody’s library.</li>
+            <li>Sing along: playing the song without singing doesn’t count.</li>
+            <li>Any score counts, on any difficulty.</li>
           </ul>
           <div className="mt-2">Your best take of each song counts, and the best 100 are listed. Tap a take to see its result and hear the singer if they shared their voice (🎤).</div>
-          <div className="mt-2">Singers who aren’t signed in share one place per song: the best guest take of it.</div>
+          <div className="mt-2">Not signed in? You still get a place, shown as “a guest singer”.</div>
           {data && <div className="mt-2">Starts again in <b>{until(data.resetsAt)}</b> (midnight, India time).</div>}
         </InfoTip>
       </div>
@@ -170,7 +170,7 @@ function TopTakes() {
       {data && entries.length === 0 && (
         <div className="card">
           <div className="card-title">No takes yet today</div>
-          <p>Sing a song for 45 seconds or more and yours could be the first. <a href="/" onClick={go}>Start singing</a></p>
+          <p>Sing a song for 10 seconds or more and yours could be the first. <a href="/" onClick={go}>Start singing</a></p>
         </div>
       )}
       {data && entries.some((e) => e.mine) && (

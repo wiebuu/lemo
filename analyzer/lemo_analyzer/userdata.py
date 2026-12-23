@@ -434,10 +434,8 @@ _RANKED = "SELECT id, uid, score, created_at, row_number() OVER (ORDER BY score 
 
 def _same_place(uid: str, song_id: str | None) -> tuple[str, tuple]:
     """The take(s) a new one would replace: only ever a take of the same song. A signed-in
-    singer's own; for guests (known only by their address, which changes, or is shared) the one
-    guest take of that song, whoever sang it. Other songs on the board are never touched."""
-    if uid.startswith(GUEST) and song_id:
-        return "uid LIKE %s AND song_id = %s", (GUEST + "%", song_id)
+    singer's own, guests too (a guest is known by their address). Other songs on the board are
+    never touched."""
     if not song_id:
         return "uid = %s", (uid,)
     return "uid = %s AND song_id = %s", (uid, song_id)
@@ -447,10 +445,8 @@ def top_rank(day: str, uid: str, score: float, song_id: str | None = None) -> di
     """Where this score would land today. Each singer has one place per song: their best take
     of it (other songs they sing can be on it too)."""
     where, args = _same_place(uid, song_id)
-    mine = _q(f"SELECT uid, score FROM lemo_top WHERE day = %s AND {where} ORDER BY score DESC LIMIT 1", (day, *args), one=True)
+    mine = _q(f"SELECT score FROM lemo_top WHERE day = %s AND {where} ORDER BY score DESC LIMIT 1", (day, *args), one=True)
     if mine and mine["score"] >= score:
-        if mine["uid"] != uid:  # another guest's take of this song
-            return {"rank": None, "reason": "a guest singer has a better take of this song today — sign in to get your own place"}
         return {"rank": None, "reason": "you have a better take of this song today"}
     above = _q(f"SELECT COUNT(*) AS n FROM lemo_top WHERE day = %s AND NOT ({where}) AND score >= %s", (day, *args, score), one=True)["n"]
     rank = int(above) + 1
@@ -511,15 +507,10 @@ def practice_board(since: float | None, uid: str | None) -> list[dict]:
 
 
 def top_prune(day: str) -> list[str]:
-    """Only today's best 100 are kept: earlier days, a guest take of a song another guest sang
-    better, and anything below 100th go."""
+    """Only today's best 100 are kept: earlier days and anything below 100th go."""
     old = _q("DELETE FROM lemo_top WHERE day <> %s RETURNING id", (day,))
-    guests = _q("""DELETE FROM lemo_top WHERE id IN (
-                     SELECT id FROM (SELECT id, row_number() OVER (PARTITION BY song_id ORDER BY score DESC, created_at) AS n
-                                     FROM lemo_top WHERE day = %s AND uid LIKE %s) g WHERE n > 1)
-                   RETURNING id""", (day, GUEST + "%"))
     low = _q(f"DELETE FROM lemo_top WHERE id IN (SELECT id FROM ({_RANKED}) r WHERE rank > {TOP_SIZE}) RETURNING id", (day,))
-    return [r["id"] for r in (*old, *guests, *low)]
+    return [r["id"] for r in (*old, *low)]
 
 
 def top_ids() -> set[str]:

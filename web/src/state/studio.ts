@@ -41,7 +41,7 @@ import { beatAt, trackBeats } from '../lib/beats'
 import type { FxIn, FxOut } from '../audio/voiceFx.worker'
 import { persist, type Settings, type SongPrefs } from './persist'
 import type { ShareInfo } from '../lib/shareCard'
-import { packFrames, sungShare, topMinScore, TOP_MIN_SECONDS, TOP_SUNG_SHARE, unpackFrames, wavOf } from '../lib/topTake'
+import { packFrames, sungShare, TOP_MIN_SCORE, TOP_MIN_SECONDS, TOP_SUNG_SHARE, unpackFrames, wavOf } from '../lib/topTake'
 
 export type MicState = 'off' | 'starting' | 'on' | 'error'
 
@@ -1399,8 +1399,8 @@ export class Studio {
   }
 
   /**
-   * A finished test that could make today's top: a library song, at least 45 seconds of
-   * it, normal speed, the original key, and the score its difficulty asks for. It goes in with the
+   * A finished test that could make today's top: a library song, at least 10 seconds of
+   * it, normal speed, the original key, and any score at all. It goes in with the
    * exact score on the singer's result; if that makes the 100, its result and pitch line
    * are sent so others can open it; the voice only if the singer then shares it.
    */
@@ -1430,8 +1430,8 @@ export class Studio {
     if (take.speed !== 1 || take.transpose !== 0 || take.to - take.from < TOP_MIN_SECONDS) return
     const score = ev.overall.score
     if (score === null) return
-    if (score < topMinScore(mode.toleranceCents)) return // easy: 50 and up; normal and strict: 35
-    // you sang along for at least half of the original singer's lines in that part (not just played it)
+    if (score < TOP_MIN_SCORE) return
+    // you sang along for at least a little (a tenth) of the original singer's lines in that part (not just played it)
     if (sungShare(take.frames, track.notes, take.from, take.to) < TOP_SUNG_SHARE) return
     try {
       const { rank } = await analyzer.topCheck(score, songId)

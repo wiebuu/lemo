@@ -62,7 +62,7 @@ ALTER TABLE lemo_requests ADD COLUMN IF NOT EXISTS helper_uid text;
 -- when Lemody's owner was emailed about it (requests from before this count as told)
 ALTER TABLE lemo_requests ADD COLUMN IF NOT EXISTS told_at double precision DEFAULT 0;
 ALTER TABLE lemo_requests ALTER COLUMN told_at DROP DEFAULT;
--- today's top: each singer's best take of each song today (only the best 100 are kept, with their voice)
+-- today's top: each singer's best take of each song today (only the best 100 on each difficulty are kept, with their voice)
 CREATE TABLE IF NOT EXISTS lemo_top (
   id         text PRIMARY KEY,
   day        text NOT NULL,
@@ -75,9 +75,14 @@ CREATE TABLE IF NOT EXISTS lemo_top (
   created_at double precision NOT NULL,
   meta       jsonb NOT NULL
 );
--- one place per singer per song (a singer can be on it with several songs)
+-- each difficulty is a board of its own (easy 100, normal 50, strict 25: see level_of), read from the take
+ALTER TABLE lemo_top ADD COLUMN IF NOT EXISTS level integer GENERATED ALWAYS AS (
+  CASE WHEN (meta->>'toleranceCents')::double precision > 75 THEN 100
+       WHEN (meta->>'toleranceCents')::double precision < 38 THEN 25 ELSE 50 END) STORED;
+-- one place per singer per song on each board (a singer can be on it with several songs)
 DROP INDEX IF EXISTS lemo_top_day_uid;
-CREATE UNIQUE INDEX IF NOT EXISTS lemo_top_day_uid_song ON lemo_top (day, uid, song_id);
+DROP INDEX IF EXISTS lemo_top_day_uid_song;
+CREATE UNIQUE INDEX IF NOT EXISTS lemo_top_day_uid_song_level ON lemo_top (day, uid, song_id, level);
 -- the stats page: tests started / finished and time sung, per day
 CREATE TABLE IF NOT EXISTS lemo_daily (
   day      text PRIMARY KEY,
@@ -428,36 +433,46 @@ def deliver(song_id: str, target: str, meta: dict[str, Any]) -> list[dict]:
 # ---- today's top (see top.py) and the stats page --------------------------------------------
 
 TOP_SIZE = 100
-# best first; a tie goes to whoever sang it first
-_RANKED = "SELECT id, uid, score, created_at, row_number() OVER (ORDER BY score DESC, created_at) AS rank FROM lemo_top WHERE day = %s"
+TOP_PARTS = ("shape", "harmony", "rhythm", "tone")  # the parts of a score the board shows
+# best first, each difficulty on its own; a tie goes to whoever sang it first
+_RANKED = "SELECT id, uid, score, created_at, level, row_number() OVER (PARTITION BY level ORDER BY score DESC, created_at) AS rank FROM lemo_top WHERE day = %s"
 
 
-def _same_place(uid: str, song_id: str | None) -> tuple[str, tuple]:
-    """The take(s) a new one would replace: only ever a take of the same song. A signed-in
-    singer's own, guests too (a guest is known by their address). Other songs on the board are
-    never touched."""
+def level_of(cents: float | None) -> int:
+    """The board a take goes on, by how close counted as on the line: easy 100, normal 50, strict 25
+    (the same sums as lemo_top.level)."""
+    c = 50 if cents is None else cents
+    return 100 if c > 75 else 25 if c < 38 else 50
+
+
+def _same_place(uid: str, song_id: str | None, level: int) -> tuple[str, tuple]:
+    """The take(s) a new one would replace: only ever a take of the same song on the same
+    difficulty. A signed-in singer's own, guests too (a guest is known by their address).
+    Other songs, and the other difficulties' boards, are never touched."""
     if not song_id:
-        return "uid = %s", (uid,)
-    return "uid = %s AND song_id = %s", (uid, song_id)
+        return "uid = %s AND level = %s", (uid, level)
+    return "uid = %s AND song_id = %s AND level = %s", (uid, song_id, level)
 
 
-def top_rank(day: str, uid: str, score: float, song_id: str | None = None) -> dict:
-    """Where this score would land today. Each singer has one place per song: their best take
-    of it (other songs they sing can be on it too)."""
-    where, args = _same_place(uid, song_id)
+def top_rank(day: str, uid: str, score: float, song_id: str | None = None, cents: float | None = None) -> dict:
+    """Where this score would land today, on the board of the difficulty it was sung at. Each
+    singer has one place per song there: their best take of it (other songs they sing can be
+    on it too)."""
+    level = level_of(cents)
+    where, args = _same_place(uid, song_id, level)
     mine = _q(f"SELECT score FROM lemo_top WHERE day = %s AND {where} ORDER BY score DESC LIMIT 1", (day, *args), one=True)
     if mine and mine["score"] >= score:
         return {"rank": None, "reason": "you have a better take of this song today"}
-    above = _q(f"SELECT COUNT(*) AS n FROM lemo_top WHERE day = %s AND NOT ({where}) AND score >= %s", (day, *args, score), one=True)["n"]
+    above = _q(f"SELECT COUNT(*) AS n FROM lemo_top WHERE day = %s AND level = %s AND NOT ({where}) AND score >= %s", (day, level, *args, score), one=True)["n"]
     rank = int(above) + 1
     return {"rank": rank if rank <= TOP_SIZE else None, "reason": None if rank <= TOP_SIZE else "not in the top 100"}
 
 
 def top_add(entry: dict) -> tuple[int | None, list[str]]:
-    """Save a take (replacing the singer's earlier take of this song today). Returns its rank
+    """Save a take (replacing the singer's earlier take of this song on this difficulty today). Returns its rank
     and the ids of takes that are no longer kept (their files are deleted by the caller)."""
     _ensure_user(entry["uid"])
-    where, args = _same_place(entry["uid"], entry["songId"])
+    where, args = _same_place(entry["uid"], entry["songId"], level_of((entry.get("meta") or {}).get("toleranceCents")))
     old = _q(f"DELETE FROM lemo_top WHERE day = %s AND {where} RETURNING id", (entry["day"], *args))
     _q("""INSERT INTO lemo_top (id, day, uid, song_id, title, artist, score, seconds, created_at, meta)
           VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s, %s)""",
@@ -507,7 +522,7 @@ def practice_board(since: float | None, uid: str | None) -> list[dict]:
 
 
 def top_prune(day: str) -> list[str]:
-    """Only today's best 100 are kept: earlier days and anything below 100th go."""
+    """Only today's best 100 of each difficulty are kept: earlier days and anything below 100th go."""
     old = _q("DELETE FROM lemo_top WHERE day <> %s RETURNING id", (day,))
     low = _q(f"DELETE FROM lemo_top WHERE id IN (SELECT id FROM ({_RANKED}) r WHERE rank > {TOP_SIZE}) RETURNING id", (day,))
     return [r["id"] for r in (*old, *low)]
@@ -518,10 +533,10 @@ def top_ids() -> set[str]:
 
 
 def top_list(day: str) -> list[dict]:
-    rows = _q(f"""SELECT r.rank, t.id, t.uid, t.song_id, t.title, t.artist, t.score, t.seconds, t.created_at, u.name, u.photo, u.username,
+    rows = _q(f"""SELECT r.rank, r.level, t.meta->'scores' AS scores, t.id, t.uid, t.song_id, t.title, t.artist, t.score, t.seconds, t.created_at, u.name, u.photo, u.username,
                          (t.meta->>'toleranceCents')::int AS tolerance, t.meta->>'scoringMode' AS mode, (t.meta ? 'adjusted') AS adjusted
-                  FROM ({_RANKED}) r JOIN lemo_top t ON t.id = r.id JOIN lemo_users u ON u.uid = t.uid ORDER BY r.rank""", (day,))
-    return [{"rank": int(r["rank"]), "id": r["id"], "uid": r["uid"], "songId": r["song_id"], "title": r["title"], "artist": r["artist"],
+                  FROM ({_RANKED}) r JOIN lemo_top t ON t.id = r.id JOIN lemo_users u ON u.uid = t.uid ORDER BY t.score DESC, t.created_at""", (day,))
+    return [{"rank": int(r["rank"]), "level": r["level"], "scores": {k: v for k, v in (r["scores"] or {}).items() if k in TOP_PARTS and v is not None}, "id": r["id"], "uid": r["uid"], "songId": r["song_id"], "title": r["title"], "artist": r["artist"],
              "score": r["score"], "seconds": r["seconds"], "at": r["created_at"], "name": r["username"] or r["name"] or "a singer", "photo": r["photo"],
              "username": r["username"], "toleranceCents": r["tolerance"], "scoringMode": r["mode"], "adjusted": bool(r["adjusted"])} for r in rows]
 

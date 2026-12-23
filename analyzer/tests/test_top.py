@@ -61,9 +61,11 @@ class TopTests(unittest.TestCase):
         self.tmp.cleanup()
         userdata.use(None)
 
-    def submit(self, score, who="a", seconds=75.0, song=SONG, voice=True):
+    def submit(self, score, who="a", seconds=75.0, song=SONG, voice=True, tol=None):
         meta = {"songId": song, "title": "Song", "artist": "Singer", "score": score, "seconds": seconds,
-                "from": 10.0, "to": 10.0 + seconds, "start": 9.5, "keyOffset": 0, "scores": {"overall": score}}
+                "from": 10.0, "to": 10.0 + seconds, "start": 9.5, "keyOffset": 0, "scores": {"overall": score, "shape": 0.7, "stability": 0.4}}
+        if tol is not None:
+            meta["toleranceCents"] = tol
         files = {"frames": ("frames.json", FRAMES, "application/json")}
         if voice:
             files["voice"] = ("voice.wav", _wav(), "audio/wav")
@@ -253,6 +255,26 @@ class TopTests(unittest.TestCase):
         self.assertEqual(self.get("/api/top").json()["entries"], [])
         self.assertEqual(self.submit(0.9, seconds=10).status_code, 200)
         self.assertEqual(len(self.get("/api/top").json()["entries"]), 1)
+
+    def test_each_difficulty_is_a_board_of_its_own(self):
+        self.assertEqual(self.submit(0.9, tol=100).json()["rank"], 1)  # easy
+        self.assertEqual(self.submit(0.5, tol=25).json()["rank"], 1)  # strict, the same song: it's never set against easy…
+        self.assertEqual(self.submit(0.6, tol=50).json()["rank"], 1)
+        self.assertEqual(self.submit(0.55, who="b", tol=25).json()["rank"], 1)
+        self.assertEqual(self.submit(0.8, tol=100).json()["rank"], None)  # …and your better easy take stays
+        board = self.get("/api/top").json()["entries"]
+        self.assertEqual([(e["name"], e["level"], e["rank"], e["score"]) for e in board],
+                         [("alice", 100, 1, 0.9), ("alice", 50, 1, 0.6), ("bob", 25, 1, 0.55), ("alice", 25, 2, 0.5)])
+        self.assertEqual(board[0]["scores"], {"shape": 0.7})  # the parts the board shows
+        check = lambda **b: self.c.post("/api/top/check", headers={"Authorization": "Bearer b"}, json={"songId": SONG, **b}).json()["rank"]
+        self.assertEqual((check(score=0.52, toleranceCents=100), check(score=0.7, toleranceCents=50), check(score=0.5)), (2, 1, 2))
+        self.assertIsNone(check(score=0.5, toleranceCents=25))  # bob has a better one there
+
+    def test_a_full_board_leaves_the_others_open(self):
+        self.fill(100, 0.5)  # normal
+        self.assertIsNone(self.submit(0.1, tol=50).json()["rank"])
+        self.assertEqual(self.submit(0.1, tol=25).json()["rank"], 1)
+        self.assertEqual(len(userdata.top_ids()), 101)
 
     def test_one_place_per_singer_their_best(self):
         self.submit(0.6)

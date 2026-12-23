@@ -1,4 +1,5 @@
-"""Today's top: each singer's best take of each song today, the best 100 kept, so anyone can open
+"""Today's top: each singer's best take of each song today, on a board for each difficulty (a
+strict score is never ranked against an easy one), the best 100 of each kept, so anyone can open
 the full result — and hear how they sang it, if the singer shared their voice (a voice
 kept private is still saved: its singer can play it, and so can Lemody's admin panel).
 
@@ -78,8 +79,8 @@ def tidy() -> None:
             d.unlink(missing_ok=True)
 
 
-def check(uid: str, score: float, song_id: str | None = None) -> dict:
-    return userdata.top_rank(today(), uid, score, song_id)
+def check(uid: str, score: float, song_id: str | None = None, cents: float | None = None) -> dict:
+    return userdata.top_rank(today(), uid, score, song_id, cents)
 
 
 def _frames(raw: bytes) -> dict:
@@ -162,7 +163,7 @@ def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None, 
         start, end = _num(meta.get("from"), 0), _num(meta.get("to"), 0)
         if sung_share(frames, spans, start, end) < need:
             raise Rejected(f"sing at least {round(need * 100)}% of the original singer's lines in the part you sang to make today's top")
-    if userdata.top_rank(day, uid, float(score), meta["songId"])["rank"] is None:
+    if userdata.top_rank(day, uid, float(score), meta["songId"], tol)["rank"] is None:
         return {"rank": None, "id": None}
     take_id = secrets.token_hex(8)
     d = take_dir(take_id)
@@ -171,7 +172,7 @@ def add(uid: str, meta: dict, frames_raw: bytes, voice_wav: Path | None = None, 
         if voice_wav is not None:
             _encode(voice_wav, d)
         (d / FRAMES).write_bytes(gzip.compress(json.dumps(frames, separators=(",", ":")).encode()))
-        keep = {k: meta.get(k) for k in ("from", "to", "start", "keyOffset", "scores", "toleranceCents", "scoringMode")}
+        keep = {k: meta.get(k) for k in ("from", "to", "start", "keyOffset", "scores", "scoringMode")} | {"toleranceCents": tol}
         rank, gone = userdata.top_add({"id": take_id, "day": day, "uid": uid, "songId": meta["songId"], "title": meta.get("title"),
                                        "artist": meta.get("artist"), "score": float(score), "seconds": float(seconds), "meta": keep})
     except Exception:

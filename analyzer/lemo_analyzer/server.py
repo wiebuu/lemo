@@ -1275,7 +1275,8 @@ def align_lyrics(song_id: str, body: dict = Body(...)) -> dict:
 
 @app.get("/api/top")
 def top_list(request: Request) -> dict:
-    """Today's best 100 (each singer's best take), best first."""
+    """Today's best 100 of each difficulty (each singer's best take of a song), best first. An
+    entry's rank is its place on its own difficulty's board (`level`: easy 100, normal 50, strict 25)."""
     def run():
         top.tidy()
         uid = _uid(request)
@@ -1292,8 +1293,9 @@ def top_check(request: Request, body: dict = Body(...)) -> dict:
     score = body.get("score")
     if not isinstance(score, (int, float)) or not 0 <= score <= 1:
         raise HTTPException(400, "send {score: 0..1}")
-    song = body.get("songId")
-    return _data(lambda: top.check(_uid(request), float(score), song if isinstance(song, str) and song else None))
+    song, cents = body.get("songId"), body.get("toleranceCents")
+    return _data(lambda: top.check(_uid(request), float(score), song if isinstance(song, str) and song else None,
+                                   float(cents) if isinstance(cents, (int, float)) else None))
 
 
 async def _wav_upload(voice: UploadFile, tmp: str) -> Path:

@@ -43,7 +43,7 @@ export function AuthGate({ children }: { children: ReactNode }) {
           <code className="text-text">npm run dev</code>. The README has the steps.
         </div>
       </div>
-      <SiteFooter className="fixed bottom-0 inset-x-0 pb-[max(1.25rem,env(safe-area-inset-bottom))]" />
+      <SiteFooter className="fixed bottom-0 inset-x-0 pb-[max(1.25rem,var(--safe-b))]" />
     </div>
   )
 }

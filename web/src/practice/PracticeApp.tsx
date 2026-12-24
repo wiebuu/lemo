@@ -4,7 +4,7 @@
 
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { ArrowRight, AudioWaveform, Check, ChevronDown, ChevronLeft, ChevronRight, Gamepad2, Lock, Mic, MicVocal, PencilLine, RotateCcw, SkipForward, Star, Volume2 } from 'lucide-react'
-import { Wordmark, useAccentStroke } from '../components/Brand'
+import { Wordmark } from '../components/Brand'
 import { cx } from '../components/ui'
 import { back, navigate } from '../pages/router'
 import { TabBar, TopNav } from '../components/Nav'
@@ -97,7 +97,7 @@ export default function PracticeApp() {
   const screenKey = screen.k === 'lesson' ? `lesson${screen.i}` : screen.k
 
   return (
-    <div className="fixed inset-0 z-[70] bg-bg flex flex-col select-none">
+    <div className="fixed inset-x-0 top-0 h-(--app-h) z-[70] bg-bg flex flex-col select-none">
     <div ref={scroller} className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
       {/* exactly the studio's header: same height, same place — it never moves */}
       <div className="sticky top-0 z-20 bg-bg/85 backdrop-blur-md px-4 sm:px-10">
@@ -105,13 +105,13 @@ export default function PracticeApp() {
           <button type="button" onClick={() => navigate('/')} className="shrink-0 h-8 flex items-center" aria-label="Lemody home"><Wordmark /></button>
           <TopNav />
           <span className="flex-1" />
-          <button type="button" onClick={() => setScreen({ k: 'voice' })} title="Your home note — tap to change"
-            className="h-8 flex items-center gap-1.5 rounded-full border border-line px-2.5 text-[11px] text-sub hover:text-text transition-colors">
+          <button type="button" onClick={() => setScreen({ k: 'voice' })} title="Your home note" aria-label={`home note ${homeName(p.notation, p.home)}, change it`}
+            className="h-8 flex items-center gap-1.5 rounded-full border border-line px-3 text-[12px] text-sub hover:text-text transition-colors">
             <span className="w-1.5 h-1.5 rounded-full bg-main" />
             <span className="font-mono text-text">{homeName(p.notation, p.home)}</span>
             {p.notation !== 'letters' && <span className="font-mono">{midiToNoteName(p.home)}</span>}
           </button>
-          {screen.k === 'home' ? <span className="hidden sm:flex"><BackButton /></span> : <BackButton />}
+          {screen.k === 'home' && <span className="hidden sm:flex"><BackButton /></span>}
         </header>
       </div>
 
@@ -162,53 +162,51 @@ function CourseMap({ p, update, open, free, voice, game }: { p: Progress; update
   const level = openLevel(p.game?.best)
   return (
     <div>
-      {/* the start screen's staff and sung line: shaky at first, steadier with every lesson done */}
-      <SungLine skill={done / LESSONS.length} />
-      <Eyebrow>Singing course</Eyebrow>
-      <div className="mt-1 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
+      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
         <div>
           <h1 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-[1.05] text-text">Learn to <span className="accent-text">sing</span> in tune</h1>
-          <p className="mt-1 text-[13px] text-sub">Hear a note, sing it, hold it. {LESSONS.length} lessons, from your first note to your finest.</p>
+          <p className="mt-1.5 text-[14px] text-sub">Hear a note, sing it back, hold it.</p>
         </div>
         <NotationSwitch value={p.notation} onChange={(notation) => update({ notation })} />
       </div>
 
       {/* up next */}
       {!p.voiceSet ? (
-        <UpNext kicker="Start here" title="Find your voice" text="A one-minute test: your range and voice type. The course sets itself to it."
+        <UpNext kicker="Start here" title="Find your voice" text="A one-minute test that sets the course to your range"
           glyph={<span className="w-11 h-11 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0"><Mic size={17} /></span>} onClick={voice} />
       ) : (
-        <UpNext kicker={done === LESSONS.length ? 'Course complete · aim for ★★★' : `Lesson ${next + 1} · ${done ? 'up next' : 'start here'}`}
+        <UpNext kicker={done === LESSONS.length ? 'Course complete' : `Lesson ${next + 1}`}
           title={lessonTitle(l, p.notation, p.home)} text={l.about}
           glyph={<span className="w-11 h-11 rounded-xl bg-main/10 flex items-end justify-center pb-2.5 shrink-0"><StepGlyph notes={lessonNotes(l)} lit={l.adds} size="md" /></span>}
           onClick={() => open(next)} />
       )}
-      <div className="mt-3 flex items-center gap-3 text-[11px] text-sub tabular-nums">
+      <div className="mt-4 flex items-center gap-3 text-[12px] text-sub tabular-nums">
         <div className="flex-1 h-[3px] rounded-full bg-line overflow-hidden">
           <div className="h-full bg-main rounded-full transition-[width] duration-700" style={{ width: `${(done / LESSONS.length) * 100}%` }} />
         </div>
         <span>{done}/{LESSONS.length} lessons</span>
         <span className="flex items-center gap-1"><Star size={10} className="fill-current text-main" />{stars}/{LESSONS.length * 3}</span>
       </div>
-      <p className="mt-1.5 text-[11px] text-sub tabular-nums">
-        {minutes ? `${minutes} min practised today` : 'Ten minutes a day is what makes it stick'}{streak > 1 ? ` · ${streak} days in a row` : ''}
-      </p>
+      {(minutes > 0 || streak > 1) && (
+        <p className="mt-1.5 text-[12px] text-sub tabular-nums">
+          {[minutes > 0 && `${minutes} min today`, streak > 1 && `${streak} days in a row`].filter(Boolean).join(' · ')}
+        </p>
+      )}
 
       {/* the game: for any day, and for after the lessons */}
       <button type="button" onClick={game}
-        className="group mt-5 w-full text-left flex items-center gap-3.5 rounded-2xl bg-sub-alt/70 hover:bg-sub-alt p-3.5 sm:p-4 transition-colors active:scale-[.995]">
+        className="group mt-5 w-full text-left flex items-center gap-3.5 rounded-2xl border border-line hover:bg-sub-alt/60 p-3.5 sm:p-4 transition-colors active:scale-[.995]">
         <span className="w-11 h-11 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0"><Gamepad2 size={18} /></span>
         <span className="flex-1 min-w-0">
           <span className="block text-[15px] font-semibold tracking-tight text-text">Note run</span>
-          <span className="block text-[12px] text-sub truncate">Sing the notes as they come</span>
+          <span className="block text-[13px] text-sub">Sing the notes as they come</span>
         </span>
-        <span className="text-[11px] text-sub tabular-nums shrink-0">level <b className="text-text text-[13px] font-semibold">{level}</b></span>
+        <span className="text-[13px] text-sub tabular-nums shrink-0">Level {level}</span>
         <ChevronRight size={15} className="text-sub shrink-0" />
       </button>
 
       {units.map((u, ui) => {
         const unitDone = u.lessons.filter((x) => p.best[x.id]).length
-        const unitStars = u.lessons.reduce((a, x) => a + (p.best[x.id]?.stars ?? 0), 0)
         const open_ = shown === ui
         const locked = !isOpen(p.best, u.from)
         return (
@@ -216,10 +214,10 @@ function CourseMap({ p, update, open, free, voice, game }: { p: Progress; update
             <button type="button" onClick={() => setShown(open_ ? null : ui)} aria-expanded={open_}
               className="w-full text-left flex items-center gap-3 px-1 py-2">
               <span className="flex-1 min-w-0">
-                <Eyebrow accent={ui === here && !open_}>Unit {ui + 1} · {u.title}</Eyebrow>
-                <span className="block mt-0.5 text-[11.5px] text-sub truncate">{u.about}</span>
+                <span className="block text-[15px] font-semibold tracking-tight text-text truncate">{u.title}</span>
+                <span className="block mt-0.5 text-[12.5px] text-sub truncate">{u.about}</span>
               </span>
-              <span className="text-[11px] text-sub tabular-nums shrink-0">{unitDone}/{u.lessons.length}{unitStars ? ` · ${unitStars}★` : ''}</span>
+              <span className="text-[12px] text-sub tabular-nums shrink-0">{unitDone}/{u.lessons.length}</span>
               {locked && <Lock size={11} className="text-sub/50 shrink-0" />}
               <ChevronDown size={15} className={cx('text-sub shrink-0 transition-transform', open_ && 'rotate-180')} />
             </button>
@@ -236,94 +234,28 @@ function CourseMap({ p, update, open, free, voice, game }: { p: Progress; update
       })}
 
       <section className="mt-8">
-        <div className="mb-2 px-1"><Eyebrow>Practice anything</Eyebrow></div>
+        <h2 className="mb-2 px-1 text-[15px] font-semibold tracking-tight text-text">More practice</h2>
         <div className="rounded-2xl border border-line divide-y divide-line overflow-hidden">
-          <Row icon={<PencilLine size={14} />} title="Free practice" text="Write your own line of notes and sing it" onClick={free} />
-          <Row icon={<Mic size={14} />} title="Find your voice" text={`Home note ${homeName(p.notation, p.home)} · ${midiToNoteName(p.home)} — sing to set it again`} onClick={voice} />
+          <Row icon={<PencilLine size={14} />} title="Free practice" text="Write your own notes and sing them" onClick={free} />
+          <Row icon={<Mic size={14} />} title="Your home note" text={`${homeName(p.notation, p.home)} is ${midiToNoteName(p.home)}`} onClick={voice} />
         </div>
       </section>
 
-      <SiteFooter className="mt-12 pt-6 border-t border-line" />
+      <SiteFooter className="mt-12" />
     </div>
   )
 }
 
-/** The start screen's melody (the same curve), as a voice would sing it. */
-const MELODY = 'M0 34 C60 34 70 16 120 16 S190 38 250 30 S330 8 390 12 S470 34 520 22 S600 10 640 14'
-
-/** Where the melody is at each step across (sampled once from the curve itself). */
-let melodyY: number[] | null = null
-function sampleMelody(n: number): number[] {
-  if (melodyY) return melodyY
-  const path = document.createElementNS('http://www.w3.org/2000/svg', 'path')
-  path.setAttribute('d', MELODY)
-  const len = path.getTotalLength()
-  // walk along the curve and keep the height at every x step
-  const ys: number[] = new Array(n + 1)
-  let at = 0
-  for (let k = 0; k <= n; k++) {
-    const x = (640 * k) / n
-    while (at < len && path.getPointAtLength(at).x < x) at += 1
-    ys[k] = path.getPointAtLength(Math.min(at, len)).y
-  }
-  return (melodyY = ys)
-}
-
-/** A smooth path through points (Catmull-Rom as curves), so even a shaky line isn't jagged. */
-function through(pts: [number, number][]): string {
-  let d = `M${pts[0][0]} ${pts[0][1].toFixed(2)}`
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[i - 1] ?? pts[i], p1 = pts[i], p2 = pts[i + 1], p3 = pts[i + 2] ?? p2
-    d += ` C${(p1[0] + (p2[0] - p0[0]) / 6).toFixed(1)} ${(p1[1] + (p2[1] - p0[1]) / 6).toFixed(2)} ${(p2[0] - (p3[0] - p1[0]) / 6).toFixed(1)} ${(p2[1] - (p3[1] - p1[1]) / 6).toFixed(2)} ${p2[0]} ${p2[1].toFixed(2)}`
-  }
-  return d
-}
-
-/**
- * The melody over the staff, sung by you: at the start the line wavers off the tune and is
- * faint; each lesson done steadies it, until (all done) it's the start screen's own clean line.
- */
-function SungLine({ skill }: { skill: number }) {
-  const [defs, paint] = useAccentStroke()
-  const d = useMemo(() => {
-    if (skill >= 1) return MELODY
-    const N = 64
-    const ys = sampleMelody(N)
-    const rough = 1 - skill
-    // the same wobble every time (seeded), so the line only ever gets calmer, never just different
-    let seed = 7
-    const rand = () => ((seed = (seed * 16807) % 2147483647) / 2147483647) * 2 - 1
-    const pts: [number, number][] = ys.map((y, k) => {
-      const x = (640 * k) / N
-      const drift = Math.sin(x / 41 + 0.6) * 3.2 + Math.sin(x / 17 + 2.1) * 1.8 // off the tune, slowly
-      const shake = rand() * 3 + Math.sin(x / 4.3) * 1.2 // the wobble of an unsure voice
-      const off = rough * drift + rough * rough * shake
-      return [Math.round(x * 10) / 10, Math.max(2, Math.min(44, y + off))]
-    })
-    return through(pts)
-  }, [skill])
-  return (
-    <svg viewBox="0 0 640 46" className="w-full h-5 mb-3 sm:h-7 sm:mb-4" aria-hidden preserveAspectRatio="none">
-      {[0, 1, 2, 3, 4].map((k) => (
-        <line key={k} x1="0" x2="640" y1={5 + k * 9} y2={5 + k * 9} stroke="var(--text)" strokeOpacity=".07" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-      ))}
-      {defs}
-      <path d={d} fill="none" stroke={paint} strokeOpacity={0.45 + 0.55 * skill} strokeWidth={1.5 + 0.5 * skill}
-        strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" style={{ transition: 'stroke-opacity .6s, stroke-width .6s' }} />
-    </svg>
-  )
-}
-
 function Eyebrow({ children, accent }: { children: ReactNode; accent?: boolean }) {
-  return <div className={cx('text-[10.5px] font-medium uppercase tracking-[0.16em]', accent ? 'text-main' : 'text-sub')}>{children}</div>
+  return <div className={cx('text-[13px] font-medium', accent ? 'text-main' : 'text-sub')}>{children}</div>
 }
 
 function NotationSwitch({ value, onChange }: { value: Notation; onChange: (n: Notation) => void }) {
   return (
-    <div className="grid grid-cols-4 sm:inline-grid rounded-lg bg-sub-alt p-0.5 text-[11.5px] shrink-0" role="radiogroup" aria-label="How notes are written">
+    <div className="grid grid-cols-4 sm:inline-grid rounded-lg bg-sub-alt p-0.5 text-[12px] shrink-0" role="radiogroup" aria-label="How notes are written">
       {NOTATIONS.map((n) => (
         <button key={n.id} type="button" role="radio" aria-checked={value === n.id} title={n.tip} onClick={() => onChange(n.id)}
-          className={cx('h-7 rounded-md px-3 font-mono whitespace-nowrap transition-all', value === n.id ? 'bg-bg text-text shadow-[0_1px_2px_rgba(0,0,0,.4)]' : 'text-sub hover:text-text')}>
+          className={cx('h-8 sm:h-7 rounded-md px-3 font-mono whitespace-nowrap transition-all', value === n.id ? 'bg-bg text-text shadow-[0_1px_2px_rgba(0,0,0,.4)]' : 'text-sub hover:text-text')}>
           {n.label}
         </button>
       ))}
@@ -331,17 +263,16 @@ function NotationSwitch({ value, onChange }: { value: Notation; onChange: (n: No
   )
 }
 
-/** The one thing to do next: a slim strip with a soft glow of the accent. */
+/** The one thing to do next. */
 function UpNext({ kicker, title, text, glyph, onClick }: { kicker: string; title: string; text: string; glyph: ReactNode; onClick: () => void }) {
   return (
     <button type="button" onClick={onClick}
-      className="group mt-5 w-full text-left relative overflow-hidden rounded-2xl border border-line p-3.5 sm:p-4 flex items-center gap-3.5 transition-colors hover:border-main/40 active:scale-[.995]"
-      style={{ background: 'radial-gradient(120% 140% at 0% 0%, color-mix(in srgb, var(--main) 9%, transparent), transparent 60%), var(--sub-alt)' }}>
+      className="group mt-5 w-full text-left rounded-2xl bg-sub-alt p-3.5 sm:p-4 flex items-center gap-3.5 active:scale-[.995]">
       {glyph}
       <span className="flex-1 min-w-0">
-        <span className="block text-[10.5px] font-medium uppercase tracking-[0.14em] text-main">{kicker}</span>
+        <span className="block text-[12.5px] font-medium text-main">{kicker}</span>
         <span className="block mt-0.5 text-[15px] sm:text-base font-semibold tracking-tight text-text truncate">{title}</span>
-        <span className="block text-[12px] text-sub truncate">{text}</span>
+        <span className="block text-[13px] leading-snug text-sub line-clamp-2">{text}</span>
       </span>
       <span className="w-9 h-9 rounded-full bg-main text-bg flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5">
         <ArrowRight size={16} />
@@ -357,13 +288,12 @@ function LessonRow({ n, p, lesson, open, current, onClick }: { n: number; p: Pro
       className={cx('relative w-full text-left flex items-center gap-3 px-3.5 sm:px-4 py-3 transition-colors',
         open ? 'hover:bg-sub-alt active:bg-sub-alt' : 'cursor-default', current && 'bg-sub-alt/60')}>
       {current && <span className="absolute left-0 top-2.5 bottom-2.5 w-[2px] rounded-full bg-main" />}
-      <span className={cx('w-5 text-[11px] font-mono tabular-nums shrink-0', best ? 'text-main' : open ? 'text-sub' : 'text-sub/40')}>{String(n).padStart(2, '0')}</span>
+      <span className={cx('w-5 text-right text-[12px] tabular-nums shrink-0', best ? 'text-main' : open ? 'text-sub' : 'text-sub/40')}>{n}</span>
       <span className="flex-1 min-w-0">
-        <span className={cx('flex items-center gap-2 text-[13.5px] font-medium', open ? 'text-text' : 'text-sub/50')}>
+        <span className={cx('flex items-center gap-2 text-[14px] font-medium', open ? 'text-text' : 'text-sub/50')}>
           <span className="truncate">{lessonTitle(lesson, p.notation, p.home)}</span>
-          {current && <span className="shrink-0 text-[9.5px] font-medium uppercase tracking-[0.12em] text-main">next</span>}
         </span>
-        <span className={cx('block text-[11.5px] truncate', open ? 'text-sub' : 'text-sub/40')}>{lesson.check ? '2★ to open the next unit · ' : ''}{lesson.about}</span>
+        <span className={cx('block text-[12.5px] leading-snug line-clamp-2', open ? 'text-sub' : 'text-sub/40')}>{lesson.check ? 'Two stars open the next unit' : lesson.about}</span>
       </span>
       <span className={cx('shrink-0', !open && 'opacity-40')}><StepGlyph notes={lessonNotes(lesson)} lit={lesson.adds} /></span>
       <span className="w-11 flex justify-end shrink-0">
@@ -378,8 +308,8 @@ function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; t
     <button type="button" onClick={onClick} className="w-full text-left flex items-center gap-3 px-3.5 sm:px-4 py-3 hover:bg-sub-alt active:bg-sub-alt transition-colors">
       <span className="w-7 h-7 rounded-lg bg-sub-alt flex items-center justify-center text-main shrink-0">{icon}</span>
       <span className="flex-1 min-w-0">
-        <span className="block text-[13.5px] font-medium text-text">{title}</span>
-        <span className="block text-[11.5px] text-sub truncate">{text}</span>
+        <span className="block text-[14px] font-medium text-text">{title}</span>
+        <span className="block text-[12.5px] text-sub truncate">{text}</span>
       </span>
       <ChevronRight size={15} className="text-sub shrink-0" />
     </button>
@@ -430,19 +360,18 @@ function VoiceSetup({ voice, p, done, keep, back }: { voice: VoiceIO; p: Progres
         {testing || found === null ? (
           <>
             <VoiceTest io={voice} onDone={(v) => { keep(v); set(homeFor(v)) }} />
-            <p className="mt-10 text-[12px] text-sub">
-              Can’t sing right now? Pick a voice:{' '}
+            <p className="mt-8 text-[13px] text-sub">
+              Can’t sing right now? Pick a{' '}
               <button type="button" onClick={() => set(48)} className="text-text underline underline-offset-4 decoration-line hover:decoration-main">lower</button>
-              {' · '}
-              <button type="button" onClick={() => set(57)} className="text-text underline underline-offset-4 decoration-line hover:decoration-main">higher</button>
+              {' or '}
+              <button type="button" onClick={() => set(57)} className="text-text underline underline-offset-4 decoration-line hover:decoration-main">higher</button> voice.
             </p>
           </>
         ) : (
           <>
-            <Eyebrow accent>Find your voice</Eyebrow>
             {p.voice && <p className="mt-1 text-[13px] text-sub">{voiceType(p.voice).name} · <span className="font-mono">{rangeText(p.voice.low, p.voice.high)}</span></p>}
             <h1 className="mt-1.5 text-[22px] sm:text-2xl font-semibold tracking-tight text-text">Your home note</h1>
-            <p className="mt-1.5 text-[13px] text-sub">Every lesson climbs from here. If the top of the scale strains, go lower.</p>
+            <p className="mt-1.5 text-[13px] text-sub">Every lesson starts here. If the high notes strain, go lower.</p>
             <div className="mt-8 flex items-center justify-center gap-5">
               <RoundBtn label="lower" onClick={() => set(Math.max(40, found - 1))}>−</RoundBtn>
               <button type="button" onClick={() => voice.play(found)}
@@ -454,14 +383,13 @@ function VoiceSetup({ voice, p, done, keep, back }: { voice: VoiceIO; p: Progres
               </button>
               <RoundBtn label="higher" onClick={() => set(Math.min(64, found + 1))}>+</RoundBtn>
             </div>
-            <button type="button" onClick={() => voice.playLine(SCALE.map((x) => found + x))} className="mt-5 inline-flex items-center gap-1.5 text-[12px] text-sub hover:text-text">
-              <Volume2 size={12} /> hear the scale it makes
+            <button type="button" onClick={() => voice.playLine(SCALE.map((x) => found + x))} className="mt-5 inline-flex items-center gap-1.5 h-9 text-[13px] text-sub hover:text-text">
+              <Volume2 size={14} /> Hear the scale
             </button>
             <div className="mt-8 flex justify-center gap-2">
-              <Btn onClick={() => setTesting(true)}><RotateCcw size={13} /> Take the voice test again</Btn>
+              <Btn onClick={() => setTesting(true)}><RotateCcw size={13} /> Test again</Btn>
               <Btn primary onClick={() => done(found)}>Sounds right <ArrowRight size={14} /></Btn>
             </div>
-            <button type="button" onClick={() => navigate('/voice')} className="mt-6 text-[12px] text-sub hover:text-text">Songs that fit your voice</button>
           </>
         )}
       </div>
@@ -590,7 +518,7 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
     <div>
       <div className="flex items-center justify-between gap-3">
         <BackLink onClick={home}>Lessons</BackLink>
-        <span className="text-[11px] text-sub truncate"><span className="font-mono">{String(i + 1).padStart(2, '0')}</span> · {title}</span>
+        <span className="text-[13px] text-sub truncate">{title}</span>
       </div>
 
       {/* the stages, as a segmented track */}
@@ -604,7 +532,7 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
                 <div className="h-full rounded-full bg-main transition-[width] duration-300"
                   style={{ width: r ? '100%' : now ? `${(trainer.idx / Math.max(1, trainer.notes.length)) * 100}%` : '0%' }} />
               </div>
-              <div className={cx('mt-1.5 text-[10.5px] truncate flex items-center gap-1', k === stepI ? 'text-text font-medium' : r ? 'text-sub' : 'text-sub/50')}>
+              <div className={cx('mt-1.5 text-[11.5px] truncate flex items-center gap-1', k === stepI ? 'text-text font-medium' : r ? 'text-sub' : 'text-sub/50')}>
                 {r && <Check size={10} className="text-main shrink-0" strokeWidth={3} />}
                 {STEPS[s.kind].name}
               </div>
@@ -613,7 +541,7 @@ function LessonRun({ i, voice, p, update, home, next }: { i: number; voice: Voic
         })}
       </div>
 
-      <p className="mt-4 text-[13px] leading-snug text-sub min-h-[2.5em]">{step.kind === 'intro' ? introText(lesson, p.notation, p.home) : STEPS[step.kind].how}</p>
+      <p className="mt-4 text-[14px] leading-snug text-sub min-h-[2.75em]">{step.kind === 'intro' ? introText(lesson, p.notation, p.home) : STEPS[step.kind].how}</p>
 
       {phase === 'done' && results[stepI] ? (
         <StepDone kind={step.kind} r={results[stepI]!} again={redo} next={advance} nextName={STEPS[steps[stepI + 1].kind].name} />
@@ -664,17 +592,17 @@ function Exercise({ trainer: t, p, hold, known, lit, kind, mic, retryMic, hint, 
 
           {/* the numbers, in one quiet line */}
           <div className="mt-5 grid grid-cols-4 divide-x divide-line text-center">
-            <Figure value={`${Math.min(t.idx + 1, t.notes.length)}/${t.notes.length}`} label="note" />
-            <Figure value={t.results.length ? `${t.accuracy}%` : '—'} label="in tune" />
-            <Figure value={fmt(t.seconds)} label="time" />
-            <Figure value={String(counted ? t.hints : t.skipped)} label={counted ? 'hints' : 'skipped'} />
+            <Figure value={`${Math.min(t.idx + 1, t.notes.length)}/${t.notes.length}`} label="Note" />
+            <Figure value={t.results.length ? `${t.accuracy}%` : '—'} label="In tune" />
+            <Figure value={fmt(t.seconds)} label="Time" />
+            <Figure value={String(counted ? t.hints : t.skipped)} label={counted ? 'Hints' : 'Skipped'} />
           </div>
 
           <Stairs p={p} known={known} target={cur} lit={lit} cents={t.cents} inTune={t.inTune} tol={t.tolerance} />
 
           {/* the two actions: under the thumb on phones, quietly centred on desktop */}
           <div className="h-20 sm:hidden" />
-          <div className="fixed sm:static inset-x-0 bottom-0 z-10 sm:mt-6 px-4 sm:px-0 pt-6 sm:pt-0 pb-[max(0.9rem,env(safe-area-inset-bottom))] sm:pb-0 bg-gradient-to-t from-bg via-bg to-transparent sm:bg-none">
+          <div className="fixed sm:static inset-x-0 bottom-0 z-10 sm:mt-6 px-4 sm:px-0 pt-6 sm:pt-0 pb-[max(0.75rem,var(--safe-b))] sm:pb-0 bg-gradient-to-t from-bg via-bg to-transparent sm:bg-none">
             <div className="max-w-3xl mx-auto grid grid-cols-[1fr_auto] sm:flex sm:justify-center gap-2">
               <Btn onClick={hint}><Volume2 size={14} /> {kind === 'test' ? `Hear ${homeName(p.notation, p.home)}` : 'Hear the note'} <Kbd>space</Kbd></Btn>
               <Btn onClick={skip} aria="skip this note"><SkipForward size={13} /> Skip</Btn>
@@ -690,7 +618,7 @@ function Figure({ value, label: l }: { value: string; label: string }) {
   return (
     <div className="px-1">
       <div className="text-[15px] sm:text-base font-semibold text-text tabular-nums leading-tight">{value}</div>
-      <div className="text-[10px] text-sub mt-0.5">{l}</div>
+      <div className="text-[12px] text-sub mt-0.5">{l}</div>
     </div>
   )
 }
@@ -711,8 +639,8 @@ function Readout({ target, cents, inTune, sung, progress, p, issue, tol }: { tar
           {cents !== null && !inTune && <span className="text-sub leading-none">{cents < 0 ? '↑' : '↓'}</span>}
           {hint}
         </div>
-        <div className="mt-0.5 text-[11px] text-sub font-mono h-4 flex items-center">
-          {sung !== null && cents !== null && <span>you {midiToNoteName(sung)} · {cents > 0 ? '+' : ''}{Math.round(cents)}¢</span>}
+        <div className="mt-0.5 text-[12px] text-sub h-4 flex items-center">
+          {sung !== null && cents !== null && <span>You’re on {midiToNoteName(sung)}</span>}
           {issue && <MicHint issue={issue} />}
         </div>
         {/* a small needle: left = low, right = high (a semitone each way), the middle band is in tune */}
@@ -724,7 +652,7 @@ function Readout({ target, cents, inTune, sung, progress, p, issue, tol }: { tar
               style={{ left: `${50 + dot / 2}%` }} />
           )}
         </div>
-        <div className="mt-1 flex justify-between text-[9.5px] uppercase tracking-[0.12em] text-sub/60"><span>low</span><span>high</span></div>
+        <div className="mt-1 flex justify-between text-[11px] text-sub/80"><span>Low</span><span>High</span></div>
       </div>
     </div>
   )
@@ -743,11 +671,11 @@ function useGlide(x: number | null, seconds = 0.09) {
 
 /** A small mark when the sound is the trouble (noise, too soft, too loud); the words on hover. */
 function MicHint({ issue }: { issue: Exclude<MicIssue, null> }) {
-  const why = { noisy: 'Background noise — a quieter spot helps', soft: 'Too soft — sing louder or come closer', loud: 'Too loud — move back from the mic' }[issue]
+  const why = { noisy: 'Background noise', soft: 'Too soft, sing louder or come closer', loud: 'Too loud, move back from the mic' }[issue]
   return (
     <span title={why} aria-label={why} role="status" className="screen-in ml-auto shrink-0 inline-flex items-center gap-1 text-sub">
       {issue === 'noisy' ? <AudioWaveform size={12} /> : <MicVocal size={12} />}
-      <span className="text-[10px] font-sans">{issue === 'noisy' ? 'noise' : issue}</span>
+      <span className="text-[11px]">{issue === 'noisy' ? 'Noisy' : issue === 'soft' ? 'Too soft' : 'Too loud'}</span>
     </span>
   )
 }
@@ -779,7 +707,7 @@ function Stairs({ p, known, target, lit, cents, inTune, tol }: { p: Progress; kn
               style={{ height: lvl(s) }}>
               {/* where "in tune" is: a soft band around the top of the lit step */}
               {on && <span className="absolute inset-x-0 bg-main/20 rounded-sm" style={{ top: -tol * ZOOM, height: tol * ZOOM * 2 }} />}
-              <span className={cx('absolute top-2 inset-x-0 text-center font-mono sm:text-[11px]', steps.length > 11 ? 'text-[8.5px]' : 'text-[10px]', on ? 'text-text' : has ? 'text-sub' : 'text-sub/30')}>
+              <span className={cx('absolute top-2 inset-x-0 text-center font-mono sm:text-[11px]', steps.length > 11 ? 'text-[9.5px]' : 'text-[11px]', on ? 'text-text' : has ? 'text-sub' : 'text-sub/30')}>
                 <NoteText s={s} p={p} />
               </span>
             </div>
@@ -790,7 +718,7 @@ function Stairs({ p, known, target, lit, cents, inTune, tol }: { p: Progress; kn
         <div className={cx('absolute inset-x-0 pointer-events-none transition-[color,opacity] duration-200', inTune ? 'text-main' : 'text-text', cents === null && 'opacity-30')}
           style={{ bottom: at - 1 }}>
           <div className="h-[2px] rounded-full bg-current" />
-          <span className="absolute -top-3.5 left-0 text-[9.5px] font-medium uppercase tracking-[0.1em]">you</span>
+          <span className="absolute -top-[17px] left-0 text-[11px] font-medium">You</span>
         </div>
       )}
     </div>
@@ -799,19 +727,18 @@ function Stairs({ p, known, target, lit, cents, inTune, tol }: { p: Progress; kn
 
 function StepDone({ kind, r, again, next, nextName }: { kind: StepKind; r: StepResult; again: () => void; next: () => void; nextName: string }) {
   return (
-    <div className="page-in mt-3 rounded-2xl border border-line p-5 sm:p-8 text-center"
-      style={{ background: 'radial-gradient(100% 80% at 50% 0%, color-mix(in srgb, var(--main) 7%, transparent), transparent 70%), var(--sub-alt)' }}>
+    <div className="page-in mt-3 rounded-2xl bg-sub-alt/60 p-5 sm:p-8 text-center">
       <div className="flex items-center justify-center gap-2">
         <span className="w-6 h-6 rounded-full bg-main text-bg flex items-center justify-center"><Check size={13} strokeWidth={3} /></span>
         <span className="text-[15px] font-semibold text-text">{STEPS[kind].name} done</span>
       </div>
       <div className="mt-3 flex justify-center"><Stars n={r.stars} size={16} /></div>
       <div className="mt-5 grid grid-cols-3 divide-x divide-line max-w-xs mx-auto">
-        <Figure value={`${r.acc}%`} label="in tune" />
-        <Figure value={`${r.find.toFixed(1)}s`} label="to find a note" />
-        <Figure value={fmt(r.seconds)} label="time" />
+        <Figure value={`${r.acc}%`} label="In tune" />
+        <Figure value={`${r.find.toFixed(1)}s`} label="Per note" />
+        <Figure value={fmt(r.seconds)} label="Time" />
       </div>
-      <p className="mt-4 text-[12.5px] text-sub">{verdict(r)}</p>
+      <p className="mt-4 text-[13px] text-sub">{verdict(r)}</p>
       <div className="mt-5 flex justify-center gap-2">
         <Btn onClick={again}><RotateCcw size={13} /> Again</Btn>
         <Btn primary onClick={next}>Next: {nextName} <ArrowRight size={14} /> <Kbd dark>enter</Kbd></Btn>
@@ -843,15 +770,15 @@ function LessonDone({ n, title, steps, results, trainer, p, best, again, next, h
     <div>
       <BackLink onClick={home}>Lessons</BackLink>
       <div className="mt-6 text-center">
-        <Eyebrow accent>Lesson {n} complete</Eyebrow>
+        <Eyebrow>Lesson {n} complete</Eyebrow>
         <h1 className="mt-1.5 text-[22px] sm:text-2xl font-semibold tracking-tight text-text">{title}</h1>
         <div className="mt-4 flex justify-center"><Stars n={r.stars} size={24} /></div>
         <div className="mt-6 grid grid-cols-3 divide-x divide-line max-w-xs mx-auto">
-          <Figure value={`${r.acc}%`} label="in tune" />
-          <Figure value={`${r.find.toFixed(1)}s`} label="to find a note" />
-          <Figure value={String(r.hints)} label="hints" />
+          <Figure value={`${r.acc}%`} label="In tune" />
+          <Figure value={`${r.find.toFixed(1)}s`} label="Per note" />
+          <Figure value={String(r.hints)} label="Hints" />
         </div>
-        <p className="mt-4 text-[12.5px] text-sub max-w-sm mx-auto">
+        <p className="mt-4 text-[13px] text-sub max-w-sm mx-auto">
           {verdict(r)}
           {hardest && notes.length > 1 && <> Slowest to find: <b className="text-text font-medium"><NoteText s={hardest[0]} p={p} /></b>.</>}
           {best && (best.stars > r.stars || (best.stars === r.stars && best.acc > r.acc)) && <> Your best: {best.acc}%.</>}
@@ -862,18 +789,18 @@ function LessonDone({ n, title, steps, results, trainer, p, best, again, next, h
       <div className="mt-7 rounded-2xl border border-line overflow-hidden">
         <div className="px-4 py-2.5 flex items-center justify-between border-b border-line">
           <Eyebrow>Note by note</Eyebrow>
-          <span className="text-[10.5px] text-sub">off · time to find</span>
+          <span className="text-[12px] text-sub">Time to find it</span>
         </div>
         <div className="px-4 py-3 flex flex-col gap-2.5">
           {notes.map(([s, e]) => {
             const off = e.off / e.n
             return (
-              <div key={s} className="flex items-center gap-3 text-[11.5px]">
+              <div key={s} className="flex items-center gap-3 text-[12px]">
                 <span className="w-9 font-mono text-[13px] text-text"><NoteText s={s} p={p} /></span>
                 <span className="flex-1 h-[3px] rounded-full bg-line overflow-hidden">
                   <span className={cx('block h-full rounded-full', off <= 12 ? 'bg-main' : off <= 22 ? 'bg-main/55' : 'bg-sharp')} style={{ width: `${Math.max(4, 100 - off * 2)}%` }} />
                 </span>
-                <span className="w-24 text-right text-sub tabular-nums">{e.skipped ? `${e.skipped} skipped` : `${Math.round(off)}¢ · ${(e.took / e.n).toFixed(1)}s`}</span>
+                <span className="w-20 text-right text-sub tabular-nums">{e.skipped ? `${e.skipped} skipped` : `${(e.took / e.n).toFixed(1)}s`}</span>
               </div>
             )
           })}
@@ -881,14 +808,14 @@ function LessonDone({ n, title, steps, results, trainer, p, best, again, next, h
         <div className="px-4 py-2.5 grid grid-cols-4 gap-2 border-t border-line">
           {steps.map((s, k) => (
             <div key={k} className="min-w-0">
-              <div className="text-[10px] text-sub truncate">{STEPS[s.kind].name}</div>
+              <div className="text-[11.5px] text-sub truncate">{STEPS[s.kind].name}</div>
               <div className="text-[12.5px] text-text tabular-nums">{results[k] ? `${results[k]!.acc}%` : '—'}</div>
             </div>
           ))}
         </div>
       </div>
 
-      {gate && <p className="mt-4 text-center text-[12px] text-sub">{gate}</p>}
+      {gate && <p className="mt-4 text-center text-[13px] text-sub">{gate}</p>}
       <div className="mt-6 flex flex-wrap justify-center gap-2">
         <Btn onClick={again}><RotateCcw size={13} /> Test again</Btn>
         {next ? <Btn primary onClick={next}>Next lesson <ArrowRight size={14} /> <Kbd dark>enter</Kbd></Btn> : <Btn primary onClick={home}>All lessons</Btn>}
@@ -898,8 +825,8 @@ function LessonDone({ n, title, steps, results, trainer, p, best, again, next, h
 }
 
 const verdict = (r: StepResult) =>
-  r.skipped ? 'Some notes were skipped — go again when you’re ready.'
-    : r.stars === 3 ? 'Spot on — right on the notes, and quick to find them.'
+  r.skipped ? 'Some notes were skipped.'
+    : r.stars === 3 ? 'Spot on, and quick to find each note.'
       : r.acc >= 78 ? 'Close. Landing each note faster earns the next star.'
         : 'Getting there. Listen first, then match each note slowly.'
 
@@ -978,8 +905,7 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
     <div>
       <BackLink onClick={running ? () => setRunning(false) : back}>{running ? 'Change the line' : 'Course'}</BackLink>
       <div className="mt-4">
-        <Eyebrow accent>Free practice</Eyebrow>
-        <h1 className="mt-1 text-[22px] sm:text-[26px] font-semibold tracking-tight text-text">Sing your own line</h1>
+        <h1 className="text-[22px] sm:text-[26px] font-semibold tracking-tight text-text">Sing your own line</h1>
       </div>
 
       {!running ? (
@@ -988,8 +914,8 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
             <input value={text} spellCheck={false} autoCapitalize="off" autoComplete="off" placeholder={example} aria-label="your notes"
               onChange={(e) => { setText(e.target.value); setFree({ line: e.target.value }) }}
               className="w-full bg-transparent px-4 pt-3.5 pb-2 text-[17px] text-text font-mono outline-none select-text" />
-            <div className="px-4 pb-3 flex items-center justify-between gap-3 text-[11px] text-sub">
-              <span className="truncate">Sa Re Ga · Do Re Mi · C D E · 1 2 3 — <b className="text-text font-medium">'</b> higher, <b className="text-text font-medium">,</b> lower</span>
+            <div className="px-4 pb-3 flex items-center justify-between gap-3 text-[12px] text-sub">
+              <span className="truncate"><b className="text-text font-medium">{homeName(p.notation, p.home)}'</b> is an octave higher, <b className="text-text font-medium">{homeName(p.notation, p.home)},</b> lower</span>
               <span className="shrink-0 tabular-nums">{notes.length} notes</span>
             </div>
           </div>
@@ -997,7 +923,7 @@ function FreePractice({ voice, p, update, back }: { voice: VoiceIO; p: Progress;
             {SUGGESTIONS.map((sg, k) => {
               const line = writeLine(degrees(sg), p.notation, p.home)
               return <button key={k} type="button" onClick={() => { setText(line); setFree({ line }) }}
-                className={cx('shrink-0 h-7 rounded-full border px-3 text-[11.5px] font-mono transition-colors', line === text ? 'border-main/60 text-text' : 'border-line text-sub hover:text-text')}>{line}</button>
+                className={cx('shrink-0 h-8 rounded-full border px-3 text-[12px] font-mono transition-colors', line === text ? 'border-main/60 text-text' : 'border-line text-sub hover:text-text')}>{line}</button>
             })}
           </div>
 

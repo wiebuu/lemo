@@ -13,7 +13,7 @@ export function Lyrics({ onEdit, onFix, big }: { onEdit: () => void; onFix: () =
   if (lines.some((l) => l.words?.length)) {
     return (
       <div className="flex flex-col justify-center">
-        <LyricTicker big={big} onFix={s.session ? undefined : onFix} />
+        <LyricTicker big={big} />
       </div>
     )
   }
@@ -21,7 +21,7 @@ export function Lyrics({ onEdit, onFix, big }: { onEdit: () => void; onFix: () =
     return (
       <div className="h-full flex flex-col items-center justify-center gap-2 text-sub text-sm">
         <span className="flex items-center gap-3"><Eq /> {s.lyricsStatus}</span>
-        {!s.session && <FixLink onFix={onFix} label="add your own lyrics" />}
+        {!s.session && <FixLink onFix={onFix} label="Add your own lyrics" />}
       </div>
     )
   }
@@ -29,9 +29,7 @@ export function Lyrics({ onEdit, onFix, big }: { onEdit: () => void; onFix: () =
   if (!lines.length) {
     return (
       <div className="h-full flex items-center justify-center text-sub text-sm">
-        <button type="button" onClick={s.session ? onEdit : onFix} className="hover:text-text">
-          ♪ add lyrics
-        </button>
+        <FixLink onFix={s.session ? onEdit : onFix} label="Add lyrics" />
       </div>
     )
   }
@@ -44,9 +42,8 @@ export function Lyrics({ onEdit, onFix, big }: { onEdit: () => void; onFix: () =
         {s.lyricsStatus ? (
           <span className="flex items-center gap-2 text-xs text-sub"><Eq /> {s.lyricsStatus}</span>
         ) : (
-          <button type="button" onClick={onFix} className="text-xs text-sub hover:text-text">lyrics aren't timed — fix them →</button>
+          <FixLink onFix={onFix} label="Fix the timing of the lyrics" />
         )}
-        {s.lyricsStatus && !s.session && <FixLink onFix={onFix} />}
       </div>
     )
   }
@@ -54,10 +51,11 @@ export function Lyrics({ onEdit, onFix, big }: { onEdit: () => void; onFix: () =
   return (
     <div className="flex flex-col">
       <LineRows mode={big ? 'big' : 'normal'} />
-      <span className="self-end flex items-center gap-3 text-[11px] text-sub h-4 mt-1">
-        {s.lyricsStatus ? <span className="flex items-center gap-2"><Eq />{s.lyricsStatus}</span> : <ScriptNotice />}
-        {!s.session && <FixLink onFix={onFix} />}
-      </span>
+      {(s.lyricsStatus || s.lyricsNote?.startsWith('script:')) && (
+        <span className="self-center flex items-center gap-2 text-[11.5px] text-sub h-4 mt-1">
+          {s.lyricsStatus ? <><Eq />{s.lyricsStatus}</> : <ScriptNotice />}
+        </span>
+      )}
     </div>
   )
 }
@@ -140,7 +138,7 @@ function FocusBody({ onFix }: { onFix: () => void }) {
   const lines = s.lyricsShown
   if (!s.track) return null
   if (lines.some((l) => l.words?.length)) {
-    return <div className="w-full"><LyricTicker focus onFix={s.session ? undefined : onFix} /></div>
+    return <div className="w-full"><LyricTicker focus /></div>
   }
   if (lines.length && lines.some((l) => l.start !== null)) {
     return (
@@ -152,7 +150,7 @@ function FocusBody({ onFix }: { onFix: () => void }) {
   }
   return (
     <SongTitle title={s.track.title} artist={s.track.artist}>
-      {s.lyricsStatus ? <><Eq />{s.lyricsStatus}</> : !s.session && <FixLink onFix={onFix} label={lines.length ? "lyrics aren't timed — fix them" : 'add lyrics'} />}
+      {s.lyricsStatus ? <><Eq />{s.lyricsStatus}</> : !s.session && <FixLink onFix={onFix} label={lines.length ? 'Fix the timing of the lyrics' : 'Add lyrics'} />}
     </SongTitle>
   )
 }

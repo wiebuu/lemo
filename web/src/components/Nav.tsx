@@ -44,14 +44,14 @@ export function TabBar({ className }: { className?: string }) {
     const on = path === href
     return (
       <a key={href} href={href} onClick={go} aria-current={on ? 'page' : undefined}
-        className={cx('flex flex-col items-center justify-end gap-1 pt-2 pb-1.5 text-[10.5px] font-medium leading-none transition-colors active:opacity-70', on ? 'text-text' : 'text-sub')}>
+        className={cx('flex flex-col items-center justify-end gap-[5px] pt-2.5 pb-2 text-[11px] font-medium leading-none transition-colors active:opacity-70', on ? 'text-text' : 'text-sub')}>
         {icon(on)}
         {label}
       </a>
     )
   }
   return (
-    <nav aria-label="Lemody" className={cx('sm:hidden shrink-0 grid grid-cols-5 border-t border-line bg-bg pb-[env(safe-area-inset-bottom)]', className)}>
+    <nav aria-label="Lemody" className={cx('sm:hidden shrink-0 grid grid-cols-5 border-t border-line bg-bg pb-(--safe-b)', className)}>
       {PLACES.map(({ href, short, icon: Icon }) => tab(href, short, (on) => <Icon size={20} strokeWidth={on ? 2.2 : 1.8} className={on ? 'text-main' : ''} />))}
       {tab('/profile', 'You', (on) => (
         user?.photoURL ? <img src={user.photoURL} alt="" referrerPolicy="no-referrer" className={cx('w-5 h-5 rounded-full', on && 'ring-2 ring-main')} />

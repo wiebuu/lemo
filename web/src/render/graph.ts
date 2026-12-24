@@ -3,7 +3,7 @@ import { shadeUnder, SHADE_STOPS, type Backdrop } from '../lib/backdropLight'
 // frame by the studio loop — React never re-renders for audio frames.
 
 import { discoLive } from '../lib/discoState'
-import { midiToNoteName, isNatural, formatTime } from '../lib/music'
+import { midiToNoteName, isNatural } from '../lib/music'
 import { noteAt } from '../lib/scoring'
 import { cleanVoice, foldOctaveSlips, placeOnMelody, runOctave, runStart } from '../lib/voiceLine'
 import { SongClock, Spring } from './smooth'
@@ -242,10 +242,6 @@ export class GraphRenderer {
           ctx.fillStyle = this.fadeDown(plotH, p.sub, a)
           ctx.fillRect(Math.round(X(t)), 0, 1, plotH)
         }
-        if (bar) {
-          ctx.fillStyle = withAlpha(p.sub, 0.7)
-          ctx.fillText(String(Math.floor(b / v.beatsPerBar) + 1), X(t) + 3, h - 5)
-        }
       }
     } else {
       const step = v.pxPerSec > 90 ? 1 : 5
@@ -256,10 +252,6 @@ export class GraphRenderer {
         if (a >= 0.004) {
           ctx.fillStyle = this.fadeDown(plotH, p.sub, a)
           ctx.fillRect(Math.round(X(t)), 0, 1, plotH)
-        }
-        if (major) {
-          ctx.fillStyle = withAlpha(p.sub, 0.7)
-          ctx.fillText(formatTime(t), X(t) + 3, h - 5)
         }
       }
     }

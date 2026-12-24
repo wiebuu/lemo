@@ -48,7 +48,7 @@ export class MicInput {
     } catch (e) {
       const name = (e as DOMException).name
       if (name === 'NotAllowedError' || name === 'SecurityError')
-        throw new MicError('denied', 'Microphone permission was denied. Allow it in the browser address bar and try again.')
+        throw new MicError('denied', 'Lemody can’t use your microphone. Allow it in your browser’s settings for this site, then try again.')
       if (name === 'NotFoundError' || name === 'OverconstrainedError')
         throw new MicError('no-device', 'No microphone found. Plug one in and try again.')
       if (name === 'NotReadableError') throw new MicError('busy', 'The microphone is in use by another app.')

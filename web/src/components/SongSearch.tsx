@@ -176,11 +176,11 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
       </div>
 
       {checking && (
-        <p className="mt-2 px-1 text-[11px] text-sub fade-in flex items-center gap-1.5"><Loader2 size={11} className="animate-spin" /> checking if Lemody has it…</p>
+        <p className="mt-2 px-1 text-[12.5px] text-sub fade-in flex items-center gap-1.5"><Loader2 size={11} className="animate-spin" /> Checking if Lemody has it…</p>
       )}
       {link && known && (
-        <p className="mt-2 px-1 text-[11px] text-sub fade-in">Already in Lemody: <span className="text-text">{known.title}</span>
-          {checked?.song?.artist && <span> · {checked.song.artist}</span>}</p>
+        <p className="mt-2 px-1 text-[12.5px] text-sub fade-in">Already in Lemody: <span className="text-text">{known.title}</span>
+          {checked?.song?.artist && <span>, {checked.song.artist}</span>}</p>
       )}
       {link?.kind === 'other' && (
         <p role="alert" className="mt-2 surface rounded-xl p-3 text-[13px] text-error fade-in">{YOUTUBE_ONLY}</p>
@@ -193,11 +193,11 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
               className="flex items-center gap-1.5 rounded-full bg-main text-bg text-xs font-medium px-4 py-1.5 disabled:opacity-60">
               {busy && <Loader2 size={12} className="animate-spin" />} Ask Lemody to add it
             </button>
-            <span className="text-[11px] text-sub">about a week · then it’s in your songs</span>
+            <span className="text-[12.5px] text-sub">Takes about a week</span>
           </div>
           {similar.length > 0 && (
             <div className="mt-3 pt-2.5 border-t border-line">
-              <div className="text-[10px] uppercase tracking-wider text-sub mb-1">Same name in Lemody</div>
+              <div className="text-[12px] font-medium text-sub mb-1">Same name in Lemody</div>
               {similar.map((s) => {
                 const t = tidyTitle(s.title, s.artist ?? '')
                 return (
@@ -221,7 +221,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
           ) : found.length ? (
             found.map((s, i) => (
               <div key={s.id}>
-              {s.line && !found[i - 1]?.line && <div className="px-3 pt-2 pb-1 text-[10px] uppercase tracking-wider text-sub">From the lyrics</div>}
+              {s.line && !found[i - 1]?.line && <div className="px-3 pt-2 pb-1 text-[12px] font-medium text-sub">From the lyrics</div>}
               <div
                 role="option"
                 aria-selected={i === sel}
@@ -240,7 +240,7 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
                 </button>
                 <span className="shrink-0 flex items-center gap-2 text-[12px] text-sub tabular-nums pr-1">
                   {opening === s.id ? (
-                    <span className="flex items-center gap-1 text-main"><Loader2 size={12} className="animate-spin" /> opening</span>
+                    <span className="flex items-center gap-1 text-main"><Loader2 size={12} className="animate-spin" /> Opening</span>
                   ) : (
                     <>
                       {s.duration ? formatTime(s.duration) : null}
@@ -255,8 +255,8 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
             <ResultSkeleton />
           ) : (
             <div className="px-3 py-3 text-[13px] text-sub leading-relaxed">
-              <span className="text-text">No “{q.trim()}” in Lemody yet.</span> Upload the song, or paste its YouTube link here.{' '}
-              <a href={youtubeSearch(q)} target="_blank" rel="noreferrer" className="text-main underline underline-offset-2 whitespace-nowrap">search on YouTube ↗</a>
+              <span className="text-text">No “{q.trim()}” in Lemody yet.</span>{' '}
+              <a href={youtubeSearch(q)} target="_blank" rel="noreferrer" className="text-main underline underline-offset-2">Find it on YouTube</a> and paste its link here to add it.
             </div>
           )}
           {preview.error && <div className="px-3 pb-2 text-[11px] text-error">{preview.error}</div>}
@@ -264,11 +264,6 @@ export function SongSearch({ catalog, loading, busy, opening, disabled, onOpen, 
       )}
     </div>
   )
-}
-
-/** "· 12 plays": how many results people got on this song in Lemody. */
-export function Plays({ n }: { n?: number }) {
-  return n ? <span className="text-[11px] text-sub/70 ml-2 tabular-nums whitespace-nowrap">· {n} play{n > 1 ? 's' : ''}</span> : null
 }
 
 function ResultSkeleton() {
@@ -291,7 +286,7 @@ export function PreviewButton({ id, has, preview, over }: { id: string; has: boo
   const playing = preview.playing === id
   const loading = preview.loading === id
   return (
-    <Tip tip={has ? (playing && !loading ? 'stop' : 'watch 10 seconds') : 'no preview for this song'}>
+    <Tip tip={has ? (playing && !loading ? 'Stop' : 'Watch 10 seconds') : 'No preview'}>
       <button
         type="button"
         disabled={!has}

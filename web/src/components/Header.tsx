@@ -1,18 +1,15 @@
 import { ChallengeBadge } from './Challenge'
 import { LetterAvatar } from './LetterAvatar'
 import type { ReactNode } from 'react'
-import { ArrowLeft, AudioLines, ChartColumn, CircleHelp, Crown, Ellipsis, ListMusic, LogOut, MicVocal, Music2, PencilLine, Settings, Shield, UserRound } from 'lucide-react'
+import { ArrowLeft, AudioLines, ChartColumn, CircleHelp, Crown, Ellipsis, ListMusic, LogOut, MicVocal, Music2, Settings, Shield, UserRound } from 'lucide-react'
 import { signInWithGoogle, signOut, useAuth } from '../auth/firebase'
 import { useCloud } from '../state/cloud'
 import { useSong } from '../state/library'
-import { SongCounts } from './SongCounts'
 import { LikeButton } from './Like'
 import { ShareSongButton } from './ShareSong'
 import { navigate } from '../pages/router'
-import { countsLine } from '../lib/library'
 import { studio } from '../state/studio'
 import { Wordmark } from './Brand'
-import { DjIcon } from './DjIcon'
 import { WiecodesCredit } from './Credit'
 import { TopNav } from './Nav'
 import { NotificationBell } from './Notifications'
@@ -32,7 +29,7 @@ export function Header({ open }: { open: (p: Panel) => void }) {
   const signedIn = useAuth().status === 'signed-in' // a guest has no notifications or profile: no buttons for them
   const away = cx('flex items-center transition-all duration-500', s.session && 'opacity-0 pointer-events-none -translate-y-1')
   // below the notch / status bar when Lemody runs full screen (added to the home screen)
-  const bar = 'w-full flex items-center pt-[max(0.75rem,calc(env(safe-area-inset-top)-0.5rem))] pb-1.5 sm:pt-[max(1.25rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3 shrink-0'
+  const bar = 'w-full flex items-center pt-[max(0.625rem,calc(env(safe-area-inset-top)-0.25rem))] pb-1.5 sm:pt-[max(1rem,calc(env(safe-area-inset-top)-0.5rem))] sm:pb-3 short:pt-2 short:pb-1 shrink-0'
   const home = () => { open(null); studio.goHome() }
 
   if (t && phone)
@@ -45,85 +42,74 @@ export function Header({ open }: { open: (p: Panel) => void }) {
         </button>
         <div className="flex-1 min-w-0 leading-tight">
           <div className="text-[15px] font-semibold tracking-tight text-text truncate">{t.title}</div>
-          <div className="mt-0.5 text-[11.5px] text-sub truncate">{t.artist || (counts && countsLine(counts)) || '\u00a0'}</div>
+          {s.challenge !== null ? <span className="mt-0.5 flex"><ChallengeBadge /></span> : t.artist && <div className="mt-0.5 text-[12px] text-sub truncate">{t.artist}</div>}
         </div>
-        <div className={cx(away, 'shrink-0 gap-3.5')}>
-          {counts && <LikeButton id={t.id} size={18} />}
-          {counts && <ShareSongButton id={t.id} title={t.title} size={17} />}
-          <span data-tour="help" className="flex -mr-1.5"><SongMenu open={open} /></span>
+        <div className={cx(away, 'shrink-0 gap-1')}>
+          {counts && <LikeButton id={t.id} size={19} className="w-9 h-9 m-0! p-0! flex items-center justify-center" />}
+          {counts && <ShareSongButton id={t.id} title={t.title} size={18} className="w-9 h-9 m-0! p-0! flex items-center justify-center" />}
+          <span data-tour="help" className="flex -mr-2"><SongMenu open={open} /></span>
         </div>
+      </header>
+    )
+
+  const account = (
+    <div className={cx(away, 'shrink-0 justify-end')}>
+      {t && counts && (
+        <>
+          <LikeButton id={t.id} size={18} className="w-8 h-8 m-0! p-0! flex items-center justify-center" />
+          <ShareSongButton id={t.id} title={t.title} size={17} className="w-8 h-8 m-0! p-0! flex items-center justify-center" />
+          <span aria-hidden className="w-px h-5 bg-line mx-1.5" />
+        </>
+      )}
+      <IconToggle tip="Settings" label="settings" onClick={() => open('settings')}>
+        <Settings size={18} />
+      </IconToggle>
+      <span data-tour="help" className="flex">
+        <IconToggle tip="How Lemody works" label="how Lemody works" onClick={() => open('tutorial')}>
+          <CircleHelp size={18} />
+        </IconToggle>
+      </span>
+      {signedIn && <NotificationBell />}
+      <div className="ml-2 flex items-center"><Account /></div>
+    </div>
+  )
+
+  if (t)
+    // the song in the exact middle, whatever stands on either side of it
+    return (
+      <header className={cx(bar, 'grid! grid-cols-[minmax(0,1fr)_minmax(0,auto)_minmax(0,1fr)] gap-4')}>
+        <div className="flex items-center gap-2 min-w-0">
+          <button type="button" onClick={home} className="shrink-0 h-8 flex items-center" aria-label="home" disabled={s.session}>
+            <Wordmark />
+          </button>
+          <div className={away}>
+            <button type="button" onClick={() => open('load')} aria-label="All songs"
+              className="ml-1 flex items-center gap-1.5 rounded-full px-3 h-8 text-[13px] font-medium text-sub hover:text-text hover:bg-sub-alt transition-colors whitespace-nowrap">
+              <Music2 size={16} /><span className="hidden lg:inline">All songs</span>
+            </button>
+          </div>
+        </div>
+        <div className="min-w-0 flex items-center gap-3">
+          <div className="min-w-0 text-center leading-tight">
+            <div className="text-[15px] font-semibold tracking-tight text-text truncate">{t.title}</div>
+            {t.artist && <div className="mt-0.5 text-[12.5px] text-sub over-video truncate">{t.artist}</div>}
+          </div>
+          <ChallengeBadge />
+        </div>
+        {account}
       </header>
     )
 
   return (
     // no song open: the header is as wide as the page under it, so its two ends line up with it
-    <header className={cx(bar, 'gap-2 sm:gap-4', !t && 'sm:max-w-5xl sm:mx-auto')}>
+    <header className={cx(bar, 'gap-2 sm:gap-4 sm:max-w-5xl sm:mx-auto')}>
       <button type="button" onClick={home} className="shrink-0 h-8 flex items-center" aria-label="home">
         <Wordmark />
       </button>
-      {t ? (
-        <nav aria-label="song" className={cx(away, 'gap-0.5 ml-1')}>
-          <NavButton icon={<Music2 size={16} />} label="All songs" tip="Pick another song" onClick={() => open('load')} />
-          <NavButton icon={<PencilLine size={16} />} label="Edit lyrics" tip="Lyrics & breath marks" onClick={() => open('lyrics')} />
-          <NavButton icon={<Crown size={16} />} label="Leaderboard" tip="Today’s best singers" onClick={() => navigate('/top')} />
-        </nav>
-      ) : (
-        <TopNav />
-      )}
+      <TopNav />
       <div className="flex-1" />
-      {t && (
-        <div className="min-w-0 flex items-center gap-3">
-          <ChallengeBadge />
-          <Tip className="min-w-0" tip={<><SongCounts song={counts} />{`Melody from: ${t.melodySource}`}</>}>
-            <div className="min-w-0 text-right leading-tight">
-              <div className="text-[15px] font-semibold tracking-tight text-text truncate">{t.title}</div>
-              <div className="mt-0.5 text-[12px] text-sub truncate">
-                {[t.artist, counts && countsLine(counts)].filter(Boolean).join(' · ')}
-              </div>
-            </div>
-          </Tip>
-          {counts && <LikeButton id={t.id} size={16} className="shrink-0" />}
-          {counts && <ShareSongButton id={t.id} title={t.title} size={16} className="shrink-0" />}
-        </div>
-      )}
-      <div className="flex items-center shrink-0">
-        {!phone && (
-          <Tip tip={s.settings.disco ? 'Disco lights · on' : 'Disco lights'}>
-            <button type="button" aria-label="disco lights" aria-pressed={s.settings.disco}
-              onClick={() => studio.updateSettings({ disco: !s.settings.disco })}
-              className="p-[2.5px] mr-[3.5px] shrink-0 transition-transform hover:scale-110 active:scale-95">
-              <DjIcon on={s.settings.disco} beating={!s.playing} size={24} />
-            </button>
-          </Tip>
-        )}
-        <div className={away}>
-          <IconToggle tip="Settings" label="settings" onClick={() => open('settings')}>
-            <Settings size={phone ? 19 : 17} />
-          </IconToggle>
-          <span data-tour="help" className="flex">
-            <IconToggle tip="How Lemody works" label="how Lemody works" onClick={() => open('tutorial')}>
-              <CircleHelp size={phone ? 19 : 17} />
-            </IconToggle>
-          </span>
-          {signedIn && <NotificationBell />}
-        </div>
-        <div className="ml-1.5 flex items-center">
-          <Account />
-        </div>
-      </div>
+      {account}
     </header>
-  )
-}
-
-/** One of the song header's places: an icon, and its name where there's room. */
-function NavButton({ icon, label, tip, onClick }: { icon: ReactNode; label: string; tip: string; onClick: () => void }) {
-  return (
-    <Tip tip={tip}>
-      <button type="button" onClick={onClick} aria-label={label}
-        className="flex items-center gap-1.5 rounded-full px-2 xl:px-3 h-8 text-[13px] font-medium text-sub hover:text-text hover:bg-sub-alt transition-colors whitespace-nowrap">
-        {icon}<span className="hidden xl:inline">{label}</span>
-      </button>
-    </Tip>
   )
 }
 
@@ -132,7 +118,7 @@ function SongMenu({ open }: { open: (p: Panel) => void }) {
   const auth = useAuth()
   const item = (icon: ReactNode, label: string, run: () => void, close: () => void) => (
     <button type="button" onClick={() => { close(); run() }}
-      className="w-full flex items-center gap-3 px-2.5 h-11 rounded-lg text-[14px] text-text active:bg-sub-alt">
+      className="w-full flex items-center gap-3 px-2.5 h-11 rounded-lg text-[14.5px] text-text active:bg-sub-alt">
       <span className="text-sub">{icon}</span>{label}
     </button>
   )
@@ -140,8 +126,7 @@ function SongMenu({ open }: { open: (p: Panel) => void }) {
     <Menu tip="More" label="more" button={<Ellipsis size={20} />}>
       {(close) => (
         <>
-          {item(<Music2 size={17} />, 'Pick another song', () => open('load'), close)}
-          {item(<PencilLine size={17} />, 'Edit lyrics', () => open('lyrics'), close)}
+          {item(<Music2 size={17} />, 'All songs', () => open('load'), close)}
           {item(<Crown size={17} />, 'Leaderboard', () => navigate('/top'), close)}
           {item(<Settings size={17} />, 'Settings', () => open('settings'), close)}
           {item(<CircleHelp size={17} />, 'How Lemody works', () => open('tutorial'), close)}
@@ -159,7 +144,7 @@ function Account() {
   const cloud = useCloud()
   if (a.status === 'signed-out')
     return (
-      <Tip tip={a.error ?? "Keep your scores, songs and settings, on any device"}>
+      <Tip tip={a.error ?? 'Keep your scores and songs on any device'}>
         <button type="button" onClick={() => void signInWithGoogle()}
           className="shrink-0 rounded-full bg-main text-bg text-[13px] font-medium px-4 h-8 hover:opacity-90 active:scale-[.98]">
           Sign in
@@ -169,13 +154,10 @@ function Account() {
   if (a.status !== 'signed-in') return null
   const u = a.user
   const sync =
-    cloud.state === 'synced' ? 'saved to your account'
-      : cloud.state === 'syncing' ? 'saving to your account…'
-        : cloud.state === 'unavailable' ? 'not syncing — saved in this browser for now'
-          : ''
+    cloud.state === 'unavailable' ? 'Not saved to your account yet' : '' // (all well: nothing to say)
   return (
     <Menu
-      tip={u.email ?? 'Your account'}
+      tip="Your account"
       buttonClassName="p-0!"
       button={
         u.photoURL ? (
@@ -189,24 +171,23 @@ function Account() {
         <>
           <div className="px-2 pt-1 pb-2">
             <div className="text-sm text-text truncate">{u.displayName ?? 'Signed in'}</div>
-            <div className="text-[11px] text-sub truncate">{u.email}</div>
+            <div className="text-[12px] text-sub truncate">{u.email}</div>
             {sync && (
-              <Tip tip={cloud.state === 'unavailable' ? `Your settings, song list and scores can't reach the database (${cloud.message ?? 'unknown error'}). They're kept in this browser and upload when it's back.` : 'Your settings, song list and scores follow you to any device you sign in on.'}>
-                <div className={cx('mt-1.5 text-[11px] flex items-center gap-1.5', cloud.state === 'unavailable' ? 'text-error' : 'text-sub')}>
-                  <span className={cx('w-1.5 h-1.5 rounded-full', cloud.state === 'unavailable' ? 'bg-error' : cloud.state === 'syncing' ? 'bg-sub' : 'bg-main')} />
-                  {sync}
+              <Tip tip="Lemody can’t reach your account. Your scores are kept in this browser and go up when it’s back.">
+                <div className="mt-1.5 text-[12px] flex items-center gap-1.5 text-error">
+                  <span className="w-1.5 h-1.5 rounded-full bg-error" />{sync}
                 </div>
               </Tip>
             )}
           </div>
-          <MenuItem icon={<UserRound size={14} />} label="profile" tip="Your activity, time singing and every test." onClick={() => { close(); navigate('/profile') }} />
-          <MenuItem icon={<AudioLines size={14} />} label="singing course" tip="Learn to hit a note and hold it in tune." onClick={() => { close(); navigate('/practice') }} />
-          <MenuItem icon={<MicVocal size={14} />} label="your voice" tip="Your voice type and the songs that fit it." onClick={() => { close(); navigate('/voice') }} />
-          <MenuItem icon={<ListMusic size={14} />} label="song requests" tip="Songs people asked for — help add one." onClick={() => { close(); navigate('/coming') }} />
-          <MenuItem icon={<ChartColumn size={14} />} label="stats" tip="Lemody in numbers, live." onClick={() => { close(); navigate('/stats') }} />
-          <MenuItem icon={<CircleHelp size={14} />} label="help & questions" tip="Answers to common questions." onClick={() => { close(); navigate('/help') }} />
-          <MenuItem icon={<Shield size={14} />} label="privacy" tip="What Lemody keeps, and what it never does." onClick={() => { close(); navigate('/privacy') }} />
-          <MenuItem icon={<LogOut size={14} />} label="sign out" tip="Sign out of Lemody on this device." onClick={() => { close(); void signOut() }} />
+          <MenuItem icon={<UserRound size={16} />} label="Your profile" onClick={() => { close(); navigate('/profile') }} />
+          <MenuItem icon={<AudioLines size={16} />} label="Learn to sing" onClick={() => { close(); navigate('/practice') }} />
+          <MenuItem icon={<MicVocal size={16} />} label="Your voice" onClick={() => { close(); navigate('/voice') }} />
+          <MenuItem icon={<ListMusic size={16} />} label="Song requests" onClick={() => { close(); navigate('/coming') }} />
+          <MenuItem icon={<ChartColumn size={16} />} label="Stats" onClick={() => { close(); navigate('/stats') }} />
+          <MenuItem icon={<CircleHelp size={16} />} label="Help" onClick={() => { close(); navigate('/help') }} />
+          <MenuItem icon={<Shield size={16} />} label="Privacy" onClick={() => { close(); navigate('/privacy') }} />
+          <MenuItem icon={<LogOut size={16} />} label="Sign out" onClick={() => { close(); void signOut() }} />
           <div className="mt-1 pt-2 px-2 border-t border-line">
             <WiecodesCredit />
           </div>

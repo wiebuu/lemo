@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
-import { Info, X } from 'lucide-react'
+import { Check, Info, X } from 'lucide-react'
 import { studio, type Snapshot } from '../state/studio'
 import { sfx } from '../lib/sfx'
 
@@ -101,7 +101,7 @@ export function Modal({ title, onClose, children, wide, tabs }: {
     >
       {/* Never taller than the screen: header stays put, only the content scrolls.
           Phones: a sheet from the bottom edge (drag the top of it down to close); larger screens: a centred card. */}
-      <div ref={sheet} className={cx('modal-in sheet-in modal-card w-full rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[88dvh] sm:max-h-[min(86vh,780px)] pb-[env(safe-area-inset-bottom)] sm:pb-0', wide ? 'sm:max-w-3xl' : 'sm:max-w-xl')}>
+      <div ref={sheet} className={cx('modal-in sheet-in modal-card w-full rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col max-h-[88dvh] sm:max-h-[min(86vh,780px)] pb-(--safe-b) sm:pb-0', wide ? 'sm:max-w-3xl' : 'sm:max-w-xl')}>
         <div {...drag} className="sm:hidden shrink-0 pt-2 pb-1 -mb-1 touch-none cursor-grab" aria-hidden>
           <div className="mx-auto h-1 w-10 rounded-full bg-sub/40" />
         </div>
@@ -216,7 +216,7 @@ export function Choice<T extends string | number>({
           onClick={() => onChange(o.value)}
           className={cx(
             'px-3.5 h-9 rounded-lg text-[13px] first-letter:uppercase transition-colors disabled:opacity-35',
-            o.value === value ? 'bg-main text-bg font-medium' : 'surface text-text hover:text-main',
+            o.value === value ? 'bg-text text-bg font-medium border border-transparent' : 'surface text-sub hover:text-text',
           )}
         >
           {o.label}
@@ -331,7 +331,7 @@ export function IconToggle({
         aria-pressed={active}
         aria-label={label}
         className={cx(
-          'p-1.5 rounded-md transition-all duration-200 disabled:opacity-30 flex items-center gap-1 active:scale-90',
+          'min-w-8 min-h-8 p-1.5 rounded-full transition-all duration-200 disabled:opacity-30 flex items-center justify-center gap-1 active:scale-90',
           active ? 'text-main' : 'text-sub hover:text-text',
         )}
       >
@@ -408,8 +408,8 @@ export function Menu({ button, tip, children, active, disabled, buttonClassName,
       </Tip>
       {pos &&
         createPortal(
-          <div ref={panel} className="pop-in fixed z-[90] modal-card rounded-xl p-3 shadow-2xl border border-line w-64"
-            style={{ left: Math.min(Math.max(pos.x, 136), window.innerWidth - 136), ...(pos.up ? { bottom: pos.y } : { top: pos.y }), transform: 'translateX(-50%)' }}>
+          <div ref={panel} className="pop-in fixed z-[90] modal-card rounded-2xl p-2.5 shadow-2xl w-64 overflow-y-auto overscroll-contain"
+            style={{ left: Math.min(Math.max(pos.x, 136), window.innerWidth - 136), ...(pos.up ? { bottom: pos.y } : { top: pos.y }), maxHeight: `calc(100dvh - ${pos.y + 12}px)`, transform: 'translateX(-50%)' }}>
             {typeof children === 'function' ? children(() => setPos(null)) : children}
           </div>,
           document.body,
@@ -432,24 +432,27 @@ export function InfoTip({ children, label = 'what is this?' }: { children: React
   )
 }
 
-/** One row in a Menu: icon + label, with a tooltip for the details. */
-export function MenuItem({ icon, label, tip, active, onClick, disabled, preview }: {
-  icon: ReactNode; label: string; tip: ReactNode; active?: boolean; onClick: () => void; disabled?: boolean; preview?: ReactNode
+/** One row in a Menu: icon + name (and, where the name alone doesn't say it, a few words under it); the picked one has a tick. */
+export function MenuItem({ icon, label, note, tip, active, onClick, disabled, preview }: {
+  icon?: ReactNode; label: string; note?: string; tip?: ReactNode; active?: boolean; onClick: () => void; disabled?: boolean; preview?: ReactNode
 }) {
-  return (
-    <Tip tip={tip} className="w-full" preview={preview}>
-      <button type="button" onClick={onClick} disabled={disabled}
-        className={cx('w-full flex items-center gap-2.5 px-2 py-1.5 rounded-md text-xs transition-colors disabled:opacity-30',
-          active ? 'text-main bg-bg/60' : 'text-sub hover:text-text hover:bg-bg/40')}>
-        {icon}
+  const row = (
+    <button type="button" onClick={onClick} disabled={disabled} aria-pressed={active}
+      className={cx('w-full flex items-center gap-3 px-2 rounded-lg text-left text-[13px] leading-tight transition-colors disabled:opacity-30 hover:bg-sub-alt active:bg-sub-alt',
+        note ? 'py-1.5' : 'min-h-9 [@media(pointer:coarse)]:min-h-10', active ? 'text-text' : 'text-text/85')}>
+      {icon && <span className={cx('w-5 shrink-0 flex justify-center', active ? 'text-text' : 'text-sub')}>{icon}</span>}
+      <span className="flex-1 min-w-0">
         <span className="block first-letter:uppercase">{label}</span>
-      </button>
-    </Tip>
+        {note && <span className="block mt-0.5 text-[11.5px] text-sub">{note}</span>}
+      </span>
+      {active && <Check size={15} className="shrink-0 text-main" />}
+    </button>
   )
+  return tip || preview ? <Tip tip={tip ?? label} className="w-full" preview={preview}>{row}</Tip> : row
 }
 
 export function MenuLabel({ children }: { children: ReactNode }) {
-  return <div className="text-[10px] uppercase tracking-wider text-sub/70 px-2 pt-2 pb-1 first:pt-0">{children}</div>
+  return <div className="text-[12px] font-medium text-sub px-2 pt-3 pb-1 first:pt-0 first-letter:uppercase">{children}</div>
 }
 
 /** Little equaliser — the loading indicator. */
@@ -464,13 +467,13 @@ export function Eq() {
 }
 
 /** What's loading, with a real progress bar when the work can be measured. */
-export function BusyCard({ label, progress, detail }: { label: string; progress: number | null; detail: string | null }) {
+export function BusyCard({ label, progress }: { label: string; progress: number | null }) {
   const pct = progress === null ? null : Math.round(Math.min(1, Math.max(0, progress)) * 100)
   return (
     <div className="fade-in w-60 sm:w-72 max-w-[85vw] rounded-xl modal-card px-4 sm:px-5 py-3 sm:py-4 shadow-2xl" role="status" aria-live="polite">
       <div className="flex items-baseline justify-between gap-3 text-sm">
-        <span className="text-text font-medium truncate">{label}</span>
-        {pct !== null && <span className="text-xs text-sub tabular-nums font-mono">{pct}%</span>}
+        <span className="text-text font-medium truncate first-letter:uppercase">{label}</span>
+        {pct !== null && <span className="text-[12.5px] text-sub tabular-nums">{pct}%</span>}
       </div>
       <div className="mt-2 sm:mt-3 h-1 rounded-full bg-sub-alt overflow-hidden">
         {pct === null ? (
@@ -479,7 +482,6 @@ export function BusyCard({ label, progress, detail }: { label: string; progress:
           <div className="h-full rounded-full bg-main transition-[width] duration-200 ease-out" style={{ width: `${pct}%` }} />
         )}
       </div>
-      <div className="mt-1.5 sm:mt-2 text-[11px] text-sub truncate h-4">{detail ?? ''}</div>
     </div>
   )
 }
@@ -537,7 +539,7 @@ export function Pager({ at, pages, onPage }: { at: number; pages: number; onPage
           <span key={`gap${i}`} className="w-6 text-center text-sub">…</span>
         ) : (
           <button key={p} type="button" aria-current={p === at ? 'page' : undefined} onClick={() => go(p)}
-            className={cx('min-w-8 h-8 px-1 rounded-full tabular-nums', p === at ? 'bg-main text-bg font-medium' : 'text-sub hover:text-text')}>
+            className={cx('min-w-8 h-8 px-1 rounded-full tabular-nums', p === at ? 'bg-sub-alt text-text font-medium' : 'text-sub hover:text-text')}>
             {p + 1}
           </button>
         ),

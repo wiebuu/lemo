@@ -13,9 +13,9 @@ export function MyPlaces({ entries, onPick, slim }: { entries: TopEntry[]; onPic
   if (slim) {
     const best = mine[0]
     return (
-      <button type="button" onClick={() => onPick(best)} className="not-prose w-full flex items-center gap-2 rounded-xl border border-main/30 bg-main/10 px-3 h-9 text-left">
+      <button type="button" onClick={() => onPick(best)} className="not-prose w-full flex items-center gap-2 rounded-xl bg-main/10 px-3 h-10 text-left">
         <Crown size={13} className="text-main shrink-0" />
-        <span className="flex-1 min-w-0 truncate text-[12px] sm:text-sm text-text">
+        <span className="flex-1 min-w-0 truncate text-[13px] sm:text-sm text-text">
           You’re <b className="text-main">#{best.rank}</b> with {tidyTitle(best.title ?? '', best.artist ?? '').title || 'a song'}{mine.length > 1 ? ` · ${mine.length - 1} more` : ''}
         </span>
         <span className="text-main tabular-nums text-[12.5px] sm:text-sm font-medium shrink-0">{(best.score * 100).toFixed(2)}%</span>
@@ -25,9 +25,9 @@ export function MyPlaces({ entries, onPick, slim }: { entries: TopEntry[]; onPic
   }
   return (
     <div className="not-prose rounded-xl bg-main/10 px-2 py-2">
-      <div className="flex items-center gap-1.5 px-1 pb-1 text-[10px] sm:text-[11px] uppercase tracking-wider text-text">
+      <div className="flex items-center gap-1.5 px-1 pb-1 text-[13px] font-medium text-text">
         <Crown size={12} className="text-main shrink-0" />
-        you’re on today’s top{mine.length > 1 ? ` · ${mine.length} songs` : ''}
+        You’re on today’s top{mine.length > 1 ? ` with ${mine.length} songs` : ''}
       </div>
       {(all ? mine : mine.slice(0, FEW)).map((e) => {
         const t = tidyTitle(e.title ?? '', e.artist ?? '')
@@ -44,8 +44,8 @@ export function MyPlaces({ entries, onPick, slim }: { entries: TopEntry[]; onPic
         )
       })}
       {mine.length > FEW && (
-        <button type="button" onClick={() => setAll((v) => !v)} className="px-1 pt-1 text-[11px] text-sub hover:text-text">
-          {all ? 'show fewer' : `show all ${mine.length}`}
+        <button type="button" onClick={() => setAll((v) => !v)} className="px-1 pt-1 text-[12.5px] text-sub hover:text-text">
+          {all ? 'Show fewer' : `Show all ${mine.length}`}
         </button>
       )}
     </div>

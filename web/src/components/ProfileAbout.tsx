@@ -120,19 +120,19 @@ export function AboutEditor({ username, bio, links, editing, onClose, onSaved }:
   if (!editing) return <About bio={bio} links={links} />
   // inputs stay 16px on phones (smaller makes iPhones zoom in); everything around them is small
   const field = 'w-full bg-sub-alt/50 rounded-lg outline-none focus:ring-1 focus:ring-main/70 text-text placeholder:text-sub/70 text-[16px] sm:text-[13.5px]'
-  const label = 'block mb-1 text-[10.5px] uppercase tracking-[0.12em] text-sub'
+  const label = 'block mb-1 text-[13px] text-sub'
   return (
     <form className="mt-3.5 sm:mt-3 max-w-lg flex flex-col gap-3" onSubmit={(e) => { e.preventDefault(); void save() }}
       onKeyDown={(e) => e.key === 'Escape' && (e.stopPropagation(), onClose())}>
       <div>
         <label className={label} htmlFor="pe-name">Username</label>
-        <input id="pe-name" value={name} maxLength={20} spellCheck={false} autoCapitalize="none" placeholder="username"
+        <input id="pe-name" value={name} maxLength={20} spellCheck={false} autoCapitalize="none" placeholder="Username"
           onChange={(e) => { setName(e.target.value); setErr(null) }} className={cx(field, 'h-9 px-3')} />
       </div>
       <div>
         <div className="flex items-baseline justify-between">
           <label className={label} htmlFor="pe-bio">Bio</label>
-          <span className="text-[10.5px] text-sub tabular-nums">{text.length}/{BIO_MAX}</span>
+          <span className="text-[12px] text-sub tabular-nums">{text.length}/{BIO_MAX}</span>
         </div>
         <textarea id="pe-bio" value={text} maxLength={BIO_MAX} rows={2} placeholder="What you sing, where you're from…"
           onChange={(e) => { setText(e.target.value); setErr(null) }}
@@ -156,7 +156,7 @@ export function AboutEditor({ username, bio, links, editing, onClose, onSaved }:
                     {LINK_KINDS.map((k) => <option key={k.id} value={k.id}>{k.label}</option>)}
                   </select>
                 </label>
-                <input value={l.url} inputMode="url" autoCapitalize="none" spellCheck={false} placeholder={i ? 'another link (optional)' : 'paste a link'} aria-label={`link ${i + 1}`}
+                <input value={l.url} inputMode="url" autoCapitalize="none" spellCheck={false} placeholder={i ? 'Another link' : 'Paste a link'} aria-label={`link ${i + 1}`}
                   onChange={(e) => {
                     const url = e.target.value
                     setErr(null)
@@ -170,9 +170,9 @@ export function AboutEditor({ username, bio, links, editing, onClose, onSaved }:
         </div>
       </div>
       <div className="flex items-center justify-end gap-1 pt-0.5">
-        {err && <span className="mr-auto text-[11.5px] text-error truncate">{err}</span>}
-        <button type="button" onClick={onClose} className="h-8 px-3 rounded-full text-[12.5px] text-sub hover:text-text">Cancel</button>
-        <button type="submit" disabled={saving} className="h-8 px-4 rounded-full bg-main text-bg text-[12.5px] font-medium disabled:opacity-60">
+        {err && <span className="mr-auto text-[12.5px] text-error">{err}</span>}
+        <button type="button" onClick={onClose} className="h-9 px-3 rounded-full text-[13px] text-sub hover:text-text">Cancel</button>
+        <button type="submit" disabled={saving} className="h-9 px-4 rounded-full bg-main text-bg text-[13px] font-medium disabled:opacity-60">
           {saving ? 'Saving…' : 'Save'}
         </button>
       </div>

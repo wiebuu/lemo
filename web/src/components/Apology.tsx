@@ -62,7 +62,7 @@ export function Apology({ onClose }: { onClose: () => void }) {
         <button type="button" onClick={close} aria-label="close"
           className="absolute top-3 right-3 w-8 h-8 rounded-full flex items-center justify-center text-white/60 hover:text-white hover:bg-white/10"><X size={16} /></button>
 
-        <div className="px-5 sm:px-6 pt-4 sm:pt-5 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-5">
+        <div className="px-5 sm:px-6 pt-4 sm:pt-5 pb-[max(1rem,var(--safe-b))] sm:pb-5">
           <h2 id="apology-title" className="text-[17px] sm:text-lg font-semibold tracking-tight text-text">I’m sorry for changing Lemody</h2>
           <p className="mt-1.5 text-[13px] leading-relaxed text-text/75">
             Many of you loved how simple and quiet it looked, and so did I. We had to change it because of copyright: the songs belong to the people who made them.

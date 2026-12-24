@@ -6,12 +6,12 @@ import { closeSignInAsk, useSignInAsk, type AskReason } from '../state/signInAsk
 const TEXT: Record<AskReason, { title: string; body: string; icon: typeof LogIn }> = {
   results: {
     title: 'Save your results',
-    body: 'Sign in to keep every test, see your progress and streak, and get your name on today’s top.',
+    body: 'Sign in to keep every score and see how you improve.',
     icon: Trophy,
   },
   request: {
     title: 'Sign in to ask for a song',
-    body: 'Song requests are kept in your account, so the song lands in your list once it’s added.',
+    body: 'The song lands in your list once it’s added.',
     icon: Music2,
   },
 }

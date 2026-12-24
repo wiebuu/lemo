@@ -1,7 +1,8 @@
 import { levelName } from './levels'
 import { useEffect, useRef } from 'react'
-import { Crown, Globe, Lock, LogIn, Pause, Play, X } from 'lucide-react'
-import { studio } from '../state/studio'
+import { Crown, Globe, Lock, X } from 'lucide-react'
+import { signInWithGoogle, useAuth } from '../auth/firebase'
+import { studio, type Snapshot } from '../state/studio'
 import { cx, Tip, useStudio } from './ui'
 
 const COLORS = ['var(--main)', '#60a5fa', '#f472b6', '#facc15', '#34d399', '#f8fafc']
@@ -41,63 +42,52 @@ function burst(layer: HTMLElement) {
   }
 }
 
-/**
- * Your take made today's top: confetti, then a slim bar — your rank, ▶ to hear yourself,
- * and whether everyone may hear your voice (private until you say so; your score and
- * pitch line show either way). Everything saves in the background; ✕ tucks it away
- * (the rank stays in the results line).
- */
+/** Your take is on today's top and hasn't been put away yet: its row shows over the score. */
+export const topRowShown = ({ topRank: t }: Pick<Snapshot, 'topRank'>) => !!t?.id && !t.seen && (t.guest || t.voice !== 'no')
+
+/** Your take made today's top: confetti (what to do with it is the row over the score). */
 export function TopCelebration() {
   const s = useStudio()
-  const top = s.topRank
   const layer = useRef<HTMLDivElement>(null)
-  const id = top?.id ?? null
+  const id = s.topRank?.id ?? null
   useEffect(() => {
     if (id && layer.current) burst(layer.current)
   }, [id])
-  const show = !!top?.id && !top.seen && (top.guest || top.voice !== 'no')
-  const hearing = s.playing && s.replay && s.listenSource === 'me'
+  return <div ref={layer} className="fixed inset-0 z-[60] pointer-events-none overflow-hidden" aria-hidden />
+}
+
+const ROW = 'fade-in w-full h-11 short:h-9 flex items-center gap-2.5 rounded-xl bg-sub-alt/70 pl-3 pr-1 text-[13px] whitespace-nowrap'
+
+/**
+ * Over the score, in its own row: your place today, and whether everyone may hear your voice
+ * (private until you say so; your score and line show either way). ✕ tucks it away.
+ */
+export function TopRow() {
+  const top = useStudio().topRank
+  if (!top) return null
   return (
-    <>
-      <div ref={layer} className="fixed inset-0 z-[60] pointer-events-none overflow-hidden" aria-hidden />
-      {show && top && (
-        <div role="status" aria-label={`#${top.rank} on today's ${levelName(top.level)} board`}
-          className="toast-in fixed z-50 left-1/2 -translate-x-1/2 bottom-24 sm:bottom-28 max-w-[calc(100vw-2rem)] flex items-center gap-1.5 sm:gap-2 rounded-full surface shadow-lg pl-3 pr-1.5 py-1.5 text-xs whitespace-nowrap">
-          <Crown size={14} className="text-main shrink-0" />
-          <span className="font-medium text-text">#{top.rank} today on {levelName(top.level)}</span>
-          {top.guest ? (
-            <>
-              <span className="text-sub hidden sm:inline">· as a guest singer</span>
-              <Tip tip="Sign in to show your name next time, and keep your scores on any device.">
-                <button type="button" onClick={() => void studio.signInFromTop()}
-                  className="ml-1 flex items-center gap-1 rounded-full bg-main text-bg font-medium px-2.5 py-1">
-                  <LogIn size={12} /> sign in
-                </button>
-              </Tip>
-            </>
-          ) : (
-            <>
-              {s.canReplay && (
-                <Tip tip={hearing ? 'Pause' : 'Hear yourself: your voice with the music'}>
-                  <button type="button" onClick={() => void studio.hearMyTake()} aria-label={hearing ? 'pause' : 'hear yourself'}
-                    className="ml-0.5 flex items-center gap-1 rounded-full bg-sub-alt text-text px-2 py-1 hover:brightness-110">
-                    {hearing ? <Pause size={12} fill="currentColor" /> : <Play size={12} fill="currentColor" />}
-                    <span className="hidden sm:inline">hear yourself</span>
-                  </button>
-                </Tip>
-              )}
-              <VoiceSwitchPill shared={top.voice === 'shared'} />
-            </>
-          )}
-          <Tip tip="Close (you stay on today's top)">
-            <button type="button" onClick={() => studio.skipTop()} aria-label="close"
-              className="w-6 h-6 rounded-full flex items-center justify-center text-sub hover:text-text">
-              <X size={13} />
-            </button>
-          </Tip>
-        </div>
+    <div role="status" className={ROW}>
+      <Crown size={16} className="text-main shrink-0" />
+      <span className="flex-1 min-w-0 truncate font-medium text-text">#{top.rank} today <span className="text-sub font-normal capitalize">{levelName(top.level)}</span></span>
+      {top.guest ? (
+        <button type="button" onClick={() => void studio.signInFromTop()} className="h-8 px-3 rounded-full text-main font-medium">Sign in to show your name</button>
+      ) : (
+        <VoiceSwitchPill shared={top.voice === 'shared'} />
       )}
-    </>
+      <button type="button" onClick={() => studio.skipTop()} aria-label="close" className="w-8 h-8 shrink-0 rounded-full flex items-center justify-center text-sub hover:text-text"><X size={16} /></button>
+    </div>
+  )
+}
+
+/** A guest's results: one quiet line, instead of a window over the score. */
+export function SaveScores() {
+  const guest = useAuth().status === 'signed-out'
+  if (!guest) return null
+  return (
+    <button type="button" onClick={() => void signInWithGoogle()} className={cx(ROW, 'pr-3 text-left')}>
+      <span className="flex-1 min-w-0 truncate text-sub">Keep your scores</span>
+      <span className="text-main font-medium">Sign in</span>
+    </button>
   )
 }
 
@@ -106,17 +96,17 @@ function VoiceSwitchPill({ shared }: { shared: boolean }) {
   const opt = (pub: boolean, Icon: typeof Lock, label: string, tip: string) => (
     <Tip tip={tip}>
       <button type="button" aria-pressed={shared === pub} onClick={() => studio.setTopVoicePublic(pub)}
-        className={cx('relative z-10 w-[4.5rem] flex items-center justify-center gap-1 rounded-full py-0.5 transition-colors', shared === pub ? 'text-bg' : 'text-sub hover:text-text')}>
+        className={cx('relative z-10 w-[4.75rem] h-7 flex items-center justify-center gap-1 rounded-full text-[12px] font-medium transition-colors', shared === pub ? 'text-text' : 'text-sub hover:text-text')}>
         <Icon size={11} /> {label}
       </button>
     </Tip>
   )
   return (
-    <div className="relative flex items-center bg-bg/60 rounded-full p-0.5">
-      <span aria-hidden className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-main transition-transform duration-300 ease-out"
+    <div className="relative flex items-center bg-sub-alt rounded-full p-0.5">
+      <span aria-hidden className="absolute top-0.5 bottom-0.5 w-[calc(50%-2px)] rounded-full bg-bg transition-transform duration-300 ease-out"
         style={{ transform: shared ? 'translateX(100%)' : 'translateX(0)' }} />
-      {opt(false, Lock, 'private', 'Only you can listen to your voice')}
-      {opt(true, Globe, 'public', 'Everyone who opens your take can hear you')}
+      {opt(false, Lock, 'Private', 'Only you can listen to your voice')}
+      {opt(true, Globe, 'Public', 'Everyone who opens your take can hear you')}
     </div>
   )
 }

@@ -102,7 +102,7 @@ export type StepKind = 'intro' | 'drill' | 'practice' | 'test'
 export const STEPS: Record<StepKind, { name: string; how: string; /** each note played before you sing it */ autoplay: boolean }> = {
   intro: { name: 'Meet the note', how: 'Listen, sing it back, and hold it until the ring fills.', autoplay: true },
   drill: { name: 'Drill', how: 'Every note is played for you first. Sing it back and hold.', autoplay: true },
-  practice: { name: 'Practice', how: 'Only the first note is played. Stuck? Press space to hear the one you’re on.', autoplay: false },
+  practice: { name: 'Practice', how: 'Only the first note is played. Stuck? Tap Hear the note.', autoplay: false },
   test: { name: 'Test', how: 'On your own: you hear your home note, then find the rest by ear.', autoplay: false },
 }
 

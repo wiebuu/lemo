@@ -22,9 +22,12 @@ function ProfileLink({ username, label, className, children }: { username: strin
   )
 }
 
+/** A guest's place on a board says "a guest singer": here it's a name, so it starts like one. */
+export const shownName = (name: string) => (name === 'a guest singer' ? 'Guest singer' : name)
+
 /** Their real name (not their username): a faint underline just under it, so it reads as a link on phones too. */
 export function SingerName({ name, username, className }: { name: string; username?: string | null; className?: string }) {
-  if (!username) return <span className={className}>{name}</span>
+  if (!username) return <span className={className}>{shownName(name)}</span>
   return (
     <ProfileLink username={username} label={`${name}'s profile`}
       className={cx(className, 'underline decoration-1 decoration-sub/40 underline-offset-[1.5px] transition-colors hover:decoration-current focus-visible:decoration-current')}>

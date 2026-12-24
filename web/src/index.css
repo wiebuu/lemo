@@ -421,6 +421,9 @@
   --line: color-mix(in srgb, var(--text) 9%, transparent);
 }
 
+/* a phone held sideways, or a very low window: everything one size smaller */
+@custom-variant short (@media (max-height: 500px));
+
 @theme {
   --color-bg: var(--bg);
   --color-main: var(--main);
@@ -624,6 +627,18 @@ input[type='range']::-moz-range-thumb {
   grid-template-rows: 0fr;
   opacity: 0;
   pointer-events: none;
+}
+
+/* ---- the screen's edges ---------------------------------------------------- */
+:root {
+  /* the whole screen (lib/appHeight.ts sets it where iOS gets it wrong) */
+  --app-h: 100dvh;
+  /* the room a phone's own bar needs under the last row */
+  --safe-b: env(safe-area-inset-bottom, 0px);
+}
+/* an iPhone asks for far more than its thin home bar takes: the last row sits right above the bar, not a strip away */
+@supports (-webkit-touch-callout: none) {
+  :root { --safe-b: max(0px, calc(env(safe-area-inset-bottom, 0px) - 16px)); }
 }
 
 /* ---- app feel: no document-y browser defaults ---------------------------- */
@@ -1086,7 +1101,7 @@ input[type='range'].fx-range::-moz-range-thumb { width: 16px; height: 16px; back
   position: fixed;
   inset: 0;
   width: 100vw;
-  height: 100dvh;
+  height: var(--app-h);
   z-index: -1; /* behind the page (the app is its own layer group): graph, lines and lyrics draw on top */
   pointer-events: none;
   /* the middle is softened, never cut out: the lights still glow through it */
@@ -1182,6 +1197,10 @@ input[type='range'].fx-range::-moz-range-thumb { width: 16px; height: 16px; back
 @keyframes tour-ripple { 0%, 38% { opacity: 0; transform: scale(.4); } 45% { opacity: .9; } 100% { opacity: 0; transform: scale(1.6); } }
 @media (prefers-reduced-motion: reduce) { .tour-hole, .tour-card, .tour-tap, .tour-hand, .tour-ripple { animation: none; } }
 
+/* quiet words over a video need more light than on a plain background */
+:root[data-video] .over-video {
+  color: color-mix(in srgb, var(--text) 82%, transparent);
+}
 /* Over a video your line takes the theme's accents (render/graph.ts): so does its key. */
 :root[data-video] .legend-you {
   background: linear-gradient(90deg, var(--main), var(--main-2));

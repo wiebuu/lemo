@@ -46,8 +46,8 @@ function streak(days: ActivityDay[]): number {
 function Label({ children, note }: { children: string; note?: React.ReactNode }) {
   return (
     <div className="flex items-baseline justify-between gap-3 mb-2">
-      <span className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub">{children}</span>
-      {note && <span className="text-[10.5px] sm:text-xs text-sub truncate">{note}</span>}
+      <span className="text-[15px] font-semibold tracking-tight text-text">{children}</span>
+      {note && <span className="text-[12px] text-sub truncate">{note}</span>}
     </div>
   )
 }
@@ -79,10 +79,10 @@ function Header({ who, joined, children, voice, about, footer }: {
         <Avatar name={who.username} photo={who.photo} />
         <div className="min-w-0 flex-1">
           {children ?? <div className="text-[17px] sm:text-2xl font-semibold text-text tracking-tight truncate leading-tight">{who.username}</div>}
-          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11.5px] sm:text-[13px] text-sub leading-snug">
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[12.5px] sm:text-[13px] text-sub leading-snug">
             {voice}
             {voice && joined ? <span aria-hidden className="opacity-50">·</span> : null}
-            {joined ? <span>joined {longDate(new Date(joined * 1000))}</span> : null}
+            {joined ? <span>Joined {longDate(new Date(joined * 1000))}</span> : null}
           </div>
         </div>
       </div>
@@ -97,20 +97,20 @@ function Header({ who, joined, children, voice, about, footer }: {
 function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
   const n = streak(days)
   const stats: [string, string][] = [
-    ['tests started', num(t.testsStarted)],
-    ['tests completed', num(t.testsFinished)],
+    ['Tests started', num(t.testsStarted)],
+    ['Completed', num(t.testsFinished)],
     // tests from before time was kept count none, so no time at all is a dash, not "0 s"
-    ['time singing', t.seconds > 0 ? spent(t.seconds) : '–'],
-    ['average score', pct(t.average)],
-    ['last 10 average', pct(t.last10)],
-    ['streak', `${n} ${n === 1 ? 'day' : 'days'}`],
+    ['Time singing', t.seconds > 0 ? spent(t.seconds) : '–'],
+    ['Average score', pct(t.average)],
+    ['Last 10 tests', pct(t.last10)],
+    ['Streak', `${n} ${n === 1 ? 'day' : 'days'}`],
   ]
   return (
     <div className="grid grid-cols-3 md:grid-cols-6 gap-x-3 sm:gap-x-5 gap-y-2.5">
       {stats.map(([label, value]) => (
         <div key={label} className="min-w-0">
-          <div className="text-[9px] sm:text-[10.5px] uppercase tracking-wider text-sub truncate">{label}</div>
-          <div className="text-text text-[15px] sm:text-xl font-medium tabular-nums leading-tight mt-0.5 truncate">{value}</div>
+          <div className="text-[12px] text-sub truncate">{label}</div>
+          <div className="text-text text-[16px] sm:text-xl font-medium tabular-nums leading-tight mt-0.5 truncate">{value}</div>
         </div>
       ))}
     </div>
@@ -121,13 +121,13 @@ function Totals({ t, days }: { t: ProfileTotals; days: ActivityDay[] }) {
 function Board({ icon: Icon, value, unit, label, best, tone, to }: { icon: typeof Crown; value: string; unit?: string; label: string; best?: number | null; tone: string; /** the leaderboard tab it opens */ to: string }) {
   return (
     <button type="button" onClick={() => navigate(to)} className="group min-w-0 text-left">
-      <span className="flex items-center gap-1 text-[9px] sm:text-[10.5px] uppercase tracking-wider text-sub group-hover:text-text transition-colors truncate">
-        <Icon size={11} className={cx('shrink-0', tone)} />{label}
+      <span className="flex items-center gap-1 text-[12px] text-sub group-hover:text-text transition-colors truncate">
+        <Icon size={13} className={cx('shrink-0', tone)} />{label}
       </span>
       <span className="block mt-0.5 leading-tight whitespace-nowrap">
-        <span className="text-text text-[15px] sm:text-xl font-medium tabular-nums">{value}</span>
+        <span className="text-text text-[16px] sm:text-xl font-medium tabular-nums">{value}</span>
         {unit && <span className="text-sub text-[11px] sm:text-xs"> {unit}</span>}
-        {best ? <span className="block sm:inline text-sub text-[10.5px] sm:text-xs"><span className="hidden sm:inline"> · </span>best #{best}</span> : null}
+        {best ? <span className="block sm:inline text-sub text-[12px]"><span className="hidden sm:inline"> · </span>best #{best}</span> : null}
       </span>
     </button>
   )
@@ -141,14 +141,14 @@ function Leaderboard({ t }: { t: ProfileTotals }) {
   const top = t.topPlaces ?? 0
   const days = t.practiceDays ?? 0
   const cells = [
-    top > 0 && <Board key="top" icon={Crown} value={`${num(top)}×`} label="today’s top" tone="text-main" to="/top" />,
-    days > 0 && <Board key="today" icon={Timer} value={`${num(days)}×`} label="practice today" tone="text-flat" to="/top?board=today" />,
-    t.allTimePlace && <Board key="all" icon={Trophy} value={`#${t.allTimePlace}`} label="all time" tone="text-sharp" to="/top?board=all" />,
+    top > 0 && <Board key="top" icon={Crown} value={`${num(top)}×`} label="Today’s top" tone="text-main" to="/top" />,
+    days > 0 && <Board key="today" icon={Timer} value={`${num(days)}×`} label="Practice today" tone="text-flat" to="/top?board=today" />,
+    t.allTimePlace && <Board key="all" icon={Trophy} value={`#${t.allTimePlace}`} label="All time" tone="text-sharp" to="/top?board=all" />,
   ].filter(Boolean)
   if (!cells.length) return null
   return (
-    <section className="mt-5 sm:mt-7">
-      <div className="uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub mb-2">leaderboard</div>
+    <section className="mt-7 sm:mt-9">
+      <Label>Leaderboard</Label>
       <div className="grid grid-cols-3 md:grid-cols-6 gap-x-3 sm:gap-x-5 gap-y-2.5">{cells}</div>
     </section>
   )
@@ -190,8 +190,8 @@ function ActivityCalendar({ days }: { days: ActivityDay[] }) {
   const shade = ['bg-sub-alt', 'bg-main/35', 'bg-main/55', 'bg-main/80', 'bg-main']
   const p = picked ? by.get(picked) : null
   return (
-    <section className="mt-5 sm:mt-7">
-      <Label note={`${active} ${active === 1 ? 'day' : 'days'} singing in the last year`}>activity</Label>
+    <section className="mt-7 sm:mt-9">
+      <Label note={`${active} ${active === 1 ? 'day' : 'days'} in the last year`}>Activity</Label>
       <div ref={scroller} className="overflow-x-auto md:overflow-visible p-0.5 pb-1 -mx-0.5" onMouseLeave={() => setPicked(null)}>
         <div className="grid grid-rows-7 grid-flow-col auto-cols-[9px] md:auto-cols-fr gap-[2px] md:gap-[3px] w-max md:w-full">
           {cells.map((day) => (
@@ -206,18 +206,18 @@ function ActivityCalendar({ days }: { days: ActivityDay[] }) {
           ))}
         </div>
       </div>
-      <div className="mt-1.5 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-sub min-h-4">
+      <div className="mt-1.5 flex items-center justify-between gap-2 text-[12px] text-sub min-h-4">
         <span className="truncate">
           {picked
-            ? `${dateOf(picked).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · ${p ? `${p.seconds > 0 ? `${spent(p.seconds)} · ` : ''}${p.tests} ${p.tests === 1 ? 'test' : 'tests'}` : 'no singing'}`
+            ? `${dateOf(picked).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })} · ${p ? `${p.seconds > 0 ? `${spent(p.seconds)} · ` : ''}${p.tests} ${p.tests === 1 ? 'test' : 'tests'}` : 'No singing'}`
             : ''}
         </span>
         <span className="flex items-center gap-[3px] shrink-0">
-          less
+          <span className="mr-0.5">Less</span>
           {shade.map((c) => (
             <span key={c} className={cx('w-2 h-2 rounded-[2px]', c)} />
           ))}
-          more
+          <span className="ml-0.5">More</span>
         </span>
       </div>
     </section>
@@ -272,17 +272,17 @@ function ScoreChart({ history }: { history: HistoryTest[] }) {
   const t = h ? tidyTitle(h.title ?? '', h.artist ?? '') : null
   const dot = pts.length > 120 ? 1.5 : 2.2
   return (
-    <section className="mt-5 sm:mt-7">
+    <section className="mt-7 sm:mt-9">
       <Label
         note={
           <span className="flex items-center gap-2.5">
-            <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-sub" />test</span>
-            <span className="flex items-center gap-1"><span className="w-3 h-[2px] rounded bg-main" />last 10</span>
-            <span className="flex items-center gap-1"><span className="w-3 border-t border-dashed border-sub" />average</span>
+            <span className="flex items-center gap-1"><span className="w-1.5 h-1.5 rounded-full bg-sub" />Test</span>
+            <span className="flex items-center gap-1"><span className="w-3 h-[2px] rounded bg-main" />Last 10</span>
+            <span className="flex items-center gap-1"><span className="w-3 border-t border-dashed border-sub" />Average</span>
           </span>
         }
       >
-        score, test by test
+        Scores
       </Label>
       <div
         ref={box}
@@ -295,11 +295,11 @@ function ScoreChart({ history }: { history: HistoryTest[] }) {
           {[0, 0.25, 0.5, 0.75, 1].map((g) => (
             <g key={g}>
               <line x1={L} x2={w - R} y1={y(g)} y2={y(g)} stroke="var(--line)" strokeWidth={1} />
-              <text x={L - 6} y={y(g) + 3} textAnchor="end" fontSize={9} fill="var(--sub)">{g * 100}</text>
+              <text x={L - 6} y={y(g) + 3} textAnchor="end" fontSize={10.5} fill="var(--sub)">{g * 100}</text>
             </g>
           ))}
           {dates.map((i, k) => (
-            <text key={k} x={x(i)} y={H - 4} textAnchor={k === 0 ? 'start' : k === 2 ? 'end' : 'middle'} fontSize={9} fill="var(--sub)">
+            <text key={k} x={x(i)} y={H - 4} textAnchor={k === 0 ? 'start' : k === 2 ? 'end' : 'middle'} fontSize={10.5} fill="var(--sub)">
               {shortDate(dateOf(pts[i].day))}
             </text>
           ))}
@@ -318,14 +318,14 @@ function ScoreChart({ history }: { history: HistoryTest[] }) {
         </svg>
         {h && t && (
           <div
-            className="absolute top-0 pointer-events-none rounded-lg surface shadow-lg px-2.5 py-1.5 text-[10.5px] sm:text-xs leading-snug max-w-[11rem] sm:max-w-[14rem]"
+            className="absolute top-0 pointer-events-none rounded-lg surface shadow-lg px-2.5 py-1.5 text-[12px] leading-snug max-w-[11rem] sm:max-w-[14rem]"
             style={x(at!) > w / 2 ? { right: w - x(at!) + 8 } : { left: x(at!) + 8 }}
           >
             <div className="text-text font-medium tabular-nums">{pct(h.score)}</div>
-            <div className="text-text truncate">{t.title || 'a song'}</div>
+            <div className="text-text truncate">{t.title || 'A song'}</div>
             <div className="text-sub">
               {longDate(dateOf(h.day))}
-              {h.seconds > 0 && ` · ${clock(h.seconds)}`} · test {at! + 1} of {pts.length}
+              {h.seconds > 0 && ` · ${clock(h.seconds)}`}
             </div>
           </div>
         )}
@@ -339,21 +339,19 @@ function History({ history }: { history: HistoryTest[] }) {
   const page = usePaged(history)
   const cols = 'grid grid-cols-[1fr_auto_auto] sm:grid-cols-[1fr_auto_auto_auto] gap-x-3 sm:gap-x-6'
   return (
-    <section className="mt-5 sm:mt-7">
-      <Label>history</Label>
+    <section className="mt-7 sm:mt-9">
+      <Label>History</Label>
       {history.length === 0 ? (
-        <p className="text-xs sm:text-sm text-sub">
-          No finished tests yet.{' '}
-          <a href="/" onClick={go} className="text-main">Sing a song</a>{' '}
-          — every test you finish shows up here.
+        <p className="text-[13px] text-sub">
+          No finished tests yet. <a href="/" onClick={go} className="text-main">Sing a song</a>
         </p>
       ) : (
         <>
-          <div className={cx(cols, 'text-[9px] sm:text-[10px] uppercase tracking-wider text-sub px-2 pb-1')}>
-            <span>song</span>
-            <span className="text-right">score</span>
-            <span className="text-right hidden sm:block">sung</span>
-            <span className="text-right">date</span>
+          <div className={cx(cols, 'text-[12px] text-sub px-2 pb-1')}>
+            <span>Song</span>
+            <span className="text-right">Score</span>
+            <span className="text-right hidden sm:block">Sung</span>
+            <span className="text-right">Date</span>
           </div>
           <ol className="flex flex-col" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {page.items.map((h) => {
@@ -361,16 +359,16 @@ function History({ history }: { history: HistoryTest[] }) {
               const open = h.songId ? () => { navigate('/'); void studio.loadAnalyzed(h.songId!) } : undefined
               const parts = Object.entries(h.scores ?? {}).filter(([k, v]) => k !== 'overall' && v != null && k in METRIC_LABELS) as [MetricKey, number][]
               return (
-                <li key={h.id} className={cx(cols, 'items-center rounded-lg px-2 py-1 sm:py-1.5 hover:bg-sub-alt text-xs sm:text-sm')}>
+                <li key={h.id} className={cx(cols, 'items-center rounded-lg px-2 py-1.5 hover:bg-sub-alt text-[13px] sm:text-sm')}>
                   <button type="button" onClick={open} disabled={!open} className="min-w-0 text-left disabled:cursor-default">
-                    <div className="truncate text-text">{t.title || 'a song'}</div>
-                    {t.artist && <div className="truncate text-[10px] sm:text-[11px] text-sub">{t.artist}</div>}
+                    <div className="truncate text-text">{t.title || 'A song'}</div>
+                    {t.artist && <div className="truncate text-[12px] text-sub">{t.artist}</div>}
                   </button>
                   <Tip tip={parts.length ? <div className="flex flex-col gap-0.5">{parts.map(([k, v]) => <span key={k}>{METRIC_LABELS[k]}: {pct(v)}</span>)}</div> : 'Overall score'}>
                     <span className="text-right tabular-nums text-text">{pct(h.score)}</span>
                   </Tip>
                   <span className="text-right tabular-nums text-sub hidden sm:block">{h.seconds > 0 ? clock(h.seconds) : '–'}</span>
-                  <span className="text-right tabular-nums text-sub text-[10.5px] sm:text-xs whitespace-nowrap">
+                  <span className="text-right tabular-nums text-sub text-[12px] whitespace-nowrap">
                     {shortDate(dateOf(h.day))}
                     <span className="hidden sm:inline"> {new Date(h.at * 1000).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' })}</span>
                   </span>
@@ -391,7 +389,7 @@ function NameEdit({ name, editing, onEdit }: { name: string; editing: boolean; o
     <div className="flex items-center gap-1.5 min-w-0">
       <span className="text-[17px] sm:text-2xl font-semibold text-text tracking-tight truncate leading-tight">{name}</span>
       {!editing && (
-        <Tip tip="Edit your profile: name, bio and links">
+        <Tip tip="Edit your profile">
           <button type="button" onClick={onEdit} aria-label="edit profile" className="text-sub hover:text-text p-1 -m-0.5">
             <Pencil size={12} />
           </button>
@@ -402,7 +400,7 @@ function NameEdit({ name, editing, onEdit }: { name: string; editing: boolean; o
 }
 
 function Loading({ error }: { error: string | null }) {
-  return error ? <p className="card">{error}</p> : <p className="text-sub">loading…</p>
+  return error ? <p className="card">{error}</p> : <p className="text-sub">Loading…</p>
 }
 
 /** Your profile: who you are on Lemody, how much you've sung, the days you sang, and every test. */
@@ -423,18 +421,18 @@ export function ProfilePage() {
     <>
       {auth.status === 'loading' && <Loading error={null} />}
       {auth.status === 'signed-out' && (
-        <div className="not-prose text-center max-w-sm mx-auto sm:pt-6">
+        <div className="not-prose text-center max-w-sm mx-auto pt-[5vh] short:pt-0">
           <div className="mx-auto w-14 h-14 rounded-2xl bg-main/10 text-main flex items-center justify-center"><UserRound size={24} /></div>
           <h1 className="!mt-5 !mb-0 !text-[25px] sm:!text-[30px] font-semibold tracking-tight text-text">Keep everything you sing</h1>
-          <p className="!mt-2 !mb-0 text-[14px] text-sub leading-relaxed">An account is free, and your songs and scores follow you to every device.</p>
+          <p className="!mt-2 !mb-0 text-[14px] text-sub leading-relaxed">Your songs and scores, saved on every device. Free.</p>
           <button type="button" onClick={() => void signInWithGoogle()}
             className="mt-6 w-full h-12 rounded-full bg-text text-bg text-[15px] font-medium flex items-center justify-center gap-2.5 hover:opacity-90 active:scale-[.98] transition-all">
             <Google /> Continue with Google
           </button>
-          <ul className="!mt-7 !p-0 grid gap-2.5 text-left">
-            {([[ChartSpline, 'Every score, and how you’re improving'], [Flame, 'Your streak and the days you sang'], [Heart, 'The songs you like and the ones you added'], [Crown, 'Your name on today’s leaderboard']] as const).map(([Icon, text]) => (
-              <li key={text} className="!m-0 !px-4 flex items-center gap-3.5 rounded-2xl border border-line h-[52px] text-[14px] text-text">
-                <Icon size={18} className="text-main shrink-0" /> {text}
+          <ul className="!mt-8 !p-0 w-fit mx-auto grid gap-3.5 text-left">
+            {([[ChartSpline, 'Every score, and how you’re improving'], [Flame, 'The days you sang'], [Heart, 'The songs you like'], [Crown, 'Your name on the leaderboard']] as const).map(([Icon, text]) => (
+              <li key={text} className="!m-0 !p-0 flex items-center gap-3 text-[14px] text-sub">
+                <Icon size={17} className="shrink-0" /> {text}
               </li>
             ))}
           </ul>
@@ -463,9 +461,9 @@ export function ProfileView({ data, onChange }: { data: MyProfile; onChange: (d:
       <ActivityCalendar days={data.days} />
       <ScoreChart history={data.history} />
       <History history={data.history} />
-      <div className="mt-5 flex items-center gap-1 text-[11px] sm:text-xs text-sub">
-        <a href={`/u/${data.username}`} onClick={go} className="text-main">your public profile</a>
-        <InfoTip>Others see your name, picture, numbers and activity: your voice type too, but never which songs you sang, nor recordings of your voice.</InfoTip>
+      <div className="mt-6 flex items-center gap-1 text-[13px] text-sub">
+        <a href={`/u/${data.username}`} onClick={go} className="text-main">See your public profile</a>
+        <InfoTip>Others see your name, picture, voice type and numbers. Never which songs you sang, and never your voice.</InfoTip>
       </div>
     </div>
   )

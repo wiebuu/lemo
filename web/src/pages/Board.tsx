@@ -2,11 +2,9 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 import { Clock, Crown, Lock, MicVocal, Play, Plus } from 'lucide-react'
 import { analyzer, type PracticeBoardData, type PracticeEntry, type SiteStats, type TopBoard, type TopEntry } from '../api/analyzer'
 import { useAuth } from '../auth/firebase'
-import { formatTime } from '../lib/music'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
-import { cx, InfoTip, Pager, usePaged } from '../components/ui'
-import { LevelBars } from '../components/LevelBars'
+import { cx, Pager, usePaged } from '../components/ui'
 import { levelName, levelOf, LEVELS } from '../components/levels'
 import { MyPlaces } from '../components/MyPlaces'
 import { takeWanted } from './topPlace'
@@ -61,7 +59,7 @@ function Avatar({ e, className = 'w-8 h-8 sm:w-9 sm:h-9 text-[13px] sm:text-[15p
 
 type Board = 'top' | 'today' | 'all'
 const BOARDS: { id: Board; label: string; short: string }[] = [
-  { id: 'top', label: 'Today’s best takes', short: 'Best takes' },
+  { id: 'top', label: 'Best takes', short: 'Best takes' },
   { id: 'today', label: 'Most practice today', short: 'Practice today' },
   { id: 'all', label: 'Most practice ever', short: 'All time' },
 ]
@@ -112,13 +110,13 @@ export function TopPage() {
   }
   return (
     <>
-      <div className="not-prose shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-5">
-        <h1 className="m-0! text-[22px]! sm:text-[30px]!">Leaderboard</h1>
+      <div className="not-prose shrink-0 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 mb-3 sm:mb-6">
+        <h1 className="m-0! text-[24px]! sm:text-[30px]!">Leaderboard</h1>
         <div className="flex gap-1 p-1 rounded-full bg-sub-alt/60" role="tablist" aria-label="boards">
           {BOARDS.map((b) => (
             <button key={b.id} type="button" role="tab" aria-selected={board === b.id} onClick={() => setBoard(b.id)}
-              className={cx('flex-1 sm:flex-none rounded-full px-2 sm:px-4 py-1.5 text-[12px] sm:text-[13px] whitespace-nowrap transition-colors',
-                board === b.id ? 'bg-main text-bg font-medium' : 'text-sub hover:text-text')}>
+              className={cx('flex-1 sm:flex-none rounded-full px-2 sm:px-4 h-9 text-[13px] whitespace-nowrap transition-colors',
+                board === b.id ? 'bg-bg text-text font-medium shadow-sm' : 'text-sub hover:text-text')}>
               <span className="sm:hidden">{b.short}</span><span className="hidden sm:inline">{b.label}</span>
             </button>
           ))}
@@ -133,8 +131,8 @@ export function TopPage() {
 function Resets({ at }: { at?: number }) {
   if (!at) return null
   return (
-    <span className="flex items-center gap-1.5 text-[11.5px] sm:text-[13px] text-sub whitespace-nowrap" title="Midnight, India time">
-      <Clock size={13} /> new board in <span className="text-text tabular-nums">{until(at)}</span>
+    <span className="flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-sub whitespace-nowrap" title="Midnight, India time">
+      <Clock size={13} /> <span>Resets in <span className="tabular-nums">{until(at)}</span></span>
     </span>
   )
 }
@@ -195,42 +193,21 @@ function TopTakes() {
   const detailed = entries.some((e) => e.scores && Object.keys(e.scores).length > 0)
   return (
     <>
-      <div className="not-prose shrink-0 grid grid-cols-3 gap-1.5 sm:gap-3" role="tablist" aria-label="difficulty">
-        {LEVELS.map(({ cents, name, rule }, i) => {
-          const list = boards.get(cents)!
-          const me = list.find((e) => e.mine)
-          const on = cents === level
-          return (
-            <button key={cents} type="button" role="tab" aria-selected={on} onClick={() => pick(cents)}
-              className={cx('text-left rounded-xl sm:rounded-2xl border px-2.5 sm:px-4 py-2 sm:py-3 transition-colors',
-                on ? 'border-main/60 bg-main/10' : 'border-line bg-sub-alt/50 hover:bg-sub-alt')}>
-              <span className="flex items-center gap-1.5 sm:gap-2">
-                <span className={cx('flex', on ? 'text-main' : 'text-sub')}><LevelBars n={i + 1} /></span>
-                <span className={cx('text-[13px] sm:text-[15px] font-medium capitalize', on ? 'text-text' : 'text-text/80')}>{name}</span>
-                <span className="flex-1" />
-                {me && <span className="rounded-full bg-main text-bg text-[10px] sm:text-[11px] font-medium tabular-nums px-1.5 sm:px-2 py-px whitespace-nowrap"><span className="hidden sm:inline">you </span>#{me.rank}</span>}
-              </span>
-              <span className="block mt-0.5 text-[10.5px] sm:text-[12px] text-sub truncate">
-                {data ? `${list.length} ${list.length === 1 ? 'take' : 'takes'}` : '…'}<span className="hidden sm:inline"> · {rule}</span>
-              </span>
-            </button>
-          )
-        })}
-      </div>
-      <div className="not-prose shrink-0 flex items-center justify-between gap-3 mt-3 sm:mt-4 mb-2.5 sm:mb-3 text-[12.5px] sm:text-sm text-sub">
-        <span className="flex items-center gap-1.5 min-w-0">
-          <span className="truncate"><span className="sm:hidden">Only {levelName(level)} takes</span><span className="hidden sm:inline">Ranked only against other takes sung on {levelName(level)}</span></span>
-          <InfoTip>
-            <div className="font-medium text-text">How to get on the board</div>
-            <ul className="mt-1 list-disc pl-4 space-y-0.5">
-              <li>Sing at least {data?.minSeconds ?? 10} seconds of a song from Lemody’s library.</li>
-              <li>Sing along: playing the song without singing doesn’t count.</li>
-              <li>Any score counts. The difficulty you sing on decides your board.</li>
-            </ul>
-            <div className="mt-2">Your best take of each song counts, and the best 100 on each difficulty are listed. Tap a take to see its result and hear the singer if they shared their voice (🎤).</div>
-            <div className="mt-2">Not signed in? You still get a place, shown as “a guest singer”.</div>
-          </InfoTip>
-        </span>
+      <div className="not-prose shrink-0 flex items-center justify-between gap-3 mb-3 sm:mb-4">
+        <div className="flex gap-4 sm:gap-6" role="tablist" aria-label="difficulty">
+          {LEVELS.map(({ cents, name, rule }) => {
+            const me = boards.get(cents)!.find((e) => e.mine)
+            const on = cents === level
+            return (
+              <button key={cents} type="button" role="tab" aria-selected={on} title={rule} onClick={() => pick(cents)}
+                className={cx('relative h-9 text-[14px] whitespace-nowrap transition-colors', on ? 'text-text font-medium' : 'text-sub hover:text-text')}>
+                <span className="capitalize">{name}</span>
+                {me && <span className="ml-1 text-[12px] text-main tabular-nums">#{me.rank}</span>}
+                <span className={cx('absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-main transition-opacity', !on && 'opacity-0')} />
+              </button>
+            )
+          })}
+        </div>
         <Resets at={data?.resetsAt} />
       </div>
       {error && <p className="card">{error}</p>}
@@ -241,10 +218,17 @@ function TopTakes() {
           if (!e) return null
           const t = tidyTitle(e.title ?? '', e.artist ?? '')
           return {
-            e, key: e.id, line: t.title || 'a song', sub: t.artist || null, value: pct(e.score), foot: `sang ${formatTime(e.seconds)} · ${ago(e.at)}`,
+            e, key: e.id, line: t.title || 'a song', sub: t.artist || null, value: pct(e.score), foot: ago(e.at),
             mark: <TakeMarks e={e} />, lit: flash === e.id, onOpen: () => open(e),
           }
-        })} empty={<button type="button" onClick={sing} className="text-main hover:underline underline-offset-2">Sing on {levelName(level)}</button>} />
+        })} empty={<button type="button" onClick={sing} className="text-main hover:underline underline-offset-2">Take it</button>} />
+      )}
+      {detailed && page.items.length > 0 && (
+        <div className="not-prose shrink-0 hidden md:grid grid-cols-[1.75rem_auto_minmax(0,1fr)_minmax(0,1.15fr)_9.5rem_4.5rem] gap-x-4 px-3 pb-1 text-[12px] text-sub">
+          <span /><span className="w-9" /><span>Singer</span><span>Song</span>
+          <span className="grid grid-cols-3 gap-2.5">{PARTS.map(([k, label]) => <span key={k}>{label}</span>)}</span>
+          <span className="text-right">Score</span>
+        </div>
       )}
       {/* the rest of the screen: as many rows as fit in it */}
       <div ref={room} className={ROOM}>
@@ -255,7 +239,7 @@ function TopTakes() {
                 const t = tidyTitle(e.title ?? '', e.artist ?? '')
                 return (
                   <li key={e.id} id={`top-${e.id}`} style={{ margin: 0, padding: 0 }}>
-                    <button type="button" onClick={() => open(e)} aria-label={`open number ${e.rank}: ${e.name}, ${t.title || 'a song'}, ${pct(e.score)}`}
+                    <button type="button" onClick={() => open(e)} aria-label={`open number ${e.rank}: ${e.name}, ${t.title || 'A song'}, ${pct(e.score)}`}
                       className={cx('h-12 w-full grid items-center gap-x-2.5 sm:gap-x-4 px-2 sm:px-3 rounded-xl text-left transition-colors hover:bg-sub-alt/70 group',
                         detailed ? 'grid-cols-[1.5rem_auto_minmax(0,1fr)_auto] md:grid-cols-[1.75rem_auto_minmax(0,1fr)_minmax(0,1.15fr)_9.5rem_4.5rem]'
                           : 'grid-cols-[1.5rem_auto_minmax(0,1fr)_auto] md:grid-cols-[1.75rem_auto_minmax(0,1fr)_minmax(0,1.3fr)_4.5rem]',
@@ -267,16 +251,16 @@ function TopTakes() {
                           <SingerName name={e.name} username={e.username} className="truncate" />
                           <TakeMarks e={e} />
                         </span>
-                        <span className="block mt-0.5 text-[11px] sm:text-[12px] text-sub truncate">
-                          <span className="md:hidden">{t.title || 'a song'} · </span>{formatTime(e.seconds)} sung · {ago(e.at)}
+                        <span className="block mt-0.5 text-[12px] text-sub truncate">
+                          <span className="md:hidden">{t.title || 'A song'}</span><span className="hidden md:inline">{ago(e.at)}</span>
                         </span>
                       </span>
                       <span className="hidden md:block min-w-0 leading-tight">
-                        <span className="block text-[14px] text-text/90 truncate">{t.title || 'a song'}</span>
+                        <span className="block text-[14px] text-text/90 truncate">{t.title || 'A song'}</span>
                         <span className="block mt-0.5 text-[12px] text-sub truncate">{t.artist}</span>
                       </span>
                       {detailed && <Parts scores={e.scores} />}
-                      <span className="text-right text-main text-[14px] sm:text-base tabular-nums font-medium">{pct(e.score)}</span>
+                      <span className="text-right text-text text-[14px] sm:text-[15px] tabular-nums font-medium">{pct(e.score)}</span>
                     </button>
                   </li>
                 )
@@ -304,7 +288,7 @@ function TakeMarks({ e }: { e: TopEntry }) {
   )
 }
 
-const PARTS = [['shape', 'melody'], ['rhythm', 'rhythm'], ['tone', 'tone']] as const
+const PARTS = [['shape', 'Melody'], ['rhythm', 'Rhythm'], ['tone', 'Tone']] as const
 
 /** Where a score comes from: three of its parts, each a number over a thin bar. */
 function Parts({ scores }: { scores: TopEntry['scores'] }) {
@@ -314,11 +298,8 @@ function Parts({ scores }: { scores: TopEntry['scores'] }) {
         const v = scores?.[k]
         return (
           <span key={k} className="block" title={v === undefined ? undefined : `${label}: ${Math.round(v * 100)}%`}>
-            <span className="flex items-baseline justify-between text-[10px] text-sub leading-none">
-              <span>{label}</span>
-            </span>
-            <span className="block mt-1 text-[12.5px] text-text tabular-nums leading-none">{v === undefined ? '–' : Math.round(v * 100)}</span>
-            <span className="block mt-1 h-[3px] rounded-full bg-text/10 overflow-hidden"><span className="block h-full rounded-full bg-main/80" style={{ width: `${(v ?? 0) * 100}%` }} /></span>
+            <span className="block text-[12.5px] text-text tabular-nums leading-none">{v === undefined ? '–' : Math.round(v * 100)}</span>
+            <span className="block mt-1 h-[3px] rounded-full bg-text/10 overflow-hidden"><span className="block h-full rounded-full bg-sub/70" style={{ width: `${(v ?? 0) * 100}%` }} /></span>
           </span>
         )
       })}
@@ -338,7 +319,7 @@ function Podium({ slots, empty, loading }: { slots: (Slot | null)[]; empty: Reac
         const first = i === 0
         const face = first ? 'w-14 h-14 sm:w-[72px] sm:h-[72px] text-xl sm:text-3xl' : 'w-11 h-11 sm:w-14 sm:h-14 text-base sm:text-xl'
         const box = cx('relative w-full flex flex-col items-center text-center rounded-2xl border px-1.5 sm:px-4 pb-2.5 sm:pb-3.5 min-w-0',
-          first ? 'pt-3.5 sm:pt-5 border-main/40 bg-main/10' : 'pt-3 sm:pt-4 border-line bg-sub-alt/50',
+          first ? 'pt-3.5 sm:pt-5 border-transparent bg-sub-alt' : 'pt-3 sm:pt-4 border-transparent bg-sub-alt/60',
           s?.lit && 'ring-1 ring-main')
         const inside = (
           <>
@@ -353,13 +334,13 @@ function Podium({ slots, empty, loading }: { slots: (Slot | null)[]; empty: Reac
                 <span className="mt-3 max-w-full flex items-center justify-center gap-1 text-[12.5px] sm:text-[15px] font-medium text-text leading-tight">
                   <SingerName name={s.e.name} username={s.e.username} className="truncate" />{s.mark}
                 </span>
-                <span className="mt-0.5 block w-full truncate text-[11px] sm:text-[13px] text-sub leading-tight">{s.line}<span className="hidden sm:inline">{s.sub ? ` · ${s.sub}` : ''}</span></span>
-                <span className={cx('mt-1.5 sm:mt-2 block tabular-nums font-semibold text-main leading-none', first ? 'text-[19px] sm:text-[28px]' : 'text-[15px] sm:text-[21px]')}>{s.value}</span>
+                <span className="mt-0.5 block w-full truncate text-[11.5px] sm:text-[13px] text-sub leading-tight">{s.line}<span className="hidden sm:inline">{s.sub ? ` · ${s.sub}` : ''}</span></span>
+                <span className={cx('mt-1.5 sm:mt-2 block tabular-nums font-semibold text-text leading-none', first ? 'text-[19px] sm:text-[28px]' : 'text-[15px] sm:text-[21px]')}>{s.value}</span>
                 <span className="hidden sm:block mt-1.5 text-[11.5px] text-sub leading-tight">{s.foot}</span>
               </>
             ) : (
               <>
-                <span className="mt-3 text-[12.5px] sm:text-[15px] text-sub leading-tight">{loading ? '\u00a0' : 'This place is open'}</span>
+                <span className="mt-3 text-[12.5px] sm:text-[15px] text-sub leading-tight">{loading ? '\u00a0' : 'Open'}</span>
                 <span className="mt-1.5 text-[12px] sm:text-[13px] leading-tight">{loading ? '\u00a0' : empty}</span>
               </>
             )}
@@ -392,28 +373,23 @@ function PracticeBoard({ kind }: { kind: 'today' | 'all' }) {
   return (
     <>
       <div className="not-prose shrink-0 flex items-center justify-between gap-3 mb-2.5 sm:mb-3 text-[12.5px] sm:text-sm text-sub">
-        <span className="flex items-center gap-1.5">
-          {kind === 'today' ? 'Who sang longest today' : 'Who has sung longest on Lemody'}
-          <InfoTip>
-            <div>Time spent singing in tests on Lemody, by signed-in singers, on any difficulty. The top 100 are listed.</div>
-          </InfoTip>
-        </span>
+        <span>{kind === 'today' ? 'Time spent singing today' : 'Time spent singing on Lemody'}</span>
         {kind === 'today' && <Resets at={data?.resetsAt} />}
       </div>
       {error && <p className="card">{error}</p>}
       {me && (
         <button type="button" onClick={() => page.go(Math.max(0, Math.floor((me.rank - 4) / per)))}
-          className="not-prose shrink-0 mb-2.5 w-full flex items-center gap-2 rounded-xl border border-main/30 bg-main/10 px-3 h-9 text-left">
+          className="not-prose shrink-0 mb-2.5 w-full flex items-center gap-2 rounded-xl bg-main/10 px-3 h-10 text-left">
           <Crown size={13} className="text-main shrink-0" />
-          <span className="flex-1 text-[12px] sm:text-sm text-text">You’re <b className="text-main">#{me.rank}</b>{kind === 'today' ? ' today' : ' of all time'}</span>
+          <span className="flex-1 text-[13px] sm:text-sm text-text">You’re <b className="text-main">#{me.rank}</b>{kind === 'today' ? ' today' : ' of all time'}</span>
           <span className="text-main tabular-nums text-[13px] sm:text-sm font-medium">{practised(me.seconds)}</span>
         </button>
       )}
       {!error && (
         <Podium loading={!data} slots={[0, 1, 2].map((i) => {
           const e = entries[i]
-          return e ? { e, key: `${kind}${e.rank}`, line: tests(e), value: practised(e.seconds), foot: `${practised(e.seconds / Math.max(1, e.tests))} a test`, mark: e.mine && <span className="text-main text-[11px]">you</span> } : null
-        })} empty={<a href="/" onClick={go} className="text-main no-underline! hover:underline!">Start singing</a>} />
+          return e ? { e, key: `${kind}${e.rank}`, line: tests(e), value: practised(e.seconds), foot: '', mark: e.mine && <span className="text-main text-[11px]">you</span> } : null
+        })} empty={<a href="/" onClick={go} className="text-main no-underline! hover:underline!">Take it</a>} />
       )}
       <div ref={room} className={ROOM}>
         <ol className="not-prose flex flex-col gap-0.5" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
@@ -427,11 +403,11 @@ function PracticeBoard({ kind }: { kind: 'today' | 'all' }) {
                     <SingerName name={e.name} username={e.username} className="truncate" />
                     {e.mine && <span className="text-main text-[11px] shrink-0">you</span>}
                   </span>
-                  <span className="block mt-0.5 text-[11px] sm:text-[12px] text-sub truncate">{tests(e)} · {practised(e.seconds / Math.max(1, e.tests))} a test</span>
+                  <span className="block mt-0.5 text-[12px] text-sub truncate">{tests(e)} </span>
                 </span>
                 {/* next to the most practised: how far there is to go */}
                 <span className="hidden md:block h-1.5 rounded-full bg-text/10 overflow-hidden"><span className="block h-full rounded-full bg-main/70" style={{ width: `${Math.max(2, (e.seconds / most) * 100)}%` }} /></span>
-                <span className="text-right text-main text-[14px] sm:text-base tabular-nums font-medium whitespace-nowrap">{practised(e.seconds)}</span>
+                <span className="text-right text-text text-[14px] sm:text-[15px] tabular-nums font-medium whitespace-nowrap">{practised(e.seconds)}</span>
               </div>
             </li>
           ))}
@@ -444,9 +420,9 @@ function PracticeBoard({ kind }: { kind: 'today' | 'all' }) {
 
 function Stat({ value, label, sub }: { value: string; label: string; sub?: string }) {
   return (
-    <div className="rounded-2xl border border-line bg-sub-alt/40 px-4 py-3.5 sm:px-5 sm:py-5">
-      <div className="text-[12.5px] sm:text-[14px] text-sub first-letter:uppercase">{label}</div>
-      <div className="text-text text-[28px] sm:text-[40px] font-semibold tracking-[-0.03em] tabular-nums leading-none mt-2 sm:mt-3">{value}</div>
+    <div className="rounded-2xl bg-sub-alt/60 px-4 py-3.5 sm:px-5 sm:py-5">
+      <div className="text-[13px] sm:text-[14px] text-sub first-letter:uppercase">{label}</div>
+      <div className="text-text text-[26px] sm:text-[36px] font-semibold tracking-[-0.03em] tabular-nums leading-none mt-2 sm:mt-3">{value}</div>
       {sub && <div className="text-[12px] sm:text-[13px] text-sub mt-2">{sub}</div>}
     </div>
   )
@@ -463,7 +439,6 @@ export function StatsPage() {
   const { data, error } = useLoad<SiteStats>(analyzer.stats)
   return (
     <>
-      <p className="lead">Lemody in numbers, live.</p>
       {error && <p className="card">{error}</p>}
       {/* the same grid while the numbers load (dashes), so nothing below it moves when they arrive */}
       {!error && (
@@ -476,7 +451,6 @@ export function StatsPage() {
           <Stat label="leaderboard" value={data ? num(data.inTop) : '–'} sub="takes on it now" />
         </div>
       )}
-      {!error && <p className="!mt-6"><a href="/top" onClick={go}>See today’s leaderboard</a></p>}
     </>
   )
 }

@@ -17,7 +17,8 @@ import { useStudio } from './ui'
 export function VideoBackground({ pictures, visible, phone, compact = false }: { pictures: { all: EmbedAudio[]; front: EmbedAudio }; visible: boolean; phone: boolean; /** the results are open below it */ compact?: boolean }) {
   const box = useRef<HTMLDivElement>(null)
   const [, redraw] = useState(0)
-  const info = useStudio().track
+  const s = useStudio()
+  const info = s.track
   const track = info?.id
   const { all, front } = pictures
 
@@ -74,21 +75,15 @@ export function VideoBackground({ pictures, visible, phone, compact = false }: {
   }, [frontOn, phone])
 
   const shows = (e: EmbedAudio) => (e.pictureOn || (phone && (!e.holdPicture || e.hasPlayed))) && visible
-  // before the first play on the results: the song and its singer, then they give way to the picture
+  // before the first play on the results: a thin bar to press, which opens into the picture
   const card = front.holdPicture && !front.hasPlayed && visible && !!info
-  const title = info && (
+  const title = (
     <div
-      className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-8 text-center"
-      style={{
-        opacity: card ? 1 : 0,
-        transform: card ? 'none' : 'translateY(-8px) scale(1.04)',
-        transition: 'opacity 700ms ease, transform 900ms cubic-bezier(.2,.7,.2,1)',
-      }}
+      className="absolute inset-0 rounded-xl bg-sub-alt/70 flex items-center justify-center gap-2 text-text text-[13.5px] font-medium"
+      style={{ opacity: card ? 1 : 0, transition: 'opacity 400ms ease' }}
     >
-      <div className="text-text font-semibold leading-tight text-[clamp(20px,5vw,34px)] max-w-[28ch]">{info.title}</div>
-      {info.artist && <div className="text-sub text-[clamp(13px,3vw,18px)] tracking-wide">{info.artist}</div>}
-      {/* (phones only: the whole card is the button) */}
-      <div className="mt-2.5 inline-flex items-center gap-1.5 rounded-full bg-sub-alt text-text text-[13px] font-medium pl-3 pr-3.5 h-9"><Play size={13} className="fill-current text-main" /> Tap to listen</div>
+      {/* (phones only: the whole bar is the button) */}
+      <Play size={13} className="fill-current" /> {s.listenSource === 'me' ? 'Listen to your take' : 'Play the song'}
     </div>
   )
   const layers = all.map((e) => (
@@ -99,14 +94,13 @@ export function VideoBackground({ pictures, visible, phone, compact = false }: {
       ref={box}
       aria-hidden={phone ? undefined : true}
       className={phone
-        ? `pointer-events-none relative w-full shrink-0 ${visible ? `aspect-video opacity-100 max-h-[min(60vw,27dvh)] ${compact ? '[@media(max-height:700px)]:max-h-[18dvh]' : ''}` /* short phones: the graph and the scores need the room */ : 'max-h-0 opacity-0'}`
+        ? `pointer-events-none relative w-full shrink-0 transition-[height] duration-500 ease-out ${!visible ? 'h-0 opacity-0' : card ? 'h-11 opacity-100' : compact ? 'h-[min(calc((100vw-2rem)*0.5625),18dvh)] opacity-100' : 'h-[min(calc((100vw-2rem)*0.5625),27dvh)] opacity-100'}`
         : 'pointer-events-none fixed inset-0 -z-10 overflow-hidden'}
     >
       {phone ? (
-        // a rounded picture with a faint glow of the theme colour
+        // a rounded picture
         <>
-          <div className="absolute inset-0 rounded-2xl overflow-hidden transition-shadow duration-700"
-            style={{ boxShadow: shows(front) ? '0 0 36px -6px color-mix(in srgb, var(--main) 22%, transparent)' : 'none' }}>
+          <div className="absolute inset-0 rounded-2xl overflow-hidden">
             {layers}
           </div>
           {title}

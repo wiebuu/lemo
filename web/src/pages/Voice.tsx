@@ -2,10 +2,11 @@
 // singing course uses; take it again any time.
 
 import { useEffect, useMemo, useState } from 'react'
-import { ChevronRight, MicVocal, RotateCcw } from 'lucide-react'
+import { MicVocal, RotateCcw } from 'lucide-react'
 import { analyzer, type CatalogItem } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { VoiceTest } from '../components/VoiceTest'
+import { Cover } from '../components/Cover'
 import { cx } from '../components/ui'
 import { languageName, languagesIn } from '../lib/library'
 import { midiToNoteName } from '../lib/music'
@@ -23,15 +24,15 @@ export function VoiceSummary({ v, compact }: { v: VoiceRange; compact?: boolean 
   const at = (m: number) => `${((Math.min(KEY_HIGH, Math.max(KEY_LOW, m)) - KEY_LOW) / (KEY_HIGH - KEY_LOW)) * 100}%`
   return (
     <div>
-      <div className="text-[11px] uppercase tracking-[0.14em] text-sub">Your voice</div>
+      <div className="text-[13px] text-sub">Your voice</div>
       <div className={cx('mt-0.5 font-semibold tracking-tight text-text', compact ? 'text-[22px]' : 'text-[28px] sm:text-[34px] leading-tight')}>{t.name}</div>
-      <div className="mt-0.5 text-[13px] text-sub">{t.about} You sing <span className="text-text font-mono">{rangeText(v.low, v.high)}</span>.</div>
+      <div className="mt-1 text-[14px] text-sub">{t.about} You sing <span className="text-text whitespace-nowrap">{rangeText(v.low, v.high)}</span>.</div>
       <div className="relative mt-4 h-8">
         <div className="absolute inset-x-0 top-2.5 h-[3px] rounded-full bg-line" />
         <div className="absolute top-1.5 h-[11px] rounded-full bg-main/80" style={{ left: at(v.low), width: `calc(${at(v.high)} - ${at(v.low)})` }} />
         <div className="absolute top-[3px] w-4 h-4 -ml-2 rounded-full border-2 border-bg bg-main shadow" style={{ left: at(v.mid) }} title={`sits around ${midiToNoteName(Math.round(v.mid))}`} />
         {[36, 48, 60, 72, 84].map((m) => (
-          <span key={m} className="absolute top-5 -translate-x-1/2 text-[10px] font-mono text-sub" style={{ left: at(m) }}>{midiToNoteName(m)}</span>
+          <span key={m} className="absolute top-5 -translate-x-1/2 text-[11px] text-sub first-of-type:translate-x-0" style={{ left: at(m) }}>{midiToNoteName(m)}</span>
         ))}
       </div>
     </div>
@@ -77,13 +78,12 @@ function SongsForYou({ v }: { v: VoiceRange }) {
 
   return (
     <section className="mt-8 sm:mt-10">
-      <div className="text-[15px] font-semibold text-text">Songs for your voice</div>
-      <div className="text-[12px] text-sub">The songs whose notes sit best in your range, best first.</div>
+      <div className="text-[17px] font-semibold tracking-tight text-text">Songs for your voice</div>
       {langs.length > 1 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {[{ code: null as string | null, name: 'All' }, ...langs.map((l) => ({ code: l.code as string | null, name: languageName(l.code) }))].map((l) => (
             <button key={l.code ?? 'all'} type="button" onClick={() => { setLang(l.code); setShown(15) }}
-              className={cx('h-7 px-3 rounded-full text-[12px] transition-colors', lang === l.code ? 'bg-main text-bg' : 'bg-sub-alt/70 text-sub hover:text-text')}>
+              className={cx('h-8 px-3 rounded-full text-[13px] transition-colors', lang === l.code ? 'bg-text text-bg font-medium' : 'bg-sub-alt/60 text-sub hover:text-text')}>
               {l.name}
             </button>
           ))}
@@ -95,19 +95,18 @@ function SongsForYou({ v }: { v: VoiceRange }) {
         <div className="mt-4 text-[13px] text-sub">No close matches yet. Try the test again somewhere quiet.</div>
       ) : (
         <ul className="mt-3 -mx-2" style={{ listStyle: 'none', padding: 0 }}>
-          {list.slice(0, shown).map((s, i) => (
+          {list.slice(0, shown).map((s) => (
             <li key={s.id}>
               <button type="button" onClick={() => void open(s.id)} disabled={!!opening}
-                className="w-full flex items-center gap-3 rounded-xl px-2 py-2 text-left hover:bg-sub-alt/50 transition-colors disabled:opacity-60">
-                <span className="w-5 text-right text-[12px] text-sub tabular-nums shrink-0">{i + 1}</span>
+                className="w-full flex items-center gap-3 rounded-xl px-2 py-1.5 text-left hover:bg-sub-alt/50 transition-colors disabled:opacity-60">
+                <Cover id={s.id} className="w-11 shrink-0 rounded-lg" />
                 <span className="flex-1 min-w-0">
                   <span className="block truncate text-[14px] text-text">{s.title}</span>
                   <span className="block truncate text-[12px] text-sub">
                     {s.artist}{s.fit.shift ? `${s.artist ? ' · ' : ''}sing it an octave ${s.fit.shift < 0 ? 'lower' : 'higher'}` : ''}
                   </span>
                 </span>
-                <span className="text-[12px] font-medium tabular-nums text-main shrink-0">{opening === s.id ? 'opening…' : `${s.fit.score}% fit`}</span>
-                <ChevronRight size={14} className="text-sub shrink-0" />
+                <span className="text-[12.5px] tabular-nums text-sub shrink-0">{opening === s.id ? 'Opening…' : `${s.fit.score}% match`}</span>
               </button>
             </li>
           ))}
@@ -131,7 +130,7 @@ export function VoicePage() {
   }, [signed, v])
   if (!v || testing) {
     return (
-      <div className="not-prose pt-4 sm:pt-10 pb-6">
+      <div className="not-prose pt-[8vh] short:pt-4 pb-6">
         <VoiceTest onDone={(r) => { saveVoice(r); setTesting(false) }} />
         {testing && (
           <div className="mt-6 text-center">
@@ -169,9 +168,9 @@ export function ProfileVoice({ voice, mine }: { voice?: { low: number; high: num
     if (mine && local && !voice) putVoice(local)
   }, [mine, local, voice])
   if (!v && !mine) return null
-  const text = v ? <><span className="text-text">{voiceType(v).name}</span> <span className="font-mono text-[0.92em]">{rangeText(v.low, v.high).replace(' – ', '–')}</span></> : <span className="text-main">find your voice type</span>
+  const text = v ? <><span className="text-text">{voiceType(v).name}</span> <span className="font-mono text-[0.92em]">{rangeText(v.low, v.high).replace(' – ', '–')}</span></> : <span className="text-main">Find your voice type</span>
   return mine ? (
-    <button type="button" onClick={() => navigate('/voice')} title="Your voice: take the test again any time"
+    <button type="button" onClick={() => navigate('/voice')} title="Your voice"
       className="inline-flex items-center gap-1 hover:text-text transition-colors">
       <MicVocal size={12} className="text-main shrink-0" /> {text}
     </button>

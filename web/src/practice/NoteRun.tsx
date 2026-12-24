@@ -2,8 +2,8 @@
 // slide in from the right, your voice draws a line at the marker and a block fills while
 // you're on it; then your score. Drawn in the theme's colours.
 
-import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
-import { ArrowDown, ArrowRight, ArrowUp, Check, ChevronLeft, Flame, Gauge, Lock, Music2, Play, RotateCcw, Star, Target, Volume2, X } from 'lucide-react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import { ArrowDown, ArrowRight, ArrowUp, Check, ChevronLeft, Flame, Lock, Play, RotateCcw, Star, Volume2, X } from 'lucide-react'
 import { cx } from '../components/ui'
 import { label, stepsFor } from './course'
 import { GameRun, PASS, buildLevel, gameStars, openLevel, type GameLevel } from './game'
@@ -105,10 +105,10 @@ export default function NoteRun({ voice, p, update, back }: { voice: VoiceIO; p:
   return (
     <div>
       <div className="flex items-center justify-between gap-3">
-        <button type="button" onClick={phase === 'run' ? stop : back} className="-ml-1 inline-flex items-center gap-0.5 h-7 pr-2 text-[12px] text-sub hover:text-text transition-colors">
+        <button type="button" onClick={phase === 'run' ? stop : back} className="-ml-1 inline-flex items-center gap-0.5 h-9 pr-2 text-[13px] text-sub hover:text-text transition-colors">
           {phase === 'run' ? <><X size={14} /> Stop</> : <><ChevronLeft size={15} /> Course</>}
         </button>
-        <span className="text-[11px] text-sub tabular-nums">Note run · level {level}</span>
+        <span className="text-[13px] text-sub tabular-nums">Note run{phase === 'run' ? `, level ${level}` : ''}</span>
       </div>
 
       {phase === 'ready' && (
@@ -118,20 +118,15 @@ export default function NoteRun({ voice, p, update, back }: { voice: VoiceIO; p:
           <div className="mt-3 rounded-2xl border border-line overflow-hidden">
             <div className="flex items-start justify-between gap-3 px-4 pt-3.5">
               <div className="min-w-0">
-                <div className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-main">Level {level}</div>
-                <div className="mt-0.5 text-[15px] font-semibold tracking-tight text-text">{built.about}</div>
+                <div className="text-[15px] font-semibold tracking-tight text-text">{built.about}</div>
+                <div className="mt-0.5 text-[12.5px] text-sub tabular-nums">{built.notes.length} notes, {Math.round(built.length)} seconds</div>
               </div>
               <div className="text-right shrink-0">
                 <Stars n={gameStars(best)} size={14} />
-                <div className="mt-1 text-[11px] text-sub tabular-nums">{best ? `best ${best}%` : 'not played yet'}</div>
+                <div className="mt-1 text-[12.5px] text-sub tabular-nums">{best ? `Best ${best}%` : '\u00a0'}</div>
               </div>
             </div>
             <Roll level={built} name={name} />
-            <div className="grid grid-cols-3 divide-x divide-line border-t border-line">
-              <Fact icon={<Music2 size={13} />} value={String(built.notes.length)} text="notes" />
-              <Fact icon={<Gauge size={13} />} value={`${Math.round(built.length)} s`} text="long" />
-              <Fact icon={<Target size={13} />} value={built.tol >= 48 ? 'easy' : built.tol >= 38 ? 'medium' : 'strict'} text="tuning" />
-            </div>
           </div>
 
           {error && <p className="mt-3 text-[13px] text-error text-center">{error}</p>}
@@ -140,14 +135,7 @@ export default function NoteRun({ voice, p, update, back }: { voice: VoiceIO; p:
             <button type="button" onClick={() => void start(level)} className="inline-flex items-center justify-center gap-2 h-12 rounded-full text-[14px] font-semibold bg-main text-bg hover:opacity-90 active:scale-[.98] transition-all"><Play size={15} className="fill-current" /> Play level {level}</button>
           </div>
 
-          <ol className="mt-5 grid grid-cols-3 gap-2 text-center">
-            {['Notes slide in from the right', 'Sing each as it crosses the line', `${PASS}% opens the next level`].map((t, i) => (
-              <li key={t} className="rounded-xl bg-sub-alt/60 px-2 py-2.5">
-                <span className="block text-[13px] font-semibold text-main tabular-nums">{i + 1}</span>
-                <span className="block mt-0.5 text-[10.5px] leading-snug text-sub">{t}</span>
-              </li>
-            ))}
-          </ol>
+          <p className="mt-4 text-center text-[13px] text-sub">Sing each note as it crosses the line. {PASS}% opens the next level.</p>
         </div>
       )}
 
@@ -167,27 +155,27 @@ export default function NoteRun({ voice, p, update, back }: { voice: VoiceIO; p:
             {hud.count > 0 && (
               <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
                 <span key={hud.count} className="screen-in text-6xl font-semibold text-text tabular-nums">{hud.count}</span>
-                <span className="mt-1 text-[12px] text-sub">first note: <b className="text-text font-medium">{name(built.notes[0].semi)}</b></span>
+                <span className="mt-1 text-[13px] text-sub">First note: <b className="text-text font-medium">{name(built.notes[0].semi)}</b></span>
               </div>
             )}
           </div>
 
           {/* what to sing now, what comes next, and how you're doing */}
           <div className="mt-2 grid grid-cols-[1fr_1.5fr_1fr] items-stretch gap-2 text-center">
-            <Cell title="now" value={built.notes[hud.i] ? name(built.notes[hud.i].semi) : '—'} strong />
+            <Cell title="Now" value={built.notes[hud.i] ? name(built.notes[hud.i].semi) : '—'} strong />
             <div className={cx('rounded-xl flex items-center justify-center gap-1.5 text-[13px] font-medium transition-colors',
               hud.say === 'on' ? 'bg-main/15 text-main' : 'bg-sub-alt/60 text-text')}>
               {hud.say === 'on' ? <><Check size={15} /> On it</> : hud.say === 'higher' ? <><ArrowUp size={15} /> Higher</> : hud.say === 'lower' ? <><ArrowDown size={15} /> Lower</> : <span className="text-sub">{hud.say === 'sing' ? 'Sing' : 'Get ready'}</span>}
             </div>
-            <Cell title="next" value={built.notes[hud.i + 1] ? name(built.notes[hud.i + 1].semi) : '—'} />
+            <Cell title="Next" value={built.notes[hud.i + 1] ? name(built.notes[hud.i + 1].semi) : '—'} />
           </div>
         </div>
       )}
 
       {phase === 'done' && result && (
         <div className="screen-in mt-5 max-w-sm mx-auto text-center">
-          <div className="text-[10.5px] font-medium uppercase tracking-[0.16em] text-main">
-            {result.score >= PASS ? `Level ${level} passed` : `Level ${level}`}{result.record ? ' · new best' : ''}
+          <div className="text-[14px] font-medium text-text">
+            {result.score >= PASS ? `Level ${level} passed` : `Level ${level}`}{result.record ? ', new best' : ''}
           </div>
           <div className="mt-3 relative mx-auto w-40 h-40">
             <svg viewBox="0 0 120 120" className="w-full h-full -rotate-90" aria-hidden>
@@ -199,7 +187,7 @@ export default function NoteRun({ voice, p, update, back }: { voice: VoiceIO; p:
               <div className="mt-2"><Stars n={gameStars(result.score)} size={16} /></div>
             </div>
           </div>
-          <p className="mt-3 text-[13px] text-sub">{result.score >= 90 ? 'Brilliant.' : result.score >= 75 ? 'Nicely sung.' : result.score >= PASS ? 'Through. Go again for more stars.' : `${PASS}% opens level ${level + 1}. Hear it once, then try again.`}</p>
+          <p className="mt-3 text-[13px] text-sub">{result.score >= 90 ? 'Brilliant.' : result.score >= 75 ? 'Nicely sung.' : result.score >= PASS ? 'Go again for more stars.' : `${PASS}% opens level ${level + 1}.`}</p>
 
           {/* every note of the round: how full you got it */}
           <div className="mt-4 rounded-2xl border border-line p-3">
@@ -211,9 +199,9 @@ export default function NoteRun({ voice, p, update, back }: { voice: VoiceIO; p:
               ))}
             </div>
             <div className="mt-2.5 grid grid-cols-3 divide-x divide-line">
-              <Cell plain title="notes got" value={`${result.got}/${result.fills.length}`} />
-              <Cell plain title="best row" value={String(result.streak)} />
-              <Cell plain title="best score" value={`${result.best}%`} />
+              <Cell plain title="Notes" value={`${result.got}/${result.fills.length}`} />
+              <Cell plain title="In a row" value={String(result.streak)} />
+              <Cell plain title="Best" value={`${result.best}%`} />
             </div>
           </div>
 
@@ -269,7 +257,7 @@ function Roll({ level, name }: { level: GameLevel; name: (s: number) => string }
     <div className="relative h-28 mt-2 mx-4 mb-3" aria-hidden>
       {notes.map((s) => (
         <div key={s} className="absolute inset-x-0 flex items-center gap-1.5 -translate-y-1/2" style={{ top: top(s) }}>
-          {(notes.length <= 8 || s === level.low || s === level.high || s === 0) && <span className="w-7 text-[9px] font-mono text-sub/70 leading-none">{name(s)}</span>}
+          {(notes.length <= 8 || s === level.low || s === level.high || s === 0) && <span className="w-7 text-[10.5px] font-mono text-sub leading-none">{name(s)}</span>}
           <span className="flex-1 h-px bg-line ml-auto" />
         </div>
       ))}
@@ -282,20 +270,10 @@ function Roll({ level, name }: { level: GameLevel; name: (s: number) => string }
   )
 }
 
-function Fact({ icon, value, text }: { icon: ReactNode; value: string; text: string }) {
-  return (
-    <div className="py-2.5 flex items-center justify-center gap-2">
-      <span className="text-main">{icon}</span>
-      <span className="text-[12.5px] text-text font-medium tabular-nums">{value}</span>
-      <span className="text-[11px] text-sub">{text}</span>
-    </div>
-  )
-}
-
 function Cell({ title, value, strong, plain }: { title: string; value: string; strong?: boolean; plain?: boolean }) {
   return (
     <div className={cx(!plain && 'rounded-xl bg-sub-alt/60 py-1.5')}>
-      <div className="text-[9px] uppercase tracking-[0.14em] text-sub">{title}</div>
+      <div className="text-[11.5px] text-sub">{title}</div>
       <div className={cx('leading-tight font-semibold tabular-nums', strong ? 'text-[20px] text-text' : 'text-[15px] text-text/80')}>{value}</div>
     </div>
   )
@@ -556,5 +534,5 @@ function Lane({ run, startAt, bar, p, level, onHud, onEnd }: {
   }, [])
 
   // as tall as the screen allows, with the numbers above and below still in view
-  return <canvas ref={canvas} className="block w-full h-[calc(100dvh-250px)] min-h-[260px] max-h-[520px]" aria-label="notes to sing" />
+  return <canvas ref={canvas} className="block w-full h-[calc(var(--app-h)-250px)] sm:h-[calc(var(--app-h)-300px)] min-h-[220px] max-h-[520px]" aria-label="notes to sing" />
 }

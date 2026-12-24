@@ -2,14 +2,14 @@ import { signedIn } from '../auth/firebase'
 import { askSignIn } from '../state/signInAsk'
 import { Fragment, lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { early } from '../lib/staleBuild'
-import { ExternalLink, Link2, Play, Plus, Upload, X } from 'lucide-react'
+import { Link2, Play, Plus, Upload, X } from 'lucide-react'
 import { analyzer, type RequestBoard } from '../api/analyzer'
 import { useAuth } from '../auth/firebase'
 import { songLink, YOUTUBE_ONLY } from '../lib/songLinks'
 import { tidyTitle } from '../lib/titles'
 import { studio } from '../state/studio'
 import { Cover } from '../components/Cover'
-import { InfoTip, Pager, usePaged } from '../components/ui'
+import { Pager, usePaged } from '../components/ui'
 import { SingerName } from '../components/SingerName'
 import { navigate } from './router'
 import { noteRequested, notifications } from '../state/notifications'
@@ -100,7 +100,7 @@ export function ComingPage() {
         key: `helped:${songId}`,
         kind: 'helped',
         title: `Thank you! “${title}” is in Lemody`,
-        body: 'You analysed it for everyone — it’s in the song list of everyone who asked for it.',
+        body: 'It’s ready for everyone who asked for it.',
         songId: target || songId,
       })
     } catch (e) {
@@ -111,15 +111,7 @@ export function ComingPage() {
 
   return (
     <>
-      <div className="lead flex items-center gap-1.5 mb-4">
-        Songs people asked Lemody to add.
-        <InfoTip>
-          <div>They’re added within a week, or right now if you help.</div>
-          <div className="mt-2">
-            Got a good laptop or computer? Analyse your own copy of the song on it and it’s added for everyone who asked.
-          </div>
-        </InfoTip>
-      </div>
+      <p>Songs people asked for. New ones are added within a week.</p>
       <button type="button" onClick={() => (signedIn() ? setAsking(true) : askSignIn('request'))}
         className="not-prose mb-2 rounded-full bg-main text-bg text-[14px] font-medium px-5 h-10 inline-flex items-center gap-1.5 active:scale-[.98] transition-transform">
         <Plus size={16} /> Ask for a song
@@ -128,8 +120,8 @@ export function ComingPage() {
       {err && <p className="card">{err}</p>}
       {thanks && (
         <div className="card">
-          <div className="card-title">Thank you! 🎉</div>
-          <p><b>{thanks}</b> is in Lemody now, and in the song list of everyone who asked for it.</p>
+          <div className="card-title">Thank you!</div>
+          <p><b>{thanks}</b> is in Lemody now, for everyone who asked.</p>
         </div>
       )}
       {!board && !err && <RowsLoading />}
@@ -143,9 +135,9 @@ export function ComingPage() {
 
       {board && (
         <>
-          <h2>Waiting · {board.pending.length}</h2>
+          <h2>Waiting <span className="font-normal text-sub">{board.pending.length}</span></h2>
           {board.pending.length === 0 && (
-            <p>Nothing waiting — every song asked for is in. <a href="#ask" onClick={(e) => { e.preventDefault(); setAsking(true) }}>Ask for one</a>.</p>
+            <p>Every song asked for is in. <a href="#ask" onClick={(e) => { e.preventDefault(); setAsking(true) }}>Ask for one</a>.</p>
           )}
           <ul className="not-prose border-t border-line" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
             {waiting.items.map((r) => {
@@ -154,13 +146,12 @@ export function ComingPage() {
               return (
                 <li key={r.songId} className="border-b border-line py-2.5" style={{ margin: 0, padding: undefined }}>
                   <div className="flex items-center gap-3">
-                    <Cover id={r.songId} className="w-12 sm:w-14 shrink-0 rounded-lg" />
+                    <a href={r.url} target="_blank" rel="noopener noreferrer" title={`Open on ${site(r.url)}`} className="shrink-0"><Cover id={r.songId} className="w-12 sm:w-14 rounded-lg" /></a>
                     <span className="flex-1 min-w-0 leading-snug">
                       <span className="block text-text font-medium truncate text-[14px] sm:text-[15px]">{t.title || site(r.url)}</span>
                       {t.artist && <span className="block text-sub truncate text-[12px] sm:text-[13px]">{t.artist}</span>}
-                      <span className="block mt-0.5 text-[11.5px] sm:text-xs text-sub truncate">
-                        asked by <Who names={r.names} usernames={r.usernames} />{r.mine && <span className="text-main"> (you)</span>} · {ago(r.firstAt)} · {' '}
-                        <a href={r.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-0.5">{site(r.url)} <ExternalLink size={10} /></a>
+                      <span className="block mt-0.5 text-[12px] text-sub truncate">
+                        By <Who names={r.names} usernames={r.usernames} />{r.mine && <span className="text-main"> (you)</span>} · {ago(r.firstAt)}
                       </span>
                     </span>
                     {device?.ok && !here && (
@@ -170,14 +161,14 @@ export function ComingPage() {
                           picking.current = r.songId
                           pick.current?.click()
                         }}
-                        title="Add it for everyone now, from your own copy of the song"
-                        className="shrink-0 rounded-full text-[12px] font-medium px-3 h-8 flex items-center gap-1.5 disabled:opacity-40 bg-main/15 text-main hover:bg-main/25">
-                        <Upload size={13} /> Upload it
+                        title="Add it now from your own copy of the song"
+                        className="shrink-0 rounded-full text-[12px] font-medium px-3 h-8 flex items-center gap-1.5 disabled:opacity-40 surface text-text hover:border-main/40">
+                        <Upload size={13} /> Upload
                       </button>
                     )}
                   </div>
                   {here && running && (
-                    <Suspense fallback={<p className="text-sub text-xs mt-2">starting…</p>}>
+                    <Suspense fallback={<p className="text-sub text-[13px] mt-2">Starting…</p>}>
                       <DeviceRun url={running.src} serverSec={300}
                         onDone={(id) => void done(r.songId, t.title || 'The song', id)}
                         onCancel={() => setRunning(null)} />
@@ -191,7 +182,7 @@ export function ComingPage() {
 
           {board.added.length > 0 && (
             <>
-              <h2>Added this week · {board.added.length}</h2>
+              <h2>Added this week <span className="font-normal text-sub">{board.added.length}</span></h2>
               <ul className="not-prose border-t border-line" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
                 {added.items.map((r) => {
                   const t = tidyTitle(r.title ?? '', r.artist ?? '')
@@ -201,9 +192,9 @@ export function ComingPage() {
                       <span className="flex-1 min-w-0 leading-snug">
                         <span className="block text-text font-medium truncate text-[14px] sm:text-[15px]">{t.title || 'A song'}</span>
                         {t.artist && <span className="block text-sub truncate text-[12px] sm:text-[13px]">{t.artist}</span>}
-                        <span className="block mt-0.5 text-[11.5px] sm:text-xs text-sub truncate">
-                          asked by <Who names={r.names} usernames={r.usernames} /> · added {ago(r.doneAt)}
-                          {r.helper && <> by <Who names={[r.helper]} usernames={[r.helperUsername ?? null]} /> 💛</>}
+                        <span className="block mt-0.5 text-[12px] text-sub truncate">
+                          For <Who names={r.names} usernames={r.usernames} /> · added {ago(r.doneAt)}
+                          {r.helper && <> by <Who names={[r.helper]} usernames={[r.helperUsername ?? null]} /></>}
                         </span>
                       </span>
                       {r.target && (
@@ -271,7 +262,7 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
       style={keyboard ? { paddingBottom: keyboard } : undefined}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal aria-labelledby="ask-title"
-        className="not-prose modal-in sheet-in modal-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
+        className="not-prose modal-in sheet-in modal-card w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl shadow-2xl p-5 pb-[max(1.25rem,var(--safe-b))] sm:pb-5">
         <div className="flex items-center justify-between gap-3">
           <h3 id="ask-title" className="text-text text-base font-semibold tracking-tight">Ask for a song</h3>
           <button type="button" onClick={onClose} aria-label="close" className="w-8 h-8 rounded-full text-sub hover:text-text flex items-center justify-center"><X size={16} /></button>
@@ -279,8 +270,7 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
         {state.kind === 'done' ? (
           <>
             <p className="mt-2 text-[13px] text-sub leading-relaxed">
-              <span className="text-text font-medium">Got it.</span> <span className="text-text">{state.title}</span> is on the list. It’s added within a week —
-              then it’s in your songs, and everyone can sing it.
+              <span className="text-text">{state.title}</span> is on the list. We’ll add it within a week.
             </p>
             <div className="mt-4 flex gap-2">
               <button type="button" onClick={() => { setUrl(''); setState({ kind: 'idle' }) }} className="flex-1 h-10 rounded-full surface text-text text-[13px]">Ask for another</button>
@@ -289,7 +279,7 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
           </>
         ) : state.kind === 'ready' ? (
           <>
-            <p className="mt-2 text-[13px] text-sub leading-relaxed"><span className="text-text font-medium">Good news:</span> this song is already in Lemody.</p>
+            <p className="mt-2 text-[13px] text-sub leading-relaxed">This song is already in Lemody.</p>
             <button type="button" onClick={() => { onClose(); navigate('/'); void studio.loadAnalyzed(state.id) }}
               className="mt-4 w-full h-10 rounded-full bg-main text-bg text-[13px] font-medium flex items-center justify-center gap-1.5">
               <Play size={12} className="fill-current" /> Sing it now
@@ -297,21 +287,21 @@ export function AskDialog({ onClose, onAsked }: { onClose: () => void; onAsked: 
           </>
         ) : (
           <>
-            <p className="mt-1 text-[12.5px] text-sub leading-relaxed">Paste the song’s YouTube link (from the share button on YouTube).</p>
+            <p className="mt-1 text-[13px] text-sub">Paste the song’s YouTube link.</p>
             <form className="mt-3 flex gap-2" onSubmit={(e) => { e.preventDefault(); void send() }}>
               <span className="flex-1 min-w-0 flex items-center gap-2 rounded-xl surface px-3">
                 <Link2 size={15} className="text-sub shrink-0" />
                 <input ref={input} value={url} onChange={(e) => { setUrl(e.target.value); if (state.kind === 'error') setState({ kind: 'idle' }) }}
                   inputMode="url" autoComplete="off" spellCheck={false} placeholder="https://youtu.be/…"
-                  className="flex-1 min-w-0 h-11 bg-transparent text-[14px] text-text outline-none placeholder:text-sub/70" />
+                  className="flex-1 min-w-0 h-11 bg-transparent text-[16px] sm:text-[14px] text-text outline-none placeholder:text-sub/70" />
               </span>
               <button type="submit" disabled={!url.trim() || state.kind === 'sending'}
                 className="shrink-0 h-11 px-4 rounded-xl bg-main text-bg text-[13px] font-medium disabled:opacity-40">
                 {state.kind === 'sending' ? 'Sending…' : 'Send'}
               </button>
             </form>
-            {link?.kind === 'other' && state.kind !== 'error' && <p role="alert" className="mt-2 text-[12px] text-error">{YOUTUBE_ONLY}</p>}
-            {state.kind === 'error' && <p role="alert" className="mt-2 text-[12px] text-error">{state.message}</p>}
+            {link?.kind === 'other' && state.kind !== 'error' && <p role="alert" className="mt-2 text-[13px] text-error">{YOUTUBE_ONLY}</p>}
+            {state.kind === 'error' && <p role="alert" className="mt-2 text-[13px] text-error">{state.message}</p>}
           </>
         )}
       </div>

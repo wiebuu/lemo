@@ -7,13 +7,13 @@ import type { ReferenceNote, UserFrame } from './types'
 export type VoiceIssue = 'muted' | 'clipping' | 'silent' | 'noisy' | 'noise-behind' | 'quiet' | 'unclear'
 
 export const ISSUE_TEXT: Record<VoiceIssue, { title: string; hint: string }> = {
-  muted: { title: 'Your mic is muted', hint: 'Tap the mic button to unmute. Nothing you sing is counted while it’s muted.' },
-  clipping: { title: 'Too loud', hint: 'The mic is overloading. Move back a little or sing softer.' },
-  silent: { title: "Can't hear you", hint: "Sing up, or check your mic isn't muted or covered." },
-  noisy: { title: 'Too much background noise', hint: 'It drowns out your voice. Try a quieter spot, or move the mic closer to your mouth.' },
-  'noise-behind': { title: 'Background noise', hint: 'There’s a lot of noise behind you (fan, traffic, people, music). It can throw off your score — a quieter spot helps.' },
-  quiet: { title: 'Your voice is too quiet', hint: 'Sing a bit louder or bring the mic closer.' },
-  unclear: { title: "Your voice isn't coming through clearly", hint: 'Sing the notes out, a little less breathy.' },
+  muted: { title: 'Your mic is muted', hint: 'Tap the mic button to unmute.' },
+  clipping: { title: 'Too loud', hint: 'Move back a little or sing softer.' },
+  silent: { title: "Can't hear you", hint: 'Sing up, or check your mic.' },
+  noisy: { title: 'Too much background noise', hint: 'Move somewhere quieter, or bring the mic closer.' },
+  'noise-behind': { title: 'Background noise', hint: 'It can lower your score. A quieter spot helps.' },
+  quiet: { title: 'Your voice is too quiet', hint: 'Sing louder or bring the mic closer.' },
+  unclear: { title: 'Your voice isn’t clear', hint: 'Sing the notes out a little more.' },
 }
 
 export interface CoachInput {

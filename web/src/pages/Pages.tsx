@@ -64,7 +64,7 @@ export function SitePage({ path }: { path: string }) {
   }, [])
 
   const footer = (
-    <footer className="flex justify-center text-sub px-4 pt-3 pb-4 sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
+    <footer className="px-4 pt-6 pb-6 sm:pb-[max(1.25rem,env(safe-area-inset-bottom))] shrink-0">
       <SiteFooter />
     </footer>
   )
@@ -72,7 +72,7 @@ export function SitePage({ path }: { path: string }) {
     // the page covers the app at once (no fade of the whole screen); only its content fades in,
     // and the header and the places are the same ones, in the same place, as on the home screen —
     // so they never seem to load again or jump
-    <div className="fixed inset-0 z-[70] bg-bg flex flex-col">
+    <div className="fixed inset-x-0 top-0 h-(--app-h) z-[70] bg-bg flex flex-col">
       <div ref={scroller} data-page-scroller className="flex-1 min-h-0 overflow-y-auto overscroll-contain">
         <div className="min-h-full flex flex-col">
           <div className="sticky top-0 z-10 bg-bg/90 backdrop-blur px-4 sm:px-10 shrink-0">
@@ -93,7 +93,7 @@ export function SitePage({ path }: { path: string }) {
             ) : (
               <div className="text-center py-16">
                 <div className="text-5xl font-semibold text-text tracking-tight">404</div>
-                <p className="mt-3 text-sub text-sm">This page doesn't exist — maybe the link was mistyped.</p>
+                <p className="mt-3 text-sub text-sm">This page doesn’t exist.</p>
                 <a href="/" onClick={go} className="inline-block mt-6 rounded-full bg-main text-bg text-sm font-medium px-5 py-2">Go to Lemody</a>
               </div>
             )}

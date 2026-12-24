@@ -20,7 +20,7 @@ const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`
 /** @type {[string, string][]} */
 const HELP_FAQ = [
   ['Do I need to sign up?', 'No. Anyone can search a song and sing. Sign in with Google only if you want your songs, settings and scores saved to your account.'],
-  ['Do I need headphones?', 'Yes, please. Without them the song plays out of the speaker and back into the mic, and Lemody can end up hearing the singer on the recording instead of you. Wired headphones are best. Bluetooth works too after a quick latency calibration (Settings → sound → calibrate).'],
+  ['Do I need headphones?', 'Yes, please. Without them the song plays out of the speaker and back into the mic, and Lemody can end up hearing the singer on the recording instead of you. Wired headphones are best. Bluetooth works too after a quick calibration (Settings → Sound → Voice delay).'],
   ['The mic doesn’t work.', 'Allow microphone access when your browser asks. If you said no earlier, tap the lock or site-settings icon next to the address, allow the microphone, then reload. On iPhone, also check Settings → Safari → Microphone.'],
   ['It says there’s background noise.', 'A fan, traffic, a TV or people talking get picked up along with your voice and can pull your score down. A quieter room, or holding the phone closer to your mouth, fixes it.'],
   ['Why does a new song take a few minutes?', 'The first time a song is added, Lemody separates the voice from the music and works out the melody note by note. It takes about one and a half times the song’s length, and only happens once: after that the song opens instantly for everyone.'],
@@ -30,10 +30,10 @@ const HELP_FAQ = [
   ['Why does a YouTube video play now?', 'Because of copyright. While you sing, the music comes from the song’s own YouTube video. On a phone the video is above the graph; on a computer it’s behind it. If a video can’t be played on other sites, Lemody plays the song itself.'],
   ['Why can’t I turn the singer’s voice down?', 'While you practise, the sound is the song’s own video, where the voice and the music are one. On the results, where a karaoke version of the song exists, you hear your voice over the music alone.'],
   ['Which speeds can I practise at?', 'With a song that plays from its video: 0.5, 0.75, 1 and 1.25 times. The pitch stays the same.'],
-  ['Do I have to sing in the original key?', 'No. In the default “melody shape” mode you can sing in any key or octave; only the shape of the melody counts. Switch to “+ exact notes” in Settings → scoring to have the original notes checked too.'],
+  ['Do I have to sing in the original key?', 'No. In the default “melody shape” mode you can sing in any key or octave; only the shape of the melody counts. Switch to “Exact notes” in Settings → Scoring to have the original notes checked too.'],
   ['What do the scores mean?', 'Melody: how closely you follow the tune. In key: whether you sang in tune with the music. Rhythm: whether notes start and end on time. Steady: how steadily you hold notes. Tone and dynamics: how your loudness and expression follow the original. They’re a practice guide, not a verdict on your voice.'],
-  ['My voice line is a little behind the music.', 'That’s latency, common with Bluetooth. Run Settings → sound → calibrate once and it lines up.'],
-  ['The lyrics are wrong or out of time.', 'Open the lyrics editor (Edit lyrics above the song; on a phone it’s in the ⋯ menu) to search other sources, edit lines, or fix the timing. Your edits are saved to your account.'],
+  ['My voice line is a little behind the music.', 'That’s a delay, common with Bluetooth. Open Settings → Sound → Voice delay, press Calibrate once and it lines up.'],
+  ['The lyrics are wrong or out of time.', 'Open Lyrics above the song and choose Fix wrong lyrics to pick another version, edit the words, or paste your own. Your edits are saved to your account.'],
   ['What is the singing course?', 'More than sixty short lessons that teach you to hit a note and hold it in tune, one note at a time, the way a typing course adds one key at a time. Each lesson has four stages: meet the note, a drill where every note is played for you, practice where you ask for help only when stuck, and a test on your own. After the first notes come long notes, jumps, patterns, low notes, flats and sharps, and other scales and ragas. There’s also Note run, a game with endless levels where you sing each note as it comes. Open it from the practice button at the top, or go to <a href="/learn-to-sing">learn to sing</a>.'],
   ['Sa Re Ga or Do Re Mi?', 'Both, and more. The singing course writes notes the way you learned them: Do Re Mi (solfège), Sa Re Ga (sargam), C D E (note names) or 1 2 3 (numbers). Switch at any time; your progress stays.'],
   ['What is my home note?', 'The note the whole scale is built on (your Sa or Do). The first time you open the course, sing an easy “aah” and Lemody picks a home note that suits your voice. A low or high voice both fit. Change it any time from the note at the top of the course.'],
@@ -74,7 +74,7 @@ export const ARTICLES = [
 <li>Slow the song down without changing its pitch.</li>
 <li>Loop a single phrase until it sits right.</li>
 <li>Synced lyrics in their own script, in Hindi or Urdu script, or written in English letters for any language (Hinglish, romaji, …).</li>
-<li>A live coach that tells you when the mic can’t hear you, the room is noisy, or you’re too loud.</li>
+<li>Live hints when the mic can’t hear you, the room is noisy, or you’re too loud.</li>
 <li>Sing in any key or octave: by default only the shape of the melody counts.</li>
 <li>Hear yourself next to the original on any phrase, with breath marks to lean on.</li>
 <li>Lyrics that follow the singer’s own voice, a lyrics-only view you can pinch bigger, and a lyrics editor for fixes.</li>
@@ -104,7 +104,7 @@ export const ARTICLES = [
     kind: 'site',
     title: 'Help & questions',
     seoTitle: 'Help · Lemody singing app questions',
-    description: 'Answers to common Lemody questions: the singing course, headphones, microphone access, scores, sharing a challenge, your profile, latency, lyrics and browsers.',
+    description: 'Answers to common Lemody questions: the singing course, headphones, microphone access, scores, sharing a challenge, your profile, voice delay, lyrics and browsers.',
     faq: HELP_FAQ,
     html: `
 <p class="lead">Quick answers to the things people ask most.</p>

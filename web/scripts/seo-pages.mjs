@@ -80,7 +80,7 @@ function page({ path, title, description, h1, body, jsonld, type = 'website', no
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<meta name="theme-color" content="#111111">
+<meta name="theme-color" content="#111415">
 <meta property="og:site_name" content="Lemody">
 <meta property="og:type" content="${type}">
 <meta property="og:url" content="${url}">
@@ -96,7 +96,7 @@ function page({ path, title, description, h1, body, jsonld, type = 'website', no
 <meta name="twitter:image" content="${SITE}/og-image.jpg">
 ${jsonld ? `<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': [].concat(jsonld) }).replace(/</g, '\\u003c')}</script>` : ''}
 <style>
-:root{--bg:#111;--card:#1a1a1a;--text:#eee;--sub:#8a8a8a;--line:#262626}
+:root{--bg:#111415;--card:#1a1e1f;--text:#e2f1f3;--sub:#8a9b9f;--line:#23292a;--main:#5fd6c9;--main-2:#5aa9e8;color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .wrap{max-width:760px;margin:0 auto;padding:24px 16px 64px}
@@ -105,18 +105,20 @@ header{display:flex;align-items:center;justify-content:space-between;margin-bott
 .logo svg{width:36px;height:18px}
 nav a{color:var(--sub);text-decoration:none;font-size:14px;margin-left:16px}
 nav a:hover,a:hover{color:var(--text)}
+header nav{white-space:nowrap}
+@media(max-width:380px){header nav a{font-size:13px;margin-left:11px}.logo{font-size:18px;gap:8px}.logo svg{width:30px}}
 a{color:var(--text);text-underline-offset:3px}
 h1{font-size:clamp(28px,6vw,40px);line-height:1.15;letter-spacing:-.03em;margin:0 0 16px}
 h2{font-size:18px;margin:36px 0 10px;letter-spacing:-.01em}
-p,li{color:#cfcfcf}
+p,li{color:#c3d0d2}
 li{margin:6px 0}
 b{color:var(--text);font-weight:600}
 .lead{color:var(--text);font-size:18px;opacity:.92}
 .updated{color:var(--sub);font-size:13px}
 .by{color:var(--sub);margin:0 0 24px}
 .by a{color:var(--sub)}
-.cta,.button{display:inline-block;background:var(--text);color:var(--bg);text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;margin:8px 0 4px}
-.cta:hover,.button:hover{color:var(--bg);opacity:.9}
+.cta,.button{display:inline-block;background:linear-gradient(90deg,var(--main),var(--main-2));color:#0b1213;text-decoration:none;font-weight:600;padding:11px 22px;border-radius:999px;margin:8px 0 4px}
+.cta:hover,.button:hover{color:#0b1213;opacity:.9}
 .note{color:var(--sub);font-size:13px}
 .short{width:100%;max-width:300px;aspect-ratio:9/16;margin:12px 0;border-radius:14px;overflow:hidden;background:#000}
 .short iframe{width:100%;height:100%;border:0;display:block}
@@ -128,18 +130,20 @@ summary{cursor:pointer;font-weight:500;padding:14px 0;list-style:none}
 summary::-webkit-details-marker{display:none}
 details p{margin:0 0 14px}
 ul.songs,ul.guide-list{list-style:none;padding:0;margin:0;border-top:1px solid var(--line)}
-ul.songs li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;margin:0;border-bottom:1px solid var(--line)}
+ul.songs li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px;padding:10px 0;margin:0;border-bottom:1px solid var(--line);line-height:1.4}
 ul.songs li a,.guide-list a{text-decoration:none}
-ul.songs li a.sing,table.cmp a.sing{flex:none;align-self:center;background:var(--text);color:var(--bg);font-weight:600;font-size:13px;line-height:1;padding:7px 14px;border-radius:999px;margin-left:4px}
-ul.songs li a.sing:hover,table.cmp a.sing:hover{color:var(--bg);opacity:.9}
+ul.songs li a.sing,table.cmp a.sing{flex:none;align-self:center;background:var(--card);color:var(--text);font-weight:500;font-size:13px;line-height:1;padding:7px 14px;border-radius:999px;margin-left:4px}
+ul.songs li a.sing:hover,table.cmp a.sing:hover{background:var(--line)}
 table.cmp td.go{text-align:right;padding-right:0;white-space:nowrap}
-ul.songs li span{color:var(--sub);font-size:14px;text-align:right}
+ul.songs li a:first-child{overflow-wrap:anywhere}
+ul.songs li span{grid-column:1;grid-row:2;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+ul.songs li a.sing{grid-column:2;grid-row:1/span 2}
 .guide-list li{padding:12px 0;margin:0;border-bottom:1px solid var(--line)}
 .guide-list a{font-weight:600}
 .guide-list span{display:block;color:var(--sub);font-size:14px}
 .tags a{display:inline-block;margin:0 6px 8px 0;padding:4px 12px;border:1px solid var(--line);border-radius:999px;text-decoration:none;font-size:14px;color:var(--sub)}
 footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--sub);font-size:13px;line-height:2}
-footer a{color:var(--sub);margin-right:14px;text-decoration:none}
+footer a{color:var(--sub);margin-right:14px;text-decoration:none;display:inline-block}
 ul.songs li[hidden],.guide-list li[hidden]{display:none}
 .pager{display:flex;justify-content:center;align-items:center;gap:4px;margin:12px 0 4px;font-size:13px}
 .pager button{min-width:32px;height:32px;padding:0 6px;border:0;border-radius:999px;background:none;color:var(--sub);font:inherit;cursor:pointer}
@@ -155,6 +159,9 @@ table.facts th{color:var(--sub);font-weight:500;width:42%;padding-right:12px}
 table.cmp{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}
 table.cmp th,table.cmp td{text-align:left;padding:8px 6px 8px 0;border-bottom:1px solid var(--line)}
 table.cmp th{color:var(--sub);font-weight:500}
+table.cmp td:not(:first-child){white-space:nowrap}
+table.cmp td:first-child{overflow-wrap:anywhere}
+@media(max-width:480px){table.cmp{font-size:13px}table.cmp th,table.cmp td{padding-right:8px}table.cmp th:last-child,table.cmp td:last-child{padding-right:0}}
 table.cmp a{text-decoration:none}
 .lvl{display:inline-block;min-width:1.4em;text-align:center;border:1px solid var(--line);border-radius:999px;padding:0 7px;font-size:13px}
 #ck span{flex:1}#ck a{color:var(--sub)}
@@ -164,14 +171,14 @@ table.cmp a{text-decoration:none}
 <body>
 <div class="wrap">
 <header>
-<a class="logo" href="/"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 14 C7 14 8 5 13 5 S20 19 26 19 S33 8 38 8 S44 13 46 13" fill="none" stroke="#f0f0f0" stroke-width="2.6" stroke-linecap="round"/></svg>lemody</a>
+<a class="logo" href="/"><svg viewBox="0 0 48 24" aria-hidden="true"><path d="M2 14 C7 14 8 5 13 5 S20 19 26 19 S33 8 38 8 S44 13 46 13" fill="none" stroke="#5fd6c9" stroke-width="2.6" stroke-linecap="round"/></svg>lemody</a>
 <nav><a href="/songs">Songs</a><a href="/guides">Guides</a><a href="/">Open the app</a></nav>
 </header>
 <main>
 <h1>${h1}</h1>
 ${body}
 </main>
-<footer>${FOOTER.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('')}<br>© ${new Date().getFullYear()} Lemody · made by <a href="https://wiecodes.com/about">Wiecodes</a></footer>
+<footer>${FOOTER.map(([href, label]) => `<a href="${href}">${esc(label)}</a>`).join('')}<br>© ${new Date().getFullYear()} Lemody by <a href="https://wiecodes.com/about">Wiecodes</a></footer>
 </div>
 <div id="ck" hidden><span>Lemody uses cookies for sign-in. <a href="/privacy">Privacy</a></span><button type="button">OK</button></div>
 <script>
@@ -326,7 +333,7 @@ const aboutTable = (s, f) => {
 
 // ---- one page per song: what Lemody measured in its melody, and how to sing it
 const factsTable = (f) => `<table class="facts">${factRows(f).map(([k, v]) => `<tr><th>${esc(k)}</th><td>${esc(v)}</td></tr>`).join('')}</table>`
-const cmpTable = (list) => `<table class="cmp"><tr><th>Song</th><th>Range</th><th>Level</th><th>Tempo</th><th></th></tr>${list.map((x) => {
+const cmpTable = (list) => !list.some((x) => FACTS[x.id]) ? `<ul class="songs">${list.map(songLink).join('')}</ul>` : `<table class="cmp"><tr><th>Song</th><th>Range</th><th>Level</th><th>Tempo</th><th></th></tr>${list.map((x) => {
   const f = FACTS[x.id]
   return `<tr><td><a href="/sing/${x.slug}">${esc(x.title)}</a></td><td>${f ? `${noteName(f.low)}–${noteName(f.high)}` : '–'}</td><td>${f ? `<span class="lvl" title="${LEVELS[f.level - 1]}">${f.level}</span>` : '–'}</td><td>${f?.tempo ? `${f.tempo} BPM` : '–'}</td><td class="go">${singBtn(x)}</td></tr>`
 }).join('')}</table>`
@@ -427,9 +434,9 @@ for (const a of artists.values()) {
     h1: `Sing ${esc(a.name)} songs · karaoke with lyrics`,
     body: `<p class="by">${a.songs.length} song${a.songs.length > 1 ? 's' : ''} on Lemody</p>
 ${fs.length >= 2 ? `<p>Across these songs, ${esc(a.name)}'s melodies on Lemody span ${spanWords(hi - lo)}, from ${noteName(lo)} to ${noteName(hi)}, with an average difficulty of ${avgLevel.toFixed(1)} out of 5. The easiest to start with is <a href="/sing/${easiest.slug}">${esc(easiest.title)}</a> (${LEVELS[FACTS[easiest.id].level - 1]}); the hardest is <a href="/sing/${hardest.slug}">${esc(hardest.title)}</a> (${LEVELS[FACTS[hardest.id].level - 1]}, up to ${noteName(FACTS[hardest.id].top)}).</p>` : `<p>Pick a song and sing along: the lyrics scroll with the music and your voice is drawn live on the original melody.</p>`}
-<h2>Songs, from easiest to hardest</h2>
+<h2>${fs.length ? 'Songs, from easiest to hardest' : 'Songs'}</h2>
 ${cmpTable([...a.songs].sort((x, y) => (FACTS[x.id]?.score ?? 99) - (FACTS[y.id]?.score ?? 99)))}
-<p class="note">Level 1 is easy, 5 is hard, measured against every song on Lemody. Not sure what your range is? <a href="/guides/find-your-vocal-range">Find your vocal range</a>.</p>
+<p class="note">${fs.length ? 'Level 1 is easy, 5 is hard, measured against every song on Lemody. ' : ''}Not sure what your range is? <a href="/guides/find-your-vocal-range">Find your vocal range</a>.</p>
 ${faqHtml(`${a.name} karaoke: questions people ask`, artistFaq(a, fs, easiest, hardest, lo, hi))}`,
     jsonld: [{ '@type': 'MusicGroup', name: a.name, url: `${SITE}/artists/${a.slug}` }, crumbs(['Songs', '/songs'], [a.name, `/artists/${a.slug}`]), faqLd(artistFaq(a, fs, easiest, hardest, lo, hi))],
   }))

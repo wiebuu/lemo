@@ -2,66 +2,39 @@ import { useEffect, type CSSProperties, type RefObject } from 'react'
 import { ALargeSmall, Captions, ChartSpline } from 'lucide-react'
 import { LYRICS_SCALE } from '../state/persist'
 import { studio } from '../state/studio'
-import { Tool, TOOL, TOOL_BOX } from './ConfigBar'
-import { cx, Menu, MenuLabel, Tip, useStudio } from './ui'
+import { Tip, useStudio } from './ui'
 
 const clampScale = (v: number) => Math.round(Math.min(LYRICS_SCALE.max, Math.max(LYRICS_SCALE.min, v)) * 100) / 100
 const pct = (v: number) => `${Math.round(v * 100)}%`
 
-/**
- * How the stage looks: lyrics size, and graph ⇄ lyrics only. Its own pill beside the
- * settings bar before and after singing; round icons beside ✕ on the results.
- */
-export function ViewControls({ round }: { /** results row: round icon buttons like its neighbours */ round?: boolean }) {
-  const s = useStudio()
-  const lyricsOnly = s.settings.lyricsOnly
-  // lyrics only: captions (the lyrics on their own); back to the graph: the melody line
-  const ToggleIcon = lyricsOnly ? ChartSpline : Captions
-  const toggle = (
-    <Tip className={round ? undefined : TOOL_BOX} tip={lyricsOnly ? 'Show the graph again' : 'Lyrics only — hide the graph (it keeps listening)'}>
+/** On the results: the graph, or the lyrics on their own. */
+export function StageToggle() {
+  const lyricsOnly = useStudio().settings.lyricsOnly
+  const Icon = lyricsOnly ? ChartSpline : Captions
+  return (
+    <Tip tip={lyricsOnly ? 'Show the graph' : 'Lyrics only'}>
       <button type="button" aria-pressed={lyricsOnly} aria-label={lyricsOnly ? 'show the graph' : 'lyrics only'}
         onClick={() => studio.updateSettings({ lyricsOnly: !lyricsOnly })}
-        className={round
-          ? 'w-9 h-9 rounded-full flex items-center justify-center text-sub hover:text-text hover:bg-sub-alt transition-colors'
-          : cx(TOOL, 'text-sub hover:text-text transition-colors')}>
-        {round ? <ToggleIcon size={17} /> : <Tool icon={<ToggleIcon size={16} />} name={lyricsOnly ? 'Graph' : 'Lyrics'} />}
+        className="w-9 h-9 rounded-full flex items-center justify-center text-sub hover:text-text hover:bg-sub-alt transition-colors">
+        <Icon size={18} />
       </button>
     </Tip>
   )
-  const size = (
-    <Menu tip={`Lyrics size · ${pct(s.settings.lyricsScale)} — or pinch the lyrics (⌘ / ctrl + scroll on a computer)`}
-      className={TOOL_BOX} buttonClassName={TOOL} button={<Tool icon={<ALargeSmall size={18} />} name="Text" />}>
-      <LyricsSize />
-    </Menu>
-  )
-  // results row: just the graph / lyrics toggle, beside ✕ (the size is a pinch away, and in the pill before singing)
-  if (round) return <>{toggle}</>
-  return <>{size}{toggle}</>
 }
 
-function LyricsSize() {
-  const s = useStudio()
-  const v = s.settings.lyricsScale
+/** The lyrics' size (or: pinch them). */
+export function LyricsSize() {
+  const v = useStudio().settings.lyricsScale
   const fill = ((v - LYRICS_SCALE.min) / (LYRICS_SCALE.max - LYRICS_SCALE.min)) * 100
   return (
-    <div>
-      <MenuLabel>lyrics size</MenuLabel>
-      <div className="flex items-baseline justify-center pt-1 pb-2">
-        <span className="text-2xl font-medium tabular-nums text-text">{pct(v)}</span>
-      </div>
-      <div className="px-1 flex items-center gap-2">
-        <ALargeSmall size={12} className="text-sub shrink-0" />
-        <input type="range" min={LYRICS_SCALE.min} max={LYRICS_SCALE.max} step={LYRICS_SCALE.step} value={v} aria-label="lyrics size"
-          className="speed-range w-full" style={{ '--fill': `${fill}%` } as CSSProperties}
-          onChange={(e) => studio.updateSettings({ lyricsScale: clampScale(Number(e.target.value)) })} />
-        <ALargeSmall size={17} className="text-sub shrink-0" />
-      </div>
-      <div className="flex px-1 mt-2">
-        <button type="button" disabled={v === 1} onClick={() => studio.updateSettings({ lyricsScale: 1 })}
-          className={cx('flex-1 h-7 rounded-md text-[11px] transition-colors', v === 1 ? 'text-sub/50' : 'text-sub hover:text-text hover:bg-bg/40')}>
-          normal size
-        </button>
-      </div>
+    <div className="px-2 flex items-center gap-2.5 h-9">
+      <ALargeSmall size={14} className="text-sub shrink-0" />
+      <input type="range" min={LYRICS_SCALE.min} max={LYRICS_SCALE.max} step={LYRICS_SCALE.step} value={v} aria-label="lyrics size"
+        className="speed-range flex-1 min-w-0" style={{ '--fill': `${fill}%` } as CSSProperties}
+        onChange={(e) => studio.updateSettings({ lyricsScale: clampScale(Number(e.target.value)) })} />
+      <ALargeSmall size={20} className="text-sub shrink-0" />
+      <button type="button" disabled={v === 1} onClick={() => studio.updateSettings({ lyricsScale: 1 })} aria-label="normal size"
+        className="w-10 text-right text-[12.5px] tabular-nums text-text">{pct(v)}</button>
     </div>
   )
 }

@@ -27,7 +27,7 @@ export function VoiceFxPanel({ onClose }: { onClose: () => void }) {
       aria-label="voice effects"
       className={cx(
         'sheet-in modal-card fixed z-40 flex flex-col shadow-2xl',
-        'inset-x-0 bottom-0 rounded-t-2xl max-h-[62dvh] pb-[env(safe-area-inset-bottom)]',
+        'inset-x-0 bottom-0 rounded-t-2xl max-h-[62dvh] pb-(--safe-b)',
         'sm:inset-x-auto sm:right-5 sm:top-20 sm:bottom-auto sm:w-72 sm:rounded-2xl sm:max-h-[calc(100dvh-7rem)] sm:pb-0',
       )}
     >

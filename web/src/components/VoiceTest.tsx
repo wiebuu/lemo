@@ -3,7 +3,7 @@
 // a step lower each time until you can't, then a step higher. About a minute.
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUp, AudioLines, ListMusic, Mic, MoveVertical, Volume2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Mic, Volume2 } from 'lucide-react'
 import { median, midiToNoteName } from '../lib/music'
 import { rangeFrom, type VoiceRange } from '../lib/voice'
 import { VoiceIO } from '../practice/trainer'
@@ -120,29 +120,19 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
   }, [voice, stage, target, ask, giveUp])
 
   const s = st.current
-  const steps = s.matched.length
   if (stage === 'intro') {
     return (
       <div className="text-center max-w-sm mx-auto">
         <div className="mx-auto w-14 h-14 rounded-2xl bg-main/10 text-main flex items-center justify-center"><Mic size={22} /></div>
         <h2 className="!mt-5 !mb-0 !text-[25px] sm:!text-[30px] font-semibold tracking-tight text-text">Find your voice</h2>
-        <p className="!mt-2 !mb-0 text-[14px] sm:text-sm text-sub leading-relaxed">
-          Hum an easy note, then sing back each note you hear: a little lower each time, then a little higher. It takes about a minute.
-          Only sing what feels comfortable, no straining.
+        <p className="!mt-2 !mb-0 text-[14.5px] text-sub leading-relaxed">
+          Sing back a few notes to get your voice type, your range and the songs that suit you. It takes about a minute.
         </p>
         <button type="button" onClick={() => void start()} disabled={mic === 'starting'}
           className="mt-6 h-12 px-7 rounded-full bg-main text-bg text-[15px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-60">
           {mic === 'starting' ? 'Starting the mic…' : 'Start the test'}
         </button>
-        {mic !== 'off' && mic !== 'starting' && <p className="mt-3 text-[12px] text-error">{mic}</p>}
-        <ul className="!mt-9 !p-0 grid gap-2.5 text-left">
-          {([[AudioLines, 'Your voice type', 'From bass to soprano'], [MoveVertical, 'Your range', 'The lowest and highest notes that feel easy'], [ListMusic, 'Songs that fit you', 'Picked from every song in Lemody']] as const).map(([Icon, title, text]) => (
-            <li key={title} className="!m-0 !px-4 flex items-center gap-3.5 rounded-2xl border border-line py-3">
-              <Icon size={18} className="text-main shrink-0" />
-              <span className="leading-snug"><span className="block text-[14px] font-medium text-text">{title}</span><span className="block text-[12.5px] text-sub">{text}</span></span>
-            </li>
-          ))}
-        </ul>
+        {mic !== 'off' && mic !== 'starting' && <p className="mt-3 text-[13px] text-error">{mic}</p>}
       </div>
     )
   }
@@ -152,14 +142,14 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
   const progress = Math.min(1, s.held / (easy ? 2 : HOLD))
   return (
     <div className="text-center max-w-sm mx-auto">
-      <p className="text-[11px] uppercase tracking-[0.14em] text-sub">
-        {easy ? 'Step 1 of 3' : stage === 'down' ? 'Step 2 of 3 · going lower' : 'Step 3 of 3 · going higher'}
+      <p className="text-[13px] text-sub tabular-nums">
+        {easy ? 'Step 1 of 3' : stage === 'down' ? 'Step 2 of 3' : 'Step 3 of 3'}
       </p>
       <h2 className="mt-1.5 text-[20px] sm:text-2xl font-semibold tracking-tight text-text">
-        {easy ? 'Hum an easy “aah”' : 'Sing this note back'}
+        {easy ? 'Hum an easy “aah”' : stage === 'down' ? 'Sing it back, going lower' : 'Sing it back, going higher'}
       </h2>
-      <p className="mt-1 text-[13px] text-sub">
-        {easy ? 'The note you’d hum without thinking. Hold it for two seconds.' : 'Bring the line onto the band and hold it. Only as far as feels comfortable: if it strains, tap “Can’t reach it”.'}
+      <p className="mt-1 text-[14px] text-sub">
+        {easy ? 'Any comfortable note. Hold it for two seconds.' : 'Bring your line onto the band and hold it. Don’t strain.'}
       </p>
       <div className="mt-5 flex items-end justify-center gap-3">
         {easy ? (
@@ -167,8 +157,8 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
         ) : (
           <>
             <span className="text-[30px] leading-none font-semibold text-text font-mono">{midiToNoteName(target)}</span>
-            <span className={cx('text-[12px] font-mono pb-0.5', near ? 'text-main' : 'text-sub')}>
-              {s.midi === null ? 'listening' : near ? 'on it, hold' : s.midi < target ? 'go higher' : 'go lower'}
+            <span className={cx('text-[13px] pb-0.5', near ? 'text-main' : 'text-sub')}>
+              {s.midi === null ? 'Listening' : near ? 'Hold it' : s.midi < target ? 'Go higher' : 'Go lower'}
             </span>
           </>
         )}
@@ -181,15 +171,14 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
         <>
           <div className="mt-5 flex items-center justify-center gap-2">
             <button type="button" onClick={() => { st.current.since = performance.now() / 1000 + 1.1; voice.play(target, 1) }}
-              className="h-9 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
+              className="h-10 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
               <Volume2 size={13} /> Hear it again
             </button>
             <button type="button" onClick={giveUp}
-              className="h-9 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
+              className="h-10 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
               {stage === 'down' ? <ArrowDown size={13} /> : <ArrowUp size={13} />} Can’t reach it
             </button>
           </div>
-          <p className="mt-4 text-[12px] text-sub tabular-nums">{steps} {steps === 1 ? 'note' : 'notes'} sung back so far</p>
         </>
       )}
     </div>

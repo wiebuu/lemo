@@ -6,6 +6,7 @@ import { tidyTitle } from '../lib/titles'
 import { navigate } from '../pages/router'
 import { LetterAvatar } from './LetterAvatar'
 import { levelOf, LEVELS } from './levels'
+import { shownName } from './SingerName'
 import { cx } from './ui'
 
 /** The start page's glance at the leaderboard: who leads each difficulty today (computers only: a phone has no room). */
@@ -22,8 +23,8 @@ export function Leaders({ className }: { className?: string }) {
   }, [ready])
   return (
     <section aria-label="today’s leaders" className={cx('rounded-2xl surface p-2', className)}>
-      <button type="button" onClick={() => navigate('/top')} className="group w-full flex items-center gap-2 px-2 pt-1 pb-1.5 text-[13px] font-medium text-text">
-        <Crown size={14} className="text-main" /> Today’s leaders
+      <button type="button" onClick={() => navigate('/top')} className="group w-full flex items-center gap-2 px-2 pt-1 pb-1.5 text-[14px] font-medium text-text">
+        <Crown size={15} className="text-main" /> Today’s leaders
         <span className="flex-1" />
         <span className="flex items-center text-[12px] font-normal text-sub group-hover:text-text">See all <ChevronRight size={13} /></span>
       </button>
@@ -36,12 +37,12 @@ export function Leaders({ className }: { className?: string }) {
               : e?.username ? <LetterAvatar name={e.name} className="w-7 h-7" />
                 : <span className="w-7 h-7 rounded-full border border-line text-sub flex items-center justify-center"><MicVocal size={12} /></span>}
             <span className="min-w-0 leading-tight">
-              <span className="block text-[13px] text-text truncate">{e ? e.name : entries ? 'Nobody yet' : '…'}</span>
-              <span className="block text-[11px] text-sub truncate">{e ? tidyTitle(e.title ?? '', e.artist ?? '').title || 'a song' : entries ? 'the first take leads' : '\u00a0'}</span>
+              <span className="block text-[13px] text-text truncate">{e ? shownName(e.name) : entries ? 'Nobody yet' : '…'}</span>
+              <span className="block text-[12px] text-sub truncate">{e ? tidyTitle(e.title ?? '', e.artist ?? '').title || 'A song' : entries ? '\u00a0' : '\u00a0'}</span>
             </span>
             <span className="text-right leading-tight">
-              <span className="block text-[13px] text-main font-medium tabular-nums">{e ? `${(e.score * 100).toFixed(1)}%` : '–'}</span>
-              <span className="block text-[11px] text-sub capitalize">{name}</span>
+              <span className="block text-[13px] text-text font-medium tabular-nums">{e ? `${(e.score * 100).toFixed(1)}%` : '–'}</span>
+              <span className="block text-[12px] text-sub capitalize">{name}</span>
             </span>
           </button>
         )

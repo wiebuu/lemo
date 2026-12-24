@@ -36,7 +36,7 @@ const Grid = ({ names = true }: { names?: boolean }) => (
     {[30, 60, 90, 120].map((y, i) => (
       <g key={y}>
         <line x1={names ? 34 : 14} x2={W - 14} y1={y} y2={y} stroke="var(--text)" strokeOpacity=".06" />
-        {names && <text x={14} y={y + 3} fontSize="8" fill="var(--sub)" fontFamily="inherit">{['G4', 'E4', 'C4', 'A3'][i]}</text>}
+        {names && <text x={14} y={y + 3} fontSize="10" fill="var(--sub)" fontFamily="inherit">{['G4', 'E4', 'C4', 'A3'][i]}</text>}
       </g>
     ))}
   </g>
@@ -55,11 +55,11 @@ function GraphPic({ legend = true }: { legend?: boolean }) {
       <line x1="186" x2="186" y1="14" y2="146" stroke="var(--main)" strokeOpacity=".45" strokeWidth="1.5" />
       <circle cx="186" cy="52" r="5" fill="var(--main)" className="wl-pulse" />
       {legend && (
-        <g fontSize="9" fontFamily="inherit">
+        <g fontSize="10.5" fontFamily="inherit">
           <line x1="214" x2="228" y1="128" y2="128" stroke="var(--main)" strokeWidth="3" strokeLinecap="round" />
-          <text x="233" y="131" fill="var(--text)">you</text>
+          <text x="233" y="131" fill="var(--text)">You</text>
           <line x1="256" x2="270" y1="128" y2="128" stroke="var(--sub)" strokeWidth="3" strokeLinecap="round" />
-          <text x="275" y="131" fill="var(--text)">singer</text>
+          <text x="275" y="131" fill="var(--text)">Singer</text>
         </g>
       )}
     </Pic>
@@ -126,7 +126,7 @@ function MicPic() {
         <text x="160" y="72" fill="var(--main)">sing</text>
         <text x="198" y="72" fill="var(--text)">along</text>
         <text x="245" y="72" fill="var(--sub)">to</text>
-        <text x="160" y="98" fill="var(--sub)" fontSize="11" fontWeight="400">the lyrics follow the song</text>
+        <text x="160" y="98" fill="var(--sub)" fontSize="11" fontWeight="400">The lyrics follow the song</text>
       </g>
     </Pic>
   )
@@ -227,7 +227,7 @@ function TipsPic() {
         <rect x="68" y="56" width="18" height="34" rx="7" fill="var(--main)" stroke="none" />
       </g>
       <g fontFamily="inherit">
-        <text x="186" y="66" fontSize="12" fill="var(--text)" fontWeight="600">the mic hears you</text>
+        <text x="186" y="66" fontSize="12" fill="var(--text)" fontWeight="600">The mic hears you</text>
         <text x="186" y="84" fontSize="12" fill="var(--sub)">not the song</text>
         <path d="M188 104 l6 6 12 -13" stroke="var(--main)" strokeWidth="3" fill="none" strokeLinecap="round" className="wl-pop" style={{ animationDelay: '250ms' }} />
       </g>
@@ -252,55 +252,55 @@ function ProfilePic() {
 // ---- what's in the guide ---------------------------------------------------------------------
 
 interface Card { title: string; body: string; pic: ReactNode }
-interface Topic { id: string; title: string; blurb: string; icon: typeof Play; cards: Card[] }
+interface Topic { id: string; title: string; icon: typeof Play; cards: Card[] }
 
 const TOPICS: Topic[] = [
   {
-    id: 'how', title: 'How it works', blurb: 'Pick a song, sing, get a score', icon: Play,
+    id: 'how', title: 'How it works', icon: Play,
     cards: [
-      { title: 'Pick a song you love', pic: <SongsPic />, body: 'Over 6,000 songs in many languages. Tap ▷ on a song to watch 10 seconds of it, or tap its name to open it with its lyrics.' },
-      { title: 'The song plays from its video', pic: <VideoPic />, body: 'The music comes from the song’s own YouTube video. On a phone it sits above the graph, on a computer it fills the screen behind it. The lyrics run underneath.' },
-      { title: 'Sing along', pic: <MicPic />, body: 'Press Sing, let Lemody use your mic, and sing with the music. Lemody listens in your browser, with nothing to install. A take is only uploaded if it makes today’s top and you agreed to that.' },
-      { title: 'See how you did', pic: <ScorePic />, body: 'Every take gets a score, split into melody, key, rhythm, tone and more, so you know what to work on next. Press play on the results to hear yourself with the music.' },
+      { title: 'Pick a song you love', pic: <SongsPic />, body: 'Thousands of songs in many languages. Tap ▷ to watch 10 seconds, or tap the song to open it.' },
+      { title: 'The song plays from its video', pic: <VideoPic />, body: 'The music comes from the song’s own YouTube video, and the lyrics run underneath.' },
+      { title: 'Sing along', pic: <MicPic />, body: 'Press Sing, allow your mic, and sing with the music. A take is uploaded only if it makes today’s top and you agreed.' },
+      { title: 'See how you did', pic: <ScorePic />, body: 'Every take gets a score for melody, key, rhythm and more. Press play on the results to hear yourself with the music.' },
     ],
   },
   {
-    id: 'graph', title: 'Reading the graph', blurb: 'Your voice on the melody, live', icon: Activity,
+    id: 'graph', title: 'Reading the graph', icon: Activity,
     cards: [
       { title: 'Two lines: the singer and you', pic: <GraphPic />, body: 'The grey line is how the original singer sings it; your voice draws the coloured line as you sing. Higher on the graph is a higher note. Match the shape and you’re singing it right.' },
-      { title: 'Higher or lower?', pic: <HighLowPic />, body: 'Above the grey line, you’re sharp: sing a little lower. Below it, you’re flat: go higher. Any key or octave that suits your voice counts.' },
+      { title: 'Higher or lower?', pic: <HighLowPic />, body: 'Above the grey line, sing a little lower. Below it, go higher. Any key that suits your voice counts.' },
     ],
   },
   {
-    id: 'scores', title: 'Your scores', blurb: 'What each number means', icon: Gauge,
+    id: 'scores', title: 'Your scores', icon: Gauge,
     cards: [
       { title: 'More than one number', pic: <ScorePic />, body: 'Melody: did you follow the tune. In key: did you fit the music. Rhythm: did you come in on time. Steady: did long notes hold. Tap any score on the results to see where on the song it went up or down.' },
-      { title: 'Pick your difficulty', pic: <DifficultyPic />, body: 'Easy forgives a lot, normal is a fair test, strict wants every note close. Change it any time in the bar above the song: the button says which one is on.' },
+      { title: 'Pick your difficulty', pic: <DifficultyPic />, body: 'Easy forgives a lot, normal is a fair test, strict wants every note close. Change it in the bar above the song.' },
     ],
   },
   {
-    id: 'top', title: 'Leaderboard', blurb: 'Today’s best singers', icon: Crown,
+    id: 'top', title: 'Leaderboard', icon: Crown,
     cards: [
       { title: 'Make today’s top 100', pic: <PodiumPic />, body: 'Sing at least 10 seconds of a song: whatever you score, your take can land on today’s top. Easy, normal and strict each have their own top 100, and there are boards for the most practice today and of all time too.' },
     ],
   },
   {
-    id: 'course', title: 'Singing course', blurb: 'Learn to sing in tune, free', icon: GraduationCap,
+    id: 'course', title: 'Singing course', icon: GraduationCap,
     cards: [
-      { title: 'Learn one note at a time', pic: <CoursePic />, body: 'Short lessons teach you to find a note and hold it in tune, then to move between notes. Lemody plays each note, listens, and shows if you’re high or low until you land it.' },
+      { title: 'Learn one note at a time', pic: <CoursePic />, body: 'Lemody plays a note, listens, and shows if you’re high or low until you land it.' },
     ],
   },
   {
-    id: 'tips', title: 'Tips for a great take', blurb: 'Headphones and a quiet room', icon: Headphones,
+    id: 'tips', title: 'Tips for a great take', icon: Headphones,
     cards: [
-      { title: 'Headphones make it work', pic: <TipsPic />, body: 'With the song on your speaker, the mic hears it too and your line gets messy. Wired earphones are best; a quiet room and the phone close to your mouth help as well.' },
+      { title: 'Headphones make it work', pic: <TipsPic />, body: 'On a speaker, the mic hears the song too. Wired earphones are best, and a quiet room helps.' },
     ],
   },
 ]
 const PROFILE: Topic = {
-  id: 'profile', title: 'Your profile', blurb: 'Every test, your streak, your days', icon: User,
+  id: 'profile', title: 'Your profile', icon: User,
   cards: [
-    { title: 'Everything you sing, kept', pic: <ProfilePic />, body: 'Your profile shows each test you finish, your streak, the days you sang and how your scores are going. Add a bio and links, and others can find you on the leaderboard.' },
+    { title: 'Everything you sing, kept', pic: <ProfilePic />, body: 'Your profile shows each test you finish, the days you sang and how your scores are going.' },
   ],
 }
 
@@ -390,8 +390,8 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
       <div className="flex flex-col">
         <GraphPic legend={false} />
         <h2 className="mt-4 text-lg sm:text-xl font-semibold text-text tracking-tight">You’re ready</h2>
-        <p className="mt-1.5 text-[13px] sm:text-sm text-sub leading-relaxed">
-          Start with one everybody knows. Put your earphones in, press the mic, and sing along.
+        <p className="mt-1.5 text-[14px] text-sub leading-relaxed">
+          Put your earphones in and sing along.
         </p>
         <div className="mt-5 flex flex-col gap-2">
           {singButton}
@@ -401,7 +401,6 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
             </button>
           )}
         </div>
-        {!fresh && !signedIn() && <p className="mt-2.5 text-center text-[11px] text-sub">Free. Keeps every test, your streak, and puts your name on the leaderboard.</p>}
       </div>
     )
   } else if (card && at) {
@@ -410,9 +409,9 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
       <div className="flex flex-col">
         <div key={at.i} className="wl-in">
           {card.pic}
-          <div className="mt-4 flex items-center gap-1.5 text-[10.5px] uppercase tracking-wider text-main"><T.icon size={12} />{T.title}</div>
+          <div className="mt-4 text-[13px] text-sub">{T.title}</div>
           <h2 className="mt-1 text-lg sm:text-xl font-semibold text-text tracking-tight">{card.title}</h2>
-          <p className="mt-1.5 text-[13px] sm:text-sm text-sub leading-relaxed min-h-[4.5rem]">{card.body}</p>
+          <p className="mt-1.5 text-[14px] text-sub leading-relaxed min-h-[4.5rem]">{card.body}</p>
         </div>
         <div className="mt-4 flex items-center gap-3">
           <button type="button" onClick={() => (at.i ? setAt({ ...at, i: at.i - 1 }) : setAt(null))} aria-label="back"
@@ -434,20 +433,18 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
         <h2 className="mt-3 sm:mt-4 text-lg sm:text-2xl font-semibold text-text tracking-tight">
           {fresh ? `You’re in${name ? `, ${name}` : ''}` : 'Sing any song. See your voice.'}
         </h2>
-        <p className="mt-1.5 text-[13px] sm:text-sm text-sub leading-relaxed">
+        <p className="mt-1.5 text-[14px] text-sub leading-relaxed">
           {fresh
-            ? 'Your tests, streak and progress are saved from now on, on every device. Here’s what you can do.'
-            : 'Lemody draws your pitch live on the original singer’s melody, scores every take, and teaches you to sing in tune. Free, in your browser.'}
+            ? 'Your scores are saved from now on, on every device.'
+            : 'Your voice, drawn live on the original singer’s melody. Free, in your browser.'}
         </p>
-        <div className="mt-3 sm:mt-4 text-[10.5px] uppercase tracking-wider text-sub">or read about</div>
-        <div className="mt-2 grid sm:grid-cols-2 gap-1 sm:gap-1.5">
+        <div className="mt-4 grid sm:grid-cols-2 gap-1 sm:gap-1.5">
           {topics.map((t) => (
             <button key={t.id} type="button" onClick={() => setAt({ topics: [t], i: 0 })}
-              className="group flex items-center gap-2.5 sm:gap-3 rounded-xl bg-sub-alt/50 hover:bg-sub-alt px-2.5 sm:px-3 py-1.5 sm:py-2.5 text-left transition-colors">
-              <span className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full bg-main/15 text-main flex items-center justify-center"><t.icon size={14} /></span>
+              className="group flex items-center gap-2.5 sm:gap-3 rounded-xl bg-sub-alt/50 hover:bg-sub-alt px-2.5 sm:px-3 py-2 sm:py-2.5 text-left transition-colors">
+              <span className="w-7 h-7 sm:w-8 sm:h-8 shrink-0 rounded-full text-sub flex items-center justify-center"><t.icon size={14} /></span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[13px] text-text font-medium leading-tight">{t.title}</span>
-                <span className="block text-[11px] text-sub truncate">{t.blurb}</span>
+                <span className="block text-[13.5px] text-text font-medium leading-tight">{t.title}</span>
               </span>
               <ChevronRight size={15} className="text-sub group-hover:text-text shrink-0" />
             </button>
@@ -472,9 +469,9 @@ export function Welcome({ onClose, fresh, name }: { onClose: () => void; fresh?:
     <div data-page-dialog className="overlay-in fixed inset-0 z-[90] bg-black/60 backdrop-blur-[2px] flex items-end sm:items-center justify-center sm:p-6"
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div role="dialog" aria-modal aria-label="welcome to Lemody"
-        className="sheet-in modal-card relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94dvh] overflow-y-auto overscroll-contain px-4 sm:px-6 pt-4 sm:pt-6 pb-[max(1rem,env(safe-area-inset-bottom))] sm:pb-6">
+        className="sheet-in modal-card relative w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl max-h-[94dvh] overflow-y-auto overscroll-contain px-4 sm:px-6 pt-4 sm:pt-6 pb-[max(1rem,var(--safe-b))] sm:pb-6">
         <div className="flex items-center justify-between mb-3">
-          <span className="text-[11px] text-sub">{end ? 'All set' : at ? `${at.i + 1} of ${cards.length}` : fresh ? 'Welcome' : 'Welcome to Lemody'}</span>
+          <span className="text-[12.5px] text-sub tabular-nums">{end ? 'All set' : at ? `${at.i + 1} of ${cards.length}` : fresh ? 'Welcome' : 'Welcome to Lemody'}</span>
           <button type="button" onClick={onClose} aria-label="close" className="-mr-1 p-1.5 rounded-full text-sub hover:text-text hover:bg-sub-alt"><X size={16} /></button>
         </div>
         {body}

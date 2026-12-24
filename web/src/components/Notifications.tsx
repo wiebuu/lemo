@@ -98,7 +98,7 @@ export function NotificationBell({ className }: { className?: string }) {
           className={cx('pop-in fixed z-[90] rounded-2xl bg-sub-alt shadow-2xl flex flex-col max-h-[min(60vh,420px)] overflow-hidden', !pos.full && 'w-[19rem]')}
           style={{ right: pos.right, top: pos.top, left: pos.full ? 12 : undefined }}>
           {notes.length === 0 ? (
-            <p className="px-4 py-5 text-center text-[12px] text-sub">Nothing new yet</p>
+            <p className="px-4 py-5 text-center text-[13px] text-sub">Nothing new yet</p>
           ) : (
             <>
               <ul className="overflow-y-auto overscroll-contain p-1.5">
@@ -108,8 +108,8 @@ export function NotificationBell({ className }: { className?: string }) {
                       className="w-full text-left flex items-start gap-2.5 px-2.5 py-2 rounded-xl transition-colors hover:bg-bg/60">
                       <span className={cx('shrink-0 mt-[3px]', BAD.includes(n.kind) ? 'text-error' : n.read ? 'text-sub' : 'text-main')}>{ICON[n.kind](13)}</span>
                       <span className="flex-1 min-w-0">
-                        <span className={cx('block truncate text-[12.5px] leading-snug', n.read ? 'text-sub' : 'text-text')}>{n.title}</span>
-                        <span className="block truncate text-[11px] leading-snug text-sub/80">
+                        <span className={cx('block text-[13px] leading-snug', n.read ? 'text-sub' : 'text-text')}>{n.title}</span>
+                        <span className="block text-[12px] leading-snug text-sub mt-0.5">
                           {n.body ? `${n.body} · ` : ''}{ago(n.at)}
                         </span>
                       </span>
@@ -118,8 +118,8 @@ export function NotificationBell({ className }: { className?: string }) {
                 ))}
               </ul>
               <button type="button" onClick={() => { notifications.clear(); sfx.play('delete', { volume: 0.7 }) }}
-                className="self-center mb-2 mt-0.5 px-2 py-0.5 rounded-full text-[11px] text-sub/80 hover:text-text">
-                clear all
+                className="self-center mb-2 mt-0.5 px-3 h-8 rounded-full text-[12.5px] text-sub hover:text-text">
+                Clear all
               </button>
             </>
           )}
@@ -143,16 +143,16 @@ export function NotificationPopup() {
   return (
     <div role="status" aria-live="polite" key={n.id}
       className="note-in fixed z-[80] top-[max(0.75rem,env(safe-area-inset-top))] inset-x-0 mx-auto w-max max-w-[min(28rem,calc(100vw-1.5rem))]
-        flex items-center rounded-full bg-sub-alt shadow-xl text-[12px]">
+        flex items-center rounded-full bg-sub-alt shadow-xl text-[13px]">
       <button type="button" onClick={away} aria-label={`${n.title}. Tap to dismiss`}
-        className="min-w-0 flex items-center gap-2 pl-3 pr-3 py-1.5 text-left">
+        className="min-w-0 flex items-center gap-2 pl-3.5 pr-3.5 py-2 text-left">
         <span className={cx('shrink-0', BAD.includes(n.kind) ? 'text-error' : 'text-main')}>{ICON[n.kind](13)}</span>
         <span className="truncate text-text">{n.title}</span>
       </button>
       {go && (
         <button type="button" onClick={() => { act(n); notifications.dismissPopup(n.id) }}
-          className="shrink-0 pr-3.5 pl-1 py-1.5 text-main font-medium">
-          {n.songId ? 'sing' : 'open'}
+          className="shrink-0 pr-4 pl-0 py-2 text-main font-medium">
+          {n.songId ? 'Sing' : 'Open'}
         </button>
       )}
     </div>

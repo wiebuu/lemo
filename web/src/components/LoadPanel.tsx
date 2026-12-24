@@ -1,17 +1,16 @@
 import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { canPreview } from '../lib/previewVideo'
 import { early } from '../lib/staleBuild'
-import { ArrowDownWideNarrow, AudioLines, Check, MicVocal, HardDrive, Loader2, Play, Search, Trash2, Upload, X } from 'lucide-react'
+import { ArrowDownWideNarrow, Check, MicVocal, HardDrive, Loader2, Play, Search, Trash2, Upload, X } from 'lucide-react'
 import { ApiError, analyzer, type AnalyzerHealth, type CatalogItem, type FeaturedItem, type JobStage, type JobStatus, type SongRequest } from '../api/analyzer'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { askSignIn } from '../state/signInAsk'
 import { tidyTitle } from '../lib/titles'
 import { searchSongs } from '../lib/songSearch'
-import { countsLine, inLanguage, languageName, languagesIn, shortCount, SORTS, sortSongs, youtubeSearch, type SortOrder, type Counted, shuffled, visitSeed } from '../lib/library'
+import { inLanguage, languageName, languagesIn, shortCount, SORTS, sortSongs, youtubeSearch, type SortOrder, type Counted, shuffled, visitSeed } from '../lib/library'
 import { setCatalog as shareCatalog, useLikes } from '../state/library'
 import { cloudSongs, refreshCloudSongs } from '../state/cloud'
 import { events } from '../state/events'
-import { useAccentStroke } from './Brand'
 import { formatTime } from '../lib/music'
 import { SiteFooter } from '../pages/Footer'
 import { go, navigate } from '../pages/router'
@@ -28,8 +27,9 @@ import { FeaturedShelf } from './FeaturedShelf'
 import { Leaders } from './Leaders'
 import { shelfLanguages, visitorHome } from '../lib/region'
 import { LikeButton } from './Like'
-import { Plays, PreviewButton, useLyricHits, usePreview, withLyricHits } from './SongSearch'
+import { PreviewButton, useLyricHits, usePreview, withLyricHits } from './SongSearch'
 import { SongSearch } from './SongSearch'
+import { plainProblem } from './Problem'
 import { cx, Eq, Menu, MenuItem, Pager, Tip, usePaged, usePhone } from './ui'
 
 const STAGES: { id: JobStage; label: string }[] = [
@@ -279,12 +279,7 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
       />
 
       {!typing && !running && !choosing && (
-        <ul className="mt-3 px-1 flex flex-col gap-1.5 text-[12px] sm:text-[12.5px] text-sub leading-snug">
-          {device && (cantAnalyse
-            ? <li><span className="text-text/80">Adding songs</span> needs Chrome on a computer. Paste a YouTube link and we’ll add it for you.</li>
-            : <li><span className="text-text/80">Want it now?</span> Download the song as MP3 and upload it. Lyrics come automatically.</li>)}
-          <li><span className="text-text/80">Can’t find it?</span> Paste the song’s YouTube link and we add it within a week.</li>
-        </ul>
+        <p className="mt-3 px-1 text-[13px] text-sub">Can’t find a song? Paste its YouTube link and we’ll add it within a week.</p>
       )}
     </>
   )
@@ -321,21 +316,20 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
       {asked && (
         <div className="fade-in mt-4 surface rounded-2xl p-4 flex items-start justify-between gap-3">
           <div className="text-[13px] text-sub leading-relaxed">
-            <span className="text-text font-medium">Got it.</span> We’ll add <span className="text-text">{asked}</span> within a week —
-            it’ll show up in your songs, and everyone can sing it.{' '}
-            <a href="/coming" onClick={go} className="text-main underline underline-offset-2">See what’s coming</a>
+            We’ll add <span className="text-text">{asked}</span> within a week. It will be in your songs.{' '}
+            <a href="/coming" onClick={go} className="text-main underline underline-offset-2">See all requests</a>
           </div>
-          <button type="button" onClick={() => setAsked(null)} className="text-xs text-sub hover:text-text shrink-0">close</button>
+          <button type="button" onClick={() => setAsked(null)} className="text-[13px] text-sub hover:text-text shrink-0">Close</button>
         </div>
       )}
 
       {job && (
         <div className="mt-6 fade-in">
           <div className="flex items-center justify-between text-xs mb-2">
-            <span className="text-text truncate">{job.title ?? 'analysing'}</span>
+            <span className="text-text truncate">{job.title ?? 'Your song'}</span>
             {running && (
               <button type="button" className="text-sub hover:text-error" onClick={async () => setJob(await analyzer.cancel(job.id))}>
-                cancel
+                Cancel
               </button>
             )}
           </div>
@@ -351,7 +345,7 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
             <div className="h-full bg-main rounded-full transition-[width] duration-700 ease-out" style={{ width: `${Math.round(job.progress * 100)}%` }} />
           </div>
           <div className="flex items-baseline justify-between gap-3 text-xs mt-2">
-            <span className="text-sub truncate">{job.stage === 'cancelled' ? 'cancelled' : job.stage === 'queued' && job.ahead ? `waiting — ${job.ahead} song${job.ahead > 1 ? 's' : ''} ahead` : job.message}</span>
+            <span className="text-sub truncate">{job.stage === 'cancelled' ? 'Cancelled' : job.stage === 'queued' && job.ahead ? `Waiting for ${job.ahead} song${job.ahead > 1 ? 's' : ''} ahead` : job.message}</span>
             {running && (
               <span className="shrink-0 tabular-nums">
                 {job.stage !== 'queued' && <span className="text-text font-medium">{Math.round(job.progress * 100)}%</span>}
@@ -360,13 +354,13 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
             )}
           </div>
           {running && (
-            <p className="mt-2 text-[11px] text-sub">You can close Lemody: it keeps going.</p>
+            <p className="mt-2 text-[12.5px] text-sub">You can close Lemody, it keeps going.</p>
           )}
         </div>
       )}
 
       {full && <StorageFull {...full} onClose={() => setFull(null)} />}
-      {err && <div className="mt-4 text-xs text-error leading-relaxed">{err}</div>}
+      {err && <div role="alert" className="mt-4 text-[13px] text-error leading-relaxed">{plainProblem(err)}</div>}
 
       {(inline || !typing) && <SongList
         featured={featured}
@@ -387,7 +381,7 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
           void refresh()
         }}
       />}
-      {inline && <footer className="mt-auto pt-10 pb-5 flex justify-center text-sub text-[11px]"><SiteFooter /></footer>}
+      {inline && <footer className="mt-auto pt-10 pb-6"><SiteFooter /></footer>}
     </div>
     </div>
   )
@@ -489,7 +483,6 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   onRemove: (id: string) => void
 }) {
   const own = cloudSongs().map((it) => ({ ...it, full: it.title, ...tidyTitle(it.title, it.artist) }))
-  const plays = new Map(catalog.map((c) => [c.id, c.plays ?? 0]))
   const byId = useMemo(() => new Map(catalog.map((c) => [c.id, c])), [catalog])
   const preview = usePreview()
   useEffect(() => () => preview.stop(), [])
@@ -611,7 +604,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   // what the search looks through: your songs or liked ones on their tabs, else every song
   const findIn = show === 'mine' && own.length ? 'mine' : show === 'liked' && likedIds.length ? 'liked' : 'all'
   const findEvery = !!find.trim() && findIn === 'all' && show !== 'explore' // featured (or an empty tab): results from every song
-  const findLabel = findIn === 'mine' ? 'search your songs' : `search ${findIn === 'liked' ? 'liked' : 'every'}${shownLang ? ` ${languageName(shownLang)}` : ''} song${findIn === 'liked' ? 's' : ''}`
+  const findLabel = findIn === 'mine' ? 'Search your songs' : `Search ${findIn === 'liked' ? 'liked' : 'every'}${shownLang ? ` ${languageName(shownLang)}` : ''} song${findIn === 'liked' ? 's' : ''}`
   const hasBar = show !== 'mine' && langs.length > 0
   const closeFind = () => {
     setFind('')
@@ -625,12 +618,12 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
   return (
     <div ref={root} className={cx(!fill && 'mt-3 sm:mt-8')}>
       <div ref={bar} className={cx(fill && 'sticky top-0 z-10 -mx-2 px-2 pointer-events-none [&>*]:pointer-events-auto')}>
-      <div className="relative z-[1] flex items-center gap-2 h-11 text-[13.5px] sm:text-[14.5px] bg-bg">
+      <div className="relative z-[1] flex items-center gap-2 h-11 text-[14px] sm:text-[15px] bg-bg">
         {searching || find ? (
           <ListSearch value={find} onChange={setFind} label={findLabel} onClose={closeFind} />
         ) : (
           <>
-            <div className="shelf flex-1 min-w-0 flex items-center gap-4 sm:gap-6 overflow-x-auto">
+            <div className="shelf edge-fade flex-1 min-w-0 flex items-center gap-5 sm:gap-6 overflow-x-auto">
               {(featured.length > 0 || featuredLoading) && (
                 <>
                   {([['featured', 'featured'], ['foryou', 'for you'], ['explore', 'explore'], ['liked', `liked${likedIds.length ? ` · ${likedIds.length}` : ''}`],
@@ -638,12 +631,11 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
                     <button key={v} type="button" onClick={() => setTab(v)}
                       className={cx('relative pt-1.5 pb-2 whitespace-nowrap font-medium', show === v ? 'text-text' : 'text-sub hover:text-text')}>
                       <span className="block first-letter:uppercase">{label}</span>
-                      <span className={cx('absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-grad transition-opacity', show === v ? 'opacity-100' : 'opacity-0')} />
+                      <span className={cx('absolute left-0 right-0 bottom-0 h-[2px] rounded-full bg-main transition-opacity', show === v ? 'opacity-100' : 'opacity-0')} />
                     </button>
                   ))}
                 </>
               )}
-              {!phone && <span className="flex-1 h-px bg-line" />}
             </div>
             {/* the big search bar looks through every song: this one is for your own lists */}
             {(!fill || findIn !== 'all') && (
@@ -668,16 +660,15 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
         {show === 'foryou' && !findEvery ? (
           voice ? (
             <>
-              <button type="button" onClick={() => navigate('/voice')} className="mb-1 px-2 flex items-center gap-1.5 text-[11px] text-sub hover:text-text">
-                <MicVocal size={12} className="text-main" />
-                <span>for your voice: <span className="text-text">{voiceType(voice).name}</span> · {rangeText(voice.low, voice.high)} · take the test again</span>
+              <button type="button" onClick={() => navigate('/voice')} className="mb-1 px-2 h-8 flex items-center gap-1.5 text-[13px] text-sub hover:text-text">
+                <MicVocal size={14} /> {voiceType(voice).name}, {rangeText(voice.low, voice.high)}
               </button>
               <Explore songs={forYou} loading={!catalog.length} find="" lang={shownLang} sort="lemody" opening={opening} online={online} onOpen={onOpen} notes={fitNotes} />
             </>
           ) : (
             <div className="px-2 py-3 flex flex-col items-start gap-2">
-              <div className="text-[14px] text-text font-medium">Songs that fit your voice</div>
-              <div className="text-[12px] text-sub leading-relaxed max-w-md">A one-minute test: sing back a few notes and Lemody finds your voice type and the songs that sit best in it.</div>
+              <div className="text-[15px] text-text font-medium">Songs that fit your voice</div>
+              <div className="text-[13px] text-sub leading-relaxed max-w-md">Sing back a few notes, and Lemody finds the songs that suit you. It takes a minute.</div>
               <button type="button" onClick={() => navigate('/voice')}
                 className="mt-1 h-9 px-4 rounded-full bg-main text-bg text-[13px] font-medium inline-flex items-center gap-1.5 hover:opacity-90">
                 <MicVocal size={14} /> Find your voice
@@ -690,13 +681,13 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
           likedSongs.length || find ? (
             <Explore songs={likedSongs} loading={false} find={find} lang={shownLang} sort={sort} opening={opening} online={online} onOpen={onOpen} />
           ) : (
-            <div className="text-xs text-sub py-2 px-2 leading-relaxed">
+            <div className="text-[13px] text-sub py-2 px-2 leading-relaxed">
               {!signedIn() ? (
-                <><button type="button" onClick={() => void signInWithGoogle()} className="text-main underline underline-offset-2">sign in</button>, then tap ♥ on a song to keep it here.</>
+                <><button type="button" onClick={() => void signInWithGoogle()} className="text-main underline underline-offset-2">Sign in</button> to keep the songs you like here.</>
               ) : likedIds.length && shownLang ? (
-                <>no {languageName(shownLang)} songs among the ones you liked. <button type="button" onClick={() => pick({ lang: null })} className="text-main underline underline-offset-2">show all</button></>
+                <>No {languageName(shownLang)} songs among the ones you like. <button type="button" onClick={() => pick({ lang: null })} className="text-main underline underline-offset-2">Show all</button></>
               ) : (
-                'tap ♥ on any song to keep it here — on every device you sign in on.'
+                'Tap the heart on a song to keep it here.'
               )}
             </div>
           )
@@ -707,20 +698,20 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
             {shelves.filter((g) => g.items.length).map((g, i) => (
               // the first shelf is where the tour starts
               <div key={g.id} data-tour={i === 0 ? 'featured' : undefined}>
-                <FeaturedShelf label={g.label} items={g.items} counts={byId} opening={opening} preview={preview} onOpen={(id) => { preview.stop(); onOpen(id) }}
+                <FeaturedShelf label={g.label} items={g.items} opening={opening} preview={preview} onOpen={(id) => { preview.stop(); onOpen(id) }}
                   onAll={() => { preview.stop(); pick({ lang: g.id }); setTab('explore') }} />
               </div>
             ))}
             {!shelves.some((g) => g.items.length) && shownLang && (
-              <div className="text-xs text-sub py-2 px-2">
-                no featured {languageName(shownLang)} songs —{' '}
-                <button type="button" onClick={() => setTab('explore')} className="text-main underline underline-offset-2">see the most sung in explore</button>
+              <div className="text-[13px] text-sub py-2 px-2">
+                No featured {languageName(shownLang)} songs.{' '}
+                <button type="button" onClick={() => setTab('explore')} className="text-main underline underline-offset-2">See all of them</button>
               </div>
             )}
             {online && canPrepare && idle && (
               <Tip tip="Prepares them one at a time in the background.">
                 <button type="button" onClick={() => onPrepare(true)} className="mt-3 px-2 text-xs text-sub hover:text-main">
-                  {`prepare the ${waiting.length} songs that aren\u2019t ready →`}
+                  {`Prepare the ${waiting.length} songs that aren\u2019t ready`}
                 </button>
               </Tip>
             )}
@@ -730,11 +721,11 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
           <ol className="grid grid-cols-1 lg:grid-cols-2 lg:gap-x-8">
             {minePage.items.map((row) => row.kind === 'request' ? ((r) => (
               <li key={r.songId} className="group grid grid-cols-[1.4rem_auto_minmax(0,1fr)_auto_auto] items-center gap-2.5 px-2 py-1.5 rounded-xl">
-                <span className="text-[11px] text-sub">··</span>
+                <span />
                 <Cover id={r.songId} className="w-11 rounded-lg opacity-60" />
-                <span className="min-w-0 truncate text-[14px] text-sub" title={r.title ?? ''}>{r.title ?? 'requested song'}</span>
-                <span className="text-[11px] text-main">requested · within a week</span>
-                <Tip tip="cancel this request" className="self-center flex">
+                <span className="min-w-0 truncate text-[14px] text-sub" title={r.title ?? ''}>{r.title ?? 'Requested song'}</span>
+                <span className="text-[12px] text-sub">Requested</span>
+                <Tip tip="Cancel this request" className="self-center flex">
                   <button type="button" aria-label="cancel this request" onClick={() => onCancelRequest(r.songId)}
                     className="flex items-center justify-center text-sub hover:text-error p-1 -m-1 [@media(hover:hover)]:opacity-0 group-hover:opacity-100 focus-visible:opacity-100">
                     <X size={13} />
@@ -745,7 +736,7 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
               <Fragment key={it.id}>
               {it.line && !(n > 0 && ownShown[n - 1]?.line) && <FromLyrics />}
               <li className="track group grid grid-cols-[1.4rem_auto_minmax(0,1fr)_auto_auto] items-center gap-2.5 px-2 py-1.5 rounded-xl">
-                <span className="text-[11px] text-sub tabular-nums">{String(n + 1).padStart(2, '0')}</span>
+                <span className="text-right text-[12px] text-sub tabular-nums">{n + 1}</span>
                 <Cover id={it.id} className="w-11 rounded-lg" />
                 <button
                   type="button"
@@ -755,14 +746,13 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
                   onClick={() => (it.id.startsWith('yt-') ? onFetch(it.id) : onOpen(it.id))}
                 >
                   <span className="text-[14px] font-medium text-text group-hover:text-main">{it.title}</span>
-                  {it.artist && <span className="text-[11px] text-sub ml-2">{it.artist}</span>}
-                  <Plays n={plays.get(it.id)} />
+                  {it.artist && <span className="block text-[12px] text-sub truncate">{it.artist}</span>}
                   {it.line && <span className="block text-[12px] text-sub italic truncate">“{it.line}”</span>}
                 </button>
                 <span className="text-[11px] text-sub tabular-nums">
                   {opening === it.id ? <span className="flex items-center gap-1 text-main"><Loader2 size={11} className="animate-spin" />opening</span> : formatTime(it.duration)}
                 </span>
-                <Tip tip="remove from your songs (it stays in Lemody for everyone)" className="self-center flex">
+                <Tip tip="Remove from your songs" className="self-center flex">
                   <button
                     type="button"
                     aria-label="remove from your songs"
@@ -775,12 +765,12 @@ function SongList({ featured, catalog, online, canPrepare, requests, onCancelReq
               </li>
               </Fragment>
             ))(row.it, row.n))}
-            {find.trim() && !ownShown.length && <li className="px-2 py-2 text-xs text-sub">{ownLyrics.pending ? 'looking in the lyrics…' : `none of your songs match “${find.trim()}”`}</li>}
+            {find.trim() && !ownShown.length && <li className="px-2 py-2 text-xs text-sub">{ownLyrics.pending ? 'Looking in the lyrics…' : `None of your songs match “${find.trim()}”`}</li>}
           </ol>
           <Pager at={minePage.at} pages={minePage.pages} onPage={minePage.go} />
           </>
         ) : (
-          <div className="text-xs text-sub py-2 px-2">songs you open or add show up here — on every device you sign in on. nothing is stored on your phone.</div>
+          <div className="text-[13px] text-sub py-2 px-2">Songs you open or add show up here.</div>
         )}
       </div>
     </div>
@@ -811,12 +801,9 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
   if (loading) return <SkeletonRows />
   if (!ranked.length && lyrics.pending) return <LyricsLooking />
   if (!ranked.length) return (
-    <div className="text-xs text-sub py-2 px-2 leading-relaxed">
-      {q ? <>no {lang ? `${languageName(lang)} ` : ''}song matches “{q}”. </> : <>no {lang ? `${languageName(lang)} ` : ''}songs here yet. </>}
-      {q && (
-        <><a href={youtubeSearch(q)} target="_blank" rel="noreferrer" className="text-main underline underline-offset-2">search on YouTube ↗</a>
-          {' '}— then paste the song’s YouTube link in “search or add a song” to add it.</>
-      )}
+    <div className="text-[13px] text-sub py-2 px-2 leading-relaxed">
+      {q ? <>No {lang ? `${languageName(lang)} ` : ''}song matches “{q}”. </> : <>No {lang ? `${languageName(lang)} ` : ''}songs here yet. </>}
+      {q && <><a href={youtubeSearch(q)} target="_blank" rel="noreferrer" className="text-main underline underline-offset-2">Find it on YouTube</a> and paste its link in the search box to add it.</>}
     </div>
   )
   const songs = page.items.map((c) => ({ ...c, ...tidyTitle(c.title, c.artist) }))
@@ -829,23 +816,21 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
             <Fragment key={it.id}>
             {it.line && !songs[i - 1]?.line && <FromLyrics />}
             <li className="track group flex items-center gap-2.5 px-2 py-1.5 rounded-xl">
-              <span className={cx('w-[1.4rem] shrink-0 text-[11px] tabular-nums', n < 3 && !q && sort !== 'lemody' && (it.views || it.sung) ? 'text-main font-medium' : 'text-sub')}>{String(n + 1).padStart(2, '0')}</span>
+              <span className="w-[1.4rem] shrink-0 text-right text-[12px] tabular-nums text-sub">{n + 1}</span>
               <span className="relative shrink-0">
                 <Cover id={it.id} className="w-11 rounded-lg" />
                 <span className="absolute inset-0 flex items-center justify-center scale-90"><PreviewButton id={it.id} has={canPreview(it.id)} preview={preview} over /></span>
               </span>
               <button type="button" disabled={!online || !!opening} onClick={() => { preview.stop(); onOpen(it.id) }} className="flex-1 min-w-0 text-left leading-tight">
                 <span className="block text-[14px] font-medium text-text group-hover:text-main truncate">{it.title}</span>
-                {it.artist && <span className="block mt-0.5 text-[11.5px] text-sub truncate">{it.artist}</span>}
+                {it.artist && <span className="block mt-0.5 text-[12px] text-sub truncate">{it.artist}</span>}
                 {it.line && <span className="block mt-0.5 text-[12px] text-sub italic truncate">“{it.line}”</span>}
               </button>
-              {notes ? <span className="shrink-0 text-[11.5px] text-main tabular-nums whitespace-nowrap">{notes.get(it.id)}</span> : <span className="shrink-0 text-[11.5px] text-sub tabular-nums whitespace-nowrap">
-                {/* only the number it's sorted by: the name needs the room */}
-                <span title={countsLine(it)}>{sort === 'sung' ? (it.sung ? `${shortCount(it.sung)} sung` : '') : it.views ? shortCount(it.views) : ''}</span>
-              </span>}
+              {notes ? <span className="shrink-0 text-[12.5px] text-text tabular-nums whitespace-nowrap">{notes.get(it.id)}</span>
+                : sort === 'sung' && !!it.sung && <span className="shrink-0 text-[12px] text-sub tabular-nums whitespace-nowrap">sung {shortCount(it.sung)}×</span>}
               <LikeButton id={it.id} size={15} className="shrink-0" />
               {/* phones: the name needs the room more than the length does */}
-              <span className={cx('shrink-0 text-[11.5px] text-sub tabular-nums w-9 text-right', opening !== it.id && 'hidden sm:inline')}>
+              <span className={cx('shrink-0 text-[12px] text-sub tabular-nums w-9 text-right', opening !== it.id && 'hidden sm:inline')}>
                 {opening === it.id ? <Loader2 size={11} className="animate-spin inline text-main" /> : it.duration ? formatTime(it.duration) : ''}
               </span>
             </li>
@@ -860,12 +845,12 @@ function Explore({ songs: list, loading, find, lang, sort, opening, online, onOp
 
 /** The heading above songs found by their lyrics (as in the big search box). */
 function FromLyrics() {
-  return <li aria-hidden className="lg:col-span-full px-2 pt-2 pb-1 text-[10px] uppercase tracking-wider text-sub">From the lyrics</li>
+  return <li aria-hidden className="lg:col-span-full px-2 pt-2 pb-1 text-[12px] font-medium text-sub">From the lyrics</li>
 }
 
 /** No name matched yet, and the lyrics are still being searched. */
 function LyricsLooking() {
-  return <div className="text-xs text-sub py-2 px-2 flex items-center gap-2"><Eq /> looking in the lyrics…</div>
+  return <div className="text-xs text-sub py-2 px-2 flex items-center gap-2"><Eq /> Looking in the lyrics…</div>
 }
 
 type LibraryView = { lang: string | null; sort: SortOrder }
@@ -902,10 +887,10 @@ function LibraryBar({ langs, lang, sort, onLang, onSort }: {
     if (on && row.current) row.current.scrollTo({ left: Math.max(0, on.offsetLeft - row.current.clientWidth / 2 + on.offsetWidth / 2), behavior: 'smooth' })
   }, [lang])
   const chip = (on: boolean) => cx('shrink-0 h-8 px-3.5 rounded-full text-[12.5px] whitespace-nowrap transition-colors',
-    on ? 'bg-main text-bg font-medium' : 'bg-sub-alt/50 text-sub hover:text-text hover:bg-sub-alt/80')
+    on ? 'bg-text text-bg font-medium' : 'bg-sub-alt/60 text-sub hover:text-text')
   return (
     <div className="flex items-center gap-2 h-8">
-      <div ref={row} role="group" aria-label="language" className="shelf relative flex-1 min-w-0 flex gap-1.5 overflow-x-auto -ml-0.5 pl-0.5">
+      <div ref={row} role="group" aria-label="language" className="shelf edge-fade relative flex-1 min-w-0 flex gap-1.5 overflow-x-auto">
         <button type="button" aria-pressed={!lang} onClick={() => onLang(null)} className={chip(!lang)}>All</button>
         {langs.map((l) => (
           <button key={l.code} type="button" aria-pressed={lang === l.code} onClick={() => onLang(lang === l.code ? null : l.code)} className={chip(lang === l.code)}>
@@ -916,8 +901,7 @@ function LibraryBar({ langs, lang, sort, onLang, onSort }: {
       <Menu tip="Sort songs" buttonClassName="shrink-0 flex items-center gap-1 text-[12.5px] whitespace-nowrap"
         button={<><ArrowDownWideNarrow size={13} /><span className="inline-block first-letter:uppercase">{SORTS.find((s) => s.id === sort)?.short}</span></>}>
         {(close) => SORTS.map((o) => (
-          <MenuItem key={o.id} icon={<Check size={13} className={cx(sort !== o.id && 'opacity-0')} />} label={o.label} active={sort === o.id}
-            tip={o.id === 'popular' ? 'Most plays on YouTube (counted once a week)' : o.id === 'sung' ? 'Most tests started on Lemody' : 'As Lemody lists them'}
+          <MenuItem key={o.id} label={o.label} active={sort === o.id}
             onClick={() => { onSort(o.id); close() }} />
         ))}
       </Menu>
@@ -947,7 +931,7 @@ function SkeletonShelves() {
           <span className="block h-4 w-20 rounded skeleton mb-2.5" />
           <div className="flex gap-2.5 sm:gap-4">
             {Array.from({ length: 8 }, (_, i) => (
-              <div key={i} className="shrink-0 w-[7.75rem] sm:w-[9.5rem]">
+              <div key={i} className="shrink-0 w-[8.25rem] sm:w-[9.5rem]">
                 <span className="block aspect-square rounded-xl skeleton" />
                 <span className="block mt-2 h-3 w-4/5 rounded skeleton" />
                 <span className="block mt-1.5 mb-4 h-2.5 w-1/2 rounded skeleton" />
@@ -967,7 +951,6 @@ function ListSkeleton({ fill }: { fill?: boolean }) {
       <div className="flex items-center gap-5 mb-1.5 h-11">
         <span className="h-3 w-16 rounded skeleton" />
         <span className="h-3 w-20 rounded skeleton" />
-        <span className="flex-1 h-px bg-line" />
       </div>
       {fill && <div className="flex gap-1.5 mb-3.5 h-8 overflow-hidden">{Array.from({ length: 7 }, (_, i) => <span key={i} className="h-8 w-16 rounded-full skeleton shrink-0" />)}</div>}
       <SkeletonShelves />
@@ -975,45 +958,21 @@ function ListSkeleton({ fill }: { fill?: boolean }) {
   )
 }
 
-/**
- * The start screen's headline, under a staff with a melody drifting across it, and the search
- * bar (it opens the search popup). Computers: who leads the leaderboard today, beside it.
- */
+/** The start screen's headline and its search bar (which opens the search popup). Computers: today's leaders beside it. */
 function Hero({ songs, onSearch }: { songs: number; onSearch: () => void }) {
-  const [defs, paint] = useAccentStroke()
   const many = songs >= 100 ? `${(Math.floor(songs / 100) * 100).toLocaleString('en')} ` : ''
   return (
-    <div className="hero mb-3 sm:mb-7 shrink-0 fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 lg:items-center">
+    <div className="hero mb-3 sm:mb-8 short:mb-2 shrink-0 fade-in lg:grid lg:grid-cols-[minmax(0,1fr)_20rem] lg:gap-14 lg:items-center">
       <div className="min-w-0">
-        <svg viewBox="0 0 640 46" className="hero-staff w-full h-6 mb-3 sm:h-9 sm:mb-4" aria-hidden preserveAspectRatio="none">
-          {[0, 1, 2, 3, 4].map((i) => (
-            <line key={i} x1="0" x2="640" y1={5 + i * 9} y2={5 + i * 9} stroke="var(--text)" strokeOpacity=".07" strokeWidth="1" vectorEffect="non-scaling-stroke" />
-          ))}
-          {defs}
-          <path d="M0 34 C60 34 70 16 120 16 S190 38 250 30 S330 8 390 12 S470 34 520 22 S600 10 640 14"
-            fill="none" stroke={paint} strokeWidth="2" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        </svg>
-        <h1 className="hero-title text-[28px] sm:text-[46px] leading-[1.05] font-semibold text-text tracking-[-0.035em]">
+        <h1 className="hero-title text-[clamp(23px,7vw,30px)] sm:text-[44px] short:text-[26px]! leading-[1.08] font-semibold text-text tracking-[-0.035em]">
           What are we <span className="accent-text">singing</span> today?
         </h1>
         <button type="button" onClick={onSearch} aria-label="search songs, upload one or paste a YouTube link"
-          className="group mt-3.5 sm:mt-5 w-full h-12 sm:h-[54px] flex items-center gap-3 rounded-2xl surface pl-4 pr-2 text-left text-[14px] sm:text-[15px] text-sub hover:border-main/50 transition-colors">
-          <Search size={18} className="text-main shrink-0" />
-          <span className="flex-1 min-w-0 truncate group-hover:text-text transition-colors">Search {many}songs or paste a YouTube link</span>
-          <kbd className="hidden [@media(pointer:fine)]:flex w-8 h-8 items-center justify-center rounded-lg border border-line text-[12px] text-sub font-sans">/</kbd>
+          className="group mt-3.5 sm:mt-6 short:mt-2.5 w-full h-12 sm:h-14 short:h-11 flex items-center gap-3 rounded-2xl surface pl-4 pr-3 text-left text-[15px] text-sub hover:border-main/50 transition-colors">
+          <Search size={18} className="shrink-0" />
+          <span className="flex-1 min-w-0 truncate">Search {many}songs</span>
+          <kbd className="hidden [@media(pointer:fine)]:flex w-7 h-7 items-center justify-center rounded-lg border border-line text-[12px] text-sub font-sans">/</kbd>
         </button>
-        <div className="hidden sm:flex mt-3 flex-wrap items-center gap-x-6 gap-y-0.5">
-          {/* new to singing: the course is one tap away (phones: both are in the tab bar) */}
-          <a href="/practice" onClick={go} className="flex items-center gap-1.5 py-1 text-sm text-sub hover:text-text transition-colors">
-            <AudioLines size={15} className="text-main" />
-            <span>Learn to sing in tune</span>
-          </a>
-          {/* the voice test: your voice type and the songs that fit it */}
-          <a href="/voice" onClick={go} className="flex items-center gap-1.5 py-1 text-sm text-sub hover:text-text transition-colors">
-            <MicVocal size={15} className="text-main" />
-            <span>Songs for your voice</span>
-          </a>
-        </div>
       </div>
       <Leaders className="hidden lg:block" />
     </div>

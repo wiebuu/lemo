@@ -2,14 +2,12 @@ import { useEffect, useRef, type ReactNode } from 'react'
 import { GraphRenderer } from '../render/graph'
 import { studio } from '../state/studio'
 import { BusyCard, cx, useStudio } from './ui'
-import { DelayPill } from './DelayPill'
-import { StartCard } from './StartCard'
-import { VoiceCoach } from './VoiceCoach'
+import { Problem } from './Problem'
 import { attachPinch } from './ViewControls'
 
 /**
  * hidden (lyrics only): the canvas fades out but keeps drawing and scoring underneath;
- * `overlay` takes its place, under the voice coach and the loading card.
+ * `overlay` takes its place, under the loading card.
  */
 export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hidden?: boolean; overlay?: ReactNode }) {
   const s = useStudio()
@@ -122,41 +120,37 @@ export function Graph({ onImport, hidden, overlay }: { onImport: () => void; hid
       onPointerUp={onPointerUp}
       onPointerCancel={onPointerUp}
       style={{ touchAction: 'none' }}
-      className={cx('relative w-full flex-1 min-h-[160px] [@media(max-height:700px)]:min-h-[110px] select-none', !hidden && 'cursor-crosshair')}
+      className={cx('relative w-full flex-1 min-h-[110px] short:min-h-[80px] select-none', !hidden && 'cursor-crosshair')}
       aria-label="pitch graph: click to jump, scroll to zoom"
     >
       <canvas ref={canvas} className={cx('absolute inset-0 w-full h-full transition-opacity duration-500', hidden && 'opacity-0')} />
       {overlay}
+      {/* the key to the two lines, in the free strip under them */}
       {s.track && !noMelody && !hidden && (
-        <div className="absolute top-1 left-10 flex items-center gap-4 text-[12px] text-sub pointer-events-none" aria-hidden>
-          <span className="flex items-center gap-1.5"><span className="legend-you w-4 h-[3px] rounded-full bg-voice" />you</span>
-          <span className="flex items-center gap-1.5"><span className="legend-ref w-4 h-[3px] rounded-full bg-text/60" />original</span>
+        <div className="absolute bottom-0 right-0 flex items-center gap-3 text-[11px] leading-[18px] text-sub over-video pointer-events-none" aria-hidden>
+          <span className="flex items-center gap-1.5"><span className="legend-you w-3.5 h-[3px] rounded-full bg-voice" />You</span>
+          <span className="flex items-center gap-1.5"><span className="legend-ref w-3.5 h-[3px] rounded-full bg-text/60" />Original</span>
         </div>
       )}
       {noMelody && !hidden && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-sm text-sub text-center px-6 pointer-events-none">
-          <div>no reference melody for this audio yet</div>
-          <div className="text-xs max-w-md leading-relaxed">
-            analyse it with the local analyzer, or import a chart you have (UltraStar .txt, MIDI, .kar).
-          </div>
+        <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 text-sm text-sub text-center px-6 pointer-events-none">
+          This song has no melody to follow yet.
           <button
             type="button"
-            className="pointer-events-auto text-xs text-text hover:text-main"
+            className="pointer-events-auto h-9 px-3 text-[13px] font-medium text-text hover:text-main"
             onClick={(e) => {
               e.stopPropagation()
               onImport()
             }}
           >
-            import chart →
+            Import one
           </button>
         </div>
       )}
-      {!s.replay && <VoiceCoach issue={s.voiceIssue} />}
-      {!noMelody && <StartCard />}
-      <DelayPill />
+      <Problem onPick={onImport} />
       {s.busy && (
         <div className="absolute inset-0 flex items-center justify-center bg-bg/60">
-          <BusyCard label={s.busy} progress={s.busyProgress} detail={s.busyDetail} />
+          <BusyCard label={s.busy} progress={s.busyProgress} />
         </div>
       )}
     </div>

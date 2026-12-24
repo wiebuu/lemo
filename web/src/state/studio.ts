@@ -307,7 +307,7 @@ export class Studio {
     if (!this.engine) {
       const e = new PlaybackEngine()
       e.onDiscontinuity = () => this.endTake()
-      e.onSilenced = () => this.toast('no sound? tap anywhere to bring it back', 4000)
+      e.onSilenced = () => this.toast('No sound? Tap anywhere to bring it back', 4000)
       e.onEnded = () => {
         this.set({ playing: false })
         this.endSession()
@@ -362,7 +362,7 @@ export class Studio {
     this.reviewCache = null
     this.set({ lastResult: ev })
     this.renderVoiceFx() // the tune follows the corrected timing
-    if (!quiet) this.toast(`headphone delay set to ${Math.round(this.latencySec * 1000)} ms`)
+    if (!quiet) this.toast(`Voice delay: ${Math.round(this.latencySec * 1000)} ms`)
     return ev
   }
 
@@ -499,7 +499,7 @@ export class Studio {
         events.emit('songAdded', { id, title: ref.title, artist: ref.artist, duration: ref.duration, addedAt: Date.now() })
       }
     } catch (e) {
-      this.set({ busy: null, error: (e as Error).message })
+      this.set({ busy: null, error: e instanceof ApiError && e.status === 404 ? 'This song isn’t in Lemody.' : (e as Error).message })
     }
   }
 
@@ -707,7 +707,6 @@ export class Studio {
     this.videoActive = false
   }
 
-  /** The video would not play (blocked for embedding, or no connection to it): the song plays from Lemody's copy. */
   /** The song's own video: its YouTube video, or (where that one won't play on other sites) another upload of it that does. */
   private songVideo(id: string, alt?: { id: string; offset: number }): EmbedAudio {
     const emb = new EmbedAudio(alt?.id ?? id.slice(3))
@@ -715,11 +714,11 @@ export class Studio {
     return emb
   }
 
+  /** The video would not play (blocked for embedding, or no connection to it): the song plays from Lemody's copy. */
   private async embedFailed(id: string) {
     if (this.analyzerId !== id || !this.embed) return
     void analyzer.embedFail(id, this.embed.failCode) // so Lemody finds a copy of the song that plays here
     this.embedBlocked.add(id)
-    this.toast('This song’s video can’t play here, so you’re hearing Lemody’s own copy.', 4500)
     // the song opens again with Lemody's sound and carries on as you were: the same place, playing
     // if you'd pressed play, your test (nothing was sung yet) or the take you opened
     const e = this.engine
@@ -729,6 +728,7 @@ export class Studio {
     const take = this.snap.viewing?.id
     await (take ? this.openTopTake(take) : this.loadAnalyzed(id))
     if (!e || this.analyzerId !== id || !this.snap.track || this.snap.error) return
+    this.toast('The video can’t play here, so you’re hearing Lemody’s own copy', 3500)
     if (testing) return this.startTest(at, true)
     if (!take && at > 0.5) this.seek(at)
     if (playing) await e.play()
@@ -758,7 +758,7 @@ export class Studio {
   /** A request to the analyzer about a song. */
   private async fromAnalyzer(_id: string, req: () => Promise<Response>): Promise<Response> {
     const res = await req()
-    if (!res.ok) throw new Error(`Could not load audio (${res.status}): ${await res.text()}`)
+    if (!res.ok) throw new Error(res.status === 404 ? 'This song can’t be played right now.' : 'The song didn’t load. Please try again in a moment.')
     return res
   }
 
@@ -785,7 +785,7 @@ export class Studio {
       }
       await this.loadTrack(track, fileSource(buffer), 'loading', seq)
     } catch (e) {
-      this.set({ busy: null, error: `Could not decode this audio file: ${(e as Error).message}` })
+      this.set({ busy: null, error: 'This audio file can’t be opened. Try an MP3, M4A or WAV.' })
     }
   }
 
@@ -1022,7 +1022,7 @@ export class Studio {
           }))
         } else if (pick.synced) lines = parseLrc(pick.synced)
         else if (pick.plain) lines = plainTextToLines(pick.plain)
-        if (lines.length) this.toast(`lyrics from ${pick.source}`)
+        if (lines.length) this.toast(`Lyrics from ${pick.source}`)
       } catch {
         /* offline or not found — the lyrics area offers manual entry */
       } finally {
@@ -1143,7 +1143,7 @@ export class Studio {
       const again = keys.filter((k) => !this.scriptRetried.has(k))
       keys.forEach((k) => (this.scriptRetried.has(k) ? this.scriptGaveUp.add(k) : this.scriptRetried.add(k)))
       if (again.length) setTimeout(() => this.set({ lyricsShown: this.inScript(this.snap.lyrics) }), 3000)
-      else this.toast('could not convert the lyrics right now — try again in a moment')
+      else this.toast('The lyrics couldn’t be converted. Try again in a moment')
     } finally {
       keys.forEach((k) => this.scriptPending.delete(k))
       task.end()
@@ -1177,11 +1177,11 @@ export class Studio {
     if (near) {
       this.savePrefs({ breaths: existing.filter((b) => b !== near) })
       this.rebuildTrack()
-      return this.toast(`breath mark removed · ${formatTime(time)}`)
+      return this.toast(`Breath mark removed at ${formatTime(time)}`)
     }
     this.savePrefs({ breaths: [...existing, { id: `m${Date.now().toString(36)}`, time, kind: 'manual' as const }] })
     this.rebuildTrack()
-    this.toast(`▼ breath mark added · ${formatTime(time)}`)
+    this.toast(`Breath mark added at ${formatTime(time)}`)
   }
 
   /** A short message near the bottom that fades away — feedback for actions with no other visible effect. */
@@ -1325,7 +1325,7 @@ export class Studio {
     if (ev && this.analyzerId) {
       void analyzer.played(this.analyzerId) // counts towards Explore's most played
       void this.offerToTop(this.analyzerId, ev, { toleranceCents: st.toleranceCents, scoringMode: st.scoringMode })
-    } else if (!ev) this.toast('test too short to score')
+    } else if (!ev) this.toast('That was too short to score')
   }
 
   // your take as you hear it back: as loud as the original singer is over the same part of
@@ -1550,7 +1550,7 @@ export class Studio {
       } catch (e) {
         const now = this.snap.topRank
         if (now?.id === id) this.set({ topRank: { ...now, voice: 'ask' } })
-        this.toast(`couldn't ${share ? 'make your voice public' : 'keep your voice private'} — try again (${(e as Error).message})`)
+        this.toast('That wasn’t saved. Please try again')
       }
     })
   }
@@ -1594,7 +1594,7 @@ export class Studio {
       a.remove()
       setTimeout(() => URL.revokeObjectURL(url), 60_000)
     } catch (e) {
-      this.toast(`couldn't download your cover: ${(e as Error).message}`)
+      this.toast('Your cover couldn’t be downloaded. Please try again')
     } finally {
       this.set({ coverMaking: false })
     }
@@ -1764,7 +1764,7 @@ export class Studio {
       // earphones are in call mode until the mic is off again — every phone does this
       if (isBluetoothMic(this.mic.deviceLabel) && !this.btTipShown) {
         this.btTipShown = true
-        this.toast('Bluetooth earphones sound thinner while the mic is on — wired ones sound best')
+        this.toast('Bluetooth earphones sound thinner while the mic is on. Wired ones sound best')
       }
     } catch (e) {
       this.set({ mic: 'error', micError: e instanceof MicError ? e.message : (e as Error).message })
@@ -2129,7 +2129,7 @@ export class Studio {
   clearAttempts() {
     this.savePrefs({ attempts: [] })
     this.set({ attempts: [] })
-    this.toast('attempt history cleared')
+    this.toast('History cleared')
   }
 
   // ---- frame loop -----------------------------------------------------------

@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react'
-import { ChevronFirst, LoaderCircle, Mic, MicOff, MicVocal, Music, Pause, Play, RefreshCcwDot, Repeat, SkipBack, SkipForward, Square, UserRound, Volume2, VolumeX } from 'lucide-react'
+import { ChevronFirst, Keyboard, LoaderCircle, Mic, MicOff, MicVocal, Music, Pause, Play, RefreshCcwDot, Repeat, SkipBack, SkipForward, Square, UserRound, Volume2, VolumeX } from 'lucide-react'
 import { formatTime } from '../lib/music'
 import { studio } from '../state/studio'
 import { PREVIEW } from './previews'
@@ -30,7 +30,7 @@ export function PlayerBar() {
 
   const disabled = !s.track || !!s.busy
   return (
-    <div className="pb-2 pt-1 shrink-0">
+    <div className="pt-1 pb-[max(0.625rem,var(--safe-b))] sm:pb-[max(1rem,var(--safe-b))] short:pt-0 short:pb-[max(0.375rem,var(--safe-b))] shrink-0">
       {/* seek bar */}
       <div className="flex items-center gap-2.5 sm:gap-3 text-[12px] text-sub tabular-nums">
         <span ref={cur} className="w-8 sm:w-10 text-right">0:00</span>
@@ -75,12 +75,13 @@ export function PlayerBar() {
       </div>
 
       {/* controls */}
-      <div className="mt-1 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[379px]:gap-0.5">
-        <div className="sm:hidden">
+      <div className="mt-1 short:mt-0 grid grid-cols-[1fr_auto_1fr] items-center gap-2 max-[379px]:gap-0.5">
+        {/* the sliders themselves where there's room for both, else behind one button */}
+        <div className="lg:hidden short:block!">
           <VolumeMenu />
         </div>
-        <div className="hidden sm:flex items-center gap-3 text-xs text-sub min-w-0">
-          <Tip tip="Music volume — the instruments.">
+        <div className="hidden lg:flex short:hidden! items-center gap-3 text-xs text-sub min-w-0">
+          <Tip tip="Music">
             <label className="flex items-center gap-1.5">
               <Music size={14} className="shrink-0" />
               <input type="range" min={0} max={1} step={0.01} value={s.settings.backingVolume}
@@ -89,7 +90,7 @@ export function PlayerBar() {
           </Tip>
           {s.replay ? (
             s.listenSource === 'me' ? (
-              <Tip tip="Your voice — how loud your recording plays back.">
+              <Tip tip="Your voice">
                 <label className="flex items-center gap-1.5 text-main">
                   <MicVocal size={14} className="shrink-0" />
                   <input type="range" min={0} max={2} step={0.01} value={s.settings.voiceVolume}
@@ -97,7 +98,7 @@ export function PlayerBar() {
                 </label>
               </Tip>
             ) : s.caps?.embed ? null : (
-              <Tip tip="Original singer's volume.">
+              <Tip tip="Original singer">
                 <label className="flex items-center gap-1.5 text-main">
                   <UserRound size={14} className="shrink-0" />
                   <input type="range" min={0} max={1} step={0.01} value={s.settings.guideVolume}
@@ -107,7 +108,7 @@ export function PlayerBar() {
             )
           ) : (
             s.caps?.hasGuide && (
-              <Tip tip="Original singer's volume — turn it down as you get more confident.">
+              <Tip tip="Original singer">
                 <label className="flex items-center gap-1.5">
                   <UserRound size={14} className="shrink-0" />
                   <input type="range" min={0} max={1} step={0.01} value={s.settings.guideVolume}
@@ -136,12 +137,12 @@ export function PlayerBar() {
             data-sfx="own"
             aria-label={s.buffering || s.preparing ? 'loading — tap to pause' : 'play / pause (space)'}
             // just listening: a quiet round button (the test, next to it, is the one to press)
-            className="ml-0.5 w-11 h-11 shrink-0 rounded-full flex items-center justify-center surface text-text hover:text-main active:scale-95 transition-all disabled:opacity-35"
+            className="ml-0.5 w-11 h-11 short:w-10 short:h-10 shrink-0 rounded-full flex items-center justify-center surface text-text hover:text-main active:scale-95 transition-all disabled:opacity-35"
           >
             {s.buffering || (s.preparing && s.playSoon) ? <LoaderCircle size={20} className="animate-spin" /> : s.playing ? <Pause size={17} fill="currentColor" /> : <Play size={17} fill="currentColor" />}
           </button>
           </div>
-          <Tip tip={s.session ? 'End the test and see your results (T)' : s.lastResult ? 'Start a new test from the same spot (T)' : 'Start a test — sing along and get scored (T)'}>
+          <Tip tip={s.session ? 'Finish and see your score (T)' : s.lastResult ? 'Sing again from the same spot (T)' : 'Sing along and get a score (T)'}>
             <button
               type="button"
               onClick={() => studio.toggleTest()}
@@ -150,7 +151,7 @@ export function PlayerBar() {
               aria-label={s.session ? 'end test' : 'start test'}
               // the main button: sing and get scored — the biggest, filled, and named
               className={cx(
-                'h-12 min-w-[5.75rem] max-[379px]:min-w-[5.25rem] sm:min-w-[8.5rem] px-3.5 max-[379px]:px-2.5 sm:px-6 shrink-0 rounded-full flex items-center justify-center gap-2 text-[15px] sm:text-[16px] font-semibold tracking-tight whitespace-nowrap active:scale-95 transition-all disabled:opacity-35',
+                'h-12 short:h-10 min-w-[5.75rem] max-[379px]:min-w-[5.25rem] sm:min-w-[8.5rem] px-3.5 max-[379px]:px-2.5 sm:px-6 shrink-0 rounded-full flex items-center justify-center gap-2 text-[15px] sm:text-[16px] font-semibold tracking-tight whitespace-nowrap active:scale-95 transition-all disabled:opacity-35',
                 s.session ? 'bg-error text-bg hover:brightness-110' : 'bg-main text-bg hover:brightness-110',
               )}
             >
@@ -160,8 +161,8 @@ export function PlayerBar() {
           </Tip>
           <div className="flex items-center justify-start gap-0.5 sm:gap-1.5">
           <span className="hidden sm:inline-flex">
-            <IconToggle tip="Start a test from the beginning of the song" onClick={() => studio.startTestFromBeginning()}
-              disabled={disabled || s.session} why={s.session ? 'End the current test first.' : 'Load a song first.'}>
+            <IconToggle tip="Sing from the beginning" onClick={() => studio.startTestFromBeginning()}
+              disabled={disabled || s.session} why={s.session ? 'Finish singing first.' : 'Load a song first.'}>
               <RefreshCcwDot size={18} />
             </IconToggle>
           </span>
@@ -174,9 +175,9 @@ export function PlayerBar() {
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-1 text-xs">
-          <div className="flex items-center gap-1">
-          <Tip tip={s.mic === 'on' ? (s.muted ? 'Mic muted — click to unmute. Right-click to turn the mic off.' : 'Mic on — click to mute, right-click to turn off. (M)') : s.mic === 'starting' ? 'Starting the microphone…' : 'Turn the mic on to see your voice on the graph. Wired headphones work best. (M)'}>
+        <div className="flex items-center justify-end gap-2">
+          <Shortcuts />
+          <Tip tip={s.mic === 'on' ? (s.muted ? 'Unmute (right-click: turn off)' : 'Mute (right-click: turn off)') : s.mic === 'starting' ? 'Starting the microphone…' : 'Turn the mic on (M)'}>
             <button
               type="button"
               onClick={() => (s.mic === 'on' ? studio.toggleMute() : studio.toggleMic())}
@@ -187,21 +188,37 @@ export function PlayerBar() {
               }}
               aria-label="microphone"
               className={cx(
-                'flex items-center justify-center w-11 h-11 rounded-full transition-colors',
-                s.mic === 'on' && !s.muted ? 'bg-main text-bg' : 'surface text-text hover:text-main',
+                'flex items-center justify-center w-11 h-11 short:w-10 short:h-10 rounded-full transition-colors',
+                s.mic === 'on' && !s.muted ? 'bg-text text-bg' : 'surface text-text hover:text-main',
               )}
             >
               {s.mic === 'on' && !s.muted ? <Mic size={18} /> : <MicOff size={18} />}
             </button>
           </Tip>
-          </div>
         </div>
       </div>
     </div>
   )
 }
 
-/** Phones: both volume sliders behind one button. */
+const KEYS = [['Space', 'Play or pause'], ['T', 'Start or finish singing'], ['M', 'Microphone'], ['N', 'Mute'], ['← →', 'Previous or next phrase'], ['Tab', 'This phrase again'], ['L', 'Loop the phrase'], ['B', 'Breath mark'], ['V', 'Results: your take or the song'], ['Esc', 'Finish, or close the results']]
+
+/** The keyboard's shortcuts: only where there is a keyboard. */
+function Shortcuts() {
+  return (
+    <span className="hidden [@media(pointer:fine)]:inline-flex short:hidden">
+      <Tip wide tip={
+        <span className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+          {KEYS.map(([k, v]) => <span key={k} className="contents"><b>{k}</b><span>{v}</span></span>)}
+        </span>
+      }>
+        <span className="p-2 text-sub hover:text-text"><Keyboard size={18} /></span>
+      </Tip>
+    </span>
+  )
+}
+
+/** Phones and small windows: both volume sliders behind one button. */
 function VolumeMenu() {
   const s = useStudio()
   const second = s.replay
@@ -213,28 +230,28 @@ function VolumeMenu() {
       ? { icon: <UserRound size={14} />, label: 'original singer', max: 1, value: s.settings.guideVolume, set: (v: number) => studio.updateSettings({ guideVolume: v }) }
       : null
   const row = (icon: ReactNode, label: string, max: number, value: number, set: (v: number) => void) => (
-    <label className="flex items-center gap-2.5 px-1 py-2 text-xs text-sub min-w-0">
-      <span className="shrink-0">{icon}</span>
-      <span className="w-[5.5rem] shrink-0 truncate">{label}</span>
+    <label className="flex items-center gap-2.5 px-2 py-1 text-[13px] text-text min-w-0">
+      <span className="shrink-0 text-sub">{icon}</span>
+      <span className="w-[5.5rem] shrink-0 truncate first-letter:uppercase">{label}</span>
       {/* min-w-0: a slider's built-in width would otherwise push it out of the box */}
       <input type="range" min={0} max={max} step={0.01} value={value} onChange={(e) => set(Number(e.target.value))} className="flex-1 min-w-0 w-full" />
     </label>
   )
   // a phone's video player takes no volume level from a page, only mute: one switch there (your voice keeps its slider)
-  const switchOnly = !!s.caps?.embed
+  const switchOnly = !!s.caps?.embed && matchMedia('(pointer: coarse)').matches
   const on = s.settings.backingVolume > 0.01
   return (
     <Menu tip="Volume" button={on || !switchOnly ? <Volume2 size={18} /> : <VolumeX size={18} />} buttonClassName="w-9 h-10 -ml-1.5 flex items-center justify-center" label="volume">
-      <MenuLabel>volume</MenuLabel>
+      <MenuLabel>Volume</MenuLabel>
       {switchOnly ? (
-        <div className="px-1 py-2 text-xs text-sub">
+        <>
           <button type="button" onClick={() => studio.updateSettings({ backingVolume: on ? 0 : 1 })}
-            className="w-full flex items-center justify-between gap-3 rounded-lg px-2 py-2 hover:bg-sub-alt">
-            <span className="flex items-center gap-2"><Music size={14} />music</span>
-            <span className={on ? 'text-main' : ''}>{on ? 'on' : 'off'}</span>
+            className="w-full h-10 flex items-center gap-2.5 rounded-lg px-2 text-[13px] text-text active:bg-sub-alt">
+            <Music size={14} className="text-sub" /><span className="flex-1 text-left">Music</span>
+            <span className={on ? 'text-text' : 'text-sub'}>{on ? 'On' : 'Off'}</span>
           </button>
-          <p className="px-2 pt-1 text-[11px] leading-snug">{second?.label === 'your voice' ? 'For louder music, use your phone’s volume buttons; your voice has its own level below.' : 'For louder or softer, use your phone’s volume buttons.'}</p>
-        </div>
+          <p className="px-2 pb-1 text-[12px] leading-snug text-sub">Your phone’s buttons set how loud it is.</p>
+        </>
       ) : row(<Music size={14} />, 'music', 1, s.settings.backingVolume, (v) => studio.updateSettings({ backingVolume: v }))}
       {second && row(second.icon, second.label, second.max, second.value, second.set)}
     </Menu>

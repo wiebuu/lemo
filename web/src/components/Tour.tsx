@@ -26,16 +26,16 @@ interface Step {
 }
 
 const STEPS: Step[] = [
-  { on: 'home', target: '[data-tour="featured"]', title: 'Songs people know', body: 'The best-known songs in your language, in a new order each visit. Swipe sideways for more, or tap ▷ to watch 10 seconds.' },
-  { on: 'home', target: 'button[aria-label="search songs, upload one or paste a YouTube link"]', title: 'Find any song', body: 'Search by title, artist or a line of the lyrics. You can also paste a YouTube link to add a song that isn’t here yet.' },
-  { on: 'home', target: '[data-tour="featured"] button[aria-label^="sing "]', title: 'Open a song', body: 'Let’s try one. Tap this song to open it.', press: true, hint: 'Tap the song' },
-  { on: 'song', target: '[aria-label^="pitch graph"]', title: 'The pitch graph', body: 'Time moves right to left past the line in the middle. The grey line is how the original singer sings; higher on the graph means a higher note.' },
-  { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song: its video starts, and the melody moves across the graph. Press it again to pause.', press: true, hint: 'Tap play' },
-  { on: 'song', target: 'button[aria-label="microphone"]', title: 'Turn on your mic', body: 'Sing and your voice draws a coloured line on the graph, right on top of the singer’s. Your browser asks for permission once. Earphones work best.', press: true, hint: 'Tap the mic' },
-  { on: 'song', target: 'button[aria-label="start test"]', title: 'Get a score', body: 'When you’re ready, press Sing and sing along. Press Finish whenever you like: you get a score for pitch, key, rhythm and more. 10 seconds or more can land you on the leaderboard.' },
-  { on: 'song', target: '[data-tour="settings-bar"]', title: 'Practice tools', body: 'Slow the song down, pick a difficulty, change the lyrics’ script and size, and choose the colours of the lines.' },
+  { on: 'home', target: '[data-tour="featured"]', title: 'Songs people know', body: 'Swipe sideways for more, or tap ▷ to watch 10 seconds.' },
+  { on: 'home', target: 'button[aria-label="search songs, upload one or paste a YouTube link"]', title: 'Find any song', body: 'Search by title, singer or a line of the lyrics. You can also paste a YouTube link.' },
+  { on: 'home', target: '[data-tour="featured"] button[aria-label^="sing "]', title: 'Open a song', body: 'Tap this song to open it.', press: true, hint: 'Tap the song' },
+  { on: 'song', target: '[aria-label^="pitch graph"]', title: 'The pitch graph', body: 'The grey line is how the original singer sings it. Higher on the graph is a higher note.' },
+  { on: 'song', target: 'button[aria-label^="play / pause"], button[aria-label^="loading"]', title: 'Listen first', body: 'Play the song, and the melody moves across the graph.', press: true, hint: 'Tap play' },
+  { on: 'song', target: 'button[aria-label="microphone"]', title: 'Turn on your mic', body: 'Your voice draws a coloured line next to the singer’s. Earphones work best.', press: true, hint: 'Tap the mic' },
+  { on: 'song', target: 'button[aria-label="start test"]', title: 'Get a score', body: 'Press Sing and sing along. Press Finish whenever you like to see your score.' },
+  { on: 'song', target: '[data-tour="settings-bar"]', title: 'Practice tools', body: 'Slow the song down, pick a difficulty, and change the lyrics and colours.' },
   { on: 'song', target: '[data-tour="lyrics"]', title: 'Lyrics', body: 'The lyrics follow the song word by word. Pinch to make them bigger or smaller.' },
-  { on: 'song', target: '[data-tour="help"]', title: 'Help is always here', body: 'Come here anytime for “How Lemody works”: see how anything works, or take this tour again.' },
+  { on: 'song', target: '[data-tour="help"]', title: 'Help is always here', body: 'See how anything works, or take this tour again.' },
 ]
 export const SONG_STEP = STEPS.findIndex((s) => s.on === 'song')
 
@@ -139,19 +139,19 @@ export function Tour() {
       <div ref={card} role="dialog" aria-label={cur.title} key={step}
         className="tour-card fixed modal-card rounded-2xl shadow-2xl p-4" style={{ left, top, width: cardW, pointerEvents: 'auto' }}>
         <div className="flex items-center justify-between">
-          <span className="text-[10.5px] uppercase tracking-wider text-main">{step + 1} of {STEPS.length}</span>
+          <span className="text-[12px] text-sub tabular-nums">{step + 1} of {STEPS.length}</span>
           <button type="button" onClick={endTour} aria-label="end the tour" className="-mr-1.5 -mt-1 p-1.5 rounded-full text-sub hover:text-text"><X size={14} /></button>
         </div>
         <div className="mt-1 text-[15px] font-semibold text-text flex items-center gap-1.5">
           {last && <Info size={15} className="text-main" />}{cur.title}
         </div>
-        <p className="mt-1 text-[12.5px] text-sub leading-relaxed">{!hole && cur.on === 'song' ? 'Opening the song…' : cur.body}</p>
+        <p className="mt-1 text-[13px] text-sub leading-relaxed">{!hole && cur.on === 'song' ? 'Opening the song…' : cur.body}</p>
         <div className="mt-3 flex items-center gap-2">
           <button type="button" onClick={endTour} className="text-[12px] text-sub hover:text-text">{last ? '' : 'Skip tour'}</button>
           <span className="flex-1" />
           {cur.press && !last ? (
             <>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-main/15 text-main text-[12px] font-medium pl-2 pr-2.5 h-8">
+              <span className="inline-flex items-center gap-1.5 rounded-full text-main text-[13px] font-medium pl-2 pr-1 h-8">
                 <Pointer size={14} className="tour-tap" /> {cur.hint}
               </span>
               {cur.on === 'song' && (
@@ -173,7 +173,6 @@ export function Tour() {
             </button>
           )}
         </div>
-        {last && !signedIn() && <p className="mt-2 text-[11px] text-sub">Sign in (free) to keep your results, streak and leaderboard places.</p>}
       </div>
     </div>,
     document.body,

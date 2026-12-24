@@ -14,11 +14,13 @@ import { onPathChange, usePath } from './pages/router'
 import { startAnalytics } from './lib/analytics'
 import { adminView } from './lib/adminView'
 import { installFeedback } from './state/feedback'
+import { installAppHeight } from './lib/appHeight'
 
 // Apply the saved theme before first paint (the canvas reads its colours on creation).
 document.documentElement.dataset.theme = persist.settings().theme
 document.documentElement.dataset.mode = persist.settings().mode
 applyTint(persist.settings().tint, persist.settings().mode)
+installAppHeight()
 installGuards()
 installStaleBuildReload()
 fetchPartsEarly()

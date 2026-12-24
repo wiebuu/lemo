@@ -11,10 +11,10 @@ import { takeChallenge, takeLinkedSong } from './lib/linkedSong'
 import { adminView } from './lib/adminView'
 import { FocusLyrics, Lyrics } from './components/Lyrics'
 import { PlayerBar } from './components/PlayerBar'
-import { ResultsPanel, VoiceSwitch } from './components/Results'
-import { BusyCard, cx, Modal, Tip, usePhone, useStudio } from './components/ui'
-import { Keyboard } from 'lucide-react'
-import { useLyricsPinch, ViewControls } from './components/ViewControls'
+import { ResultsPanel } from './components/Results'
+import { BusyCard, cx, Modal, usePhone, useStudio } from './components/ui'
+import { useLyricsPinch } from './components/ViewControls'
+import { Problem } from './components/Problem'
 import { ErrorBoundary } from './components/ErrorBoundary'
 import { studio } from './state/studio'
 import { TopCelebration } from './components/TopCelebration'
@@ -27,7 +27,6 @@ import { firstVisitWelcome, freshAccount } from './state/welcome'
 import { apologyDue } from './state/apology'
 import { Tour } from './components/Tour'
 import { useTour } from './state/tour'
-import { ChallengeBadge } from './components/Challenge'
 import { TabBar } from './components/Nav'
 import { NotificationPopup } from './components/Notifications'
 import { shareable } from './components/ShareSong'
@@ -51,13 +50,16 @@ export default function App() {
   const headphones = useHeadphoneNotice(s.session)
   const close = useCallback(() => setPanel(null), [])
   const results = !!s.lastResult && !s.session
-  // a guest's first result this visit: once, ask them to sign in and keep their results
-  // (not over today's top note, which asks the same)
+  // a guest leaving their first results this visit: once, ask them to sign in and keep the next ones
+  // (never over the results themselves: those carry a line of their own)
+  const guestResults = useRef(false)
   useEffect(() => {
-    if (!s.lastResult || s.session || s.viewing || signedIn()) return
-    const t = setTimeout(() => !signedIn() && !studio.snap.topRank && askToSaveResultsOnce(), 1800)
-    return () => clearTimeout(t)
-  }, [s.lastResult]) // eslint-disable-line react-hooks/exhaustive-deps
+    if (results) guestResults.current = !s.viewing && !s.topRank && !signedIn()
+    else if (guestResults.current && !s.session) {
+      guestResults.current = false
+      if (!signedIn()) askToSaveResultsOnce()
+    }
+  }, [results, s.session, s.viewing, s.topRank])
   const lyricsOnly = s.settings.lyricsOnly
   // the welcome guide: a first visit (before any song), and once more for a brand-new account
   const authNow = useAuth()
@@ -185,37 +187,30 @@ export default function App() {
   return (
     // The studio fits exactly one screen (no page scrolling): the graph takes the
     // space that's left. The start screen can scroll (long library lists).
-    <div className={cx('relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10', s.track ? 'h-dvh min-h-[420px] [@media(pointer:fine)]:min-h-[540px] overflow-hidden' /* phones: never taller than the screen, or the player hangs off the bottom */ : 'h-dvh min-h-[480px] overflow-hidden')}>
-      {/* the song's own video: the whole screen behind everything on a computer, fitted to the width on a phone */}
+    <div className="relative isolate flex flex-col max-w-[1500px] mx-auto px-4 sm:px-10 h-(--app-h) overflow-hidden" /* exactly the screen, never taller: or the player hangs off the bottom */>
       {/* computer: the video is the whole screen's backdrop (in the results it is off: you hear your take with Lemody's own copy of the music) */}
       {s.track && !phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone={false} />}
       <Header open={setPanel} />
 
       {s.track ? (
-        <main className={cx('flex-1 min-h-0 flex flex-col py-1', phone ? 'gap-1.5' : 'gap-3')}>
+        <main className={cx('flex-1 min-h-0 flex flex-col', phone ? 'gap-2' : 'gap-3 short:gap-1')}>
           {/* Options only in practice: they fold away during a test and on the results. */}
           <div className="fold relative z-10" data-closed={s.session || !!s.lastResult}>
             <div>
-              {/* the settings bar and, right beside it, the view (lyrics size, graph / lyrics only)
-                  in its own pill: centred together */}
-              <div className="pt-1.5 sm:pt-4 pb-0.5 sm:pb-1 flex justify-center">
-                {/* one soft pill behind the whole bar: a faint fill, no border (phones: the full width, each tool a thumb wide) */}
-                <div data-tour="settings-bar" className="w-full sm:w-auto min-w-0 flex items-center rounded-2xl sm:rounded-full bg-sub-alt/60 px-1.5 sm:p-1">
-                  <ErrorBoundary label="settings bar"><ConfigBar><ViewControls /></ConfigBar></ErrorBoundary>
+              {/* one soft pill behind the whole bar: a faint fill, no border (phones: the full width, each tool a thumb wide) */}
+              <div className="pt-1 sm:pt-3 short:pt-0 flex justify-center">
+                <div data-tour="settings-bar" className="w-full sm:w-auto min-w-0 flex items-center rounded-2xl sm:rounded-full bg-sub-alt/60 px-1 sm:p-1 short:p-0">
+                  <ErrorBoundary label="settings bar"><ConfigBar onFix={() => setPanel('fixlyrics')} /></ErrorBoundary>
                 </div>
               </div>
             </div>
           </div>
           <ErrorBoundary label="live readout">
-            {/* while singing the big note readout needs the room: the name steps aside */}
-            <LiveStats big={s.session} center={phone && !s.session ? (results ? (s.canReplay ? <VoiceSwitch /> : undefined) : (
-              <ChallengeBadge /> // phones: a friend's score to beat (computers: beside the song's name)
-            )) : undefined} />
+            <LiveStats big={s.session} />
           </ErrorBoundary>
           {/* phones: the video above the graph */}
           {phone && studio.pictures && <VideoBackground pictures={studio.pictures} visible={!!s.caps?.embed} phone compact={results} />}
-          {/* phones: a little air between the song's name and the graph */}
-          <div className={cx('relative flex-1 min-h-0 flex flex-col', phone && 'pt-4', phone && results && 'pb-2' /* phones' results: the graph takes the room, with a little air below */)}>
+          <div className="relative flex-1 min-h-0 flex flex-col">
             <ErrorBoundary label="graph">
               <Graph onImport={() => setPanel('load')} hidden={lyricsOnly} overlay={lyricsOnly && (
                 <PinchLyrics className={cx('fade-in absolute inset-0 flex items-center justify-center', !results && 'pb-[10vh]')} /* a little above the middle reads better — not on the results, whose panel already sits below */>
@@ -224,11 +219,10 @@ export default function App() {
               )} />
             </ErrorBoundary>
           </div>
-          {/* the song played to its end: one banner here, under the graph (it makes room; nothing is covered) */}
           {/* slot under the graph: the results panel after a test, or the lyrics — as tall as the
               lyrics need at their size (each row keeps its own room, so nothing overlaps) */}
           <div className={cx('shrink-0 flex flex-col justify-center',
-            results ? (phone ? 'pt-1 pb-0.5' : 'py-3') /* just as tall as the scores need, down by the player */ : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3')}>
+            results ? (phone ? 'pt-1 pb-1' : 'py-3 short:py-0') /* just as tall as the scores need, down by the player */ : lyricsOnly ? 'h-0 overflow-hidden' : phone ? 'min-h-[2.75rem] py-0.5' : 'min-h-[4.5rem] py-3 short:min-h-0 short:py-0')}>
             <ErrorBoundary label="results">
               {results ? <ResultsPanel /> : lyricsOnly ? null : (
                 // back from lyrics only: shown once the slot has opened again, never spilling over the player
@@ -241,29 +235,15 @@ export default function App() {
         </main>
       ) : (
         <main className="flex-1 min-h-0 flex flex-col">
+          <Problem />
           <LoadPanel inline onDone={() => {}} />
         </main>
       )}
 
       {s.track && <ErrorBoundary label="player"><PlayerBar /></ErrorBoundary>}
 
-      {/* the start screen's links are at the end of its page */}
-      {s.track && (
-        <footer className="hidden sm:flex justify-center text-sub sm:pb-[max(0.75rem,env(safe-area-inset-bottom))] text-[11px] shrink-0">
-          <Tip wide tip={
-            <span className="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
-              {[['space', 'play / pause'], ['tab', 'try the phrase again'], ['← →', 'previous / next phrase'], ['L', 'loop phrase'], ['M', 'microphone on / off'], ['N', 'mute'], ['B', 'breath mark'], ['T', 'start / end a test'], ['V', 'results: your cover / the song'], ['Esc', 'end the test · close the results']].map(([k, v]) => (
-                <span key={k} className="contents"><b>{k}</b><span>{v}</span></span>
-              ))}
-            </span>
-          }>
-            {/* keyboard shortcuts: only where there's a keyboard (not on phones) */}
-            <span className="p-1 hidden [@media(pointer:fine)]:inline-flex"><Keyboard size={15} /></span>
-          </Tip>
-        </footer>
-      )}
-      {/* phones: with a song open, only the room the phone's own home bar needs; else the places */}
-      {s.track ? <div className="sm:hidden shrink-0 h-[max(0.4rem,env(safe-area-inset-bottom))]" /> : <TabBar className="-mx-4" />}
+      {/* the places (a song has the whole screen: singing needs it) */}
+      {!s.track && <TabBar className="-mx-4" />}
 
       <TopCelebration />
       <PreviewWindow />
@@ -273,13 +253,13 @@ export default function App() {
       <TopConsent />
       {!s.session && <NotificationPopup />}
       {s.toast && (
-        <div key={s.toast.id} className="toast-in fixed top-[max(4rem,calc(env(safe-area-inset-top)+3.25rem))] sm:top-20 left-1/2 -translate-x-1/2 z-40 w-max max-w-[min(92vw,30rem)] text-center modal-card text-text text-[13px] leading-snug rounded-2xl px-4 py-2 shadow-xl pointer-events-none">
+        <div key={s.toast.id} className="toast-in fixed top-[max(4rem,calc(env(safe-area-inset-top)+3.25rem))] sm:top-20 left-1/2 -translate-x-1/2 z-40 w-max max-w-[min(92vw,30rem)] text-center modal-card text-text text-[13px] first-letter:uppercase leading-snug rounded-2xl px-4 py-2 shadow-xl pointer-events-none">
           {s.toast.text}
         </div>
       )}
       {s.busy && !s.track && (
         <div className="overlay-in fixed inset-0 z-40 flex items-center justify-center bg-bg/70">
-          <BusyCard label={s.busy} progress={s.busyProgress} detail={s.busyDetail} />
+          <BusyCard label={s.busy} progress={s.busyProgress} />
         </div>
       )}
       <Suspense fallback={null}>
@@ -289,19 +269,9 @@ export default function App() {
         <Tour />
         {s.settings.disco && s.track && !phone && <Disco />}
       </Suspense>
-      {(s.error || s.micError) && (
-        <button
-          type="button"
-          onClick={() => studio.clearError()}
-          className="fade-in fixed bottom-5 left-4 right-4 sm:left-auto sm:right-5 sm:max-w-sm text-left text-xs bg-sub-alt text-error rounded-md px-4 py-3 z-40"
-        >
-          {s.error ?? s.micError}
-          <span className="block text-sub mt-1">tap to dismiss</span>
-        </button>
-      )}
 
       {panel === 'load' && (
-        <Modal title="load a song" onClose={close} wide>
+        <Modal title="Songs" onClose={close} wide>
           <LoadPanel onDone={close} />
         </Modal>
       )}

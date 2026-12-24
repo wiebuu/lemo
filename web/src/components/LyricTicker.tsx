@@ -12,7 +12,7 @@ import { cx, Eq, Tip, usePhone, useStudio } from './ui'
  * when the line changes. Driven by its own animation frame; React only re-renders
  * on a line change.
  */
-export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics only: the lines large in the middle of the screen */ focus?: boolean; /** shows "wrong lyrics?" */ onFix?: () => void }) {
+export function LyricTicker({ big, focus }: { big?: boolean; /** lyrics only: the lines large in the middle of the screen */ focus?: boolean }) {
   const s = useStudio()
   const onPhone = usePhone()
   const z = lyricSizes(focus ? 'focus' : big ? 'big' : 'normal', onPhone, s.settings.lyricsScale)
@@ -147,7 +147,6 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
   const prev = cur > 0 ? rows[cur - 1] : null
   // Before the first line starts, it already waits in the middle row (not yet sung).
   const next = rows[Math.max(0, cur) + 1] ?? null
-  const estimated = s.lyricsShown.some((l) => l.wordsSource === 'estimated')
   // the song's plain name: no "(From …)", "(feat. …)", "Official Video" …
   const name = tidyTitle((s.track?.title ?? '').replace(/\s*[([](?:from|feat\.?|ft\.?)\s[^)\]]*[)\]]/gi, ''), s.track?.artist ?? '')
 
@@ -191,17 +190,12 @@ export function LyricTicker({ big, focus, onFix }: { big?: boolean; /** lyrics o
         {name.artist && <div dir="auto" className="text-sub truncate max-w-full mt-1" style={{ fontSize: `${z.side}rem` }}>{name.artist}</div>}
       </div>
       </div>
-      {/* its own row under the lines: never over the lines or the player below */}
-      <div className={cx('flex items-center gap-2 text-[11px] text-sub h-4', focus ? 'justify-center mt-4' : 'justify-end mt-1')}>
-        {onFix && <FixLink onFix={onFix} />}
-        {s.lyricsStatus && <span className="flex items-center gap-2"><Eq />{s.lyricsStatus}</span>}
-        {!s.lyricsStatus && <ScriptNotice />}
-        {!s.lyricsStatus && estimated && (
-          <Tip wide tip={<>Word timing is estimated from the melody's notes{s.lyricsNote && !s.lyricsNote.startsWith('script:') ? <> — {s.lyricsNote}.</> : '.'} Fix lines in the lyrics editor (pencil icon).</>}>
-            <span>≈</span>
-          </Tip>
-        )}
-      </div>
+      {/* its own row under the lines, only when there's something to say */}
+      {(s.lyricsStatus || s.lyricsNote?.startsWith('script:')) && (
+        <div className={cx('flex items-center justify-center gap-2 text-[11.5px] text-sub h-4', focus ? 'mt-4' : 'mt-1')}>
+          {s.lyricsStatus ? <><Eq />{s.lyricsStatus}</> : <ScriptNotice />}
+        </div>
+      )}
     </div>
   )
 }
@@ -299,9 +293,9 @@ export function ScriptNotice() {
   )
 }
 
-/** "wrong lyrics?": always there in practice — whatever the lyrics' source, or none at all. */
-export function FixLink({ onFix, label = 'wrong lyrics?' }: { onFix: () => void; label?: string }) {
+/** Lyrics are missing or can't be followed: the way to put them right. */
+export function FixLink({ onFix, label }: { onFix: () => void; label: string }) {
   return (
-    <button type="button" onClick={onFix} className="text-[11px] text-sub hover:text-text transition-colors">{label}</button>
+    <button type="button" onClick={onFix} className="h-8 px-2 text-[13px] text-sub hover:text-text transition-colors">{label}</button>
   )
 }

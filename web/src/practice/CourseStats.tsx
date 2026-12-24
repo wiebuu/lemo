@@ -2,8 +2,8 @@
 // and the practice you've put in — with the way back in.
 
 import { useEffect, useState } from 'react'
-import { ArrowRight, Star } from 'lucide-react'
-import { cx, InfoTip } from '../components/ui'
+import { ArrowRight } from 'lucide-react'
+import { cx } from '../components/ui'
 import { go } from '../pages/router'
 import { syncCourseNow } from '../state/cloud'
 import { LESSONS, UNITS, isOpen, lessonTitle } from './course'
@@ -40,25 +40,24 @@ export function CourseStats() {
   const most = Math.max(600, ...days.map((d) => d.sec))
 
   const stats: [string, string][] = [
-    ['lessons', `${done}/${LESSONS.length}`],
-    ['stars', `${stars}/${LESSONS.length * 3}`],
-    ['note run', `level ${level}`],
-    ['practised', seconds ? spent(seconds) : '–'],
+    ['Lessons', `${done}/${LESSONS.length}`],
+    ['Stars', `${stars}/${LESSONS.length * 3}`],
+    ['Note run', `Level ${level}`],
+    ['Practised', seconds ? spent(seconds) : '–'],
   ]
 
   return (
     <section className="mt-5 sm:mt-7">
-      <div className="flex items-center gap-1 mb-2 uppercase tracking-wider text-[9.5px] sm:text-[11px] text-sub">
-        singing course
-        <InfoTip>Your lessons, stars and practice. Only you see this.</InfoTip>
-        {streak > 0 && <span className="ml-auto normal-case tracking-normal text-[10.5px] sm:text-xs">{streak} {streak === 1 ? 'day' : 'days'} in a row</span>}
+      <div className="flex items-center gap-1 mb-2.5 text-[15px] font-semibold tracking-tight text-text">
+        Singing course
+        {streak > 0 && <span className="ml-auto text-[12.5px] font-normal tracking-normal text-sub">{streak} {streak === 1 ? 'day' : 'days'} in a row</span>}
       </div>
-      <div className="rounded-xl bg-sub-alt/40 px-3 sm:px-4 py-3">
+      <div className="rounded-2xl bg-sub-alt/60 px-4 py-3.5">
         <div className="grid grid-cols-4 gap-2">
           {stats.map(([label, value]) => (
             <div key={label} className="min-w-0">
-              <div className="text-[9px] sm:text-[10.5px] uppercase tracking-wider text-sub truncate">{label}</div>
-              <div className="text-text text-[13px] sm:text-lg font-medium tabular-nums leading-tight mt-0.5 whitespace-nowrap">{value}</div>
+              <div className="text-[12px] text-sub truncate">{label}</div>
+              <div className="text-text text-[14px] sm:text-[17px] font-medium tabular-nums leading-tight mt-0.5 whitespace-nowrap">{value}</div>
             </div>
           ))}
         </div>
@@ -83,14 +82,13 @@ export function CourseStats() {
                   className={cx('flex-1 rounded-sm', d.sec ? 'bg-main/70' : 'bg-line')} style={{ height: d.sec ? `${Math.max(14, (d.sec / most) * 100)}%` : 2 }} />
               ))}
             </div>
-            <div className="mt-1 text-[10px] text-sub">last 14 days of practice</div>
+            <div className="mt-1.5 text-[12px] text-sub">Practice in the last 14 days</div>
           </>
         )}
 
-        <a href="/practice" onClick={go} className="mt-3 flex items-center gap-2 border-t border-line pt-2.5 text-[12px] sm:text-[13px] text-text hover:text-main transition-colors">
-          <Star size={12} className="fill-current text-main shrink-0" />
+        <a href="/practice" onClick={go} className="mt-3 flex items-center gap-2 border-t border-line pt-2.5 text-[13px] text-text hover:text-main transition-colors">
           <span className="min-w-0 truncate">
-            {!started ? 'Start the singing course' : next >= 0 ? `Next: lesson ${next + 1} · ${lessonTitle(LESSONS[next], p.notation, p.home)}` : done === LESSONS.length ? 'Course done — chase three stars, or play Note run' : 'Earn two stars to open the next unit'}
+            {!started ? 'Start the singing course' : next >= 0 ? `Next: ${lessonTitle(LESSONS[next], p.notation, p.home)}` : done === LESSONS.length ? 'Course complete' : 'Two stars open the next unit'}
           </span>
           <ArrowRight size={14} className="ml-auto shrink-0" />
         </a>

@@ -11,7 +11,7 @@ import { takeWanted } from './topPlace'
 import { SingerName, SingerPhoto } from '../components/SingerName'
 import { LetterAvatar } from '../components/LetterAvatar'
 import { go, navigate } from './router'
-import { PageHead, Panel, Tile } from './parts'
+import { PageHead, Tile } from './parts'
 
 const pct = (v: number) => `${(v * 100).toFixed(2)}%`
 
@@ -425,35 +425,16 @@ function hours(s: number): string {
   return `${(s / 3600).toFixed(s < 36000 ? 1 : 0)} h`
 }
 
-/** Lemody in numbers: today, and since it began. */
+/** Lemody in numbers: the totals since it began. */
 export function StatsPage() {
   const { data, error } = useLoad<SiteStats>(analyzer.stats)
   // the same boxes while the numbers load (dashes), so nothing moves when they arrive
   const v = (f: (d: SiteStats) => string) => (data ? f(data) : '–')
-  const count = (n?: number) => (n == null ? '–' : num(n))
-  const today: [string, string][] = [
-    ['Visitors', v((d) => count(d.today.visitors))],
-    ['Signed in', v((d) => count(d.today.signedIn))],
-    ['New accounts', v((d) => count(d.today.joined))],
-    ['Songs started', v((d) => num(d.today.testsStarted))],
-    ['Songs finished', v((d) => num(d.today.testsFinished))],
-    ['Time sung', v((d) => hours(d.today.secondsSung))],
-  ]
   return (
     <>
-      <PageHead title="Lemody in numbers" text="What happened today, and the totals so far." />
+      <PageHead title="Lemody in numbers" text="Everything on Lemody so far." />
       {error ? <p className="rounded-2xl bg-sub-alt/50 p-5 text-[14px] text-sub">{error}</p> : (
         <div className="flex flex-col gap-3 sm:gap-4">
-          <Panel title="Today">
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 sm:gap-y-6">
-              {today.map(([label, value]) => (
-                <div key={label} className="min-w-0">
-                  <div className="text-[12.5px] text-sub">{label}</div>
-                  <div className="mt-0.5 text-[24px] sm:text-[34px] font-semibold tracking-[-0.03em] leading-tight tabular-nums text-text">{value}</div>
-                </div>
-              ))}
-            </div>
-          </Panel>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
             <Tile label="Singers" value={v((d) => num(d.singers))} sub="in total" />
             <Tile label="Songs started" value={v((d) => num(d.testsStarted))} sub="in total" />

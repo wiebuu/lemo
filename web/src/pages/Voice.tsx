@@ -3,6 +3,8 @@
 
 import { useEffect, useMemo, useState } from 'react'
 import { MicVocal, RotateCcw } from 'lucide-react'
+import { VoiceMap } from '../components/VoiceMap'
+import { PageHead, Panel, PILL } from './parts'
 import { analyzer, type CatalogItem } from '../api/analyzer'
 import { signInWithGoogle, useAuth } from '../auth/firebase'
 import { VoiceTest } from '../components/VoiceTest'
@@ -16,26 +18,15 @@ import { putVoice, saveVoice, useVoice } from '../state/voice'
 import { studio } from '../state/studio'
 import { navigate } from './router'
 
-const [KEY_LOW, KEY_HIGH] = [36, 84] // C2 … C6
-
-/** Your voice type and range, on a strip of notes from C2 to C6. */
-export function VoiceSummary({ v, compact }: { v: VoiceRange; compact?: boolean }) {
-  const t = voiceType(v)
-  const at = (m: number) => `${((Math.min(KEY_HIGH, Math.max(KEY_LOW, m)) - KEY_LOW) / (KEY_HIGH - KEY_LOW)) * 100}%`
+/** Where a song's notes lie in your range: the track is yours, the bar on it the song's. */
+function RangeBar({ v, range }: { v: VoiceRange; range: [number, number] }) {
+  const [a, b] = [Math.min(v.low, range[0]) - 1, Math.max(v.high, range[1]) + 1]
+  const at = (m: number) => `${((m - a) / (b - a)) * 100}%`
   return (
-    <div>
-      <div className="text-[13px] text-sub">Your voice</div>
-      <div className={cx('mt-0.5 font-semibold tracking-tight text-text', compact ? 'text-[22px]' : 'text-[28px] sm:text-[34px] leading-tight')}>{t.name}</div>
-      <div className="mt-1 text-[14px] text-sub">{t.about} You sing <span className="text-text whitespace-nowrap">{rangeText(v.low, v.high)}</span>.</div>
-      <div className="relative mt-4 h-8">
-        <div className="absolute inset-x-0 top-2.5 h-[3px] rounded-full bg-line" />
-        <div className="absolute top-1.5 h-[11px] rounded-full bg-main/80" style={{ left: at(v.low), width: `calc(${at(v.high)} - ${at(v.low)})` }} />
-        <div className="absolute top-[3px] w-4 h-4 -ml-2 rounded-full border-2 border-bg bg-main shadow" style={{ left: at(v.mid) }} title={`sits around ${midiToNoteName(Math.round(v.mid))}`} />
-        {[36, 48, 60, 72, 84].map((m) => (
-          <span key={m} className="absolute top-5 -translate-x-1/2 text-[11px] text-sub first-of-type:translate-x-0" style={{ left: at(m) }}>{midiToNoteName(m)}</span>
-        ))}
-      </div>
-    </div>
+    <span className="relative block w-16 sm:w-20 h-1.5 shrink-0" title={`${rangeText(range[0], range[1])}, in your ${rangeText(v.low, v.high)}`}>
+      <span className="absolute inset-y-0 rounded-full bg-line" style={{ left: at(v.low), right: `calc(100% - ${at(v.high)})` }} />
+      <span className="absolute inset-y-0 rounded-full bg-main/80" style={{ left: at(range[0]), right: `calc(100% - ${at(range[1])})` }} />
+    </span>
   )
 }
 
@@ -51,10 +42,12 @@ function useCatalog() {
   return songs
 }
 
+const FIRST = 16 // songs shown at first
+
 function SongsForYou({ v }: { v: VoiceRange }) {
   const songs = useCatalog()
   const [lang, setLang] = useState<string | null>(null)
-  const [shown, setShown] = useState(15)
+  const [shown, setShown] = useState(FIRST)
   const [opening, setOpening] = useState<string | null>(null)
   // your country's languages first: in the list (a close fit in them goes above a slightly closer one elsewhere) and in the filters
   const own = useMemo(() => shelfLanguages(visitorHome(), () => true), [])
@@ -77,45 +70,48 @@ function SongsForYou({ v }: { v: VoiceRange }) {
   }
 
   return (
-    <section className="mt-8 sm:mt-10">
-      <div className="text-[17px] font-semibold tracking-tight text-text">Songs for your voice</div>
+    <Panel title="Songs for your voice" note={<span className="hidden sm:inline">The bar shows the song in your range</span>}>
       {langs.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-1.5">
+        <div className="-mx-4 sm:mx-0 px-4 sm:px-0 mb-2 flex sm:flex-wrap gap-1.5 overflow-x-auto">
           {[{ code: null as string | null, name: 'All' }, ...langs.map((l) => ({ code: l.code as string | null, name: languageName(l.code) }))].map((l) => (
-            <button key={l.code ?? 'all'} type="button" onClick={() => { setLang(l.code); setShown(15) }}
-              className={cx('h-8 px-3 rounded-full text-[13px] transition-colors', lang === l.code ? 'bg-text text-bg font-medium' : 'bg-sub-alt/60 text-sub hover:text-text')}>
+            <button key={l.code ?? 'all'} type="button" onClick={() => { setLang(l.code); setShown(FIRST) }}
+              className={cx('h-8 px-3 rounded-full text-[13px] shrink-0 transition-colors', lang === l.code ? 'bg-text text-bg font-medium' : 'bg-sub-alt text-sub hover:text-text')}>
               {l.name}
             </button>
           ))}
         </div>
       )}
       {!songs ? (
-        <div className="mt-4 text-[13px] text-sub">Finding your songs…</div>
+        <div aria-label="loading" className="grid lg:grid-cols-2 gap-x-8">
+          {Array.from({ length: 8 }, (_, i) => (
+            <div key={i} className="flex items-center gap-3 py-1.5"><span className="w-11 h-11 rounded-lg skeleton" /><span><span className="block h-3.5 w-36 rounded skeleton" /><span className="mt-1.5 block h-3 w-24 rounded skeleton" /></span></div>
+          ))}
+        </div>
       ) : !list.length ? (
-        <div className="mt-4 text-[13px] text-sub">No close matches yet. Try the test again somewhere quiet.</div>
+        <p className="text-[14px] text-sub">No close matches yet. Try the test again somewhere quiet.</p>
       ) : (
-        <ul className="mt-3 -mx-2" style={{ listStyle: 'none', padding: 0 }}>
+        <ul className="-mx-2 grid grid-cols-1 lg:grid-cols-2 lg:gap-x-6">
           {list.slice(0, shown).map((s) => (
-            <li key={s.id}>
+            <li key={s.id} className="min-w-0">
               <button type="button" onClick={() => void open(s.id)} disabled={!!opening}
-                className="w-full flex items-center gap-3 rounded-xl px-2 py-1.5 text-left hover:bg-sub-alt/50 transition-colors disabled:opacity-60">
+                className="w-full flex items-center gap-3 rounded-xl px-2 py-1.5 text-left hover:bg-sub-alt transition-colors disabled:opacity-60">
                 <Cover id={s.id} className="w-11 shrink-0 rounded-lg" />
                 <span className="flex-1 min-w-0">
                   <span className="block truncate text-[14px] text-text">{s.title}</span>
                   <span className="block truncate text-[12px] text-sub">
-                    {s.artist}{s.fit.shift ? `${s.artist ? ' · ' : ''}sing it an octave ${s.fit.shift < 0 ? 'lower' : 'higher'}` : ''}
+                    {opening === s.id ? 'Opening…' : s.fit.shift ? `Sing it an octave ${s.fit.shift < 0 ? 'lower' : 'higher'}` : s.artist}
                   </span>
                 </span>
-                <span className="text-[12.5px] tabular-nums text-sub shrink-0">{opening === s.id ? 'Opening…' : `${s.fit.score}% match`}</span>
+                {s.range && <RangeBar v={v} range={[s.range[0] + s.fit.shift, s.range[1] + s.fit.shift]} />}
               </button>
             </li>
           ))}
         </ul>
       )}
       {list.length > shown && (
-        <button type="button" onClick={() => setShown((n) => n + 15)} className="mt-2 text-[13px] text-sub hover:text-text">Show more</button>
+        <button type="button" onClick={() => setShown((n) => n + FIRST)} className={cx(PILL, 'mt-3 w-full sm:w-auto')}>Show more</button>
       )}
-    </section>
+    </Panel>
   )
 }
 
@@ -130,29 +126,36 @@ export function VoicePage() {
   }, [signed, v])
   if (!v || testing) {
     return (
-      <div className="not-prose pt-[8vh] short:pt-4 pb-6">
-        <VoiceTest onDone={(r) => { saveVoice(r); setTesting(false) }} />
+      <div className="pt-1 sm:pt-6">
+        <VoiceTest wide onDone={(r) => { saveVoice(r); setTesting(false) }} />
         {testing && (
           <div className="mt-6 text-center">
-            <button type="button" onClick={() => setTesting(false)} className="text-[13px] text-sub hover:text-text">Keep my last result</button>
+            <button type="button" onClick={() => setTesting(false)} className="h-9 px-3 text-[13px] text-sub hover:text-text">Keep my last result</button>
           </div>
         )}
       </div>
     )
   }
+  const t = voiceType(v)
+  const facts: [string, string][] = [['Lowest note', midiToNoteName(v.low)], ['Highest note', midiToNoteName(v.high)], ['Most comfortable', midiToNoteName(Math.round(v.mid))]]
   return (
-    <div className="not-prose">
-      <VoiceSummary v={v} />
-      <div className="mt-5 flex flex-wrap items-center gap-2">
-        <button type="button" onClick={() => setTesting(true)}
-          className="h-9 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
-          <RotateCcw size={13} /> Take the test again
-        </button>
-        {!signed && (
-          <button type="button" onClick={() => void signInWithGoogle()} className="h-9 px-1 text-[13px] text-main hover:opacity-80">
-            Sign in to keep it on your profile
-          </button>
-        )}
+    <div className="flex flex-col gap-3 sm:gap-4">
+      <PageHead title={<>You’re a <span className="accent-text">{t.name.toLowerCase()}</span></>} text={t.about}>
+        <div className="flex flex-wrap gap-2">
+          <button type="button" onClick={() => setTesting(true)} className={PILL}><RotateCcw size={13} /> Test again</button>
+          {!signed && <button type="button" onClick={() => void signInWithGoogle()} className={PILL}>Sign in to save it</button>}
+        </div>
+      </PageHead>
+      <div className="-mt-1 sm:-mt-3 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-3 sm:gap-4">
+        <Panel><VoiceMap v={v} /></Panel>
+        <div className="grid grid-cols-3 lg:grid-cols-1 gap-3 sm:gap-4">
+          {facts.map(([label, value]) => (
+            <div key={label} className="min-w-0 rounded-2xl bg-sub-alt/50 px-3.5 sm:px-5 py-3 flex flex-col justify-center">
+              <div className="text-[12px] sm:text-[12.5px] text-sub leading-tight">{label}</div>
+              <div className="mt-1 text-[22px] sm:text-[26px] font-semibold tracking-tight leading-tight text-text">{value}</div>
+            </div>
+          ))}
+        </div>
       </div>
       <SongsForYou v={v} />
     </div>

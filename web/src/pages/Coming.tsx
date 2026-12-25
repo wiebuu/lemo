@@ -12,6 +12,7 @@ import { Cover } from '../components/Cover'
 import { Pager, usePaged } from '../components/ui'
 import { SingerName } from '../components/SingerName'
 import { navigate } from './router'
+import { COLUMNS, PageHead, Panel, PRIMARY } from './parts'
 import { noteRequested, notifications } from '../state/notifications'
 
 const DeviceRun = lazy(early(() => import('../components/DeviceAnalysis').then((m) => ({ default: m.DeviceRun }))))
@@ -27,14 +28,16 @@ function ago(at: number): string {
 /** The shape of the list while it loads. */
 function RowsLoading() {
   return (
-    <div aria-label="loading" className="not-prose mt-6">
-      {Array.from({ length: 6 }, (_, i) => (
-        <div key={i} className="flex items-center gap-3 py-2.5 border-b border-line">
-          <span className="w-12 sm:w-14 aspect-square rounded-lg skeleton shrink-0" />
-          <span className="flex-1"><span className="block h-3.5 w-2/5 rounded skeleton" /><span className="block mt-2 h-2.5 w-1/4 rounded skeleton" /></span>
-        </div>
-      ))}
-    </div>
+    <Panel>
+      <div aria-label="loading">
+        {Array.from({ length: 6 }, (_, i) => (
+          <div key={i} className="flex items-center gap-3 py-1.5">
+            <span className="w-12 h-12 rounded-lg skeleton shrink-0" />
+            <span className="flex-1"><span className="block h-3.5 w-2/5 rounded skeleton" /><span className="block mt-2 h-3 w-1/4 rounded skeleton" /></span>
+          </div>
+        ))}
+      </div>
+    </Panel>
   )
 }
 
@@ -75,7 +78,7 @@ export function ComingPage() {
   const auth = useAuth()
   const [board, setBoard] = useState<RequestBoard | null>(null)
   const waiting = usePaged(board?.pending ?? [])
-  const added = usePaged(board?.added ?? [])
+  const added = usePaged(board?.added ?? [], null, 8)
   const [err, setErr] = useState<string | null>(null)
   const [device, setDevice] = useState<{ ok: boolean; why?: string } | null>(null)
   const [running, setRunning] = useState<{ songId: string; src: string | File } | null>(null)
@@ -85,6 +88,7 @@ export function ComingPage() {
   const picking = useRef<string | null>(null)
 
   const load = useCallback(() => analyzer.allRequests().then(setBoard, (e: Error) => setErr(e.message)), [])
+  const ask = () => (signedIn() ? setAsking(true) : askSignIn('request'))
   const known = auth.status !== 'loading' // signed in or a guest: anyone can see what's coming
   useEffect(() => {
     if (known) void load()
@@ -111,19 +115,12 @@ export function ComingPage() {
 
   return (
     <>
-      <p>Songs people asked for. New ones are added within a week.</p>
-      <button type="button" onClick={() => (signedIn() ? setAsking(true) : askSignIn('request'))}
-        className="not-prose mb-2 rounded-full bg-main text-bg text-[14px] font-medium px-5 h-10 inline-flex items-center gap-1.5 active:scale-[.98] transition-transform">
-        <Plus size={16} /> Ask for a song
-      </button>
+      <PageHead title="Song requests" text="Songs people asked for. New ones are added within a week.">
+        <button type="button" onClick={ask} className={`${PRIMARY} w-full sm:w-auto`}><Plus size={17} /> Ask for a song</button>
+      </PageHead>
       {asking && <AskDialog onClose={() => setAsking(false)} onAsked={() => void load()} />}
-      {err && <p className="card">{err}</p>}
-      {thanks && (
-        <div className="card">
-          <div className="card-title">Thank you!</div>
-          <p><b>{thanks}</b> is in Lemody now, for everyone who asked.</p>
-        </div>
-      )}
+      {err && <p className="mb-4 rounded-2xl bg-sub-alt/50 p-5 text-[14px] text-sub">{err}</p>}
+      {thanks && <p role="status" className="mb-4 rounded-2xl bg-main/10 p-4 sm:p-5 text-[14px] text-text">Thank you! <b className="font-semibold">{thanks}</b> is in Lemody now, for everyone who asked.</p>}
       {!board && !err && <RowsLoading />}
 
       <input ref={pick} type="file" accept="audio/*,.mp3,.wav,.m4a,.flac,.ogg,.aac" hidden
@@ -134,73 +131,66 @@ export function ComingPage() {
         }} />
 
       {board && (
-        <>
-          <h2>Waiting <span className="font-normal text-sub">{board.pending.length}</span></h2>
-          {board.pending.length === 0 && (
-            <p>Every song asked for is in. <a href="#ask" onClick={(e) => { e.preventDefault(); setAsking(true) }}>Ask for one</a>.</p>
-          )}
-          <ul className="not-prose border-t border-line" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
-            {waiting.items.map((r) => {
-              const t = tidyTitle(r.title ?? '', r.artist ?? '')
-              const here = running?.songId === r.songId
-              return (
-                <li key={r.songId} className="border-b border-line py-2.5" style={{ margin: 0, padding: undefined }}>
-                  <div className="flex items-center gap-3">
-                    <a href={r.url} target="_blank" rel="noopener noreferrer" title={`Open on ${site(r.url)}`} className="shrink-0"><Cover id={r.songId} className="w-12 sm:w-14 rounded-lg" /></a>
-                    <span className="flex-1 min-w-0 leading-snug">
-                      <span className="block text-text font-medium truncate text-[14px] sm:text-[15px]">{t.title || site(r.url)}</span>
-                      {t.artist && <span className="block text-sub truncate text-[12px] sm:text-[13px]">{t.artist}</span>}
-                      <span className="block mt-0.5 text-[12px] text-sub truncate">
-                        By <Who names={r.names} usernames={r.usernames} />{r.mine && <span className="text-main"> (you)</span>} · {ago(r.firstAt)}
+        <div className={board.added.length > 0 ? COLUMNS : undefined}>
+          <Panel title="Waiting" note={board.pending.length ? `${board.pending.length} ${board.pending.length === 1 ? 'song' : 'songs'}` : undefined} className="order-2">
+            {board.pending.length === 0 && <p className="text-[14px] text-sub">Every song asked for is in.</p>}
+            <ul className="-my-1.5">
+              {waiting.items.map((r) => {
+                const t = tidyTitle(r.title ?? '', r.artist ?? '')
+                const here = running?.songId === r.songId
+                return (
+                  <li key={r.songId} className="py-1.5">
+                    <div className="flex items-center gap-3">
+                      <a href={r.url} target="_blank" rel="noopener noreferrer" title={`Open on ${site(r.url)}`} className="shrink-0"><Cover id={r.songId} className="w-12 rounded-lg" /></a>
+                      <span className="flex-1 min-w-0 leading-snug">
+                        <span className="block text-text font-medium truncate text-[14.5px]">{t.title || site(r.url)}</span>
+                        <span className="block truncate text-[12.5px] text-sub">
+                          {t.artist && <>{t.artist} · </>}{r.mine ? 'you' : <Who names={r.names} usernames={r.usernames} />}, {ago(r.firstAt)}
+                        </span>
                       </span>
-                    </span>
-                    {device?.ok && !here && (
-                      <button type="button" disabled={!!running}
-                        onClick={() => {
-                          setThanks(null)
-                          picking.current = r.songId
-                          pick.current?.click()
-                        }}
-                        title="Add it now from your own copy of the song"
-                        className="shrink-0 rounded-full text-[12px] font-medium px-3 h-8 flex items-center gap-1.5 disabled:opacity-40 surface text-text hover:border-main/40">
-                        <Upload size={13} /> Upload
-                      </button>
+                      {device?.ok && !here && (
+                        <button type="button" disabled={!!running}
+                          onClick={() => {
+                            setThanks(null)
+                            picking.current = r.songId
+                            pick.current?.click()
+                          }}
+                          title="Add it now from your own copy of the song"
+                          className="shrink-0 rounded-full bg-sub-alt text-text hover:bg-line text-[12.5px] font-medium px-3 h-8 flex items-center gap-1.5 disabled:opacity-40 transition-colors">
+                          <Upload size={13} /> Upload
+                        </button>
+                      )}
+                    </div>
+                    {here && running && (
+                      <Suspense fallback={<p className="text-sub text-[13px] mt-2">Starting…</p>}>
+                        <DeviceRun url={running.src} serverSec={300}
+                          onDone={(id) => void done(r.songId, t.title || 'The song', id)}
+                          onCancel={() => setRunning(null)} />
+                      </Suspense>
                     )}
-                  </div>
-                  {here && running && (
-                    <Suspense fallback={<p className="text-sub text-[13px] mt-2">Starting…</p>}>
-                      <DeviceRun url={running.src} serverSec={300}
-                        onDone={(id) => void done(r.songId, t.title || 'The song', id)}
-                        onCancel={() => setRunning(null)} />
-                    </Suspense>
-                  )}
-                </li>
-              )
-            })}
-          </ul>
-          <Pager at={waiting.at} pages={waiting.pages} onPage={waiting.go} />
+                  </li>
+                )
+              })}
+            </ul>
+            <Pager at={waiting.at} pages={waiting.pages} onPage={waiting.go} />
+          </Panel>
 
           {board.added.length > 0 && (
-            <>
-              <h2>Added this week <span className="font-normal text-sub">{board.added.length}</span></h2>
-              <ul className="not-prose border-t border-line" style={{ listStyle: 'none', padding: 0, margin: 0 }}>
+            <Panel title="Added this week" note={`${board.added.length} ${board.added.length === 1 ? 'song' : 'songs'}`} className="order-1">
+              <ul className="-my-1.5">
                 {added.items.map((r) => {
                   const t = tidyTitle(r.title ?? '', r.artist ?? '')
                   return (
-                    <li key={r.songId} className="border-b border-line py-2.5 flex items-center gap-3" style={{ margin: 0 }}>
-                      <Cover id={r.target ?? r.songId} className="w-12 sm:w-14 shrink-0 rounded-lg" />
+                    <li key={r.songId} className="py-1.5 flex items-center gap-3">
+                      <Cover id={r.target ?? r.songId} className="w-12 shrink-0 rounded-lg" />
                       <span className="flex-1 min-w-0 leading-snug">
-                        <span className="block text-text font-medium truncate text-[14px] sm:text-[15px]">{t.title || 'A song'}</span>
-                        {t.artist && <span className="block text-sub truncate text-[12px] sm:text-[13px]">{t.artist}</span>}
-                        <span className="block mt-0.5 text-[12px] text-sub truncate">
-                          For <Who names={r.names} usernames={r.usernames} /> · added {ago(r.doneAt)}
-                          {r.helper && <> by <Who names={[r.helper]} usernames={[r.helperUsername ?? null]} /></>}
-                        </span>
+                        <span className="block text-text font-medium truncate text-[14.5px]">{t.title || 'A song'}</span>
+                        <span className="block truncate text-[12.5px] text-sub" title={r.helper ? `Added by ${r.helper}` : undefined}>{t.artist || <>Added {ago(r.doneAt)}</>}</span>
                       </span>
                       {r.target && (
                         <button type="button" onClick={() => { navigate('/'); void studio.loadAnalyzed(r.target!) }}
-                          className="shrink-0 rounded-full surface text-text text-[13px] font-medium px-3.5 h-8 flex items-center gap-1.5 hover:border-main/40">
-                          <Play size={12} className="text-main fill-current" /> Sing
+                          className="shrink-0 rounded-full bg-sub-alt text-text hover:bg-line text-[13px] font-medium px-3.5 h-8 flex items-center gap-1.5 transition-colors">
+                          <Play size={12} className="fill-current" /> Sing
                         </button>
                       )}
                     </li>
@@ -208,9 +198,9 @@ export function ComingPage() {
                 })}
               </ul>
               <Pager at={added.at} pages={added.pages} onPage={added.go} />
-            </>
+            </Panel>
           )}
-        </>
+        </div>
       )}
     </>
   )

@@ -27,4 +27,11 @@ describe('tidyTitle', () => {
     expect(tidyTitle('Thinking Out Loud', 'Ed Sheeran')).toEqual({ title: 'Thinking Out Loud', artist: 'Ed Sheeran' })
     expect(tidyTitle('Raataan Lambiyan (From "Shershaah")', 'Jubin Nautiyal').title).toBe('Raataan Lambiyan (From "Shershaah")')
   })
+  it('keeps a film named in brackets whole', () => {
+    expect(tidyTitle('Tum Ho Toh (Movie: Saiyaara)', 'Vishal Mishra').title).toBe('Tum Ho Toh (Movie: Saiyaara)')
+  })
+  it('lists the singers without the "and" of the song’s language', () => {
+    expect(tidyTitle('Preciso Dizer Que Te Amo', 'Cazuza,  e , Bebel Gilberto').artist).toBe('Cazuza, Bebel Gilberto')
+    expect(tidyTitle('Mi Gente', 'J Balvin,  y , Willy William').artist).toBe('J Balvin, Willy William')
+  })
 })

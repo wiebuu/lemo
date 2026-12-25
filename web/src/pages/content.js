@@ -17,38 +17,67 @@ const mail = `<a href="mailto:${EMAIL}">${EMAIL}</a>`
  *   kind: 'site' | 'guide' | 'landing', html: string, dated?: boolean, faq?: [string, string][] }} Article
  */
 
-/** @type {[string, string][]} */
-const HELP_FAQ = [
-  ['Do I need to sign up?', 'No. Anyone can search a song and sing. Sign in with Google only if you want your songs, settings and scores saved to your account.'],
-  ['Do I need headphones?', 'Yes, please. Without them the song plays out of the speaker and back into the mic, and Lemody can end up hearing the singer on the recording instead of you. Wired headphones are best. Bluetooth works too after a quick calibration (Settings → Sound → Voice delay).'],
-  ['The mic doesn’t work.', 'Allow microphone access when your browser asks. If you said no earlier, tap the lock or site-settings icon next to the address, allow the microphone, then reload. On iPhone, also check Settings → Safari → Microphone.'],
-  ['It says there’s background noise.', 'A fan, traffic, a TV or people talking get picked up along with your voice and can pull your score down. A quieter room, or holding the phone closer to your mouth, fixes it.'],
-  ['Why does a new song take a few minutes?', 'The first time a song is added, Lemody separates the voice from the music and works out the melody note by note. It takes about one and a half times the song’s length, and only happens once: after that the song opens instantly for everyone.'],
-  ['What is “analyse on this device”?', 'Instead of waiting for Lemody’s server, your phone or computer can analyse a new song itself, with the same models. The first time, it downloads the analyser (about 263 MB, kept by your browser for next time). Keep Lemody open and the screen on until it’s done.'],
-  ['Does Lemody store songs on my phone?', 'No. Songs play from YouTube’s own videos, and on the results your take is heard with a karaoke version of the song from YouTube (or the song’s own video when there is none). Lemody keeps no music files on your phone. Your song list, settings and scores are kept in your account and follow you to any device you sign in on.'],
-  ['Can I hear a song before opening it?', 'Yes. Press ▶ next to a song to watch 10 seconds of its video.'],
-  ['Why does a YouTube video play now?', 'Because of copyright. While you sing, the music comes from the song’s own YouTube video. On a phone the video is above the graph; on a computer it’s behind it. If a video can’t be played on other sites, Lemody plays the song itself.'],
-  ['Why can’t I turn the singer’s voice down?', 'While you practise, the sound is the song’s own video, where the voice and the music are one. On the results, where a karaoke version of the song exists, you hear your voice over the music alone.'],
-  ['Which speeds can I practise at?', 'With a song that plays from its video: 0.5, 0.75, 1 and 1.25 times. The pitch stays the same.'],
-  ['Do I have to sing in the original key?', 'No. In the default “melody shape” mode you can sing in any key or octave; only the shape of the melody counts. Switch to “Exact notes” in Settings → Scoring to have the original notes checked too.'],
-  ['What do the scores mean?', 'Melody: how closely you follow the tune. In key: whether you sang in tune with the music. Rhythm: whether notes start and end on time. Steady: how steadily you hold notes. Tone and dynamics: how your loudness and expression follow the original. They’re a practice guide, not a verdict on your voice.'],
-  ['My voice line is a little behind the music.', 'That’s a delay, common with Bluetooth. Open Settings → Sound → Voice delay, press Calibrate once and it lines up.'],
-  ['The lyrics are wrong or out of time.', 'Open Lyrics above the song and choose Fix wrong lyrics to pick another version, edit the words, or paste your own. Your edits are saved to your account.'],
-  ['What is the singing course?', 'More than sixty short lessons that teach you to hit a note and hold it in tune, one note at a time, the way a typing course adds one key at a time. Each lesson has four stages: meet the note, a drill where every note is played for you, practice where you ask for help only when stuck, and a test on your own. After the first notes come long notes, jumps, patterns, low notes, flats and sharps, and other scales and ragas. There’s also Note run, a game with endless levels where you sing each note as it comes. Open it from the practice button at the top, or go to <a href="/learn-to-sing">learn to sing</a>.'],
-  ['Sa Re Ga or Do Re Mi?', 'Both, and more. The singing course writes notes the way you learned them: Do Re Mi (solfège), Sa Re Ga (sargam), C D E (note names) or 1 2 3 (numbers). Switch at any time; your progress stays.'],
-  ['What is my home note?', 'The note the whole scale is built on (your Sa or Do). The first time you open the course, sing an easy “aah” and Lemody picks a home note that suits your voice. A low or high voice both fit. Change it any time from the note at the top of the course.'],
-  ['Can I find a song by its lyrics?', 'Yes. Type a line you remember, spelled any way (Hindi in English letters works too), and the search finds the song.'],
-  ['Can I challenge a friend?', 'Yes. After a test, press share: you get a picture of your score and a link to the same song. Your friend sees the score to beat while they sing.'],
-  ['What’s on my profile?', 'Sign in and your profile shows the days you sang, your time singing, your tests and a chart of your scores. Others can see your name, picture, numbers and activity at your public profile — never which songs you sang, and never your voice.'],
-  ['Can I keep a recording of my singing?', 'If a take makes today’s top and you’re signed in, you can play it back and download your cover from there. Other takes stay only in your device’s memory until you close the page.'],
-  ['Can I share a song?', 'Yes. With a song open, press the share icon next to its name, or copy the address bar: the link opens that song for anyone, ready to practise. Your own uploads stay private and can’t be shared.'],
-  ['Does Lemody cost anything?', 'No. Everything in Lemody is free right now, with no ads. It’s a one-person project; <a href="/free">here’s how it’s paid for</a>.'],
-  ['Can I change how Lemody looks?', 'Yes. Settings → look has fifteen themes, five calm ones and ten colourful ones (sunset, ocean, aurora, …), each in dark or light. You can also show the melody as a line or as blocks, and turn on disco lights that pulse with the beat.'],
-  ['Which browsers work?', 'Recent Chrome, Edge, Safari and Firefox, on phones and computers.'],
+/** The help page's questions, by subject. @type {[string, [string, string][]][]} */
+const HELP = [
+  ['Getting started', [
+    ['Do I need to sign up?', 'No. Anyone can search a song and sing. Sign in with Google only if you want your songs, settings and scores saved to your account.'],
+    ['Do I need headphones?', 'Yes, please. Without them the song plays out of the speaker and back into the mic, and Lemody can end up hearing the singer on the recording instead of you. Wired headphones are best. Bluetooth works too after a quick calibration (Settings → Sound → Voice delay).'],
+    ['Which browsers work?', 'Recent Chrome, Edge, Safari and Firefox, on phones and computers.'],
+    ['Does Lemody cost anything?', 'No. Everything in Lemody is free right now, with no ads. It’s a one-person project; <a href="/free">here’s how it’s paid for</a>.'],
+    ['Can I change how Lemody looks?', 'Yes. Settings → look has fifteen themes, five calm ones and ten colourful ones (sunset, ocean, aurora, …), each in dark or light. You can also show the melody as a line or as blocks, and turn on disco lights that pulse with the beat.'],
+  ]],
+  ['Microphone and sound', [
+    ['The mic doesn’t work.', 'Allow microphone access when your browser asks. If you said no earlier, tap the lock or site-settings icon next to the address, allow the microphone, then reload. On iPhone, also check Settings → Safari → Microphone.'],
+    ['It says there’s background noise.', 'A fan, traffic, a TV or people talking get picked up along with your voice and can pull your score down. A quieter room, or holding the phone closer to your mouth, fixes it.'],
+    ['My voice line is a little behind the music.', 'That’s a delay, common with Bluetooth. Open Settings → Sound → Voice delay, press Calibrate once and it lines up.'],
+    ['Why can’t I turn the singer’s voice down?', 'While you practise, the sound is the song’s own video, where the voice and the music are one. On the results, where a karaoke version of the song exists, you hear your voice over the music alone.'],
+  ]],
+  ['Songs and lyrics', [
+    ['Can I hear a song before opening it?', 'Yes. Press ▶ next to a song to watch 10 seconds of its video.'],
+    ['Can I find a song by its lyrics?', 'Yes. Type a line you remember, spelled any way (Hindi in English letters works too), and the search finds the song.'],
+    ['Why does a YouTube video play now?', 'Because of copyright. While you sing, the music comes from the song’s own YouTube video. On a phone the video is above the graph; on a computer it’s behind it. If a video can’t be played on other sites, Lemody plays the song itself.'],
+    ['Why does a new song take a few minutes?', 'The first time a song is added, Lemody separates the voice from the music and works out the melody note by note. It takes about one and a half times the song’s length, and only happens once: after that the song opens instantly for everyone.'],
+    ['What is “analyse on this device”?', 'Instead of waiting for Lemody’s server, your phone or computer can analyse a new song itself, with the same models. The first time, it downloads the analyser (about 263 MB, kept by your browser for next time). Keep Lemody open and the screen on until it’s done.'],
+    ['Which speeds can I practise at?', 'With a song that plays from its video: 0.5, 0.75, 1 and 1.25 times. The pitch stays the same.'],
+    ['The lyrics are wrong or out of time.', 'Open Lyrics above the song and choose Fix wrong lyrics to pick another version, edit the words, or paste your own. Your edits are saved to your account.'],
+    ['Does Lemody store songs on my phone?', 'No. Songs play from YouTube’s own videos, and on the results your take is heard with a karaoke version of the song from YouTube (or the song’s own video when there is none). Lemody keeps no music files on your phone. Your song list, settings and scores are kept in your account and follow you to any device you sign in on.'],
+  ]],
+  ['Scores', [
+    ['What do the scores mean?', 'Melody: how closely you follow the tune. In key: whether you sang in tune with the music. Rhythm: whether notes start and end on time. Steady: how steadily you hold notes. Tone and dynamics: how your loudness and expression follow the original. They’re a practice guide, not a verdict on your voice.'],
+    ['Do I have to sing in the original key?', 'No. In the default “melody shape” mode you can sing in any key or octave; only the shape of the melody counts. Switch to “Exact notes” in Settings → Scoring to have the original notes checked too.'],
+  ]],
+  ['The singing course', [
+    ['What is the singing course?', 'More than sixty short lessons that teach you to hit a note and hold it in tune, one note at a time, the way a typing course adds one key at a time. Each lesson has four stages: meet the note, a drill where every note is played for you, practice where you ask for help only when stuck, and a test on your own. After the first notes come long notes, jumps, patterns, low notes, flats and sharps, and other scales and ragas. There’s also Note run, a game with endless levels where you sing each note as it comes. Open it from the practice button at the top, or go to <a href="/learn-to-sing">learn to sing</a>.'],
+    ['Sa Re Ga or Do Re Mi?', 'Both, and more. The singing course writes notes the way you learned them: Do Re Mi (solfège), Sa Re Ga (sargam), C D E (note names) or 1 2 3 (numbers). Switch at any time; your progress stays.'],
+    ['What is my home note?', 'The note the whole scale is built on (your Sa or Do). The first time you open the course, sing an easy “aah” and Lemody picks a home note that suits your voice. A low or high voice both fit. Change it any time from the note at the top of the course.'],
+  ]],
+  ['Profile and sharing', [
+    ['What’s on my profile?', 'Sign in and your profile shows the days you sang, your time singing, your tests and a chart of your scores. Others can see your name, picture, numbers and activity at your public profile — never which songs you sang, and never your voice.'],
+    ['Can I challenge a friend?', 'Yes. After a test, press share: you get a picture of your score and a link to the same song. Your friend sees the score to beat while they sing.'],
+    ['Can I share a song?', 'Yes. With a song open, press the share icon next to its name, or copy the address bar: the link opens that song for anyone, ready to practise. Your own uploads stay private and can’t be shared.'],
+    ['Can I keep a recording of my singing?', 'If a take makes today’s top and you’re signed in, you can play it back and download your cover from there. Other takes stay only in your device’s memory until you close the page.'],
+  ]],
 ]
+/** @type {[string, string][]} */
+const HELP_FAQ = HELP.flatMap(([, qs]) => qs)
 
 const faqHtml = (faq) =>
   `<div class="faq">${faq.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`
+
+/**
+ * An article's text with an address on each heading, and the list of them for "On this page".
+ * @param {string} html @returns {{ html: string, toc: { id: string, text: string }[] }}
+ */
+export function withToc(html) {
+  const toc = []
+  const out = html.replace(/<h2>(.*?)<\/h2>/g, (_, inner) => {
+    const text = inner.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&')
+    const id = text.toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '') || `part-${toc.length + 1}`
+    toc.push({ id, text })
+    return `<h2 id="${id}">${inner}</h2>`
+  })
+  return { html: out, toc }
+}
 
 const tryIt = (label = 'Start singing', href = '/') => `<p><a class="button" href="${href}">${label}</a></p>`
 
@@ -108,7 +137,7 @@ export const ARTICLES = [
     faq: HELP_FAQ,
     html: `
 <p class="lead">Quick answers to the things people ask most.</p>
-${faqHtml(HELP_FAQ)}
+${HELP.map(([name, qs]) => `<h2>${name}</h2>${faqHtml(qs)}`).join('\n')}
 <p>New to Lemody? Start with <a href="/guides/how-to-read-the-pitch-graph">how to read the pitch graph</a>. Still stuck? <a href="/contact">Get in touch</a>.</p>`,
   },
   {

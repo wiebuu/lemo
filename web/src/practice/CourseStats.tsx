@@ -4,6 +4,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight } from 'lucide-react'
 import { cx } from '../components/ui'
+import { Panel } from '../pages/parts'
 import { go } from '../pages/router'
 import { syncCourseNow } from '../state/cloud'
 import { LESSONS, UNITS, isOpen, lessonTitle } from './course'
@@ -15,7 +16,7 @@ const spent = (s: number) => {
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`
 }
 
-export function CourseStats() {
+export function CourseStats({ className }: { className?: string }) {
   const [p, setP] = useState(loadProgress)
   useEffect(() => {
     const reload = () => setP(loadProgress())
@@ -47,17 +48,12 @@ export function CourseStats() {
   ]
 
   return (
-    <section className="mt-5 sm:mt-7">
-      <div className="flex items-center gap-1 mb-2.5 text-[15px] font-semibold tracking-tight text-text">
-        Singing course
-        {streak > 0 && <span className="ml-auto text-[12.5px] font-normal tracking-normal text-sub">{streak} {streak === 1 ? 'day' : 'days'} in a row</span>}
-      </div>
-      <div className="rounded-2xl bg-sub-alt/60 px-4 py-3.5">
-        <div className="grid grid-cols-4 gap-2">
+    <Panel title="Singing course" note={streak > 1 ? `${streak} days in a row` : undefined} className={className}>
+        <div className="grid grid-cols-4 lg:grid-cols-2 gap-x-3 gap-y-3">
           {stats.map(([label, value]) => (
             <div key={label} className="min-w-0">
               <div className="text-[12px] text-sub truncate">{label}</div>
-              <div className="text-text text-[14px] sm:text-[17px] font-medium tabular-nums leading-tight mt-0.5 whitespace-nowrap">{value}</div>
+              <div className="mt-0.5 text-text text-[15px] sm:text-[17px] font-semibold tracking-tight tabular-nums leading-tight whitespace-nowrap">{value}</div>
             </div>
           ))}
         </div>
@@ -86,13 +82,12 @@ export function CourseStats() {
           </>
         )}
 
-        <a href="/practice" onClick={go} className="mt-3 flex items-center gap-2 border-t border-line pt-2.5 text-[13px] text-text hover:text-main transition-colors">
+        <a href="/practice" onClick={go} className="mt-4 -mb-1 flex items-center gap-2 border-t border-line pt-3 text-[13.5px] text-text hover:text-main transition-colors">
           <span className="min-w-0 truncate">
             {!started ? 'Start the singing course' : next >= 0 ? `Next: ${lessonTitle(LESSONS[next], p.notation, p.home)}` : done === LESSONS.length ? 'Course complete' : 'Two stars open the next unit'}
           </span>
           <ArrowRight size={14} className="ml-auto shrink-0" />
         </a>
-      </div>
-    </section>
+    </Panel>
   )
 }

@@ -8,6 +8,7 @@ import { median, midiToNoteName } from '../lib/music'
 import { rangeFrom, type VoiceRange } from '../lib/voice'
 import { VoiceIO } from '../practice/trainer'
 import { cx } from './ui'
+import { VoiceMap } from './VoiceMap'
 
 type Stage = 'intro' | 'easy' | 'down' | 'up'
 const STEP = 2 // semitones between notes
@@ -30,7 +31,7 @@ function useFrames(on: boolean) {
   }, [on])
 }
 
-export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /** the course passes its own mic and speaker */ io?: VoiceIO }) {
+export function VoiceTest({ onDone, io, wide }: { onDone: (v: VoiceRange) => void; /** the course passes its own mic and speaker */ io?: VoiceIO; /** on its own page: larger, with the voice types beside the start */ wide?: boolean }) {
   const own = useRef<VoiceIO | null>(null)
   const voice = io ?? (own.current ??= new VoiceIO())
   useEffect(() => () => own.current?.close(), [])
@@ -121,18 +122,24 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
 
   const s = st.current
   if (stage === 'intro') {
-    return (
-      <div className="text-center max-w-sm mx-auto">
-        <div className="mx-auto w-14 h-14 rounded-2xl bg-main/10 text-main flex items-center justify-center"><Mic size={22} /></div>
-        <h2 className="!mt-5 !mb-0 !text-[25px] sm:!text-[30px] font-semibold tracking-tight text-text">Find your voice</h2>
-        <p className="!mt-2 !mb-0 text-[14.5px] text-sub leading-relaxed">
+    const intro = (
+      <div className={cx(!wide && 'text-center max-w-sm mx-auto')}>
+        <h1 className={cx('font-semibold tracking-[-0.035em] leading-[1.08] text-text', wide ? 'text-[29px] sm:text-[42px]' : 'text-[25px] sm:text-[30px]')}>Find your voice</h1>
+        <p className={cx('mt-3 text-[15px] sm:text-[16px] text-sub leading-relaxed', wide && 'max-w-md')}>
           Sing back a few notes to get your voice type, your range and the songs that suit you. It takes about a minute.
         </p>
         <button type="button" onClick={() => void start()} disabled={mic === 'starting'}
-          className="mt-6 h-12 px-7 rounded-full bg-main text-bg text-[15px] font-semibold hover:opacity-90 transition-opacity disabled:opacity-60">
-          {mic === 'starting' ? 'Starting the mic…' : 'Start the test'}
+          className={cx('mt-6 h-12 px-7 rounded-full bg-main text-bg text-[15px] font-semibold hover:opacity-90 active:scale-[.98] transition-all disabled:opacity-60 inline-flex items-center justify-center gap-2', wide && 'w-full sm:w-auto')}>
+          <Mic size={17} /> {mic === 'starting' ? 'Starting the mic…' : 'Start the test'}
         </button>
         {mic !== 'off' && mic !== 'starting' && <p className="mt-3 text-[13px] text-error">{mic}</p>}
+      </div>
+    )
+    if (!wide) return intro
+    return (
+      <div className="lg:min-h-[56vh] grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] items-center gap-8 lg:gap-14">
+        {intro}
+        <div className="rounded-2xl bg-sub-alt/50 p-4 sm:p-6"><VoiceMap /></div>
       </div>
     )
   }
@@ -141,11 +148,11 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
   const near = !easy && s.midi !== null && Math.abs(s.midi - target) <= 1
   const progress = Math.min(1, s.held / (easy ? 2 : HOLD))
   return (
-    <div className="text-center max-w-sm mx-auto">
-      <p className="text-[13px] text-sub tabular-nums">
-        {easy ? 'Step 1 of 3' : stage === 'down' ? 'Step 2 of 3' : 'Step 3 of 3'}
-      </p>
-      <h2 className="mt-1.5 text-[20px] sm:text-2xl font-semibold tracking-tight text-text">
+    <div className={cx('text-center mx-auto', wide ? 'max-w-2xl' : 'max-w-sm')}>
+      <div className="mx-auto max-w-[220px] flex gap-1.5" role="img" aria-label={`Step ${easy ? 1 : stage === 'down' ? 2 : 3} of 3`}>
+        {[0, 1, 2].map((i) => <span key={i} className={cx('flex-1 h-1 rounded-full transition-colors', i <= (easy ? 0 : stage === 'down' ? 1 : 2) ? 'bg-main' : 'bg-line')} />)}
+      </div>
+      <h2 className="mt-5 text-[22px] sm:text-[28px] font-semibold tracking-tight text-text">
         {easy ? 'Hum an easy “aah”' : stage === 'down' ? 'Sing it back, going lower' : 'Sing it back, going higher'}
       </h2>
       <p className="mt-1 text-[14px] text-sub">
@@ -163,7 +170,7 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
           </>
         )}
       </div>
-      <PitchLine trail={trail} target={easy ? null : target} />
+      <PitchLine trail={trail} target={easy ? null : target} tall={wide} />
       <div className="mt-3 mx-auto max-w-[220px] h-[4px] rounded-full bg-line overflow-hidden">
         <div className="h-full bg-main rounded-full" style={{ width: `${progress * 100}%`, transition: 'width 80ms linear' }} />
       </div>
@@ -171,11 +178,11 @@ export function VoiceTest({ onDone, io }: { onDone: (v: VoiceRange) => void; /**
         <>
           <div className="mt-5 flex items-center justify-center gap-2">
             <button type="button" onClick={() => { st.current.since = performance.now() / 1000 + 1.1; voice.play(target, 1) }}
-              className="h-10 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
+              className="h-10 px-4 rounded-full bg-sub-alt text-[13px] font-medium text-text hover:bg-line transition-colors inline-flex items-center gap-1.5">
               <Volume2 size={13} /> Hear it again
             </button>
             <button type="button" onClick={giveUp}
-              className="h-10 px-4 rounded-full border border-line text-[13px] text-sub hover:text-text inline-flex items-center gap-1.5">
+              className="h-10 px-4 rounded-full bg-sub-alt text-[13px] font-medium text-text hover:bg-line transition-colors inline-flex items-center gap-1.5">
               {stage === 'down' ? <ArrowDown size={13} /> : <ArrowUp size={13} />} Can’t reach it
             </button>
           </div>
@@ -192,7 +199,7 @@ const ROWS = 8 // semitones above and below the middle
  * What you sing as a moving line, like a test's graph: the note to match is a band across it,
  * your voice a line coming in from the right. Above the band: too high; below: too low.
  */
-function PitchLine({ trail, target }: { trail: { current: { t: number; m: number | null }[] }; target: number | null }) {
+function PitchLine({ trail, target, tall }: { tall?: boolean; trail: { current: { t: number; m: number | null }[] }; target: number | null }) {
   const ref = useRef<HTMLCanvasElement>(null)
   useEffect(() => {
     const cv = ref.current
@@ -268,5 +275,5 @@ function PitchLine({ trail, target }: { trail: { current: { t: number; m: number
     raf = requestAnimationFrame(draw)
     return () => cancelAnimationFrame(raf)
   }, [trail, target])
-  return <canvas ref={ref} className="mt-4 w-full h-[170px] sm:h-[200px] rounded-2xl bg-sub-alt/40" aria-hidden />
+  return <canvas ref={ref} className={cx('mt-4 w-full rounded-2xl bg-sub-alt/50', tall ? 'h-[210px] sm:h-[280px]' : 'h-[170px] sm:h-[200px]')} aria-hidden />
 }

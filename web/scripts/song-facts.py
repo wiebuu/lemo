@@ -49,6 +49,28 @@ def key_of(hist):
     return {'tonic': NAMES[t], 'mode': mode, 'sure': round(r1, 3), 'margin': round(r1 - r2, 3)}
 
 
+CHARS = '0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz'
+LINE = 120  # columns in the picture of the melody
+
+
+def line_of(notes, dur, low, high):
+    """The whole song's melody in LINE columns, for the picture on its page: two characters each, the
+    lowest and the highest note sung in that stretch (0 = C#1, MIDI 25), or '..' where nobody sings.
+    Strays (octave slips of the pitch tracker) are left out."""
+    cols = [None] * LINE
+    for n in notes:
+        p = round(n['midiPitch'])
+        if n['endTime'] - n['startTime'] < 0.09 or p < low - 3 or p > high + 4:
+            continue
+        a = min(LINE - 1, int(n['startTime'] / dur * LINE))
+        b = min(LINE - 1, int(n['endTime'] / dur * LINE))
+        for i in range(a, b + 1):
+            c = cols[i]
+            cols[i] = (min(c[0], p), max(c[1], p)) if c else (p, p)
+    enc = lambda p: CHARS[max(0, min(len(CHARS) - 1, p - 25))]
+    return ''.join(enc(c[0]) + enc(c[1]) if c else '..' for c in cols)
+
+
 def facts(ref):
     notes = [n for n in ref.get('notes') or [] if n.get('sung', True) and n['endTime'] - n['startTime'] >= 0.06 and n.get('midiPitch')]
     dur = float(ref.get('duration') or 0)
@@ -122,6 +144,7 @@ def facts(ref):
         'difficulty': difficulty,
         # the raw difficulty score: the site grades songs against each other (1–5) from it
         'score': round(d, 2),
+        'line': line_of(notes, dur, low, high),
     }
 
 

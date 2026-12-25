@@ -31,7 +31,7 @@ function clean(part: string): string {
 
 /** "AASHIQUI 2: Tum Hi Ho" → "Tum Hi Ho": a film / album name before a colon. */
 function dropPrefix(s: string): string {
-  const m = s.match(/^([^:]{2,30}):\s*(.+)$/)
+  const m = s.match(/^([^:([]{2,30}):\s*(.+)$/) // (not a colon inside brackets: "Tum Ho Toh (Movie: Saiyaara)")
   return m && m[2].length >= 2 ? m[2] : s
 }
 
@@ -53,7 +53,8 @@ export function tidyTitle(rawTitle: string, rawArtist?: string | null): { title:
   const title = dropPrefix(parts[ti])
   const rest = parts.slice(ti + 1)
 
-  let artist = rawArtist?.replace(/\s*-\s*topic$/i, '').trim() || undefined
+  // YouTube Music writes "A,  y , B" (the "and" of the song's language between commas): only the names
+  let artist = rawArtist?.replace(/\s*-\s*topic$/i, '').replace(/\s*,\s*(?:e|y|és|et|i|ja|og|und|và|ve|and|и)\s*,\s*/gi, ', ').replace(/^[\s:;]+/, '').trim() || undefined
   if (!artist || LABEL.test(artist)) {
     // the credits after the song name: a part with "&" or "," names the singers; else the last name listed
     artist = rest.find((p) => /&|,| ft\.? | feat\.? /i.test(p)) ?? rest[rest.length - 1] ?? artist

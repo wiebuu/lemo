@@ -20,6 +20,7 @@ import { studio } from './state/studio'
 import { TopCelebration } from './components/TopCelebration'
 import { LikeAsk } from './components/Like'
 import { SignInAsk } from './components/SignInAsk'
+import { MissingSong } from './components/MissingSong'
 import { TopConsent } from './components/TopConsent'
 import { askToSaveResultsOnce } from './state/signInAsk'
 import { signedIn, useAuth } from './auth/firebase'
@@ -249,6 +250,7 @@ export default function App() {
       <PreviewWindow />
 
       <LikeAsk />
+      <MissingSong />
       <SignInAsk />
       <TopConsent />
       {!s.session && <NotificationPopup />}

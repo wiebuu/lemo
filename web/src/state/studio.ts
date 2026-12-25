@@ -5,6 +5,7 @@ import type { Backdrop } from '../lib/backdropLight'
 // snapshot that only changes on user-visible state changes (not per frame).
 
 import { analyzer, ApiError } from '../api/analyzer'
+import { showMissing } from './missingSong'
 import { withScoreChange } from '../lib/scoreChange'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { levelTake } from '../lib/level'
@@ -499,7 +500,10 @@ export class Studio {
         events.emit('songAdded', { id, title: ref.title, artist: ref.artist, duration: ref.duration, addedAt: Date.now() })
       }
     } catch (e) {
-      this.set({ busy: null, error: e instanceof ApiError && e.status === 404 ? 'This song isn’t in Lemody.' : (e as Error).message })
+      const missing = e instanceof ApiError && e.status === 404
+      // listed but not ready to sing yet: a window to ask for it (an upload that's gone: just say so)
+      if (missing && id.startsWith('yt-')) showMissing(id)
+      this.set({ busy: null, error: !missing ? (e as Error).message : id.startsWith('yt-') ? null : 'This song isn’t in Lemody.' })
     }
   }
 

@@ -10,6 +10,7 @@ import { back, navigate } from '../pages/router'
 import { TabBar, TopNav } from '../components/Nav'
 import { SiteFooter } from '../pages/Footer'
 import { BackButton } from '../pages/Pages'
+import { COLUMN, COLUMNS, PageHead, Panel } from '../pages/parts'
 import { studio } from '../state/studio'
 import { midiToNoteName } from '../lib/music'
 import {
@@ -115,7 +116,8 @@ export default function PracticeApp() {
         </header>
       </div>
 
-      <main key={screenKey} className="screen-in max-w-3xl mx-auto px-4 sm:px-8 pt-3 sm:pt-8 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+      <main key={screenKey} className="screen-in px-4 sm:px-10 pt-3 sm:pt-9 pb-[max(2.5rem,env(safe-area-inset-bottom))]">
+        <div className={cx('mx-auto', screen.k === 'home' ? 'max-w-5xl' : 'max-w-3xl')}>
         {screen.k === 'home' && <CourseMap p={p} update={update} open={openLesson} free={() => setScreen({ k: 'free' })} voice={() => setScreen({ k: 'voice' })}
           game={() => setScreen(p.voiceSet ? { k: 'game' } : { k: 'voice' })} />}
         {screen.k === 'game' && <NoteRun voice={voice} p={p} update={update} back={() => setScreen({ k: 'home' })} />}
@@ -133,6 +135,7 @@ export default function PracticeApp() {
             next={() => setScreen(screen.i + 1 < LESSONS.length ? { k: 'lesson', i: screen.i + 1 } : { k: 'home' })} />
         )}
         {screen.k === 'free' && <FreePractice voice={voice} p={p} update={update} back={() => setScreen({ k: 'home' })} />}
+        </div>
       </main>
     </div>
     {screen.k === 'home' && <TabBar />}
@@ -160,89 +163,119 @@ function CourseMap({ p, update, open, free, voice, game }: { p: Progress; update
   const minutes = Math.round((p.log?.[dayKey()]?.sec ?? 0) / 60)
   const streak = practiceStreak(p.log)
   const level = openLevel(p.game?.best)
+  const numbers: [string, ReactNode][] = [
+    ['Lessons', <>{done}<Of n={LESSONS.length} /></>],
+    ['Stars', <>{stars}<Of n={LESSONS.length * 3} /></>],
+    ['Today', `${minutes} min`],
+    ['Streak', `${streak} ${streak === 1 ? 'day' : 'days'}`],
+  ]
+  const more = [
+    { icon: <Gamepad2 size={18} />, title: 'Note run', text: `Level ${level}`, go: game },
+    { icon: <PencilLine size={17} />, title: 'Free practice', text: 'Your own notes', go: free },
+    { icon: <Mic size={17} />, title: 'Home note', text: `${homeName(p.notation, p.home)} is ${midiToNoteName(p.home)}`, go: voice },
+  ]
   return (
     <div>
-      <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-3 sm:gap-6">
-        <div>
-          <h1 className="text-[26px] sm:text-[36px] font-semibold tracking-[-0.035em] leading-[1.05] text-text">Learn to <span className="accent-text">sing</span> in tune</h1>
-          <p className="mt-1.5 text-[14px] text-sub">Hear a note, sing it back, hold it.</p>
-        </div>
+      <PageHead title={<>Learn to <span className="accent-text">sing</span> in tune</>} text="Hear a note, sing it back, hold it.">
         <NotationSwitch value={p.notation} onChange={(notation) => update({ notation })} />
-      </div>
+      </PageHead>
 
-      {/* up next */}
-      {!p.voiceSet ? (
-        <UpNext kicker="Start here" title="Find your voice" text="A one-minute test that sets the course to your range"
-          glyph={<span className="w-11 h-11 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0"><Mic size={17} /></span>} onClick={voice} />
-      ) : (
-        <UpNext kicker={done === LESSONS.length ? 'Course complete' : `Lesson ${next + 1}`}
-          title={lessonTitle(l, p.notation, p.home)} text={l.about}
-          glyph={<span className="w-11 h-11 rounded-xl bg-main/10 flex items-end justify-center pb-2.5 shrink-0"><StepGlyph notes={lessonNotes(l)} lit={l.adds} size="md" /></span>}
-          onClick={() => open(next)} />
-      )}
-      <div className="mt-4 flex items-center gap-3 text-[12px] text-sub tabular-nums">
-        <div className="flex-1 h-[3px] rounded-full bg-line overflow-hidden">
-          <div className="h-full bg-main rounded-full transition-[width] duration-700" style={{ width: `${(done / LESSONS.length) * 100}%` }} />
-        </div>
-        <span>{done}/{LESSONS.length} lessons</span>
-        <span className="flex items-center gap-1"><Star size={10} className="fill-current text-main" />{stars}/{LESSONS.length * 3}</span>
-      </div>
-      {(minutes > 0 || streak > 1) && (
-        <p className="mt-1.5 text-[12px] text-sub tabular-nums">
-          {[minutes > 0 && `${minutes} min today`, streak > 1 && `${streak} days in a row`].filter(Boolean).join(' · ')}
-        </p>
-      )}
+      <div className={COLUMNS}>
+        <div className={COLUMN}>
+          {/* the one thing to do next */}
+          {!p.voiceSet ? (
+            <UpNext className="order-1" kicker="Start here" title="Find your voice" text="A one-minute test that sets the course to your range." action="Start the test" p={p} notes={SCALE} onClick={voice} />
+          ) : (
+            <UpNext className="order-1" kicker={done === LESSONS.length ? 'Course complete' : `Lesson ${next + 1} of ${LESSONS.length}`}
+              title={lessonTitle(l, p.notation, p.home)} text={l.about} action={done === LESSONS.length ? 'Sing it again' : done ? 'Continue' : 'Start'}
+              p={p} notes={lessonNotes(l)} lit={l.adds} onClick={() => open(next)} />
+          )}
 
-      {/* the game: for any day, and for after the lessons */}
-      <button type="button" onClick={game}
-        className="group mt-5 w-full text-left flex items-center gap-3.5 rounded-2xl border border-line hover:bg-sub-alt/60 p-3.5 sm:p-4 transition-colors active:scale-[.995]">
-        <span className="w-11 h-11 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0"><Gamepad2 size={18} /></span>
-        <span className="flex-1 min-w-0">
-          <span className="block text-[15px] font-semibold tracking-tight text-text">Note run</span>
-          <span className="block text-[13px] text-sub">Sing the notes as they come</span>
-        </span>
-        <span className="text-[13px] text-sub tabular-nums shrink-0">Level {level}</span>
-        <ChevronRight size={15} className="text-sub shrink-0" />
-      </button>
-
-      {units.map((u, ui) => {
-        const unitDone = u.lessons.filter((x) => p.best[x.id]).length
-        const open_ = shown === ui
-        const locked = !isOpen(p.best, u.from)
-        return (
-          <section key={u.title} className={ui ? 'mt-2.5' : 'mt-8'}>
-            <button type="button" onClick={() => setShown(open_ ? null : ui)} aria-expanded={open_}
-              className="w-full text-left flex items-center gap-3 px-1 py-2">
-              <span className="flex-1 min-w-0">
-                <span className="block text-[15px] font-semibold tracking-tight text-text truncate">{u.title}</span>
-                <span className="block mt-0.5 text-[12.5px] text-sub truncate">{u.about}</span>
-              </span>
-              <span className="text-[12px] text-sub tabular-nums shrink-0">{unitDone}/{u.lessons.length}</span>
-              {locked && <Lock size={11} className="text-sub/50 shrink-0" />}
-              <ChevronDown size={15} className={cx('text-sub shrink-0 transition-transform', open_ && 'rotate-180')} />
-            </button>
-            {open_ && (
-              <div className="rounded-2xl border border-line divide-y divide-line overflow-hidden">
-                {u.lessons.map((les, k) => {
-                  const i = u.from + k
-                  return <LessonRow key={les.id} n={i + 1} p={p} lesson={les} open={isOpen(p.best, i)} current={p.voiceSet && i === next && firstOpen >= 0} onClick={() => open(i)} />
-                })}
-              </div>
-            )}
+          <section className="order-4 min-w-0">
+            <h2 className="mt-4 sm:mt-5 mb-3 text-[17px] font-semibold tracking-tight text-text">All lessons</h2>
+            <div className="grid gap-2">
+              {units.map((u, ui) => {
+                const unitDone = u.lessons.filter((x) => p.best[x.id]).length
+                const open_ = shown === ui
+                const locked = !isOpen(p.best, u.from)
+                return (
+                  <section key={u.title} className="rounded-2xl bg-sub-alt/50 overflow-hidden">
+                    <button type="button" onClick={() => setShown(open_ ? null : ui)} aria-expanded={open_}
+                      className="w-full text-left flex items-center gap-3.5 px-4 sm:px-5 py-3.5 hover:bg-sub-alt transition-colors">
+                      <UnitRing done={unitDone} of={u.lessons.length} locked={locked} n={ui + 1} />
+                      <span className="flex-1 min-w-0">
+                        <span className="block text-[15px] font-semibold tracking-tight text-text truncate">{u.title}</span>
+                        <span className="block mt-0.5 text-[12.5px] text-sub truncate">{u.about}</span>
+                      </span>
+                      <span className="text-[12.5px] text-sub tabular-nums shrink-0">{unitDone}/{u.lessons.length}</span>
+                      <ChevronDown size={16} className={cx('text-sub shrink-0 transition-transform', open_ && 'rotate-180')} />
+                    </button>
+                    {open_ && (
+                      <div className="border-t border-line divide-y divide-line">
+                        {u.lessons.map((les, k) => {
+                          const i = u.from + k
+                          return <LessonRow key={les.id} n={i + 1} p={p} lesson={les} open={isOpen(p.best, i)} current={p.voiceSet && i === next && firstOpen >= 0} onClick={() => open(i)} />
+                        })}
+                      </div>
+                    )}
+                  </section>
+                )
+              })}
+            </div>
           </section>
-        )
-      })}
-
-      <section className="mt-8">
-        <h2 className="mb-2 px-1 text-[15px] font-semibold tracking-tight text-text">More practice</h2>
-        <div className="rounded-2xl border border-line divide-y divide-line overflow-hidden">
-          <Row icon={<PencilLine size={14} />} title="Free practice" text="Write your own notes and sing them" onClick={free} />
-          <Row icon={<Mic size={14} />} title="Your home note" text={`${homeName(p.notation, p.home)} is ${midiToNoteName(p.home)}`} onClick={voice} />
         </div>
-      </section>
+
+        <div className={cx(COLUMN, 'lg:sticky lg:top-24')}>
+          <Panel title="Your course" className="order-3">
+            <div className="h-1.5 rounded-full bg-line overflow-hidden">
+              <div className="h-full bg-main rounded-full transition-[width] duration-700" style={{ width: `${(stars / (LESSONS.length * 3)) * 100}%` }} />
+            </div>
+            <div className="mt-4 grid grid-cols-4 lg:grid-cols-2 gap-x-3 gap-y-3.5">
+              {numbers.map(([label, value]) => (
+                <div key={label} className="min-w-0">
+                  <div className="text-[12px] text-sub">{label}</div>
+                  <div className="mt-0.5 text-[16px] sm:text-[18px] font-semibold tracking-tight leading-tight text-text tabular-nums whitespace-nowrap">{value}</div>
+                </div>
+              ))}
+            </div>
+          </Panel>
+          {/* for any day, and for after the lessons: tiles on phones, a list beside the course on computers */}
+          <div className="order-2 grid grid-cols-3 lg:grid-cols-1 gap-2 sm:gap-3 lg:gap-0 lg:rounded-2xl lg:bg-sub-alt/50 lg:p-2">
+            {more.map((m) => (
+              <button key={m.title} type="button" onClick={m.go}
+                className="min-w-0 text-left rounded-2xl lg:rounded-xl bg-sub-alt/50 lg:bg-transparent hover:bg-sub-alt active:scale-[.985] transition-all p-3.5 lg:px-3 lg:py-2.5 lg:flex lg:items-center lg:gap-3.5">
+                <span className="w-9 h-9 rounded-xl bg-main/10 text-main flex items-center justify-center shrink-0">{m.icon}</span>
+                <span className="block min-w-0 lg:flex-1 mt-2.5 lg:mt-0">
+                  <span className="block truncate text-[13.5px] sm:text-[14.5px] font-semibold tracking-tight text-text">{m.title}</span>
+                  <span className="block truncate text-[12px] sm:text-[12.5px] text-sub">{m.text}</span>
+                </span>
+                <ChevronRight size={15} className="hidden lg:block text-sub shrink-0" />
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
 
       <SiteFooter className="mt-12" />
     </div>
+  )
+}
+
+const Of = ({ n }: { n: number }) => <span className="text-[0.78em] font-medium text-sub">/{n}</span>
+
+/** A unit's number in a ring that fills with its finished lessons (a lock while it's closed). */
+function UnitRing({ done, of, locked, n }: { done: number; of: number; locked: boolean; n: number }) {
+  const r = 15.5
+  const c = 2 * Math.PI * r
+  const full = done === of
+  return (
+    <span className="relative w-9 h-9 shrink-0 flex items-center justify-center text-[13px] font-semibold tabular-nums">
+      <svg viewBox="0 0 36 36" className="absolute inset-0 -rotate-90" aria-hidden>
+        <circle cx="18" cy="18" r={r} fill="none" stroke="var(--line)" strokeWidth="2.5" />
+        {done > 0 && <circle cx="18" cy="18" r={r} fill="none" stroke="var(--main)" strokeWidth="2.5" strokeLinecap="round" strokeDasharray={`${(done / of) * c} ${c}`} />}
+      </svg>
+      {full ? <Check size={15} className="text-main" /> : locked ? <Lock size={12} className="text-sub" /> : <span className="text-text">{n}</span>}
+    </span>
   )
 }
 
@@ -252,10 +285,10 @@ function Eyebrow({ children, accent }: { children: ReactNode; accent?: boolean }
 
 function NotationSwitch({ value, onChange }: { value: Notation; onChange: (n: Notation) => void }) {
   return (
-    <div className="grid grid-cols-4 sm:inline-grid rounded-lg bg-sub-alt p-0.5 text-[12px] shrink-0" role="radiogroup" aria-label="How notes are written">
+    <div className="grid grid-cols-4 sm:inline-grid rounded-full bg-sub-alt/60 p-1 text-[12.5px] shrink-0" role="radiogroup" aria-label="How notes are written">
       {NOTATIONS.map((n) => (
         <button key={n.id} type="button" role="radio" aria-checked={value === n.id} title={n.tip} onClick={() => onChange(n.id)}
-          className={cx('h-8 sm:h-7 rounded-md px-3 font-mono whitespace-nowrap transition-all', value === n.id ? 'bg-bg text-text shadow-[0_1px_2px_rgba(0,0,0,.4)]' : 'text-sub hover:text-text')}>
+          className={cx('h-8 rounded-full px-3.5 whitespace-nowrap transition-colors', value === n.id ? 'bg-bg text-text font-medium' : 'text-sub hover:text-text')}>
           {n.label}
         </button>
       ))}
@@ -263,19 +296,30 @@ function NotationSwitch({ value, onChange }: { value: Notation; onChange: (n: No
   )
 }
 
-/** The one thing to do next. */
-function UpNext({ kicker, title, text, glyph, onClick }: { kicker: string; title: string; text: string; glyph: ReactNode; onClick: () => void }) {
+/** The one thing to do next, with its notes as steps climbing the scale. */
+function UpNext({ kicker, title, text, action, notes, lit, p, onClick, className }: { kicker: string; title: string; text: string; action: string; notes: number[]; lit?: number; p: Progress; onClick: () => void; className?: string }) {
+  const steps = stepsFor(notes)
   return (
     <button type="button" onClick={onClick}
-      className="group mt-5 w-full text-left rounded-2xl bg-sub-alt p-3.5 sm:p-4 flex items-center gap-3.5 active:scale-[.995]">
-      {glyph}
-      <span className="flex-1 min-w-0">
-        <span className="block text-[12.5px] font-medium text-main">{kicker}</span>
-        <span className="block mt-0.5 text-[15px] sm:text-base font-semibold tracking-tight text-text truncate">{title}</span>
-        <span className="block text-[13px] leading-snug text-sub line-clamp-2">{text}</span>
+      className={cx('group w-full text-left rounded-2xl bg-sub-alt/70 hover:bg-sub-alt transition-colors p-5 sm:p-7 grid sm:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] gap-x-8 gap-y-5 items-end', className)}>
+      <span className="min-w-0 order-2 sm:order-1">
+        <span className="block text-[13px] font-medium text-main">{kicker}</span>
+        <span className="block mt-1 text-[22px] sm:text-[27px] font-semibold tracking-[-0.025em] leading-tight text-text">{title}</span>
+        <span className="block mt-1.5 text-[14px] sm:text-[15px] leading-relaxed text-sub">{text}</span>
+        <span className="mt-4 sm:mt-6 h-11 px-6 rounded-full bg-main text-bg text-[14.5px] font-semibold flex sm:inline-flex items-center justify-center gap-2 group-active:scale-[.98] transition-transform">
+          {action} <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
+        </span>
       </span>
-      <span className="w-9 h-9 rounded-full bg-main text-bg flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5">
-        <ArrowRight size={16} />
+      <span aria-hidden className="order-1 sm:order-2 flex items-end gap-1 sm:gap-1.5 h-20 sm:h-36">
+        {steps.map((x, k) => {
+          const here = x === lit || (lit === undefined && notes.includes(x))
+          return (
+            <span key={x} className={cx('flex-1 min-w-0 rounded-md flex items-end justify-center pb-1 text-[11px] font-medium', here ? 'bg-main text-bg' : notes.includes(x) ? 'bg-main/25 text-text' : 'bg-line/70 text-sub')}
+              style={{ height: `${26 + (k / Math.max(1, steps.length - 1)) * 74}%` }}>
+              {steps.length <= 8 && <NoteText s={x} p={p} />}
+            </span>
+          )
+        })}
       </span>
     </button>
   )
@@ -285,48 +329,16 @@ function LessonRow({ n, p, lesson, open, current, onClick }: { n: number; p: Pro
   const best = p.best[lesson.id]
   return (
     <button type="button" disabled={!open} onClick={onClick}
-      className={cx('relative w-full text-left flex items-center gap-3 px-3.5 sm:px-4 py-3 transition-colors',
-        open ? 'hover:bg-sub-alt active:bg-sub-alt' : 'cursor-default', current && 'bg-sub-alt/60')}>
-      {current && <span className="absolute left-0 top-2.5 bottom-2.5 w-[2px] rounded-full bg-main" />}
-      <span className={cx('w-5 text-right text-[12px] tabular-nums shrink-0', best ? 'text-main' : open ? 'text-sub' : 'text-sub/40')}>{n}</span>
+      className={cx('w-full text-left flex items-center gap-3.5 px-4 sm:px-5 py-2.5 transition-colors', open ? 'hover:bg-sub-alt active:bg-sub-alt' : 'cursor-default', current && 'bg-main/[.07]')}>
+      <span className={cx('w-9 text-center text-[13px] tabular-nums shrink-0', current ? 'text-main font-semibold' : 'text-sub')}>{n}</span>
       <span className="flex-1 min-w-0">
-        <span className={cx('flex items-center gap-2 text-[14px] font-medium', open ? 'text-text' : 'text-sub/50')}>
-          <span className="truncate">{lessonTitle(lesson, p.notation, p.home)}</span>
-        </span>
-        <span className={cx('block text-[12.5px] leading-snug line-clamp-2', open ? 'text-sub' : 'text-sub/40')}>{lesson.check ? 'Two stars open the next unit' : lesson.about}</span>
+        <span className={cx('block truncate text-[14px] font-medium', open ? 'text-text' : 'text-sub')}>{lessonTitle(lesson, p.notation, p.home)}</span>
+        <span className={cx('block truncate text-[12.5px] text-sub', !open && 'opacity-70')}>{lesson.check ? 'Two stars open the next unit' : lesson.about}</span>
       </span>
-      <span className={cx('shrink-0', !open && 'opacity-40')}><StepGlyph notes={lessonNotes(lesson)} lit={lesson.adds} /></span>
       <span className="w-11 flex justify-end shrink-0">
-        {!open ? <Lock size={12} className="text-sub/40" /> : best ? <Stars n={best.stars} size={9} /> : <ChevronRight size={15} className="text-sub" />}
+        {!open ? <Lock size={12} className="text-sub/60" /> : best ? <Stars n={best.stars} size={10} /> : <ChevronRight size={15} className={current ? 'text-main' : 'text-sub'} />}
       </span>
     </button>
-  )
-}
-
-function Row({ icon, title, text, onClick }: { icon: ReactNode; title: string; text: string; onClick: () => void }) {
-  return (
-    <button type="button" onClick={onClick} className="w-full text-left flex items-center gap-3 px-3.5 sm:px-4 py-3 hover:bg-sub-alt active:bg-sub-alt transition-colors">
-      <span className="w-7 h-7 rounded-lg bg-sub-alt flex items-center justify-center text-main shrink-0">{icon}</span>
-      <span className="flex-1 min-w-0">
-        <span className="block text-[14px] font-medium text-text">{title}</span>
-        <span className="block text-[12.5px] text-sub truncate">{text}</span>
-      </span>
-      <ChevronRight size={15} className="text-sub shrink-0" />
-    </button>
-  )
-}
-
-/** The scale as eight tiny rising bars: the lesson's notes show, the new one is lit. */
-function StepGlyph({ notes, lit, size = 'sm' }: { notes: number[]; lit?: number; size?: 'sm' | 'md' }) {
-  const unit = size === 'md' ? 3.8 : 2.9
-  return (
-    <span className={cx('flex items-end', stepsFor(notes).length > 11 ? 'gap-px' : 'gap-[2px]')} aria-hidden>
-      {stepsFor(notes).map((s, k, all) => (
-        <span key={s} className={cx('rounded-[1px]', all.length > 15 ? 'w-px' : all.length > 11 ? 'w-[1.5px]' : size === 'md' ? 'w-[3px]' : 'w-[2.5px]',
-          s === lit ? 'bg-main' : notes.includes(s) ? 'bg-sub/70' : 'bg-line')}
-          style={{ height: 4 + (k * (8 / Math.max(8, all.length))) * unit * (size === 'md' ? 0.75 : 0.7) }} />
-      ))}
-    </span>
   )
 }
 

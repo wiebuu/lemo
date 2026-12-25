@@ -5,6 +5,7 @@ import { ArrowDownWideNarrow, Check, MicVocal, HardDrive, Loader2, Play, Search,
 import { ApiError, analyzer, type AnalyzerHealth, type CatalogItem, type FeaturedItem, type JobStage, type JobStatus, type SongRequest } from '../api/analyzer'
 import { signedIn, signInWithGoogle } from '../auth/firebase'
 import { askSignIn } from '../state/signInAsk'
+import { showMissing } from '../state/missingSong'
 import { tidyTitle } from '../lib/titles'
 import { searchSongs } from '../lib/songSearch'
 import { inLanguage, languageName, languagesIn, shortCount, SORTS, sortSongs, youtubeSearch, type SortOrder, type Counted, shuffled, visitSeed } from '../lib/library'
@@ -103,8 +104,11 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
   }, [loadRequests])
 
   const open = async (id: string) => {
-    // listed but not analysed yet: asking for it puts it in the queue (and the singer is told when it is ready)
-    if (catalog.find((c) => c.id === id)?.light) return void askLemody(`https://www.youtube.com/watch?v=${id.slice(3)}`)
+    // listed but not analysed yet: a window to ask for it (and to sing one like it now)
+    if (catalog.find((c) => c.id === id)?.light) {
+      setSearching(false)
+      return showMissing(id)
+    }
     setErr(null)
     setOpening(id)
     try {
@@ -374,7 +378,7 @@ export function LoadPanel({ onDone, inline }: { onDone: () => void; inline?: boo
         requests={requests}
         onCancelRequest={async (id) => { setRequests((r) => r.filter((x) => x.songId !== id)); forgetRequest(id); sfx.play('cancel'); await analyzer.cancelRequest(id).catch(() => {}) }}
         onPrepare={async (now) => { await analyzer.prepareFeatured(now).catch((e) => setErr((e as Error).message)); void refresh() }}
-        onFetch={(id) => (catalog.some((c) => c.id === id && !c.light) ? void open(id) : void askLemody(`https://www.youtube.com/watch?v=${id.slice(3)}`))}
+        onFetch={(id) => (catalog.some((c) => c.id === id) ? void open(id) : void askLemody(`https://www.youtube.com/watch?v=${id.slice(3)}`))}
         onRemove={async (id) => {
           // off your list only: the song stays in Lemody for everyone
           events.emit('songRemoved', id)

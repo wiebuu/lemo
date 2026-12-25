@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# made by the build (scripts/seo-pages.mjs)
+public/song-levels.json

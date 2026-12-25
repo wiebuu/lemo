@@ -430,19 +430,22 @@ export function StatsPage() {
   const { data, error } = useLoad<SiteStats>(analyzer.stats)
   // the same boxes while the numbers load (dashes), so nothing moves when they arrive
   const v = (f: (d: SiteStats) => string) => (data ? f(data) : '–')
+  const count = (n?: number) => (n == null ? '–' : num(n))
   const today: [string, string][] = [
-    ['Singers', v((d) => num(d.singersToday))],
+    ['Visitors', v((d) => count(d.today.visitors))],
+    ['Signed in', v((d) => count(d.today.signedIn))],
+    ['New accounts', v((d) => count(d.today.joined))],
     ['Songs started', v((d) => num(d.today.testsStarted))],
     ['Songs finished', v((d) => num(d.today.testsFinished))],
     ['Time sung', v((d) => hours(d.today.secondsSung))],
   ]
   return (
     <>
-      <PageHead title="Lemody in numbers" text="Everyone who sang, today and since the start." />
+      <PageHead title="Lemody in numbers" text="What happened today, and the totals so far." />
       {error ? <p className="rounded-2xl bg-sub-alt/50 p-5 text-[14px] text-sub">{error}</p> : (
         <div className="flex flex-col gap-3 sm:gap-4">
           <Panel title="Today">
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-4 gap-y-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-4 sm:gap-y-6">
               {today.map(([label, value]) => (
                 <div key={label} className="min-w-0">
                   <div className="text-[12.5px] text-sub">{label}</div>
@@ -452,10 +455,10 @@ export function StatsPage() {
             </div>
           </Panel>
           <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            <Tile label="Singers" value={v((d) => num(d.singers))} sub="since the start" />
-            <Tile label="Songs started" value={v((d) => num(d.testsStarted))} sub="since the start" />
-            <Tile label="Songs finished" value={v((d) => num(d.testsFinished))} sub="since the start" />
-            <Tile label="Time sung" value={v((d) => hours(d.secondsSung))} sub="since the start" />
+            <Tile label="Singers" value={v((d) => num(d.singers))} sub="in total" />
+            <Tile label="Songs started" value={v((d) => num(d.testsStarted))} sub="in total" />
+            <Tile label="Songs finished" value={v((d) => num(d.testsFinished))} sub="in total" />
+            <Tile label="Time sung" value={v((d) => hours(d.secondsSung))} sub="in total" />
             <Tile label="Songs" value={v((d) => num(d.songs))} sub={<a href="/songs" className="hover:text-text">See all songs</a>} />
             <Tile label="Leaderboard" value={v((d) => num(d.inTop))} sub={<a href="/top" onClick={go} className="hover:text-text">takes on it now</a>} />
           </div>

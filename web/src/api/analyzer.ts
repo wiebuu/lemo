@@ -276,7 +276,8 @@ export interface SiteStats {
   secondsSung: number
   songs: number
   inTop: number
-  today: { testsStarted: number; testsFinished: number; secondsSung: number }
+  /** visitors, signedIn and joined are real people since midnight in India */
+  today: { testsStarted: number; testsFinished: number; secondsSung: number; visitors?: number; signedIn?: number; joined?: number }
 }
 
 export const analyzer = {
